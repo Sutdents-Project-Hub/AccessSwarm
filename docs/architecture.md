@@ -167,7 +167,9 @@ on the finished task.
 
 `preview/observer.ts` is a small script added to visible copies only. It reports
 the positions of controls, the focused control and the page height, and it
-performs the on-screen keys. It never reaches the engine's evidence, the
+performs the on-screen keys. Escape leaves the page. Where the page needs
+Escape itself, in an open window or a field that says "Escape, then Tab", it
+gets the first press and the second one leaves. It never reaches the engine's evidence, the
 repaired HTML or the diff. In copies that are only for looking, a page cannot
 take keyboard focus from the visitor. `preview/FocusPath.tsx` draws the
 numbered Tab stops from those positions.

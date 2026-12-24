@@ -127,6 +127,8 @@ function TryIt({ session, outcome, back }: { session: RunSession; outcome: Outco
   const preview = useRef<PagePreviewHandle>(null)
   const exit = useRef<HTMLButtonElement>(null)
   const small = useMedia('(max-width: 719px)')
+  /** What the page does with the first Escape at this place. */
+  const [escape, setEscape] = useState<'field' | 'window'>()
   const [visited, setVisited] = useState<string[]>([])
   const [file, setFile] = useState('')
   const source = useMemo(() => ({ html: outcome.html, mode: session.source.mode }), [outcome.html, session.source.mode])
@@ -134,15 +136,17 @@ function TryIt({ session, outcome, back }: { session: RunSession; outcome: Outco
   return <div className="try">
     <PagePreview source={source} title={t.result.tryIt} zoom={small ? 0.92 : 1.1} interactive handle={preview}
       onMessage={(message) => {
-        if (message.type === 'focus' && message.selector) setVisited((now) => now.includes(message.selector!) ? now : [...now, message.selector!])
-        else if (message.type === 'file') setFile(message.name)
+        if (message.type === 'focus' && message.selector) {
+          setEscape(message.escape)
+          setVisited((now) => now.includes(message.selector!) ? now : [...now, message.selector!])
+        } else if (message.type === 'file') setFile(message.name)
         else if (message.type === 'leave') exit.current?.focus()
       }}
       overlay={(layout, size) => <FocusPath {...size} moving marks={[]} stops={layout.order.filter((stop) => visited.includes(stop.selector))}/>}/>
     <div className="try-keys">
       <Keyboard lit={new Set()} small t={t} onPress={(key) => preview.current?.press(key)}/>
-      <p role="status">{file ? <strong>{t.result.arrived(file)}</strong> : upload ? t.result.tryHint : t.result.tryHintOther}</p>
-      <button type="button" ref={exit} className="button" onClick={back}>{outcome.diff === '' ? t.result.back : t.result.compare}<small>{t.result.leave}</small></button>
+      <p role="status">{escape === 'field' ? t.result.tryHintField : file ? <strong>{t.result.arrived(file)}</strong> : upload ? t.result.tryHint : t.result.tryHintOther}</p>
+      <button type="button" ref={exit} className="button" onClick={back}>{outcome.diff === '' ? t.result.back : t.result.compare}<small>{escape ? t.result.leaveTwice : t.result.leave}</small></button>
     </div>
   </div>
 }

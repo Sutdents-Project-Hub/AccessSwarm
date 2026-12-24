@@ -16,7 +16,11 @@ export const viewMessage = z.discriminatedUnion('type', [
     watched: z.record(z.string(), z.nullable(z.object({ rect, text: z.string() }))),
   }),
   z.object({ type: z.literal('key'), key: z.enum(viewKeys), shift: z.boolean(), down: z.boolean() }),
-  z.object({ type: z.literal('focus'), selector: z.nullable(z.string()), rect: z.nullable(rect) }),
+  z.object({
+    type: z.literal('focus'), selector: z.nullable(z.string()), rect: z.nullable(rect),
+    /** The page needs the first Escape itself, so leaving takes two. */
+    escape: z.optional(z.enum(['field', 'window'])),
+  }),
   z.object({ type: z.literal('file'), name: z.string() }),
   z.object({ type: z.literal('leave') }),
 ])

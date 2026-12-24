@@ -209,6 +209,7 @@ export const en = {
     dividerHint: 'Drag, or use the arrow keys',
     compare: 'Compare', page: 'The page we checked', back: 'Back to the page', tryIt: 'Try it yourself',
     tryHint: 'Press Tab. Use Enter on the upload box.', tryHintOther: 'Press Tab and Enter to use the repaired page.', leave: 'Esc leaves the page',
+    leaveTwice: 'Esc twice leaves the page', tryHintField: 'Esc, then Tab, goes to the next control.',
     arrived: (name: string) => name + ' arrived.',
     beforeLabel: (stops: number, open: number) => 'Before: ' + plural(stops, 'Tab stop') + ', ' + plural(open, 'barrier') + '.',
     afterLabel: (stops: number, open: number) => 'After: ' + plural(stops, 'Tab stop') + ', ' + (open ? plural(open, 'barrier') + ' left' : 'no known barrier left') + '.',

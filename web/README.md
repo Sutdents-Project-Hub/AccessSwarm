@@ -31,7 +31,7 @@ so a test cannot reach the paid service.
 | --- | --- |
 | `browser` | Engine flows against `pnpm dev`, in parallel |
 | `native-file-chooser` | The real file window, one worker, after `browser` passes |
-| `interface` | The built app in `e2e/interface`: the judge's five steps by mouse, by keyboard and on a phone, pasted pages, a run of each built-in page, axe on every screen in both languages at 390, 768 and 1440 px, 200% and 400% zoom, forced colours and reduced motion |
+| `interface` | The built app in `e2e/interface`: the judge's five steps by mouse, by keyboard and on a phone, pasted pages, a run of each built-in page up to its last answer, the problems an outside review found, axe on every screen in both languages at 390, 768 and 1440 px, 200% and 400% zoom, forced colours and reduced motion |
 
 Run one project with `pnpm exec playwright test --project=interface`.
 

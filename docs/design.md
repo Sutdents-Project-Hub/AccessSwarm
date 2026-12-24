@@ -49,7 +49,7 @@ Focus dots move 200 ms each. Cards travel 250 ms. A speed control and a Skip but
 
 ## Accessibility of this app
 
-Skip link, visible 3 px focus ring, landmarks, focus moved to the heading on route change, live region that announces only agent results, 44 px targets, no keyboard trap in the demo frame (Escape leaves it, and this is written next to it).
+Skip link, visible 3 px focus ring, landmarks, focus moved to the heading on route change, live region that announces only agent results, 44 px targets, no keyboard trap in the demo frame (Escape leaves it, or two presses where the page needs the first one itself, and this is written next to it).
 
 ## Choices made while building
 

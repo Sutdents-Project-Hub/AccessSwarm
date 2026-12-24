@@ -205,6 +205,7 @@ export const zhHant: Dictionary = {
     dividerHint: '拖曳，或用方向鍵移動',
     compare: '前後比較', page: '檢查過的頁面', back: '回到頁面', tryIt: '自己試試',
     tryHint: '按 Tab，到上傳區按 Enter。', tryHintOther: '用 Tab 和 Enter 操作修好的頁面。', leave: '按 Esc 離開頁面',
+    leaveTwice: '按兩次 Esc 離開頁面', tryHintField: '先按 Esc 再按 Tab，就會到下一個。',
     arrived: (name) => '收到 ' + name + '。',
     beforeLabel: (stops, open) => '修復前：' + count(stops) + ' 個 Tab 停留點，' + count(open) + ' 個障礙。',
     afterLabel: (stops, open) => '修復後：' + count(stops) + ' 個 Tab 停留點，' + (open ? '還有 ' + count(open) + ' 個障礙。' : '沒有已知的障礙。'),

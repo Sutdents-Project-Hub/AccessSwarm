@@ -1,6 +1,7 @@
 import { tabbable } from 'tabbable'
 import { caption, selectorFor, target } from '../../engine/page/dom'
 import { isTextEntry } from '../../engine/page/evidence'
+import { positionFor } from '../../engine/page/walk'
 import type { ReplayStep, ViewCommand, ViewKey } from './protocol'
 
 /*
@@ -80,9 +81,20 @@ function start(config: HTMLScriptElement) {
     setTimeout(report, 16)
   }
 
+  /**
+   * What the page itself still does with Escape: a field that needs it before Tab, or an open window.
+   * The engine reads the same visible hint when it walks the page.
+   */
+  function escapeUse(): 'field' | 'window' | undefined {
+    if ([...document.querySelectorAll('dialog[open],[role=dialog]')].some((element) => element.getClientRects().length)) return 'window'
+    const active = document.activeElement
+    return active && isTextEntry(active) && positionFor().escapeFirst ? 'field' : undefined
+  }
+
   function reportFocus(element: EventTarget | null) {
     if (element instanceof Element && element !== document.body) {
-      send({ type: 'focus', selector: selectorFor(element), rect: box(element) })
+      const escape = escapeUse()
+      send({ type: 'focus', selector: selectorFor(element), rect: box(element), ...(escape && { escape }) })
     } else send({ type: 'focus', selector: null, rect: null })
   }
 
@@ -195,20 +207,29 @@ function start(config: HTMLScriptElement) {
     }
   }
 
-  let escaped = 0
+  let escaped = false
+  function leave() {
+    escaped = false
+    send({ type: 'leave' })
+  }
   window.addEventListener('keydown', (event) => {
-    if (!event.isTrusted || !keys.includes(event.key)) return
-    send({ type: 'key', key: event.key, shift: event.shiftKey, down: true })
-    if (event.key !== 'Escape') return
-    // A page that swallows Escape cannot keep the visitor: a second press within a second always leaves.
-    const again = event.timeStamp - escaped < 1000
-    escaped = event.timeStamp
-    const open = !!document.querySelector('dialog[open],[role=dialog]:not([hidden])')
-    setTimeout(() => { if (again || (!event.defaultPrevented && !open)) send({ type: 'leave' }) })
+    if (!event.isTrusted) return
+    if (keys.includes(event.key)) send({ type: 'key', key: event.key, shift: event.shiftKey, down: true })
+    if (event.key !== 'Escape') { escaped = false; return }
+    if (event.repeat) return
+    // A page that swallows Escape cannot keep the visitor: the second press in a row always leaves, however slow it is.
+    const again = escaped
+    escaped = true
+    const used = escapeUse()
+    setTimeout(() => { if (again || (!event.defaultPrevented && !used)) leave() })
   }, true)
   window.addEventListener('keyup', (event) => {
-    if (event.isTrusted && keys.includes(event.key)) send({ type: 'key', key: event.key, shift: event.shiftKey, down: false })
+    if (!event.isTrusted) return
+    // A repaired field handles Tab before this script sees it go down.
+    if (event.key !== 'Escape') escaped = false
+    if (keys.includes(event.key)) send({ type: 'key', key: event.key, shift: event.shiftKey, down: false })
   }, true)
+  window.addEventListener('pointerdown', (event) => { if (event.isTrusted) escaped = false }, true)
   document.addEventListener('focusin', (event) => {
     held = event.target instanceof HTMLElement ? event.target : undefined
     reportFocus(event.target)
