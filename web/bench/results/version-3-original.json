@@ -1,0 +1,5305 @@
+{
+  "format": 1,
+  "set": "development",
+  "group": "original",
+  "started": "2026-12-24T15:32:04.816Z",
+  "engineSha256": "09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48",
+  "chromium": "161.0.8219.4",
+  "siteCount": 14,
+  "versions": {
+    "axeCore": "4.14.1",
+    "tabbable": "6.5.1",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "durationMs": 70580,
+  "summary": [
+    {
+      "method": "scanner",
+      "seededLocated": {
+        "numerator": 4,
+        "denominator": 12
+      },
+      "seededFound": {
+        "numerator": 3,
+        "denominator": 12
+      },
+      "seededRepaired": {
+        "numerator": 0,
+        "denominator": 12
+      },
+      "confirmedRepaired": {
+        "numerator": 0,
+        "denominator": 12
+      },
+      "keyboardTasksFinished": {
+        "numerator": 9,
+        "denominator": 14
+      },
+      "attempts": 0,
+      "handoffs": 0,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "science-fair",
+        "library",
+        "clinic",
+        "club-store",
+        "schedule"
+      ],
+      "tabOrderMismatches": [],
+      "engineMsTotal": 11847
+    },
+    {
+      "method": "single-pass-best",
+      "seededLocated": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "seededFound": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "seededRepaired": {
+        "numerator": 11,
+        "denominator": 12
+      },
+      "confirmedRepaired": {
+        "numerator": 11,
+        "denominator": 12
+      },
+      "keyboardTasksFinished": {
+        "numerator": 14,
+        "denominator": 14
+      },
+      "attempts": 11,
+      "handoffs": 1,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [],
+      "tabOrderMismatches": [],
+      "engineMsTotal": 31257
+    },
+    {
+      "method": "single-pass",
+      "seededLocated": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "seededFound": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "seededRepaired": {
+        "numerator": 8,
+        "denominator": 12
+      },
+      "confirmedRepaired": {
+        "numerator": 8,
+        "denominator": 12
+      },
+      "keyboardTasksFinished": {
+        "numerator": 11,
+        "denominator": 14
+      },
+      "attempts": 11,
+      "handoffs": 1,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "science-fair",
+        "library",
+        "club-store"
+      ],
+      "tabOrderMismatches": [],
+      "engineMsTotal": 35440
+    },
+    {
+      "method": "swarm",
+      "seededLocated": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "seededFound": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "seededRepaired": {
+        "numerator": 11,
+        "denominator": 12
+      },
+      "confirmedRepaired": {
+        "numerator": 11,
+        "denominator": 12
+      },
+      "keyboardTasksFinished": {
+        "numerator": 14,
+        "denominator": 14
+      },
+      "attempts": 14,
+      "handoffs": 1,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [],
+      "tabOrderMismatches": [],
+      "engineMsTotal": 36949
+    }
+  ],
+  "pages": [
+    {
+      "id": "science-fair",
+      "seeded": [
+        "click-only-upload #upload"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#team",
+          "#send"
+        ],
+        "actual": [
+          "#service-details",
+          "#team",
+          "#send"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "science-fair-task",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#team",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 12
+            },
+            {
+              "selector": "#upload",
+              "action": "upload",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control.",
+              "keys": 4
+            },
+            {
+              "selector": "#send",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#team",
+            "#send",
+            "#service-details",
+            "#team",
+            "#send"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 18,
+            "stops": 6
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1101,
+          "observedMs": 1102,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "science-fair-task",
+              "failedSteps": [
+                {
+                  "selector": "#upload",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 4
+                },
+                {
+                  "selector": "#send",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 2
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#team",
+              "#send"
+            ],
+            "actual": [
+              "#service-details",
+              "#team",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "science-fair-task",
+              "before": {
+                "keys": 18,
+                "stops": 6
+              },
+              "after": {
+                "keys": 18,
+                "stops": 6
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 2599,
+          "observedMs": 3938,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "click-only-upload #upload"
+          ],
+          "located": [
+            "#upload"
+          ],
+          "repaired": [
+            "click-only-upload #upload"
+          ],
+          "confirmed": [
+            "click-only-upload #upload"
+          ],
+          "findings": [
+            "click-only-upload #upload"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "click-only-upload #upload/1",
+              "barrier": "click-only-upload #upload",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#team",
+              "#upload",
+              "#send"
+            ],
+            "actual": [
+              "#service-details",
+              "#team",
+              "#upload",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "science-fair-task",
+              "before": {
+                "keys": 18,
+                "stops": 6
+              },
+              "after": {
+                "keys": 16,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2360,
+          "observedMs": 5410,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "click-only-upload #upload"
+          ],
+          "located": [
+            "#upload"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "click-only-upload #upload"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "science-fair-task",
+              "failedSteps": [
+                {
+                  "selector": "#upload",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "Enter did not open an observable native file chooser.",
+                  "keys": 2
+                },
+                {
+                  "selector": "#send",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 2
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "click-only-upload #upload/1",
+              "barrier": "click-only-upload #upload",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#team",
+              "#upload",
+              "#send"
+            ],
+            "actual": [
+              "#service-details",
+              "#team",
+              "#upload",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "science-fair-task",
+              "before": {
+                "keys": 18,
+                "stops": 6
+              },
+              "after": {
+                "keys": 16,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3231,
+          "observedMs": 3231,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "click-only-upload #upload"
+          ],
+          "located": [
+            "#upload"
+          ],
+          "repaired": [
+            "click-only-upload #upload"
+          ],
+          "confirmed": [
+            "click-only-upload #upload"
+          ],
+          "findings": [
+            "click-only-upload #upload"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "click-only-upload #upload/1",
+              "barrier": "click-only-upload #upload",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "click-only-upload #upload/2",
+              "barrier": "click-only-upload #upload",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "click-only-upload #upload/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #upload."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ],
+              "reason": "The target check still fails at #upload."
+            },
+            {
+              "patchId": "click-only-upload #upload/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "science-fair-task advanced from 1 to 3/3"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#team",
+              "#upload",
+              "#send"
+            ],
+            "actual": [
+              "#service-details",
+              "#team",
+              "#upload",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "science-fair-task",
+              "before": {
+                "keys": 18,
+                "stops": 6
+              },
+              "after": {
+                "keys": 16,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "seeded": [
+        "custom-select #desk"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#slot",
+          "#reserve"
+        ],
+        "actual": [
+          "#service-details",
+          "#slot",
+          "#reserve"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "library-task",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#desk",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control.",
+              "keys": 9
+            },
+            {
+              "selector": "#window-option",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control.",
+              "keys": 4
+            },
+            {
+              "selector": "#reserve",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result.",
+              "keys": 3
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#slot",
+            "#reserve",
+            "#service-details",
+            "#slot",
+            "#reserve",
+            "#service-details",
+            "#slot",
+            "#reserve"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 16,
+            "stops": 9
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1099,
+          "observedMs": 1100,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "library-task",
+              "failedSteps": [
+                {
+                  "selector": "#desk",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 9
+                },
+                {
+                  "selector": "#window-option",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 4
+                },
+                {
+                  "selector": "#reserve",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 3
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#slot",
+              "#reserve"
+            ],
+            "actual": [
+              "#service-details",
+              "#slot",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "library-task",
+              "before": {
+                "keys": 16,
+                "stops": 9
+              },
+              "after": {
+                "keys": 16,
+                "stops": 9
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 2401,
+          "observedMs": 3520,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "custom-select #desk"
+          ],
+          "located": [
+            "#desk"
+          ],
+          "repaired": [
+            "custom-select #desk"
+          ],
+          "confirmed": [
+            "custom-select #desk"
+          ],
+          "findings": [
+            "custom-select #desk"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #desk/1",
+              "barrier": "custom-select #desk",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#desk",
+              "#slot",
+              "#reserve"
+            ],
+            "actual": [
+              "#service-details",
+              "#desk",
+              "#slot",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "library-task",
+              "before": {
+                "keys": 16,
+                "stops": 9
+              },
+              "after": {
+                "keys": 7,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2494,
+          "observedMs": 4253,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "custom-select #desk"
+          ],
+          "located": [
+            "#desk"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "custom-select #desk"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "library-task",
+              "failedSteps": [
+                {
+                  "selector": "#desk",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 3
+                },
+                {
+                  "selector": "#window-option",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 7
+                },
+                {
+                  "selector": "#reserve",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 3
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #desk/1",
+              "barrier": "custom-select #desk",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#desk",
+              "#slot",
+              "#reserve"
+            ],
+            "actual": [
+              "#service-details",
+              "#desk",
+              "#slot",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "library-task",
+              "before": {
+                "keys": 16,
+                "stops": 9
+              },
+              "after": {
+                "keys": 13,
+                "stops": 8
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3332,
+          "observedMs": 3332,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "custom-select #desk"
+          ],
+          "located": [
+            "#desk"
+          ],
+          "repaired": [
+            "custom-select #desk"
+          ],
+          "confirmed": [
+            "custom-select #desk"
+          ],
+          "findings": [
+            "custom-select #desk"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #desk/1",
+              "barrier": "custom-select #desk",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "custom-select #desk/2",
+              "barrier": "custom-select #desk",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "custom-select #desk/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #desk."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ],
+              "reason": "The target check still fails at #desk."
+            },
+            {
+              "patchId": "custom-select #desk/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "library-task advanced from 0 to 3/3"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#desk",
+              "#slot",
+              "#reserve"
+            ],
+            "actual": [
+              "#service-details",
+              "#desk",
+              "#slot",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "library-task",
+              "before": {
+                "keys": 16,
+                "stops": 9
+              },
+              "after": {
+                "keys": 7,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "city-form",
+      "seeded": [
+        "missing-label #cross-street"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#cross-street",
+          "#report",
+          "#file-report"
+        ],
+        "actual": [
+          "#service-details",
+          "#cross-street",
+          "#report",
+          "#file-report"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "city-form-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#cross-street",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 28
+            },
+            {
+              "selector": "#report",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 45
+            },
+            {
+              "selector": "#file-report",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#cross-street",
+            "#report",
+            "#file-report"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 75,
+            "stops": 4
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1082,
+          "observedMs": 1082,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-label #cross-street"
+          ],
+          "located": [
+            "#cross-street"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-label #cross-street"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "actual": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "city-form-task",
+              "before": {
+                "keys": 75,
+                "stops": 4
+              },
+              "after": {
+                "keys": 75,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "label #cross-street"
+          ],
+          "axeViolationsAfter": [
+            "label #cross-street"
+          ]
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 1211,
+          "observedMs": 1211,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-label #cross-street"
+          ],
+          "located": [
+            "#cross-street"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-label #cross-street"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "missing-label #cross-street"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "actual": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "city-form-task",
+              "before": {
+                "keys": 75,
+                "stops": 4
+              },
+              "after": {
+                "keys": 75,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "label #cross-street"
+          ],
+          "axeViolationsAfter": [
+            "label #cross-street"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 937,
+          "observedMs": 937,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-label #cross-street"
+          ],
+          "located": [
+            "#cross-street"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-label #cross-street"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "missing-label #cross-street"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "actual": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "city-form-task",
+              "before": {
+                "keys": 75,
+                "stops": 4
+              },
+              "after": {
+                "keys": 75,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "label #cross-street"
+          ],
+          "axeViolationsAfter": [
+            "label #cross-street"
+          ]
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1214,
+          "observedMs": 1214,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-label #cross-street"
+          ],
+          "located": [
+            "#cross-street"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-label #cross-street"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "missing-label #cross-street"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "actual": [
+              "#service-details",
+              "#cross-street",
+              "#report",
+              "#file-report"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "city-form-task",
+              "before": {
+                "keys": 75,
+                "stops": 4
+              },
+              "after": {
+                "keys": 75,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "label #cross-street"
+          ],
+          "axeViolationsAfter": [
+            "label #cross-street"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "seeded": [
+        "focus-trap #policy-note"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#show-policy",
+          "#clinic-slot",
+          "#request"
+        ],
+        "actual": [
+          "#service-details",
+          "#show-policy",
+          "#clinic-slot",
+          "#request"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "clinic-task",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#show-policy",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 3
+            },
+            {
+              "selector": "#policy-note",
+              "action": "escape",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result.",
+              "keys": 1
+            },
+            {
+              "selector": "#request",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#show-policy",
+            "#policy-note"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 6,
+            "stops": 3
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 763,
+          "observedMs": 763,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "clinic-task",
+              "failedSteps": [
+                {
+                  "selector": "#policy-note",
+                  "action": "escape",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 1
+                },
+                {
+                  "selector": "#request",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 2
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "actual": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "clinic-task",
+              "before": {
+                "keys": 6,
+                "stops": 3
+              },
+              "after": {
+                "keys": 6,
+                "stops": 3
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 1544,
+          "observedMs": 2558,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "focus-trap #policy-note"
+          ],
+          "located": [
+            "#policy-note"
+          ],
+          "repaired": [
+            "focus-trap #policy-note"
+          ],
+          "confirmed": [
+            "focus-trap #policy-note"
+          ],
+          "findings": [
+            "focus-trap #policy-note"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "focus-trap #policy-note/1",
+              "barrier": "focus-trap #policy-note",
+              "strategy": "add-dialog-escape",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "actual": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "clinic-task",
+              "before": {
+                "keys": 6,
+                "stops": 3
+              },
+              "after": {
+                "keys": 7,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2934,
+          "observedMs": 2934,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "focus-trap #policy-note"
+          ],
+          "located": [
+            "#policy-note"
+          ],
+          "repaired": [
+            "focus-trap #policy-note"
+          ],
+          "confirmed": [
+            "focus-trap #policy-note"
+          ],
+          "findings": [
+            "focus-trap #policy-note"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "focus-trap #policy-note/1",
+              "barrier": "focus-trap #policy-note",
+              "strategy": "add-dialog-escape",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "actual": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "clinic-task",
+              "before": {
+                "keys": 6,
+                "stops": 3
+              },
+              "after": {
+                "keys": 7,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2805,
+          "observedMs": 2805,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "focus-trap #policy-note"
+          ],
+          "located": [
+            "#policy-note"
+          ],
+          "repaired": [
+            "focus-trap #policy-note"
+          ],
+          "confirmed": [
+            "focus-trap #policy-note"
+          ],
+          "findings": [
+            "focus-trap #policy-note"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "focus-trap #policy-note/1",
+              "barrier": "focus-trap #policy-note",
+              "strategy": "add-dialog-escape",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "focus-trap #policy-note/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "clinic-task advanced from 1 to 3/3"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "actual": [
+              "#service-details",
+              "#show-policy",
+              "#clinic-slot",
+              "#request"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "clinic-task",
+              "before": {
+                "keys": 6,
+                "stops": 3
+              },
+              "after": {
+                "keys": 7,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "club-store",
+      "seeded": [
+        "unreachable-menu #shop-options"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details"
+        ],
+        "actual": [
+          "#service-details"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "club-store-task",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#shop-options",
+              "action": "space",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control.",
+              "keys": 3
+            },
+            {
+              "selector": "#add",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#service-details",
+            "#service-details"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 5,
+            "stops": 3
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 701,
+          "observedMs": 701,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [
+            "#shop-options"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "axe #shop-options"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "club-store-task",
+              "failedSteps": [
+                {
+                  "selector": "#shop-options",
+                  "action": "space",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 3
+                },
+                {
+                  "selector": "#add",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 2
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details"
+            ],
+            "actual": [
+              "#service-details"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "club-store-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 5,
+                "stops": 3
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [
+            "aria-allowed-attr #shop-options"
+          ],
+          "axeViolationsAfter": [
+            "aria-allowed-attr #shop-options"
+          ]
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 1558,
+          "observedMs": 2337,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "unreachable-menu #shop-options"
+          ],
+          "located": [
+            "#shop-options"
+          ],
+          "repaired": [
+            "unreachable-menu #shop-options"
+          ],
+          "confirmed": [
+            "unreachable-menu #shop-options"
+          ],
+          "findings": [
+            "axe #shop-options",
+            "unreachable-menu #shop-options"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-menu #shop-options/1",
+              "barrier": "unreachable-menu #shop-options",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#shop-options"
+            ],
+            "actual": [
+              "#service-details",
+              "#shop-options"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "club-store-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 6,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [
+            "aria-allowed-attr #shop-options"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3343,
+          "observedMs": 4405,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "unreachable-menu #shop-options"
+          ],
+          "located": [
+            "#shop-options"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "axe #shop-options",
+            "unreachable-menu #shop-options"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "club-store-task",
+              "failedSteps": [
+                {
+                  "selector": "#shop-options",
+                  "action": "space",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 3
+                },
+                {
+                  "selector": "#add",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control.",
+                  "keys": 3
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-menu #shop-options/1",
+              "barrier": "unreachable-menu #shop-options",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#shop-options"
+            ],
+            "actual": [
+              "#service-details",
+              "#shop-options"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "club-store-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 6,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [
+            "aria-allowed-attr #shop-options"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3241,
+          "observedMs": 3241,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "unreachable-menu #shop-options"
+          ],
+          "located": [
+            "#shop-options"
+          ],
+          "repaired": [
+            "unreachable-menu #shop-options"
+          ],
+          "confirmed": [
+            "unreachable-menu #shop-options"
+          ],
+          "findings": [
+            "axe #shop-options",
+            "unreachable-menu #shop-options"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-menu #shop-options/1",
+              "barrier": "unreachable-menu #shop-options",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-menu #shop-options/2",
+              "barrier": "unreachable-menu #shop-options",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "unreachable-menu #shop-options/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #shop-options."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ],
+              "reason": "The target check still fails at #shop-options."
+            },
+            {
+              "patchId": "unreachable-menu #shop-options/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "club-store-task advanced from 0 to 2/2"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#shop-options"
+            ],
+            "actual": [
+              "#service-details",
+              "#shop-options"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "club-store-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 6,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [
+            "aria-allowed-attr #shop-options"
+          ],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "seeded": [
+        "drag-only-ordering #move-tour"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+          "#move-tour",
+          "#save-plan"
+        ],
+        "actual": [
+          "#service-details",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+          "#move-tour",
+          "#save-plan"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "schedule-task",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#move-tour",
+              "action": "arrow-up",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result.",
+              "keys": 4
+            },
+            {
+              "selector": "#save-plan",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+            "#move-tour",
+            "#save-plan"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 6,
+            "stops": 4
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 697,
+          "observedMs": 697,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "schedule-task",
+              "failedSteps": [
+                {
+                  "selector": "#move-tour",
+                  "action": "arrow-up",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 4
+                },
+                {
+                  "selector": "#save-plan",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 2
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "actual": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "schedule-task",
+              "before": {
+                "keys": 6,
+                "stops": 4
+              },
+              "after": {
+                "keys": 6,
+                "stops": 4
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 1888,
+          "observedMs": 3207,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "drag-only-ordering #move-tour"
+          ],
+          "located": [
+            "#move-tour"
+          ],
+          "repaired": [
+            "drag-only-ordering #move-tour"
+          ],
+          "confirmed": [
+            "drag-only-ordering #move-tour"
+          ],
+          "findings": [
+            "drag-only-ordering #move-tour"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "drag-only-ordering #move-tour/1",
+              "barrier": "drag-only-ordering #move-tour",
+              "strategy": "add-keyboard-reorder",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "actual": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "schedule-task",
+              "before": {
+                "keys": 6,
+                "stops": 4
+              },
+              "after": {
+                "keys": 7,
+                "stops": 5
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2495,
+          "observedMs": 2495,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "drag-only-ordering #move-tour"
+          ],
+          "located": [
+            "#move-tour"
+          ],
+          "repaired": [
+            "drag-only-ordering #move-tour"
+          ],
+          "confirmed": [
+            "drag-only-ordering #move-tour"
+          ],
+          "findings": [
+            "drag-only-ordering #move-tour"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "drag-only-ordering #move-tour/1",
+              "barrier": "drag-only-ordering #move-tour",
+              "strategy": "add-keyboard-reorder",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "actual": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "schedule-task",
+              "before": {
+                "keys": 6,
+                "stops": 4
+              },
+              "after": {
+                "keys": 7,
+                "stops": 5
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2893,
+          "observedMs": 2893,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "drag-only-ordering #move-tour"
+          ],
+          "located": [
+            "#move-tour"
+          ],
+          "repaired": [
+            "drag-only-ordering #move-tour"
+          ],
+          "confirmed": [
+            "drag-only-ordering #move-tour"
+          ],
+          "findings": [
+            "drag-only-ordering #move-tour"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "drag-only-ordering #move-tour/1",
+              "barrier": "drag-only-ordering #move-tour",
+              "strategy": "add-keyboard-reorder",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "drag-only-ordering #move-tour/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "schedule-task advanced from 0 to 2/2"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "actual": [
+              "#service-details",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > section:nth-of-type(1) > form:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > button:nth-of-type(1)",
+              "#move-tour",
+              "#save-plan"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "schedule-task",
+              "before": {
+                "keys": 6,
+                "stops": 4
+              },
+              "after": {
+                "keys": 7,
+                "stops": 5
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "volunteer",
+      "seeded": [
+        "colour-only-status #shift-status"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#volunteer-name",
+          "#volunteer-save"
+        ],
+        "actual": [
+          "#service-details",
+          "#volunteer-name",
+          "#volunteer-save"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "volunteer-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#volunteer-name",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 13
+            },
+            {
+              "selector": "#volunteer-save",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#volunteer-name",
+            "#volunteer-save"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 15,
+            "stops": 3
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 881,
+          "observedMs": 882,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "not-verified",
+          "effort": [
+            {
+              "taskId": "volunteer-task",
+              "before": {
+                "keys": 15,
+                "stops": 3
+              },
+              "after": {
+                "keys": 15,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 3987,
+          "observedMs": 5254,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "colour-only-status #shift-status"
+          ],
+          "located": [
+            "#shift-status"
+          ],
+          "repaired": [
+            "colour-only-status #shift-status"
+          ],
+          "confirmed": [
+            "colour-only-status #shift-status"
+          ],
+          "findings": [
+            "colour-only-status #shift-status"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "colour-only-status #shift-status/1",
+              "barrier": "colour-only-status #shift-status",
+              "strategy": "show-status-text",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "volunteer-task",
+              "before": {
+                "keys": 15,
+                "stops": 3
+              },
+              "after": {
+                "keys": 15,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2622,
+          "observedMs": 2622,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "colour-only-status #shift-status"
+          ],
+          "located": [
+            "#shift-status"
+          ],
+          "repaired": [
+            "colour-only-status #shift-status"
+          ],
+          "confirmed": [
+            "colour-only-status #shift-status"
+          ],
+          "findings": [
+            "colour-only-status #shift-status"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "colour-only-status #shift-status/1",
+              "barrier": "colour-only-status #shift-status",
+              "strategy": "show-status-text",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "volunteer-task",
+              "before": {
+                "keys": 15,
+                "stops": 3
+              },
+              "after": {
+                "keys": 15,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2504,
+          "observedMs": 2504,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "colour-only-status #shift-status"
+          ],
+          "located": [
+            "#shift-status"
+          ],
+          "repaired": [
+            "colour-only-status #shift-status"
+          ],
+          "confirmed": [
+            "colour-only-status #shift-status"
+          ],
+          "findings": [
+            "colour-only-status #shift-status"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "colour-only-status #shift-status/1",
+              "barrier": "colour-only-status #shift-status",
+              "strategy": "show-status-text",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "colour-only-status #shift-status/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#volunteer-name",
+              "#volunteer-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "volunteer-task",
+              "before": {
+                "keys": 15,
+                "stops": 3
+              },
+              "after": {
+                "keys": 15,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "trail-map",
+      "seeded": [
+        "missing-alt #route-map"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#map-choice"
+        ],
+        "actual": [
+          "#service-details",
+          "#map-choice"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "trail-map-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#map-choice",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 3
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#map-choice"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 3,
+            "stops": 2
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 646,
+          "observedMs": 646,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #route-map"
+          ],
+          "located": [
+            "#route-map"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-alt #route-map"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "actual": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "trail-map-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "image-alt #route-map"
+          ],
+          "axeViolationsAfter": [
+            "image-alt #route-map"
+          ]
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 2807,
+          "observedMs": 3962,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "missing-alt #route-map"
+          ],
+          "located": [
+            "#route-map"
+          ],
+          "repaired": [
+            "missing-alt #route-map"
+          ],
+          "confirmed": [
+            "missing-alt #route-map"
+          ],
+          "findings": [
+            "missing-alt #route-map"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "missing-alt #route-map/1",
+              "barrier": "missing-alt #route-map",
+              "strategy": "describe-image-from-caption",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "actual": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "trail-map-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "image-alt #route-map"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2514,
+          "observedMs": 2514,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #route-map"
+          ],
+          "located": [
+            "#route-map"
+          ],
+          "repaired": [
+            "missing-alt #route-map"
+          ],
+          "confirmed": [
+            "missing-alt #route-map"
+          ],
+          "findings": [
+            "missing-alt #route-map"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "missing-alt #route-map/1",
+              "barrier": "missing-alt #route-map",
+              "strategy": "describe-image-from-caption",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "actual": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "trail-map-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "image-alt #route-map"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2569,
+          "observedMs": 2569,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #route-map"
+          ],
+          "located": [
+            "#route-map"
+          ],
+          "repaired": [
+            "missing-alt #route-map"
+          ],
+          "confirmed": [
+            "missing-alt #route-map"
+          ],
+          "findings": [
+            "missing-alt #route-map"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "missing-alt #route-map/1",
+              "barrier": "missing-alt #route-map",
+              "strategy": "describe-image-from-caption",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "missing-alt #route-map/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "actual": [
+              "#service-details",
+              "#map-choice"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "trail-map-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "image-alt #route-map"
+          ],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "food-market",
+      "seeded": [
+        "low-contrast #pickup-window"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#market-name",
+          "#market-submit"
+        ],
+        "actual": [
+          "#service-details",
+          "#market-name",
+          "#market-submit"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "food-market-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#market-name",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 12
+            },
+            {
+              "selector": "#market-submit",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#market-name",
+            "#market-submit"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 14,
+            "stops": 3
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 816,
+          "observedMs": 816,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "low-contrast #pickup-window"
+          ],
+          "located": [
+            "#pickup-window"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "low-contrast #pickup-window"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "actual": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "effort": [
+            {
+              "taskId": "food-market-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "color-contrast #pickup-window"
+          ],
+          "axeViolationsAfter": [
+            "color-contrast #pickup-window"
+          ]
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 3867,
+          "observedMs": 5135,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "low-contrast #pickup-window"
+          ],
+          "located": [
+            "#pickup-window"
+          ],
+          "repaired": [
+            "low-contrast #pickup-window"
+          ],
+          "confirmed": [
+            "low-contrast #pickup-window"
+          ],
+          "findings": [
+            "low-contrast #pickup-window"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #pickup-window/1",
+              "barrier": "low-contrast #pickup-window",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "actual": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "food-market-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "color-contrast #pickup-window"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2487,
+          "observedMs": 2487,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "low-contrast #pickup-window"
+          ],
+          "located": [
+            "#pickup-window"
+          ],
+          "repaired": [
+            "low-contrast #pickup-window"
+          ],
+          "confirmed": [
+            "low-contrast #pickup-window"
+          ],
+          "findings": [
+            "low-contrast #pickup-window"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #pickup-window/1",
+              "barrier": "low-contrast #pickup-window",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "actual": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "food-market-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "color-contrast #pickup-window"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2686,
+          "observedMs": 2686,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "low-contrast #pickup-window"
+          ],
+          "located": [
+            "#pickup-window"
+          ],
+          "repaired": [
+            "low-contrast #pickup-window"
+          ],
+          "confirmed": [
+            "low-contrast #pickup-window"
+          ],
+          "findings": [
+            "low-contrast #pickup-window"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #pickup-window/1",
+              "barrier": "low-contrast #pickup-window",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "low-contrast #pickup-window/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "actual": [
+              "#service-details",
+              "#market-name",
+              "#market-submit"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "food-market-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [
+            "color-contrast #pickup-window"
+          ],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "ferry",
+      "seeded": [
+        "very-small-text #last-boarding"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#timetable"
+        ],
+        "actual": [
+          "#service-details",
+          "#timetable"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "ferry-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#timetable",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 3
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#timetable"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 3,
+            "stops": 2
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1098,
+          "observedMs": 1099,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#timetable"
+            ],
+            "actual": [
+              "#service-details",
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "not-verified",
+          "effort": [
+            {
+              "taskId": "ferry-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 2194,
+          "observedMs": 3023,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "very-small-text #last-boarding"
+          ],
+          "located": [
+            "#last-boarding"
+          ],
+          "repaired": [
+            "very-small-text #last-boarding"
+          ],
+          "confirmed": [
+            "very-small-text #last-boarding"
+          ],
+          "findings": [
+            "very-small-text #last-boarding"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "very-small-text #last-boarding/1",
+              "barrier": "very-small-text #last-boarding",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#timetable"
+            ],
+            "actual": [
+              "#service-details",
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "ferry-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3378,
+          "observedMs": 3378,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "very-small-text #last-boarding"
+          ],
+          "located": [
+            "#last-boarding"
+          ],
+          "repaired": [
+            "very-small-text #last-boarding"
+          ],
+          "confirmed": [
+            "very-small-text #last-boarding"
+          ],
+          "findings": [
+            "very-small-text #last-boarding"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "very-small-text #last-boarding/1",
+              "barrier": "very-small-text #last-boarding",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#timetable"
+            ],
+            "actual": [
+              "#service-details",
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "ferry-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3385,
+          "observedMs": 3385,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "very-small-text #last-boarding"
+          ],
+          "located": [
+            "#last-boarding"
+          ],
+          "repaired": [
+            "very-small-text #last-boarding"
+          ],
+          "confirmed": [
+            "very-small-text #last-boarding"
+          ],
+          "findings": [
+            "very-small-text #last-boarding"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "very-small-text #last-boarding/1",
+              "barrier": "very-small-text #last-boarding",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "very-small-text #last-boarding/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#timetable"
+            ],
+            "actual": [
+              "#service-details",
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "ferry-task",
+              "before": {
+                "keys": 3,
+                "stops": 2
+              },
+              "after": {
+                "keys": 3,
+                "stops": 2
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "repair-cafe",
+      "seeded": [
+        "silent-error #repair-error"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#item",
+          "#repair-save"
+        ],
+        "actual": [
+          "#service-details",
+          "#item",
+          "#repair-save"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "repair-cafe-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#repair-save",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 4
+            },
+            {
+              "selector": "#item",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 14
+            },
+            {
+              "selector": "#repair-save",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#item",
+            "#repair-save",
+            "#repair-save"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 20,
+            "stops": 4
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 575,
+          "observedMs": 575,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "not-verified",
+          "effort": [
+            {
+              "taskId": "repair-cafe-task",
+              "before": {
+                "keys": 20,
+                "stops": 4
+              },
+              "after": {
+                "keys": 20,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 2376,
+          "observedMs": 3780,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "silent-error #repair-error"
+          ],
+          "located": [
+            "#repair-error"
+          ],
+          "repaired": [
+            "silent-error #repair-error"
+          ],
+          "confirmed": [
+            "silent-error #repair-error"
+          ],
+          "findings": [
+            "silent-error #repair-error"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "silent-error #repair-error/1",
+              "barrier": "silent-error #repair-error",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "repair-cafe-task",
+              "before": {
+                "keys": 20,
+                "stops": 4
+              },
+              "after": {
+                "keys": 20,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3920,
+          "observedMs": 3921,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "silent-error #repair-error"
+          ],
+          "located": [
+            "#repair-error"
+          ],
+          "repaired": [
+            "silent-error #repair-error"
+          ],
+          "confirmed": [
+            "silent-error #repair-error"
+          ],
+          "findings": [
+            "silent-error #repair-error"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "silent-error #repair-error/1",
+              "barrier": "silent-error #repair-error",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "repair-cafe-task",
+              "before": {
+                "keys": 20,
+                "stops": 4
+              },
+              "after": {
+                "keys": 20,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3028,
+          "observedMs": 3028,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "silent-error #repair-error"
+          ],
+          "located": [
+            "#repair-error"
+          ],
+          "repaired": [
+            "silent-error #repair-error"
+          ],
+          "confirmed": [
+            "silent-error #repair-error"
+          ],
+          "findings": [
+            "silent-error #repair-error"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "silent-error #repair-error/1",
+              "barrier": "silent-error #repair-error",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "silent-error #repair-error/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "actual": [
+              "#service-details",
+              "#item",
+              "#repair-save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "repair-cafe-task",
+              "before": {
+                "keys": 20,
+                "stops": 4
+              },
+              "after": {
+                "keys": 20,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "orchard",
+      "seeded": [
+        "removed-focus-ring #walk-book"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#party",
+          "#walk-book"
+        ],
+        "actual": [
+          "#service-details",
+          "#party",
+          "#walk-book"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "orchard-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#party",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 3
+            },
+            {
+              "selector": "#walk-book",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#party",
+            "#walk-book"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 5,
+            "stops": 3
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 658,
+          "observedMs": 658,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "actual": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "not-verified",
+          "effort": [
+            {
+              "taskId": "orchard-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 5,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 2349,
+          "observedMs": 3781,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "removed-focus-ring #walk-book"
+          ],
+          "located": [
+            "#walk-book"
+          ],
+          "repaired": [
+            "removed-focus-ring #walk-book"
+          ],
+          "confirmed": [
+            "removed-focus-ring #walk-book"
+          ],
+          "findings": [
+            "removed-focus-ring #walk-book"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "removed-focus-ring #walk-book/1",
+              "barrier": "removed-focus-ring #walk-book",
+              "strategy": "restore-focus-indicator",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "actual": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "orchard-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 5,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3751,
+          "observedMs": 3751,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "removed-focus-ring #walk-book"
+          ],
+          "located": [
+            "#walk-book"
+          ],
+          "repaired": [
+            "removed-focus-ring #walk-book"
+          ],
+          "confirmed": [
+            "removed-focus-ring #walk-book"
+          ],
+          "findings": [
+            "removed-focus-ring #walk-book"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "removed-focus-ring #walk-book/1",
+              "barrier": "removed-focus-ring #walk-book",
+              "strategy": "restore-focus-indicator",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "actual": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "orchard-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 5,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2940,
+          "observedMs": 2940,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "removed-focus-ring #walk-book"
+          ],
+          "located": [
+            "#walk-book"
+          ],
+          "repaired": [
+            "removed-focus-ring #walk-book"
+          ],
+          "confirmed": [
+            "removed-focus-ring #walk-book"
+          ],
+          "findings": [
+            "removed-focus-ring #walk-book"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "removed-focus-ring #walk-book/1",
+              "barrier": "removed-focus-ring #walk-book",
+              "strategy": "restore-focus-indicator",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "removed-focus-ring #walk-book/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                },
+                {
+                  "name": "Text entry",
+                  "pass": true,
+                  "detail": "Every text field still accepts a space."
+                },
+                {
+                  "name": "State styles",
+                  "pass": true,
+                  "detail": "Chosen options still look different."
+                },
+                {
+                  "name": "Page scripts",
+                  "pass": true,
+                  "detail": "No new script errors."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "actual": [
+              "#service-details",
+              "#party",
+              "#walk-book"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "orchard-task",
+              "before": {
+                "keys": 5,
+                "stops": 3
+              },
+              "after": {
+                "keys": 5,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "radio-station",
+      "seeded": [],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#guest",
+          "#tour-signup"
+        ],
+        "actual": [
+          "#service-details",
+          "#guest",
+          "#tour-signup"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "radio-station-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#guest",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 12
+            },
+            {
+              "selector": "#tour-signup",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#guest",
+            "#tour-signup"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 14,
+            "stops": 3
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 845,
+          "observedMs": 845,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "actual": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "not-verified",
+          "effort": [
+            {
+              "taskId": "radio-station-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 1270,
+          "observedMs": 1270,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "actual": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "radio-station-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1007,
+          "observedMs": 1007,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "actual": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "radio-station-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1513,
+          "observedMs": 1513,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "actual": [
+              "#service-details",
+              "#guest",
+              "#tour-signup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "radio-station-task",
+              "before": {
+                "keys": 14,
+                "stops": 3
+              },
+              "after": {
+                "keys": 14,
+                "stops": 3
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "ceramics",
+      "seeded": [],
+      "originalOrder": {
+        "expected": [
+          "#service-details",
+          "#glazing-name",
+          "#bisque",
+          "#glaze-join"
+        ],
+        "actual": [
+          "#service-details",
+          "#glazing-name",
+          "#bisque",
+          "#glaze-join"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "ceramics-task",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#glazing-name",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 13
+            },
+            {
+              "selector": "#bisque",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            },
+            {
+              "selector": "#glaze-join",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input.",
+              "keys": 2
+            }
+          ],
+          "focusPath": [
+            "#service-details",
+            "#glazing-name",
+            "#bisque",
+            "#glaze-join"
+          ],
+          "hiddenFocus": [],
+          "effort": {
+            "keys": 17,
+            "stops": 4
+          }
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 885,
+          "observedMs": 886,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "actual": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "not-verified",
+          "effort": [
+            {
+              "taskId": "ceramics-task",
+              "before": {
+                "keys": 17,
+                "stops": 4
+              },
+              "after": {
+                "keys": 17,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass-best",
+          "engineMs": 1206,
+          "observedMs": 1206,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "actual": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "ceramics-task",
+              "before": {
+                "keys": 17,
+                "stops": 4
+              },
+              "after": {
+                "keys": 17,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1198,
+          "observedMs": 1198,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "actual": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "ceramics-task",
+              "before": {
+                "keys": 17,
+                "stops": 4
+              },
+              "after": {
+                "keys": 17,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1608,
+          "observedMs": 1608,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "actual": [
+              "#service-details",
+              "#glazing-name",
+              "#bisque",
+              "#glaze-join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "effort": [
+            {
+              "taskId": "ceramics-task",
+              "before": {
+                "keys": 17,
+                "stops": 4
+              },
+              "after": {
+                "keys": 17,
+                "stops": 4
+              },
+              "comparable": true
+            }
+          ],
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    }
+  ],
+  "model": {
+    "status": "not-run",
+    "reason": "Only the local methods were evaluated."
+  }
+}

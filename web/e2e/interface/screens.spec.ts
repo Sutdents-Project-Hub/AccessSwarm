@@ -136,7 +136,7 @@ test('the results open with pages the swarm had never met and repeat what the fi
       .map(({ keyboardTasksFinished: { numerator, denominator } }) => numerator + ' of ' + denominator)
     await expect(cards.nth(place).locator('.score')).toHaveText(scores)
   }
-  await expect(cards.locator('.tag')).toHaveText(['Version 1', 'Now', 'Now'])
+  await expect(cards.locator('.tag')).toHaveText(['Version 1', 'Version 3', 'Version 3'])
 })
 
 for (const [name, open] of Object.entries(states)) test(name + ' is usable at 200% and 400% zoom', async ({ page }) => {

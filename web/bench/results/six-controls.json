@@ -63,5 +63,39 @@
       "passed": 6,
       "status": "passed"
     }
+  },
+  "fourthVersion": {
+    "date": "2026-12-25",
+    "engineSha256": "6d2b6ade13ae435ab65e8ee2435867afc0de0c9a27afdd107b633a2f70471b9f",
+    "alternating": [
+      {
+        "name": "third version",
+        "elapsedMs": 15612,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      },
+      {
+        "name": "fourth version",
+        "elapsedMs": 23476,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      },
+      {
+        "name": "third version",
+        "elapsedMs": 20135,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      },
+      {
+        "name": "fourth version",
+        "elapsedMs": 20365,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      }
+    ]
   }
 }
