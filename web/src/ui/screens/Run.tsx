@@ -49,12 +49,15 @@ export function RunProblem({ session, again }: { session: RunSession; again: () 
 
 /** Starts the run, or picks up the finished one after a reload. */
 export function useSession(id: string) {
+  const { go } = useRouter()
   const session = useRun(id)
   const [missing, setMissing] = useState(false)
   const again = () => {
     const request = requestFor(id)
-    if (request) void startRun(request)
-    else setMissing(true)
+    if (!request) { setMissing(true); return }
+    void startRun(request)
+    // The check is shown while it runs, not only its result.
+    go('/run/' + id)
   }
   useEffect(() => {
     if (restoreRun(id)) return
@@ -125,7 +128,7 @@ function AskModel({ session }: { session: RunSession }) {
 /** Nothing left over and the engine agrees. Anything less gets no celebration and no approval. */
 const passedClean = (outcome: Outcome) => outcome.verificationStatus === 'passed' && !outcome.remaining.length && !outcome.manualChecks.length
 
-function Finish({ session }: { session: RunSession }) {
+function Finish({ session, again }: { session: RunSession; again: () => void }) {
   const t = useText()
   const { go } = useRouter()
   const { outcome } = session
@@ -134,11 +137,12 @@ function Finish({ session }: { session: RunSession }) {
   const passed = passedClean(outcome)
   const clean = !changed && passed
   return <div className="finish">
-    {clean ? <><p className="finish-line">{t.run.cleanTitle}</p><Link to="/sites" className="button button-primary button-large">{t.run.other}</Link></>
+    {clean ? <><p className="finish-line">{outcome.tasks.length ? t.run.cleanTitle : t.result.titleScan(0)}</p><Link to="/sites" className="button button-primary button-large">{t.run.other}</Link></>
       : <button type="button" className="button button-primary button-large" onClick={() => {
           if (changed && passed) { updateRun(session.id, { approved: true }); saveRun(session.id) }
           go('/run/' + session.id + '/result')
-        }}>{passed ? t.run.approve : t.run.seeOpen}<ArrowRight aria-hidden="true"/></button>}
+        }}>{!passed ? t.run.seeOpen : t.run.approve}<ArrowRight aria-hidden="true"/></button>}
+    {outcome.stopped && <button type="button" className="button" onClick={again}><RotateCcw aria-hidden="true"/>{t.run.again}</button>}
     {changed && <details className="fold"><summary>{t.run.code}</summary><CodeChange session={session} outcome={outcome}/></details>}
   </div>
 }
@@ -175,6 +179,8 @@ export default function Run({ id }: { id: string }) {
   if (session && (session.status === 'stopped' || session.status === 'failed')) return <RunProblem session={session} again={again}/>
   const running = session?.status === 'running'
   const ended = !!session && !running && session.scenes.length > 0 && session.index === session.scenes.length - 1
+  // Before the first scan is done there is no result to show.
+  const scanned = !!session?.log.some((entry) => entry.type === 'probe' && entry.probe.call === 'inspect')
   const live = running && (caughtUp || !scene) ? session.live : undefined
   const cheer = !!session?.outcome && passedClean(session.outcome)
   const title = session?.title ?? requestFor(id)?.title ?? t.loading
@@ -182,7 +188,7 @@ export default function Run({ id }: { id: string }) {
     <header className="run-head">
       <ScreenTitle page={title}><span lang={own ? undefined : 'en'}>{title}</span></ScreenTitle>
       {running && own && <div className="actions">
-        {session.scenes.length > 0 && <button type="button" className="button" disabled={session.hurried} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
+        {session.scenes.length > 0 && <button type="button" className="button" disabled={session.hurried || !scanned} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
         <button type="button" className="button button-quiet" onClick={() => stopRun(id)}><Square aria-hidden="true"/>{t.run.cancel}<small>{t.run.cancelHint}</small></button></div>}
     </header>
     <section className="run-stage" aria-label={t.run.page}>
@@ -195,7 +201,7 @@ export default function Run({ id }: { id: string }) {
       {session && session.scenes.length > 0 && <Controls session={session} ended={ended}/>}
     </section>
     <section className="run-swarm" aria-label={t.run.kicker}>
-      <SwarmBoard scene={scene} live={live} running={running} lang={own ? undefined : 'en'} checks={session?.outcome?.manualChecks} cheer={cheer} untested={session?.outcome?.verificationStatus === 'not-verified'}>{ended && <Finish session={session}/>}</SwarmBoard>
+      <SwarmBoard scene={scene} live={live} running={running} lang={own ? undefined : 'en'} checks={session?.outcome?.manualChecks} cheer={cheer} untested={session?.outcome?.verificationStatus === 'not-verified'}>{ended && <Finish session={session} again={again}/>}</SwarmBoard>
       {ended && <AskModel session={session}/>}
       {session && session.scenes.length > 3 && <details className="fold"><summary>{t.run.log}</summary>
         <div className="log" tabIndex={0} role="group" aria-label={t.run.log}><ol>{session.scenes.slice(0, session.index + 1).filter((entry) => entry.kind !== 'stop').map((entry, index) => <li key={index}>

@@ -10,7 +10,7 @@ import { createDirector, explain } from './director'
 import { pack, unpack } from './pack'
 import { recordPort } from './recorder'
 import type { LiveCheck, LogEntry } from './types'
-import { labelText, personText, sceneText, strategyText } from './words'
+import { labelText, personText, sceneText, sortChecks, strategyText } from './words'
 
 const html = '<main><h1>Test</h1><div id="choose">Choose file</div><input id="file" type="file" hidden></main>'
 const task: Task = {
@@ -129,6 +129,25 @@ describe('dictionaries', () => {
     expect(personText(zhHant, { description, reason: 'uncertain' }).title).toBe(zhHant.result.peopleMouse[0])
     expect(personText(en, { description: 'A page script failed in the preview: x is not defined', reason: 'uncertain', code: 'script-error' })).toMatchObject({ detail: 'x is not defined' })
     expect(personText(en, { description: 'Quiet hours', reason: 'no-observed-effect' })).toMatchObject({ title: 'Quiet hours', fromPage: true })
+  })
+  it('add up what a check never got to, each part once', () => {
+    const check = (code: 'time-budget' | 'candidate-limit', description: string) => ({ reason: 'uncertain' as const, code, description })
+    const checks = [
+      check('time-budget', '39 controls were not tried before the time for exploring ran out.'),
+      check('time-budget', '1 task could not be replayed in time.'),
+      check('time-budget', 'The run was cancelled with 0 findings not processed.'),
+      check('candidate-limit', '4 more elements that may react to a click were not tried.'),
+      check('candidate-limit', '2 further screens opened by a control were not explored.'),
+      { reason: 'no-observed-effect' as const, description: 'Quiet hours', selector: '#quiet' },
+    ]
+    const { people, untried } = sortChecks(en, checks)
+    expect(untried).toEqual(['39 controls not tried', '1 action not repeated with the keyboard'])
+    expect(people.map(({ check: { description }, parts }) => [description, parts])).toEqual([
+      [checks[3].description, ['4 more places that may react to a click', '2 more views that a control opens']], ['Quiet hours', []],
+    ])
+    expect(sortChecks(zhHant, checks).untried[0]).toBe('還有 39 個控制項沒試')
+    // A sentence the interface does not know yet still says that something is open.
+    expect(sortChecks(en, [check('time-budget', 'Something new.')]).untried).toEqual(['Some parts were not checked.'])
   })
   it('name controls that arrive without a name', () => {
     expect(labelText(en, 'img')).toBe('Picture')

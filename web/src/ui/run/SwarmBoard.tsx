@@ -7,7 +7,7 @@ import type { AgentMood } from '../art/Agents'
 import { BarrierPicture } from '../art/Barriers'
 import type { ManualCheck } from '../../engine/contracts'
 import type { AgentName, Attempt, Card, LiveCheck, Scene } from './types'
-import { labelText, liveText, personText, problemTitle, reasonText, sceneText, strategyText } from './words'
+import { labelText, liveText, personText, problemTitle, reasonText, sceneText, sortChecks, strategyText } from './words'
 
 const agents: AgentName[] = ['explorer', 'developer', 'reviewer']
 
@@ -44,14 +44,16 @@ function TravelCard({ card, scene, t, lang }: { card: Card; scene: Scene; t: Dic
 
 const shownCards = 6
 
-function Tray({ title, cards, checks = [], tone, t, lang }: {
+function Tray({ title, cards, checks = [], parts = [], tone, t, lang }: {
   title: string; cards: Card[]; checks?: readonly ManualCheck[]; tone: string; t: Dictionary; lang?: string
+  /** What the check never got to, already counted. */
+  parts?: readonly string[]
 }) {
   const total = cards.length + checks.length
   const more = cards.length > shownCards ? cards.length - shownCards : 0
-  return <section className={'tray tray-' + tone + (total ? '' : ' tray-empty')}>
-    <h2>{title}<b>{t.number(total)}</b></h2>
-    {total > 0 && <ul>{cards.slice(0, shownCards).map((card) => <li key={card.id}>
+  return <section className={'tray tray-' + tone + (total + parts.length ? '' : ' tray-empty')}>
+    <h2>{title}{(total > 0 || !parts.length) && <b>{t.number(total)}</b>}</h2>
+    {total + parts.length > 0 && <ul>{cards.slice(0, shownCards).map((card) => <li key={card.id}>
       <BarrierPicture kind={card.kind}/>
       <span><b>{problemTitle(t, card)}</b><span lang={lang}>{labelText(t, card.label)}</span></span>
       {(card.late || card.retried) && <em>{card.late ? t.run.late : t.run.retried}</em>}
@@ -60,7 +62,8 @@ function Tray({ title, cards, checks = [], tone, t, lang }: {
         const { title, fromPage } = personText(t, check)
         return <li key={'check ' + index}><BarrierPicture kind="axe"/><span><b>{t.run.unsure}</b><span lang={fromPage ? lang : undefined}>{title}</span></span></li>
       })}
-      {more > 0 && <li className="tray-more">{t.run.andMore(more)}</li>}</ul>}
+      {more > 0 && <li className="tray-more">{t.run.andMore(more)}</li>}
+      {parts.map((part) => <li key={part}><BarrierPicture kind="axe"/><span><b>{part}</b></span></li>)}</ul>}
   </section>
 }
 
@@ -79,10 +82,14 @@ export function SwarmBoard({ scene, live, running, lang, checks = [], cheer = fa
   const active = scene?.cards.find((card) => card.id === scene.active)
   const reviewing = active?.place === 'reviewer'
   const speaker: AgentName | undefined = live ? (scene?.cards.length ? (reviewing ? 'reviewer' : 'developer') : 'explorer') : scene?.agent ?? (scene ? undefined : 'explorer')
-  const open = scene?.kind === 'finish' && !cheer ? checks.length + scene.cards.filter((card) => card.place === 'person').length : 0
-  const late = scene?.kind === 'finish' && scene.cards.some((card) => card.place === 'waiting')
+  const { people, untried } = sortChecks(t, checks)
+  const open = scene?.kind === 'finish' && !cheer ? people.length + scene.cards.filter((card) => card.place === 'person').length : 0
+  const late = scene?.kind === 'finish' && (untried.length > 0 || scene.cards.some((card) => card.place === 'waiting'))
+  // Zero tasks after an early end says nothing about the page.
+  const early = t.lines.timeUp
   const text = live ? liveText(t, live, reviewing) : !scene ? t.live.loading : scene.kind === 'finish' && untested ? t.lines.untested
-    : sceneText(t, scene) + (late ? t.space + t.lines.timeUp : open ? t.space + t.lines.open(open) : '')
+    : late && !scene.totals?.total ? early
+    : sceneText(t, scene) + (late ? t.space + early : open ? t.space + t.lines.open(open) : '')
   const announced = scene && ['found', 'verdict', 'person', 'finish'].includes(scene.kind) ? text : ''
   const at = speaker ? agents.indexOf(speaker) : 1
   const rest = scene?.cards.filter((card) => card.id !== active?.id) ?? []
@@ -113,9 +120,9 @@ export function SwarmBoard({ scene, live, running, lang, checks = [], cheer = fa
       </li>)}
     </ol>}
     <div className="trays">
-      {(!settled || late) && <Tray title={settled ? t.run.notTried : t.run.waiting} tone="waiting" cards={placed.filter((card) => !['done', 'person'].includes(card.place))} t={t} lang={lang}/>}
+      {(!settled || late) && <Tray title={settled ? t.run.notTried : t.run.waiting} tone="waiting" cards={placed.filter((card) => !['done', 'person'].includes(card.place))} parts={settled ? untried : undefined} t={t} lang={lang}/>}
       <Tray title={t.run.done} tone="done" cards={placed.filter((card) => card.place === 'done')} t={t} lang={lang}/>
-      <Tray title={t.run.person} tone="person" cards={placed.filter((card) => card.place === 'person')} checks={settled ? checks : undefined} t={t} lang={lang}/>
+      <Tray title={t.run.person} tone="person" cards={placed.filter((card) => card.place === 'person')} checks={settled ? people.map(({ check }) => check) : undefined} t={t} lang={lang}/>
     </div>
   </div>
 }

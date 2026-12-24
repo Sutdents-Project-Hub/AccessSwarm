@@ -48,7 +48,7 @@ export const zhHant: Dictionary = {
     finish: (passed, total) => total === 0 ? '這頁找不到需要鍵盤的任務。'
       : total === 1 ? (passed ? '現在可以完成任務了。' : '任務還是無法完成。') : count(total) + ' 項任務，' + count(passed) + ' 項能完成。',
     untested: '這裡沒有東西有反應，所以沒辦法檢查。',
-    timeUp: '檢查提早結束，有些障礙還沒試。',
+    timeUp: '檢查提早結束，還沒全部試過。',
     typed: (value) => '輸入' + quote(value) + '。',
     chose: (value) => '選了' + quote(value) + '。',
     file: (name) => '收到 ' + name + '。',
@@ -180,6 +180,11 @@ export const zhHant: Dictionary = {
     log: '完整過程',
     stoppedTitle: '你停止了檢查。', stoppedText: '沒有任何修改，也沒有留下紀錄。',
     again: '再檢查一次', other: '換一個頁面',
+    untried: {
+      control: (n) => '還有 ' + count(n) + ' 個控制項沒試', task: (n) => '還有 ' + count(n) + ' 個操作沒用鍵盤重做',
+      barrier: (n) => '還有 ' + count(n) + ' 個障礙沒處理', element: (n) => '另有 ' + count(n) + ' 處可能點了會有反應',
+      opened: (n) => '打開後的畫面裡，另有 ' + count(n) + ' 個控制項', screen: (n) => '另有 ' + count(n) + ' 個打開後才有的畫面',
+    },
     failedTitle: '這個頁面沒有回應。', failedText: '頁面裡的程式讓瀏覽器忙不過來，所以預覽已經關閉。',
     failedOther: '檢查沒有完成。', failedOtherText: '請再試一次。如果還是一樣，請改用頁面的一小部分。',
     unknownTitle: '這裡沒有頁面。', unknownText: '網址可能已經過期。',
@@ -188,17 +193,20 @@ export const zhHant: Dictionary = {
   },
   result: {
     titlePassed: '鍵盤走得通了。',
-    titleOwn: (n) => n === 0 ? '沒有發現障礙。' : '我們找到的操作，鍵盤都能完成。',
+    titleOwn: '我們找到的操作，鍵盤都能完成。',
+    titleScan: (fixed) => fixed ? '掃描沒有再找到問題。' : '掃描沒有找到問題。',
+    titleUnfinished: (open) => open ? '還沒測完，目前還有 ' + count(open) + ' 個障礙。' : '還沒測完。',
     unseen: '要先填資料才會跳出來的視窗，可能還藏著障礙。使用前請先自己試一遍。',
     backInFolder: '請放回原本的資料夾，它還需要旁邊的檔案。',
     described: (words) => '你寫了「' + words + '」',
     titleUntested: '找不到可以試的東西。',
+    lineUnfinished: '還沒輪到用鍵盤試任何操作。',
     lineUntested: '頁面有自己的程式，但點了都沒有反應。這不算通過。',
     titlePeople: (n) => '還有 ' + count(n) + ' 個地方要請人確認。',
     titleWords: (n) => '有 ' + count(n) + ' 張圖片在等你描述。',
     titleLeft: (n) => '還有 ' + count(n) + ' 個障礙沒解決。',
     titleClean: '這裡沒有障礙。',
-    lineFixed: (n, tasks, total) => (n ? '修好 ' + count(n) + ' 個障礙。' : '') + (total === 0 ? '這個頁面沒有鍵盤任務。'
+    lineFixed: (n, tasks, total) => (n ? '修好 ' + count(n) + ' 個障礙。' : '') + (total === 0 ? '我們只掃描了頁面。上面沒有找到可以操作的東西，所以沒做鍵盤測試。'
       : total === 1 ? (tasks ? '整個任務都能用鍵盤完成。' : '任務還是無法用鍵盤完成。') : count(total) + ' 項任務中，' + count(tasks) + ' 項能用鍵盤完成。'),
     before: '修復前', after: '修復後',
     divider: '修復前後的分隔線', dividerValue: (n) => '修復前佔 ' + count(n) + '%',

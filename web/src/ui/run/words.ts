@@ -39,6 +39,34 @@ export function personText(t: Dictionary, check: ManualCheck): { title: string; 
   return { title: known[0], line: known[1], detail }
 }
 
+const counted: readonly [RegExp, string][] = [
+  [/^(\d+) controls? were not tried/, 'control'], [/^(\d+) tasks? could not be replayed/, 'task'], [/with (\d+) findings not processed/, 'barrier'],
+  [/^(\d+) more elements? that/, 'element'], [/^(\d+) more controls? in/, 'opened'], [/^(\d+) further screens? opened/, 'screen'],
+]
+/** The engine counts what it left out in a sentence of its own. An unknown sentence keeps the general words. */
+function untriedPart(t: Dictionary, { code, description }: ManualCheck): string | undefined {
+  for (const [pattern, name] of counted) {
+    const found = pattern.exec(description)
+    if (found) return Number(found[1]) ? t.run.untried[name](Number(found[1])) : undefined
+  }
+  return code && t.result.peopleCodes[code]?.[1]
+}
+
+/** Things for a person to judge, each once, apart from the parts that a check never got to. */
+export function sortChecks(t: Dictionary, checks: readonly ManualCheck[]): { people: { check: ManualCheck; parts: string[] }[]; untried: string[] } {
+  const people: { check: ManualCheck; parts: string[] }[] = []
+  const untried = new Set<string>()
+  for (const check of checks) {
+    const part = untriedPart(t, check)
+    if (check.code === 'time-budget') { if (part) untried.add(part); continue }
+    // Several counts of the same limit are one thing to look at.
+    const same = check.code === 'candidate-limit' && people.find((entry) => entry.check.code === check.code)
+    if (!same) people.push({ check, parts: check.code === 'candidate-limit' && part ? [part] : [] })
+    else if (part) same.parts.push(part)
+  }
+  return { people, untried: [...untried] }
+}
+
 export function stepText(t: Dictionary, step: NonNullable<Scene['step']>): string {
   if (!step.pass) {
     const reason = !step.reached ? 'skipped' : step.action === 'upload' ? 'picker' : step.action === 'escape' ? 'escape'

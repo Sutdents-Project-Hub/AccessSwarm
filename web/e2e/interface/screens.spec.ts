@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { bookingPage, expect, expectNoOverflow, expectNoViolations, firstRejection, longPage, setLanguage, tabTo, test, waitForPath } from './support'
+import { bookingPage, expect, expectNoOverflow, expectNoViolations, firstRejection, longPage, manyControls, setLanguage, tabTo, test, waitForPath } from './support'
 import type { Page } from '@playwright/test'
 
 const sizes = [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]
@@ -9,6 +9,11 @@ const mixed = bookingPage.replace('<p id="note"', '<div id="odd" role="button" t
 const finish = async (page: Page) => {
   await page.locator('.skip-end').click()
   await expect(page.locator('.finish')).toBeVisible({ timeout: 25_000 })
+}
+const add = async (page: Page, html: string) => {
+  await page.goto('/your-page')
+  await page.locator('input[type=file]').setInputFiles({ name: 'page.html', mimeType: 'text/html', buffer: Buffer.from(html) })
+  await page.locator('.own .button-large').click()
 }
 const states: Record<string, (page: Page) => Promise<void>> = {
   start: async (page) => { await page.goto('/'); await waitForPath(page) },
@@ -64,6 +69,14 @@ const states: Record<string, (page: Page) => Promise<void>> = {
     await expect(page.locator('.finish')).toBeVisible({ timeout: 15_000 })
     await page.locator('.finish .button-large').click()
     for (const summary of await page.locator('.places summary').all()) await summary.click()
+  },
+  'your page, not finished': async (page) => {
+    await add(page, manyControls)
+    await page.locator('.run-head .button').first().click({ timeout: 40_000 })
+    await expect(page.locator('.finish')).toBeVisible({ timeout: 15_000 })
+    await expectNoOverflow(page)
+    await page.locator('.finish .button-large').click()
+    await expect(page.locator('.group-left .button')).toBeVisible()
   },
   results: async (page) => { await page.goto('/results'); await expect(page.locator('.version').first()).toBeVisible(); for (const summary of await page.locator('.results summary').all()) await summary.click() },
   'results, barriers': async (page) => { await page.goto('/results?show=repair'); await expect(page.locator('.unit').first()).toBeVisible() },

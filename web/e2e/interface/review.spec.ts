@@ -1,4 +1,4 @@
-import { expect, expectNoOverflow, test, wrap } from './support'
+import { expect, expectNoOverflow, manyControls, test, wrap } from './support'
 import type { Page } from '@playwright/test'
 
 /* Each test repeats a problem that an outside review found in the interface. */
@@ -18,6 +18,7 @@ async function result(page: Page) {
   await expect(page.locator('.finish')).toBeVisible({ timeout: 40_000 })
   await page.locator('.finish .button-large').click()
 }
+const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 
 const trap = wrap(`<label>留言<textarea onkeydown="if(event.key==='Tab')event.preventDefault()"></textarea></label><button onclick="this.textContent='收到'">送出</button>`)
 for (const [name, open, next] of [
@@ -47,6 +48,26 @@ for (const [name, open, next] of [
   await expect(frame.locator('textarea')).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(leave).toBeFocused()
+})
+
+test('a result asked for early says what was not tried, once each', async ({ page }) => {
+  await check(page, manyControls)
+  await page.getByRole('button', { name: 'Show the result now' }).click({ timeout: 30_000 })
+  await expect(page.locator('.speech')).toHaveText('The check ended early. Not everything was tried.', { timeout: 15_000 })
+  await expect(page.getByText('We could not tell')).toHaveCount(0)
+  await page.getByRole('button', { name: 'See what is left' }).click()
+  await expect(heading(page)).toHaveText('The check is not finished.')
+  await expect(page.locator('.lead')).not.toContainText('no keyboard')
+  const open = page.locator('.group-left')
+  await expect(open).toHaveCount(1)
+  const parts = await open.locator('.plain li').allTextContents()
+  expect(parts.filter((part) => /^\d+ controls? not tried$/.test(part))).toHaveLength(1)
+  for (const part of parts) expect(part).toMatch(/^\d+ (?:controls? not tried|actions? not repeated with the keyboard|barriers? not worked on)$/)
+  expect(new Set(parts).size).toBe(parts.length)
+  await expect(page.locator('.group-people')).toHaveCount(0)
+  await open.getByRole('button', { name: 'Check again' }).click()
+  await expect(page).toHaveURL('/run/your-page')
+  await expect(page.getByRole('button', { name: 'Show the result now' })).toBeEnabled({ timeout: 20_000 })
 })
 
 const lines = (count: number) => '<p>分隔</p>'.repeat(count)

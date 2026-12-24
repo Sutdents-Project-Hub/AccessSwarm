@@ -51,7 +51,7 @@ export const en = {
     finish: (passed: number, total: number) => total === 0 ? 'We found no keyboard task here.'
       : total === 1 ? (passed ? 'The task can be finished now.' : 'The task still cannot be finished.') : count(passed) + ' of ' + plural(total, 'task') + ' can be finished.',
     untested: 'Nothing here reacted, so nothing could be checked.',
-    timeUp: 'The check ended early. Some barriers were not tried.',
+    timeUp: 'The check ended early. Not everything was tried.',
     typed: (value: string) => 'Typed ' + quote(value) + '.',
     chose: (value: string) => 'Chose ' + quote(value) + '.',
     file: (name: string) => name + ' arrived.',
@@ -184,6 +184,12 @@ export const en = {
     log: 'Everything that happened',
     stoppedTitle: 'You stopped the check.', stoppedText: 'Nothing was changed and nothing was saved.',
     again: 'Check again', other: 'Pick another page',
+    /** What a check left out, each with the engine's own count. */
+    untried: {
+      control: (n: number) => plural(n, 'control') + ' not tried', task: (n: number) => plural(n, 'action') + ' not repeated with the keyboard',
+      barrier: (n: number) => plural(n, 'barrier') + ' not worked on', element: (n: number) => plural(n, 'more place') + ' that may react to a click',
+      opened: (n: number) => plural(n, 'more control') + ' in parts that open', screen: (n: number) => plural(n, 'more view') + ' that a control opens',
+    } as Record<string, (n: number) => string>,
     failedTitle: 'The page stopped answering.', failedText: 'One of its scripts kept the browser busy, so the preview was closed.',
     failedOther: 'The check could not finish.', failedOtherText: 'Try once more. If it happens again, try a smaller part of the page.',
     unknownTitle: 'There is no page here.', unknownText: 'The address may be old.',
@@ -192,17 +198,21 @@ export const en = {
   },
   result: {
     titlePassed: 'The keyboard gets through.',
-    titleOwn: (n: number): string => n === 0 ? 'We found no barriers.' : 'Everything we found works by keyboard.',
+    titleOwn: 'Everything we found works by keyboard.',
+    /** Without a task nothing was tried by keyboard, so these only say what was done. */
+    titleScan: (fixed: number): string => fixed ? 'The scan finds nothing more.' : 'The scan found nothing wrong.',
+    titleUnfinished: (open: number) => open ? 'Not finished. ' + plural(open, 'barrier') + ' still in the way.' : 'The check is not finished.',
     unseen: 'A window that opens only after a form is filled in may still hide a barrier. Try the page yourself before you use it.',
     backInFolder: 'Put it back in its folder. It still needs the files next to it.',
     described: (words: string) => 'You wrote: “' + words + '”',
     titleUntested: 'We found nothing to try.',
+    lineUnfinished: 'We had not tried anything by keyboard yet.',
     lineUntested: 'The page runs its own code, but no control reacted to a click. That is not a pass.',
     titlePeople: (n: number) => plural(n, 'thing') + ' left for a person to check.',
     titleWords: (n: number) => n === 1 ? 'One picture is waiting for your words.' : count(n) + ' pictures are waiting for your words.',
     titleLeft: (n: number) => plural(n, 'barrier') + ' still in the way.',
     titleClean: 'Nothing was in the way.',
-    lineFixed: (n: number, tasks: number, total: number) => (n ? plural(n, 'barrier') + ' fixed. ' : '') + (total === 0 ? 'This page has no keyboard tasks.'
+    lineFixed: (n: number, tasks: number, total: number) => (n ? plural(n, 'barrier') + ' fixed. ' : '') + (total === 0 ? 'We scanned the page. It gave us nothing to operate, so no keyboard test ran.'
       : total === 1 ? (tasks ? 'The whole task works by keyboard.' : 'The task still cannot be finished by keyboard.') : count(tasks) + ' of ' + plural(total, 'task') + ' can be finished by keyboard.'),
     before: 'Before', after: 'After',
     divider: 'Divider between before and after', dividerValue: (n: number) => count(n) + '% before',

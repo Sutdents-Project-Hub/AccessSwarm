@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, X } from 'lucide-react'
+import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, RotateCcw, X } from 'lucide-react'
 import { useText } from '../../i18n'
 import type { Barrier, BarrierKind, ManualCheck, Outcome, Step, TaskResult } from '../../engine/contracts'
 import { lookupSite } from '../../sites'
@@ -21,7 +21,7 @@ import { addDescriptions, saveRun, updateRun } from '../run/store'
 import type { RunSession } from '../run/store'
 import { Author } from '../run/SwarmBoard'
 import type { Card } from '../run/types'
-import { drawnLater, labelText, personText, problemTitle, reasonText, strategyText } from '../run/words'
+import { drawnLater, labelText, personText, problemTitle, reasonText, sortChecks, strategyText } from '../run/words'
 import { CodeChange, NoPage, RunProblem, useSession } from './Run'
 import { ownPageId } from '../run/store'
 import { useExport } from '../run/own-files'
@@ -267,7 +267,7 @@ function Words({ session, outcome, barriers, show }: { session: RunSession; outc
 interface Entry {
   key: string; kind: BarrierKind; selector?: string
   /** On its own: a title, a line and sometimes the page's own error message or a note. */
-  title: string; line: string; detail?: string; note?: string
+  title: string; line: string; detail?: string; note?: string; parts?: string[]
   /** Together with others: what they share, and the one name that tells this entry apart. */
   group: string; shared?: string; name: string
 }
@@ -281,7 +281,8 @@ function Entries({ entries, show, className = '' }: { entries: Entry[]; show?: (
   const find = ({ selector }: Entry) => show && selector && <button type="button" className="button button-quiet" onClick={() => show(selector)}><Crosshair aria-hidden="true"/>{t.result.show}</button>
   return <ul>{[...groups].flatMap(([title, group]) => group.length < crowd
     ? group.map((entry) => <li key={entry.key} className={'item ' + className}><BarrierPicture kind={entry.kind}/>
-      <div><strong>{entry.title}</strong><p>{entry.line}</p>{entry.detail && <p className="hint" lang="en">{entry.detail}</p>}{find(entry)}</div>
+      <div><strong>{entry.title}</strong><p>{entry.line}</p>{entry.detail && <p className="hint" lang="en">{entry.detail}</p>}
+        {!!entry.parts?.length && <ul className="plain">{entry.parts.map((part) => <li key={part}>{part}</li>)}</ul>}{find(entry)}</div>
       {entry.note && <small>{entry.note}</small>}</li>)
     : [<li key={title} className="item"><BarrierPicture kind={group[0].kind}/>
       <div><strong>{title}</strong>{group[0].shared && <p>{group[0].shared}</p>}
@@ -339,15 +340,18 @@ export default function Result({ id }: { id: string }) {
   const fixed = cards.filter((card) => !remaining.has(card.id))
   const changed = outcome.diff !== ''
   const passed = outcome.after.filter((task) => task.pass).length
-  const people = outcome.manualChecks.length
+  const { people: judged, untried } = sortChecks(t, outcome.manualChecks)
+  const people = judged.length
   // The engine's own verdict has the last word, whatever the lists below contain.
   const verdict: string = outcome.verificationStatus
   const untested = verdict === 'not-verified'
   const own = id === ownPageId
-  const title = untested ? t.result.titleUntested : open ? t.result.titleLeft(open) : people ? t.result.titlePeople(people + words.length) : words.length ? t.result.titleWords(words.length)
-    : verdict === 'failed' || passed < outcome.tasks.length ? t.result.titleOpen : verdict !== 'passed' ? t.result.titleUnsure
-      : own ? t.result.titleOwn(outcome.tasks.length) : changed ? t.result.titlePassed : t.result.titleClean
-  const clear = !open && !people && !words.length && verdict === 'passed' && passed === outcome.tasks.length
+  const unfinished = !!outcome.stopped || untried.length > 0
+  const tested = outcome.tasks.length
+  const title = untested ? t.result.titleUntested : unfinished ? t.result.titleUnfinished(open) : open ? t.result.titleLeft(open) : people ? t.result.titlePeople(people + words.length) : words.length ? t.result.titleWords(words.length)
+    : verdict === 'failed' || passed < tested ? t.result.titleOpen : verdict !== 'passed' ? t.result.titleUnsure
+      : !tested ? t.result.titleScan(fixed.length) : own ? t.result.titleOwn : changed ? t.result.titlePassed : t.result.titleClean
+  const clear = !open && !people && !words.length && verdict === 'passed' && passed === tested
   const show = (selector: string) => {
     setTrying(false)
     setShown({ selector })
@@ -359,9 +363,9 @@ export default function Result({ id }: { id: string }) {
     const title = problemTitle(t, barrier)
     return { key: barrier.id, kind: barrier.kind, selector: barrier.selector, title, line: name, group: title, name }
   }
-  const personEntry = (check: ManualCheck, index: number): Entry => {
+  const personEntry = ({ check, parts }: { check: ManualCheck; parts: string[] }, index: number): Entry => {
     const { title, line, detail, fromPage } = personText(t, check)
-    return { key: 'check-' + index, kind: 'axe', selector: check.selector, title, line, detail, ...(fromPage ? { group: line, name: title } : { group: title, shared: line, name: detail ?? check.selector ?? check.description }) }
+    return { key: 'check-' + index, kind: 'axe', selector: check.selector, title, line, detail, parts, ...(fromPage ? { group: line, name: title } : { group: title, shared: line, name: detail ?? check.selector ?? check.description }) }
   }
   const fixedEntry = (card: Card): Entry => {
     const title = problemTitle(t, card)
@@ -375,7 +379,7 @@ export default function Result({ id }: { id: string }) {
     <header className="result-head">
       <p className="result-site" lang={lang}>{session.title}</p>
       <ScreenTitle page={session.title}>{title}</ScreenTitle>
-      <p className="lead">{untested ? t.result.lineUntested : t.result.lineFixed(fixed.length, passed, outcome.tasks.length)}</p>
+      <p className="lead">{untested ? t.result.lineUntested : unfinished && !tested ? t.result.lineUnfinished : t.result.lineFixed(fixed.length, passed, tested)}</p>
     </header>
     <section className="result-stage" ref={stage} tabIndex={-1} aria-label={trying ? t.result.tryIt : changed ? t.result.compare : t.result.page}>
       <PageWindow title={<span lang={lang}>{session.title}</span>} tone={clear ? 'ok' : 'plain'}>
@@ -390,14 +394,18 @@ export default function Result({ id }: { id: string }) {
         {changed ? <Downloads session={session} outcome={outcome} approve={approve}/> : <p>{t.result.noChange}</p>}
         <Link to={'/run/' + id} className="button button-quiet" onClick={() => updateRun(id, { index: 0, playing: true, skipping: false })}><Play aria-hidden="true"/>{t.result.watch}</Link>
       </div>
-      {own && !untested && outcome.tasks.length > 0 && <p className="effort-note"><Hand aria-hidden="true"/>{t.result.unseen}</p>}
+      {unfinished && <section className="group group-left"><h2>{t.result.notTriedTitle}</h2><p>{t.result.notTriedLine}</p>
+        {untried.length > 0 && <ul className="plain">{untried.map((part) => <li key={part}>{part}</li>)}</ul>}
+        <button type="button" className="button" onClick={again}><RotateCcw aria-hidden="true"/>{t.run.again}</button>
+        {notTried.length > 0 && <Entries entries={notTried.map(barrierEntry)} show={show}/>}</section>}
+      {own && !untested && tested > 0 && <p className="effort-note"><Hand aria-hidden="true"/>{t.result.unseen}</p>}
       <TaskTwice outcome={outcome} lang={lang}/>
       {notices.map((notice) => <p key={notice} className="effort-note"><Footprints aria-hidden="true"/>{t.result.effort[notice]}</p>)}
       {words.length > 0 && <Words session={session} outcome={outcome} barriers={words} show={show}/>}
       {people > 0 && <section className="group group-people"><h2>{t.result.peopleTitle}</h2><p>{t.result.peopleLine}</p>
-        <Entries entries={outcome.manualChecks.map(personEntry)} show={show}/></section>}
-      {([[left, t.result.leftTitle, t.result.leftLine], [notTried, t.result.notTriedTitle, t.result.notTriedLine]] as const).map(([barriers, title, line]) => barriers.length > 0 && <section key={title} className="group group-left"><h2>{title}</h2><p>{line}</p>
-        <Entries entries={barriers.map(barrierEntry)} show={show}/></section>)}
+        <Entries entries={judged.map(personEntry)} show={show}/></section>}
+      {left.length > 0 && <section className="group group-left"><h2>{t.result.leftTitle}</h2><p>{t.result.leftLine}</p>
+        <Entries entries={left.map(barrierEntry)} show={show}/></section>}
       {fixed.length > 0 && <section className="group group-fixed"><h2>{t.result.fixedTitle}</h2><Entries entries={fixed.map(fixedEntry)} className="item-fixed"/></section>}
     </aside>
     <section className="result-more">

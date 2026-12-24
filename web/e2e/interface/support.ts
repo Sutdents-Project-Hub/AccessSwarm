@@ -73,3 +73,7 @@ export const wrap = (body: string, script = '') => `<!doctype html><html lang="e
 /** The same two problems thirty times over, as on a long real page. */
 export const longPage = wrap(Array.from({ length: 30 }, (_, n) => `<p style="color:#aaa">Faint line ${n}</p><div class="open" data-n="${n}" style="cursor:pointer">Open part ${n}</div>`).join('') + '<p id="out" role="status"></p>',
   "for (const part of document.querySelectorAll('.open')) part.addEventListener('click', () => { document.getElementById('out').textContent = 'Part ' + part.dataset.n })")
+/** Enough controls to keep a check busy for a while. */
+export const manyControls = wrap(Array.from({ length: 40 }, (_, n) => `<div id="item${n}" onclick="this.textContent='done'">Buy ${n}</div>`).join(''))
+/** Five pictures without words and nothing to operate. */
+export const pictures = wrap([1, 2, 3, 4, 5].map((n) => `<img id="photo-${n}" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='teal'/%3E%3C/svg%3E">`).join('')).replace('<script></script>', '')
