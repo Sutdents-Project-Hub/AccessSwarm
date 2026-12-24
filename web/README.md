@@ -19,7 +19,7 @@ repaired frames, repair and review events, the HTML download, and the unified
 diff. It uses simulated key activation. Playwright independently verifies the flow using Chromium keyboard input.
 The browser project runs in parallel. Its successful completion starts the
 one-worker native file chooser project. Both run from `pnpm test:e2e` without
-test retries.
+test retries. Set `E2E_PORT` when port 5181 is taken.
 
 ```sh
 pnpm check-page --site science-fair --output run.json
@@ -38,16 +38,21 @@ after the description.
 
 - **0** means all evidenced keyboard tasks passed, the Tab sequences agreed,
   and the report has no remaining barriers or manual checks. Static pages
-  can pass with zero tasks.
-- **1** means an unresolved barrier, keyboard or Tab mismatch, or a control
-  needing manual confirmation remains. Reports and requested repair files
-  are still written.
+  can pass with zero tasks. Pages with scripts cannot.
+- **1** means anything else: an unresolved barrier, a keyboard or Tab mismatch,
+  something that a person has to confirm, or a page that offered nothing to
+  test. Reports and requested repair files are still written.
 - **2** means an invalid invocation or a runtime or output error.
 
-`--method` accepts `scanner`, `single-pass`, or `swarm`. Reports can contain
+`--method` accepts `scanner`, `single-pass`, `single-pass-best` or `swarm`.
+`--time-budget-s 60` ends a run after that many seconds, 300 by default, and
+lists the findings that were not processed. The summary also lists what the
+preview left out, such as external scripts, and reminds you when a repair makes
+a task need clearly more keys. Reports can contain
 imported source and should be handled accordingly. The CLI summary and JSON
 include `verificationStatus` and a `manualChecks` list with control labels,
-selectors and either `no-observed-effect` or `interrupted` as the reason.
+selectors and a reason. The [engine API](src/engine/README.md#fields-for-the-interface)
+lists the codes.
 A `needs-manual-confirmation` result does not count as a pass. For a local
 HTML import, scanner mode still inventories observable click effects to
 produce this list. It does not propose repairs.
@@ -58,7 +63,7 @@ axe-core, tabbable, Playwright and Chromium versions are recorded separately.
 See the [held-out fixture format](bench/heldout/README.md) and the
 [engine API](src/engine/README.md).
 
-Three groups of pages are reported separately. The full record is in
+Four groups of pages are reported separately. The full record is in
 [evaluation.md](../docs/evaluation.md).
 
 - **Development**: 28 built-in pages used while writing the repairs.
@@ -66,6 +71,8 @@ Three groups of pages are reported separately. The full record is in
   The [first run](bench/results/heldout-round-1.json) finished only 3 of 12
   keyboard tasks. It is kept unchanged and led to the current engine. These
   pages have now been seen, so later runs on them are regression checks.
+- **Outside review**: 32 [pages from a reviewer](bench/review/README.md), most of
+  them written to expose a weakness. They have been seen too.
 - **Held-out round 2**: 12 new pages by another author. Not run yet.
 
 ```sh
@@ -92,12 +99,12 @@ execution limits. Other browsers were not tested.
 
 Automatic tasks compare observable mouse effects with keyboard effects.
 Controls without an observable mouse effect are reported separately.
-Delegation detection and asynchronous observation are bounded by the rendered
-candidates and the observation window. Imported runs explore at most eight new
+Results may take up to 1.8 seconds to appear. Imported runs probe at most 40
+candidates for delegated clicks and explore at most eight new
 control sets with up to two opening actions and twelve candidates per set.
-The JSON records the explored paths and navigation interruptions. Hover
-repairs cover simple inline descendant rules that reveal links or buttons
-through display or visibility. Complex CSS menus need manual verification. Downloads retain original scripts
+The JSON records the explored paths, navigation interruptions and everything
+that was skipped. Shadow trees, double clicks, right clicks, external scripts
+and hover rules that cannot be read are listed for a person. Downloads retain original scripts
 around the verified edits. Review executable HTML before distributing it.
 
 ## Optional integrations

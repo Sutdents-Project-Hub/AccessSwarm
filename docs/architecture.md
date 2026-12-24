@@ -6,10 +6,13 @@ One Vite, React and TypeScript app under `web/`. The public demo is static files
 web/
   src/engine/      pure logic, no React
     page/          sandbox bridge and injected page agent
-    explorer/      keyboard walk, task attempt, axe scan, extra checks
-    developer/     repair strategies, optional model proposals, diff
-    reviewer/      task replay, regression checks, verdict
-    swarm/         board, events, coordinator
+    walker.ts      one walking rule for simulated and real keys
+    explorer.ts    mouse and keyboard comparison, axe scan, extra checks
+    developer.ts   repair strategies and their order, with helpers in repair/
+    model.ts       checks on optional model edits
+    reviewer.ts    task replay, regression checks, verdict
+    coordinator.ts board, events, time budget
+    verification.ts when a run may be called passed
   src/sites/       built-in sites: HTML, task definition, seeded barriers
   src/ui/          screens and components
   src/i18n/        en and zh-Hant
@@ -29,7 +32,11 @@ The page and agent share a JavaScript realm, so hostile code can still
 interfere with measurements. Treat imported evidence as a local diagnostic.
 
 Only scan-capable frames receive the bundled axe source. Each observation
-and task still starts in a fresh realm. The host reuses evidence on identical
+and task still starts in a fresh realm. `localStorage`, `sessionStorage` and
+`document.cookie` are empty in-memory stand-ins, because the sandbox refuses
+the real ones and the page script would stop. `confirm` answers yes and is
+recorded. `<template>` content is kept and cleaned like the rest of the page.
+Links that only change the `#` part work normally. The host reuses evidence on identical
 HTML and avoids a duplicate check when the final predicate is identical to
 the last step. The child CSP starts at `default-src 'none'`. It allows inline scripts and
 styles and permits `data:` and `blob:` for images and fonts. Connections,
@@ -59,55 +66,72 @@ exclude preview instrumentation.
 
 ## Keyboard evidence
 
-Explorer compares an observable effect from a mouse-style interaction with
-the effect from the keyboard attempt. DOM and attribute changes, file chooser
-intent, focus, value, form submission intent, scroll and link navigation
-intent can serve as evidence. Mere receipt of a click is insufficient. Controls
-with no observed click effect and controls whose checks were interrupted
-appear in `manualChecks`, with a selector, description and reason.
-`verificationStatus` is `needs-manual-confirmation` while that list is
-nonempty, even when the repair list has no remaining barriers. The same
-comparison gates click-related findings in built-in workflows. For fixture-specific tasks
-such as Escape or reorder, the mouse replay uses the corresponding close or
-drag action and the task's existing success predicate.
+Explorer compares what a mouse-style interaction does with what the keyboard
+attempt does. DOM and attribute changes, file chooser intent, focus, value,
+form submission intent, scroll and link navigation intent can serve as
+evidence. Mere receipt of a click is insufficient. Writing back the same
+attribute value is not an effect, and neither are changes to `tabindex`,
+`role` and `aria-*` inside redrawn content. Text that differs on every
+attempt, such as a clock, is compared by the element it appears in.
 
-Pointer replay enters ancestors, moves, presses and releases the target.
-A reorder uses a shared DataTransfer across drag start, enter, over, drop and
-end. The agent observes disclosure and selection through the next step's
-visibility and the target updated by the choice. It also checks visible text
-runs and repeated colour markers after actions. A disposable frame attempts
-incomplete submissions on up to eight forms to detect newly visible messages
-outside live regions. Uncertain observations require manual confirmation.
+**Waiting.** The mouse replay, the simulated keys and the real keys use the
+same rule. They look for the expected result again and again and return as soon
+as it appears, for at most 1.8 seconds. The page's own timers are followed, so
+an attempt can end early only when nothing it started is still pending.
 
-A cancelled Tab or immediate return of focus identifies the originating
-control. CLI and benchmark runs also supply trusted Tab evidence and repeat
-a stalled Tab walk on candidate pages. A scoped Escape-then-Tab exit preserves
-Tab indentation. Native select type-ahead uses Chromium key-down and key-up
-events including Unicode text. The task runner never sets the native select
-value directly during real-key verification.
+**Walking.** `walker.ts` is the only description of how to reach a control. The
+page agent drives it with events and the CLI drives it with a real keyboard.
+It presses Tab, uses arrow keys inside radio groups and widgets, and allows
+the several inner stops of a native date field. When Tab goes in a circle it
+presses Escape and then Tab at each stop. This happens on every page and for
+every method. Getting out counts only if visible text near the field says how
+(WCAG 2.1.2). If that text tells people to press Escape and then Tab, the walk
+does so before typing a Tab into the field. The walk and the Reviewer never
+look for anything a repair writes. A unit test collects every attribute, id
+and comment that the repairs can produce and checks this.
 
-Directly registered listeners and inline handlers identify candidate controls.
-For delegated listeners, Explorer probes plausible descendants, including
-cards with inline markup and table rows. Equivalent effects on a card and
-its text wrapper are grouped. A structural root with no effect stays out of
-the manual list when its descendants account for the delegated action.
-Independent native controls inside a card retain their own tasks. An arbitrary delegated selector,
-asynchronous effects beyond the 65 ms observation window, or trusted-event-only
-code can exceed the in-app simulation. Up to eight distinct revealed-control sets are explored per
-page, with at most twelve candidate controls per set and two opening actions.
-Explorer records the opening path and newly visible controls. Repair review
-and real-key verification replay the same opening steps before operating a
-revealed control.
+**Finding controls.** Directly registered listeners and inline handlers
+identify candidate controls. Roles follow ARIA in HTML, and a label counts
+as the control of its hidden native field. For delegated listeners, Explorer
+probes plausible descendants. A click on an empty part of the page is tried
+first, so a handler that closes a menu from anywhere does not turn every
+paragraph into a control. At most 40 candidates are probed. Up to eight
+distinct revealed-control sets are explored per page, with at most twelve
+candidate controls per set and two opening actions. Everything skipped is
+listed for a person. Repair review and real-key verification replay the same
+opening steps before operating a revealed control.
 
-Simple inline hover rules of the form `#trigger:hover #menu` or equivalent
-single class selectors are tested by temporarily exposing the rule and
-checking for visible links or buttons. The repair makes the trigger focusable
-and adds a `:focus-within` rule. When the revealed items need visible focus,
-a retry adds an outline scoped to the trigger and menu. Complex selectors,
-nested CSS rules, media-dependent disclosures, and pointer effects unrelated
-to display or visibility still need manual review. Playwright independently
-replays the selected tasks with real Tab, Enter, Space and the native file
-chooser.
+**Hover.** Style rules with `:hover` are tested by applying them for a moment
+and checking for newly visible links and buttons. Display, visibility, size,
+clipping and accumulated opacity all count. The repair repeats every
+declaration of the rule for `:focus-within`. Rules that cannot be read this
+way are listed for a person.
+
+**Other checks.** A reorder repeats the page's own drag events with a shared
+DataTransfer. A disposable frame attempts incomplete submissions on up to eight
+forms to detect newly visible messages outside live regions. CLI and benchmark
+runs also supply trusted Tab evidence and repeat a stalled Tab walk on
+candidate pages. Native select type-ahead uses Chromium key events including
+Unicode text. The runner never sets a value directly during real-key
+verification.
+
+## When a run counts as passed
+
+`passed` needs positive evidence. `verification.ts` applies these rules.
+
+| Status | Meaning |
+| --- | --- |
+| `passed` | No barrier is left, nothing is listed for a person, and at least one task was replayed or the page has no scripts |
+| `needs-manual-confirmation` | Something could not be tested. This outranks `failed`, and `manualChecks` says what |
+| `failed` | Everything could be tested and a barrier or a failed task remains |
+| `not-verified` | The page has scripts, but no task could be derived from it |
+
+These always go to a person: external scripts, styles and embedded pages that
+the preview leaves out, blocked network requests, page scripts that throw,
+custom elements and shadow trees, hover rules we cannot read, double click,
+right click, touch and single draggable items, a content security policy of
+the page that would block added scripts, skipped candidates, and work cut off
+by the time budget.
 
 ## Data contracts
 
@@ -130,10 +154,12 @@ The UI renders only from the event list, so a saved run and a live run look the 
 | Reviewer | Task, original page, patched page | Task replay, full rescan, checks on parts that worked before | Verdict with reason | Sees the strategy name or Developer's notes |
 | Coordinator | Events | Board rules | Next assignment | Invents results |
 
-Reviewer passes a patch only if the target step now succeeds and each affected
-workflow advances or finishes, no new axe violation
-appears, every previously working step still works, and the patch does not
-remove an existing focus indicator. When an axe report disappears, a report
+Reviewer replays the affected tasks first. Only if the target step now
+succeeds does it replay all other tasks. It passes a patch only if each
+affected workflow advances or finishes, no new axe violation appears, every
+previously working step still works, no focus indicator is lost, text fields
+still accept a space, a chosen option still looks different, and the page
+scripts raise no new error. When an axe report disappears, a report
 for the same rule can take its place up or down the same existing branch.
 A different rule, an unrelated branch, a new node, or an additional report
 while the original remains is treated as a new violation.
@@ -145,7 +171,20 @@ the accepted page, the Coordinator may reconsider a blocked card once and
 sends the new proposal through independent review. The board event records
 the reconsideration, and any remaining blocker stays in **Needs a person**.
 
+A run can be cancelled and has a total time budget of five minutes unless the
+caller sets another one. A run that ends early keeps the repairs already
+approved, lists the cards nobody finished and is never reported as passed.
+
 Developer orders strategies from least to most intrusive. The order is fixed before the benchmark and is never set per site to stage a failure.
+Repairs use the page's own behaviour first: they press its close button, repeat
+its drag events, and change only the text colour as far as needed. One script
+serves all repaired controls and binds again when the page redraws them. A
+repair that cannot be confirmed automatically, such as moving a list item
+directly, is listed for a person. Names come from visible text next to a field.
+Without such text the field stays with a person.
+
+Every run also counts key presses and focus stops per task, before and after.
+A clear increase is shown as a reminder and never decides whether a task passed.
 
 ## Coordinator and Hermes
 
@@ -164,4 +203,5 @@ for server-only settings, costs and retention, and the
 
 ## Limits
 
-Passing a keyboard task is not the same as WCAG conformance or a test with a disabled user. Screen reader output is inferred from names and roles. State these limits in the results screen.
+Passing a keyboard task is not the same as WCAG conformance or a test with a disabled user.
+A page can interfere with its own evidence, because it shares a JavaScript realm with the page agent, so `passed` on an imported page is a local diagnostic and not a certificate. Screen reader output is inferred from names and roles. State these limits in the results screen.
