@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Play, X } from 'lucide-react'
+import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, X } from 'lucide-react'
 import { useText } from '../../i18n'
 import type { Barrier, BarrierKind, ManualCheck, Outcome, Step, TaskResult } from '../../engine/contracts'
 import { lookupSite } from '../../sites'
@@ -90,9 +90,19 @@ function Compare({ session, outcome, shown }: { session: RunSession; outcome: Ou
   ]
   const focus = shown ?? outcome.remaining[0]?.selector ?? started[0]?.selector
   useEffect(() => { if (shown) setSplit(0) }, [shown])
+  // Many pages keep everything on the left. The divider starts there, so both sides show something.
+  const [moved, setMoved] = useState(false)
+  const settle = (layout: ViewLayout) => {
+    const rects = moved || shown ? [] : started.flatMap((barrier) => layout.watched[barrier.selector]?.rect ?? [])
+    if (!rects.length) return
+    const middle = (Math.min(...rects.map((rect) => rect.x)) + Math.max(...rects.map((rect) => rect.x + rect.width))) / 2
+    const at = (middle + gutter) / (width + gutter * 2) * 100
+    setSplit(at < 38 ? Math.max(25, Math.round(at / 5) * 5) : 50)
+  }
   const fit = (layout: ViewLayout) => setTallest((now) => ({ width, height: now.width === width ? Math.max(now.height, layout.height) : layout.height }))
   const place = (layout: ViewLayout) => {
     fit(layout)
+    if (changed) settle(layout)
     const rect = focus ? layout.watched[focus]?.rect : undefined
     if (rect) setHandleAt((rect.y + rect.height / 2) * available / (width + gutter * 2))
   }
@@ -105,7 +115,7 @@ function Compare({ session, outcome, shown }: { session: RunSession; outcome: Ou
     {changed && <><span className="compare-name compare-name-before" aria-hidden="true">{t.result.before}</span>
     <span className="compare-name compare-name-after" aria-hidden="true">{t.result.after}</span>
     <input type="range" className="compare-range" min={0} max={100} step={5} value={split} aria-label={t.result.divider} aria-valuetext={t.result.dividerValue(split)}
-      onChange={(event) => setSplit(Number(event.target.value))}/>
+      onChange={(event) => { setMoved(true); setSplit(Number(event.target.value)) }}/>
     <div className="compare-line" aria-hidden="true"><span style={handleAt === undefined ? undefined : { top: handleAt }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span></div></>}
     <p className="visually-hidden">{changed ? t.result.beforeLabel(beforeOrder.length, started.length) + ' ' + t.result.afterLabel(afterOrder.length, outcome.remaining.length) : t.run.pageLabel(afterOrder.length, outcome.remaining.length)}</p>
   </div>
@@ -296,9 +306,10 @@ export default function Result({ id }: { id: string }) {
   // The engine's own verdict has the last word, whatever the lists below contain.
   const verdict: string = outcome.verificationStatus
   const untested = verdict === 'not-verified'
+  const own = id === ownPageId
   const title = untested ? t.result.titleUntested : open ? t.result.titleLeft(open) : people ? t.result.titlePeople(people + words.length) : words.length ? t.result.titleWords(words.length)
     : verdict === 'failed' || passed < outcome.tasks.length ? t.result.titleOpen : verdict !== 'passed' ? t.result.titleUnsure
-      : changed ? t.result.titlePassed : t.result.titleClean
+      : own ? t.result.titleOwn(outcome.tasks.length) : changed ? t.result.titlePassed : t.result.titleClean
   const clear = !open && !people && !words.length && verdict === 'passed' && passed === outcome.tasks.length
   const show = (selector: string) => {
     setTrying(false)
@@ -317,11 +328,16 @@ export default function Result({ id }: { id: string }) {
   }
   const fixedEntry = (card: Card): Entry => {
     const title = problemTitle(t, card)
-    const line = card.attempts.length ? strategyText(t, card.attempts.findLast((attempt) => attempt.passed)?.strategy ?? '') : t.lines.solved
+    const words = card.kind === 'missing-alt' && session.edits.find((edit) => edit.selector === card.selector)?.text
+    const line = words ? t.result.described(words) : card.attempts.length ? strategyText(t, card.attempts.findLast((attempt) => attempt.passed)?.strategy ?? '') : t.lines.solved
     return { key: card.id, kind: card.kind, title, line, group: title, name: labelText(t, card.label), ...(card.attempts.length && { note: t.result.tries(card.attempts.length) }) }
   }
-  const file = id === ownPageId ? 'page' : id
-  const lang = id === ownPageId ? undefined : 'en'
+  const file = own ? 'page' : id
+  const lang = own ? undefined : 'en'
+  const approve = () => { if (clear && !session.approved) { updateRun(id, { approved: true }); saveRun(id) } }
+  const asPatch = { name: t.result.download, Icon: Download, save: () => download('accessswarm-' + file + '.patch', outcome.diff) }
+  // Whoever brings a page wants the page back. The patch is for the people who keep its code.
+  const asPage = { name: t.result.downloadPage, Icon: FileDown, save: () => download(file + '-repaired.html', outcome.html, 'text/html') }
   return <div className="result">
     <header className="result-head">
       <p className="result-site" lang={lang}>{session.title}</p>
@@ -339,14 +355,12 @@ export default function Result({ id }: { id: string }) {
       <div className="result-actions">
         {session.approved && clear && <p className="approved"><BadgeCheck aria-hidden="true"/>{t.result.approved}</p>}
         {changed ? <>
-          <button type="button" className="button button-primary button-large" onClick={() => {
-            if (clear && !session.approved) { updateRun(id, { approved: true }); saveRun(id) }
-            download('accessswarm-' + file + '.patch', outcome.diff)
-          }}><Download aria-hidden="true"/>{t.result.download}</button>
-          <button type="button" className="button" onClick={() => download(file + '-repaired.html', outcome.html, 'text/html')}><FileDown aria-hidden="true"/>{t.result.downloadPage}</button>
+          {(own ? [asPage, asPatch] : [asPatch, asPage]).map(({ name, Icon, save }, index) =>
+            <button key={name} type="button" className={'button' + (index ? '' : ' button-primary button-large')} onClick={() => { if (!index) approve(); save() }}><Icon aria-hidden="true"/>{name}</button>)}
         </> : <p>{t.result.noChange}</p>}
         <Link to={'/run/' + id} className="button button-quiet" onClick={() => updateRun(id, { index: 0, playing: true, skipping: false })}><Play aria-hidden="true"/>{t.result.watch}</Link>
       </div>
+      {own && !untested && outcome.tasks.length > 0 && <p className="effort-note"><Hand aria-hidden="true"/>{t.result.unseen}</p>}
       <TaskTwice outcome={outcome} lang={lang}/>
       {notices.map((notice) => <p key={notice} className="effort-note"><Footprints aria-hidden="true"/>{t.result.effort[notice]}</p>)}
       {words.length > 0 && <Words session={session} outcome={outcome} barriers={words} show={show}/>}
@@ -359,9 +373,9 @@ export default function Result({ id }: { id: string }) {
     <section className="result-more">
       {changed && <details className="fold"><summary>{t.result.codeTitle}</summary><DiffView diff={outcome.diff}/></details>}
       {cards.some((card) => card.attempts.length) && <details className="fold"><summary>{t.result.logTitle}</summary><TestLog session={session}/></details>}
-      {id === ownPageId && outcome.exclusions.length > 0 && <details className="fold"><summary>{t.result.excludedTitle}</summary><ul className="plain" lang="en">{outcome.exclusions.map((item) => <li key={item}>{item}</li>)}</ul></details>}
+      {own && outcome.exclusions.length > 0 && <details className="fold"><summary>{t.result.excludedTitle}</summary><ul className="plain" lang="en">{outcome.exclusions.map((item) => <li key={item}>{item}</li>)}</ul></details>}
       <p className="hint">{t.result.limits}{session.elapsedMs ? t.space + t.result.elapsed(t.seconds(session.elapsedMs)) : ''}</p>
-      <Link to={id === ownPageId ? '/your-page' : '/sites'} className="button">{t.result.another}</Link>
+      <Link to={own ? '/your-page' : '/sites'} className="button">{t.result.another}</Link>
     </section>
   </div>
 }

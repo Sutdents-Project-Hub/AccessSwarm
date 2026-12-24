@@ -188,6 +188,9 @@ export const zhHant: Dictionary = {
   },
   result: {
     titlePassed: '鍵盤走得通了。',
+    titleOwn: (n) => n === 0 ? '沒有發現障礙。' : '我們找到的操作，鍵盤都能完成。',
+    unseen: '要先填資料才會跳出來的視窗，可能還藏著障礙。使用前請先自己試一遍。',
+    described: (words) => '你寫了「' + words + '」',
     titleUntested: '找不到可以試的東西。',
     lineUntested: '頁面有自己的程式，但點了都沒有反應。這不算通過。',
     titlePeople: (n) => '還有 ' + count(n) + ' 個地方要請人確認。',

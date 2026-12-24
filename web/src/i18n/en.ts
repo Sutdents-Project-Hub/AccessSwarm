@@ -192,6 +192,9 @@ export const en = {
   },
   result: {
     titlePassed: 'The keyboard gets through.',
+    titleOwn: (n: number): string => n === 0 ? 'We found no barriers.' : 'Everything we found works by keyboard.',
+    unseen: 'A window that opens only after a form is filled in may still hide a barrier. Try the page yourself before you use it.',
+    described: (words: string) => 'You wrote: “' + words + '”',
     titleUntested: 'We found nothing to try.',
     lineUntested: 'The page runs its own code, but no control reacted to a click. That is not a pass.',
     titlePeople: (n: number) => plural(n, 'thing') + ' left for a person to check.',

@@ -100,6 +100,8 @@ test('a picture waits for the visitor’s own words and is checked again', async
   await expect(page.getByRole('heading', { level: 1 })).not.toContainText('waiting')
   await page.getByText('Code change').click()
   await expect(page.locator('.diff')).toContainText('alt="A teal boat"')
+  // The words are the visitor's. No agent takes the credit.
+  await expect(page.locator('.group-fixed')).toContainText('You wrote: “A teal boat”')
 })
 
 test('several pictures are described in one go and checked once', async ({ page }) => {
@@ -140,8 +142,15 @@ test('a finished result survives a reload, the back button and a language change
   await page.getByRole('button', { name: 'Approve the fix' }).click()
   await expect(page.getByRole('slider')).toBeVisible()
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The keyboard gets through.')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Everything we found works by keyboard.')
+  // A window behind a filled-in form was never seen, so the page asks for a last look instead of promising it all works.
+  await expect(page.getByText('may still hide a barrier')).toBeVisible()
+  // The repaired page comes first for whoever brought one.
+  await expect(page.locator('.result-actions .button-primary')).toHaveText('Download page')
   await expect(page.getByText('You approved this fix.')).toBeVisible()
+  // This page keeps to the left, so the divider starts there and both sides show the repair.
+  await expect.poll(async () => Number(await page.getByRole('slider').inputValue())).toBeLessThan(50)
+  await page.getByRole('slider').fill('50')
   await page.getByRole('slider').press('ArrowRight')
   await page.getByRole('button', { name: /Switch to Traditional Chinese/ }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant')
