@@ -1,45 +1,42 @@
-import { once } from 'node:events'
-import { createServer } from 'node:http'
 import { expect, test } from '@playwright/test'
-import { z } from 'zod'
 import { createProposalHandler } from '../api/propose'
+import { meteredModel } from '../cli/model'
+import { openHarness, runEngine } from '../cli/browser'
 
-test('optional proposals contact only the configured fake HTTP provider', async () => {
-  const payloads: unknown[] = []
-  const server = createServer(async (request, response) => {
-    if (request.method !== 'POST' || request.url !== '/v1/chat/completions') {
-      response.writeHead(404).end()
-      return
-    }
-    let body = ''
-    for await (const chunk of request) body += chunk.toString()
-    payloads.push(JSON.parse(body))
-    response.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({
-      choices: [{ message: { content: JSON.stringify({ after: '<button aria-label="Reserve"></button>' }) } }],
-    }))
-  })
-  server.listen(0, '127.0.0.1')
-  await once(server, 'listening')
-  try {
-    const address = server.address()
-    if (!address || typeof address === 'string') throw new Error('Fake provider did not start.')
-    const propose = createProposalHandler({
-      credential: 'fake-http-only', model: 'test-provider', baseUrl: 'http://127.0.0.1:' + address.port + '/v1',
+test('fake Responses loop rejects one edit, reports usage and accepts the independent retry', async ({ page }) => {
+  const inputs: string[] = []
+  const handler = createProposalHandler({ credential: 'fake' }, async (url, init) => {
+    expect(url).toBe('https://api.openai.com/v1/responses')
+    const request = JSON.parse(String(init?.body))
+    expect(request).toMatchObject({
+      model: 'gpt-6.2-sol', store: false, reasoning: { effort: 'low' },
+      text: { format: { type: 'json_schema', strict: true, schema: { additionalProperties: false, required: ['edits'] } } },
     })
-    const response = await propose(new Request('http://127.0.0.1/api/propose', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        consent: true, source: '<button></button>',
-        barrier: { kind: 'missing-label', selector: 'button', evidence: 'The button has no accessible name.' },
-      }),
-    }))
-    expect(response.status).toBe(200)
-    expect(await response.json()).toEqual({ after: '<button aria-label="Reserve"></button>' })
-    expect(payloads).toHaveLength(1)
-    const parsed = z.object({ model: z.literal('test-provider'), messages: z.array(z.object({ role: z.string(), content: z.string() })) }).parse(payloads[0])
-    expect(parsed.messages.find((message) => message.role === 'user')?.content).toContain('<button></button>')
-  } finally {
-    server.close()
-    await once(server, 'close')
-  }
+    expect(request).not.toHaveProperty('temperature')
+    expect(request).not.toHaveProperty('top_p')
+    inputs.push(request.input)
+    const edits = [{ find: 'id="alias"', replace: inputs.length === 1 ? 'id="alias" class="large"' : 'id="alias" aria-label="Alias"' }]
+    return Response.json({
+      status: 'completed', usage: { input_tokens: 100, output_tokens: 30 },
+      output: [{ type: 'reasoning' }, { type: 'message', content: [{ type: 'output_text', text: JSON.stringify({ edits }) }] }],
+    })
+  })
+  const client = meteredModel('gpt-6.2-sol', 1, handler)
+  await openHarness(page, 'http://127.0.0.1:5181/cli/harness.html')
+  const html = '<!doctype html><html lang="en"><head><title>Alias</title></head><body><main><h1>Alias</h1><input id="alias"></main></body></html>'
+  const run = await runEngine(page, { mode: 'fixture', html }, [], 'swarm', client)
+  const decisions = run.events.flatMap((event) => event.type === 'reviewer.decided' ? [event.data] : [])
+  expect(decisions.map((decision) => decision.pass)).toEqual([false, true])
+  expect(JSON.parse(inputs[1]).feedback.reason).toBe(decisions[0].reason)
+  expect(JSON.parse(inputs[0])).not.toHaveProperty('seeded')
+  expect(run.events.flatMap((event) => event.type === 'developer.proposed' ? [event.data.model?.call] : [])).toEqual([1, 2])
+  expect(client.report()).toMatchObject({ calls: 2, estimatedUsd: 0.001, usage: { inputTokens: 200, outputTokens: 60 } })
+  expect(run.html).toContain('aria-label="Alias"')
+  expect(run.remaining).toEqual([])
+})
+
+test('Vite exposes the same endpoint without sending unconsented source', async ({ request }) => {
+  const response = await request.post('/api/propose', { data: { consent: false } })
+  expect([400, 503]).toContain(response.status())
+  expect(response.headers()['cache-control']).toBe('no-store')
 })

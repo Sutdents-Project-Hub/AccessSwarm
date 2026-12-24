@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test'
 import { checkTabOrder, openHarness, replayWithKeys, runEngine } from '../cli/browser'
-import { developmentSites } from '../src/sites'
+import { developmentSites, originalSites } from '../src/sites'
 import { channel } from '../src/engine/page/protocol'
 
 const url = 'http://127.0.0.1:5181/cli/harness.html'
 
-for (const site of developmentSites) {
+for (const site of originalSites) {
   test(site.id + ' starts with the same computed and real Tab order', async ({ page }) => {
     await openHarness(page, url)
     const order = await checkTabOrder(page, { mode: 'fixture', html: site.html })

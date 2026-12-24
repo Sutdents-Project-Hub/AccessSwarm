@@ -109,10 +109,12 @@ describe('model proxy safety', () => {
 
   it('validates the fake provider response and caps requests', async () => {
     const fake = vi.fn<typeof fetch>()
-      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: '{"after":"<input aria-label=Email>"}' } }] }))
+      .mockResolvedValueOnce(Response.json({ status: 'completed', output: [{ type: 'message', content: [
+        { type: 'output_text', text: JSON.stringify({ edits: [{ find: 'id="email"', replace: 'aria-label="Email"' }] }) },
+      ] }] }))
       .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: '{"after":false}' } }] }))
     const handler = createProposalHandler({ credential: 'fake', model: 'mock', limitPerMinute: 2 }, fake)
-    expect(await (await handler(makeRequest(proposal))).json()).toEqual({ after: '<input aria-label=Email>' })
+    expect(await (await handler(makeRequest(proposal))).json()).toEqual({ model: 'mock', edits: [{ find: 'id="email"', replace: 'aria-label="Email"' }] })
     expect((await handler(makeRequest(proposal))).status).toBe(502)
     expect((await handler(makeRequest(proposal))).status).toBe(429)
     expect(fake).toHaveBeenCalledTimes(2)

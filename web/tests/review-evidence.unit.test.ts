@@ -82,3 +82,47 @@ it('reconsiders a blocked proposal once after a later card repairs its prerequis
   expect(result.events.filter((event) => event.type === 'board.changed'
     && event.data.reason?.includes('Reconsideration'))).toHaveLength(1)
 })
+
+describe('review of partial progress', () => {
+  const task = {
+    id: 'publish', goal: 'Publish a report',
+    steps: ['#open', '#select', '#send'].map((selector) => ({
+      selector, action: 'enter' as const, success: { kind: 'activated' as const, selector },
+    })),
+    success: { kind: 'text' as const, selector: '#receipt', includes: 'Sent' },
+  }
+  const run = (steps: boolean[], pass: boolean) => ({
+    taskId: task.id, pass, focusPath: [], hiddenFocus: [],
+    steps: task.steps.map(({ selector, action }, index) => ({
+      selector, action, reached: true, pass: steps[index], detail: 'Test result',
+    })),
+  })
+  async function evaluate(steps: boolean[], pass = false) {
+    return (await review({
+      async inspect() { return inspect([]) },
+      async runTask() { return run(steps, pass) },
+    }, { patchId: 'anonymous', original: source, candidate: source, tasks: [task],
+      target: { selector: '#select', kind: 'failed-activation', taskIds: [task.id] } },
+    { inspection: inspect([]), results: [run([true, false, false], false)] })).verdict
+  }
+  it('accepts a longer passing prefix even with another blocker', async () => {
+    expect((await evaluate([true, true, false])).pass).toBe(true)
+    expect((await evaluate([true, true, true], true)).pass).toBe(true)
+  })
+  it('rejects losing a working step or reaching the last step without completing the task', async () => {
+    expect((await evaluate([false, true, true])).pass).toBe(false)
+    expect((await evaluate([true, true, true])).pass).toBe(false)
+    expect((await evaluate([true, false, true])).pass).toBe(false)
+  })
+})
+
+it('bounds the repair queue and leaves excess issues visible', async () => {
+  const issues = Array.from({ length: 70 }, (_, index) => issue('#note-' + index))
+  const outcome = await runSwarm({
+    async inspect() { return inspect(issues) },
+    async runTask() { throw new Error('No tasks expected.') },
+  }, { source, tasks: [] })
+  expect(outcome.events.at(-1)).toMatchObject({ type: 'run.finished', data: { cardLimit: 64, omitted: 6 } })
+  expect(outcome.remaining).toHaveLength(70)
+  expect(outcome.verificationStatus).toBe('failed')
+})

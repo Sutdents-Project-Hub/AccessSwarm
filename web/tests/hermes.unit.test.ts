@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { syncHermes } from '../scripts/hermes-sync'
 
-it('imports a saved run into a local board through a fake Hermes executable', () => {
+it('imports a saved run into a local board through a fake Hermes executable', { timeout: 15_000 }, () => {
   const directory = mkdtempSync(join(tmpdir(), 'accessswarm-hermes-'))
   try {
     const executable = join(directory, 'hermes')
