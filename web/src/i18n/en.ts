@@ -292,6 +292,7 @@ export const en = {
     joined: (names: string) => 'Checked together with ' + names + '.',
     missing: (names: string) => 'The page also asks for ' + names + '. Add them for a complete check.',
     left: (names: string) => 'Not loaded: ' + names + '. Too large, or it loads other scripts.',
+    unbuilt: 'This looks like the source of a site that still has to be built. Run its build, usually npm run build, then choose the new folder, usually dist.',
     limits: 'Runs sealed off. No form is sent. Nothing loads from the internet.',
     ready: (name: string, size: string) => name + ' · ' + size, remove: 'Remove', pasted: 'Pasted page', sampleName: 'Sample page',
     errors: { empty: 'Add a page first.', size: 'That file is over 1 MB. Try a smaller page.', html: 'This does not look like HTML. It should contain tags such as <button>.', read: 'The file could not be read. Try again or paste the code.', type: 'Choose an .html file, or the folder it is in.' },

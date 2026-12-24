@@ -12,7 +12,7 @@ for (const [name, file] of [['letters of one byte', sized(1_048_500, 'a')], ['le
   test('a page just below 1 MB has a preview on every screen: ' + name, async ({ page }) => {
     test.setTimeout(90_000)
     await page.goto('/your-page')
-    await page.locator('input[type=file]').setInputFiles({ name: 'boats.html', mimeType: 'text/html', buffer: file })
+    await page.locator('input[type=file]').first().setInputFiles({ name: 'boats.html', mimeType: 'text/html', buffer: file })
     await page.getByRole('button', { name: 'Check my page' }).click()
     const heading = () => page.frameLocator('iframe:visible').first().getByRole('heading', { name: 'Hire a boat' })
     await expect(heading()).toBeVisible({ timeout: 25_000 })

@@ -82,6 +82,8 @@ export default function OwnPage() {
   const folders = 'webkitdirectory' in HTMLInputElement.prototype && mouse
   const picker = (folder: boolean) => <input ref={folder ? undefined : input} className="visually-hidden" type="file" multiple {...(folder && { webkitdirectory: '' })}
     onChange={(event) => { void take(fromPicker(event.target.files ?? [])); event.target.value = '' }}/>
+  // Browsers cannot run these. They become scripts when the site is built.
+  const unbuilt = [...chosen?.left ?? [], ...chosen?.missing ?? []].some((path) => /\.(?:jsx|tsx?|vue|svelte)(?:[?#]|$)/i.test(path))
   const list = (paths: string[]) => paths.slice(0, 4).map(nameOf).join(t.own.comma) + (paths.length > 4 ? t.own.others(paths.length - 4) : '')
   const size = chosen && (bytes(chosen.html) / 1024).toLocaleString(t.htmlLang, { maximumFractionDigits: 1 }) + ' KB'
 
@@ -103,8 +105,9 @@ export default function OwnPage() {
         {pages.length > 1 && <label className="own-which">{t.own.which}<select value={chosen.name} onChange={(event) => void open(pile, event.target.value)}>
           {pages.map((path) => <option key={path}>{path}</option>)}</select></label>}
         {!!chosen.joined?.length && <p><Paperclip aria-hidden="true"/><span>{t.own.joined(list(chosen.joined))}</span></p>}
-        {!!chosen.left?.length && <p><FileQuestion aria-hidden="true"/><span>{t.own.left(list(chosen.left))}</span></p>}
-        {!!chosen.missing?.length && <div className="own-missing"><p><FileQuestion aria-hidden="true"/><span>{t.own.missing(list(chosen.missing))}</span></p>
+        {unbuilt && <p><FileQuestion aria-hidden="true"/><span>{t.own.unbuilt}</span></p>}
+        {!unbuilt && !!chosen.left?.length && <p><FileQuestion aria-hidden="true"/><span>{t.own.left(list(chosen.left))}</span></p>}
+        {!unbuilt && !!chosen.missing?.length && <div className="own-missing"><p><FileQuestion aria-hidden="true"/><span>{t.own.missing(list(chosen.missing))}</span></p>
           <label className="button"><FilePlus aria-hidden="true"/>{t.own.addFiles}{picker(false)}</label></div>}
       </div>}
       {!chosen && <div className="own-others">

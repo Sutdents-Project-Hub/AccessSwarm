@@ -286,6 +286,7 @@ export const zhHant: Dictionary = {
     joined: (names) => '一起檢查：' + names + '。',
     missing: (names) => '頁面還會用到 ' + names + '，加進來才檢查得完整。',
     left: (names) => '沒有載入：' + names + '。檔案太大，或它還要載入其他程式。',
+    unbuilt: '這看起來是還沒建置的網站原始碼。先執行建置指令，通常是 npm run build，再選它產生的資料夾，通常叫 dist。',
     limits: '在隔離環境執行，不送出表單，也不連到外部網站。',
     ready: (name, size) => name + ' · ' + size, remove: '移除', pasted: '貼上的網頁', sampleName: '範例頁',
     errors: { empty: '請先加入網頁。', size: '檔案超過 1 MB，請換小一點的頁面。', html: '這看起來不像 HTML，裡面應該要有 <button> 這類標籤。', read: '讀不到這個檔案，請再試一次，或直接貼上程式碼。', type: '請選擇 .html 檔，或它所在的資料夾。' },

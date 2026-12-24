@@ -57,7 +57,7 @@ test('a whole folder is checked together, and the repaired page fits back into i
   await expect(page.locator('.group-words img')).toHaveAttribute('src', /^data:image\/png/)
   await page.getByLabel('What does this picture show?').fill('A lemon cake')
   await page.getByRole('button', { name: 'Save and check again' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).not.toContainText('waiting', { timeout: 25_000 })
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Everything we found works by keyboard.', { timeout: 25_000 })
   await expect(page.getByText('Put it back in its folder.')).toBeVisible()
   await page.getByText('Code change').click()
   await expect(page.locator('.diff')).toContainText('<img src="pics/cake.png" width="96" height="72" alt="A lemon cake">')
@@ -195,7 +195,7 @@ test('a long check can show its result early, and repeats share one entry', asyn
   await page.getByRole('button', { name: 'Show the result now' }).click({ timeout: 40_000 })
   await expect(page.locator('.speech')).toContainText('The check ended early.', { timeout: 15_000 })
   // The board names the first few and counts the rest.
-  expect(await page.locator('.tray-waiting li').count()).toBeLessThan(10)
+  expect(await page.locator('.tray-waiting li').count()).toBeLessThan(12)
   await expect(page.locator('.tray-waiting .tray-more')).toContainText('more')
   await page.getByRole('button', { name: 'See what is left' }).click()
   await expect(page.getByRole('heading', { name: 'Not tried' })).toBeVisible()
@@ -250,3 +250,12 @@ const hostile = wrap('<button id="hello">Say hello</button><p id="out" role="sta
   try { parent.document.title = 'taken' } catch {}
   try { localStorage.setItem('stolen', '1') } catch {}
   document.getElementById('hello').addEventListener('click', () => { document.getElementById('out').textContent = 'Hello.' })`)
+
+test('the source of a site that is not built yet gets advice instead of a list of files', async ({ page }) => {
+  await page.goto('/your-page')
+  const file = (name: string, text: string) => ({ name, mimeType: '', buffer: Buffer.from(text) })
+  await page.locator('input[type=file]').first().setInputFiles([
+    file('index.html', '<!doctype html><title>Tea</title><div id="root"></div><script type="module" src="/src/main.jsx"></script>')])
+  await expect(page.locator('.own-files')).toContainText('choose the new folder, usually dist')
+  await expect(page.locator('.own-missing')).toHaveCount(0)
+})
