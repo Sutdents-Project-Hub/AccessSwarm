@@ -10,7 +10,7 @@ A student finishes a science project but cannot enter the competition. The uploa
 
 | Who | What they need |
 | --- | --- |
-| Student who uses a keyboard | Finish the form without asking anyone for help |
+| Student who relies on a keyboard | Finish the form without asking anyone for help |
 | Site maintainer with little time | See the barrier, a small code change and evidence that the task now works |
 | Teacher, school or nonprofit | Check a page without reading WCAG |
 
@@ -22,9 +22,11 @@ A student finishes a science project but cannot enter the competition. The uploa
 4. **Approve.** The maintainer reads the diff and the test log, then downloads the patch. Nothing is deployed automatically.
 5. **Use your own page.** Paste or open an HTML file and run the same process on it.
 
-## The idea that sets it apart
+## How we judge success
 
 Success is **a finished task**, not a clean scan. A click-only box given `tabindex` and `role="button"` satisfies a scanner, yet Enter still does nothing. Reviewer catches this because it has to deliver a file.
+
+Others also repeat a task after a repair, and [market.md](market.md#existing-approaches) names them. What we offer is a version anyone can open and inspect: no install, account or key, repairs from fixed rules, every changed line visible, and the failures published.
 
 ## Scope
 
