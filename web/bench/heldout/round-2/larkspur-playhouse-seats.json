@@ -1,0 +1,80 @@
+{
+  "id": "larkspur-playhouse-seats",
+  "title": "Larkspur Playhouse: choose your seats",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Choose your seats – The Glass Orchard | Larkspur Playhouse</title>\n<style>\n  :root { --plum:#4a1d3f; --cream:#fbf6ee; --ink:#2a1a26; --gold:#c9973f; }\n  * { box-sizing: border-box; }\n  body { margin:0; font:17px/1.55 Georgia, \"Times New Roman\", serif; background:var(--cream); color:var(--ink); }\n  a { color:#7a1f5c; }\n  .mast { background:var(--plum); color:#fff; padding:1.1rem 2rem; display:flex; align-items:baseline; gap:2rem; flex-wrap:wrap; }\n  .mast .brand { font-size:1.5rem; letter-spacing:.04em; }\n  .mast nav a { color:#fff; margin-right:1.2rem; font-size:1rem; }\n  .shell { max-width:1080px; margin:0 auto; padding:1.5rem 2rem 3rem; display:grid; grid-template-columns:1fr 330px; gap:2.5rem; }\n  h1 { font-size:2rem; line-height:1.2; margin:.2rem 0; }\n  h2 { font-size:1.25rem; margin:0 0 .6rem; }\n  .when { color:#5b4353; margin:0 0 1.4rem; }\n  .stage { background:var(--plum); color:#fff; text-align:center; padding:.35rem; border-radius:0 0 50% 50% / 0 0 18px 18px; margin:0 40px 1.2rem; }\n  .row { display:flex; align-items:center; gap:.45rem; margin-bottom:.45rem; }\n  .row b { width:1.6rem; }\n  .seat { width:52px; height:44px; border:2px solid #6d4a62; border-radius:9px 9px 4px 4px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:.95rem; cursor:pointer; user-select:none; }\n  .seat:hover { background:#f3e3cf; }\n  .seat.sold { background:#ddd3da; border-style:dashed; cursor:not-allowed; }\n  .seat.mine { background:var(--plum); color:#fff; border-color:var(--gold); }\n  .aisle { width:26px; }\n  .key { list-style:none; padding:0; display:flex; gap:1.5rem; font-size:.95rem; }\n  aside { background:#fff; border:1px solid #dccbb5; padding:1.3rem; align-self:start; }\n  aside dl { margin:0 0 1rem; display:grid; grid-template-columns:auto 1fr; gap:.3rem .8rem; }\n  aside dd { margin:0; }\n  .field { margin-bottom:1rem; }\n  .field label, .field .lbl { display:block; font-weight:bold; margin-bottom:.25rem; }\n  input[type=text] { width:100%; font:inherit; padding:.5rem .6rem; border:1px solid #6d4a62; border-radius:3px; background:#fff; color:inherit; }\n  .picker { position:relative; }\n  .picker-face { border:1px solid #6d4a62; border-radius:3px; padding:.5rem .6rem; cursor:pointer; background:#fff; }\n  .picker-face::after { content:\"▾\"; float:right; }\n  .picker ul { display:none; position:absolute; left:0; right:0; top:100%; margin:0; padding:0; list-style:none; background:#fff; border:1px solid #6d4a62; border-top:0; z-index:4; }\n  .picker[data-state=open] ul { display:block; }\n  .picker li { padding:.55rem .6rem; cursor:pointer; }\n  .picker li:hover { background:#f3e3cf; }\n  .cta { width:100%; background:#7a1f5c; color:#fff; border:0; padding:.75rem; font:inherit; font-weight:bold; border-radius:3px; cursor:pointer; }\n  .notice { margin:1rem 0 0; min-height:1.6em; }\n  .notes { max-width:1080px; margin:0 auto; padding:0 2rem 2rem; }\n  footer { border-top:1px solid #dccbb5; padding:1rem 2rem; font-size:.95rem; }\n  :focus-visible { outline:3px solid #1b5fae; outline-offset:2px; }\n</style>\n</head>\n<body>\n<header class=\"mast\">\n  <span class=\"brand\">Larkspur Playhouse</span>\n  <nav aria-label=\"Main\">\n    <a href=\"#whats-on\">About the play</a>\n    <a href=\"#visit\">Getting here</a>\n    <a href=\"#concessions\">Concessions</a>\n  </nav>\n</header>\n<main>\n<div class=\"shell\">\n  <section aria-labelledby=\"show\">\n    <h1 id=\"show\">The Glass Orchard</h1>\n    <p class=\"when\">Saturday 14 March, 7.30pm · Main House · all seats £18</p>\n    <h2>Choose your seats</h2>\n    <p>You can hold up to four seats. We keep them for 30 minutes while you decide who is coming.</p>\n    <div class=\"stage\">Stage</div>\n    <div id=\"house\"></div>\n    <ul class=\"key\">\n      <li>Number showing: available</li>\n      <li>× : already sold</li>\n    </ul>\n  </section>\n  <aside aria-labelledby=\"basket-h\">\n    <h2 id=\"basket-h\">Your booking</h2>\n    <dl>\n      <dt>Seats</dt><dd id=\"chosen-seats\" aria-live=\"polite\">None chosen yet</dd>\n      <dt>Total</dt><dd id=\"chosen-total\">£0</dd>\n    </dl>\n    <div class=\"field\">\n      <span class=\"lbl\">Ticket delivery</span>\n      <div class=\"picker\" id=\"delivery\" data-state=\"closed\">\n        <div class=\"picker-face\" id=\"delivery-face\">Choose one</div>\n        <ul>\n          <li id=\"delivery-desk\" data-v=\"desk\">Box office collection</li>\n          <li id=\"delivery-post\" data-v=\"post\">Post to my address (£1.50)</li>\n          <li id=\"delivery-mail\" data-v=\"mail\">Email, print at home</li>\n        </ul>\n      </div>\n    </div>\n    <div class=\"field\">\n      <label for=\"lead-name\">Name for the booking</label>\n      <input type=\"text\" id=\"lead-name\" autocomplete=\"name\">\n    </div>\n    <button type=\"button\" class=\"cta\" id=\"hold-seats\">Hold these seats</button>\n    <p class=\"notice\" id=\"hold-note\" role=\"status\"></p>\n  </aside>\n</div>\n<div class=\"notes\">\n  <section id=\"whats-on\">\n    <h2>About the play</h2>\n    <p>Two sisters inherit a greenhouse that nobody has unlocked since 1961. Written by Orla Penhallow and directed by Marcus Adeyemi-Birch, this new production runs for two hours and ten minutes including an interval. There is stage smoke in the second half and one loud thunderclap.</p>\n  </section>\n  <section id=\"visit\">\n    <h2>Getting here</h2>\n    <p>We are on Tanner's Row, five minutes on foot from the bus station. The step-free entrance is through the garden on the left of the building, and there are two wheelchair spaces at the end of row E. Ring the box office on 01632 960 118 to book them.</p>\n  </section>\n  <section id=\"concessions\">\n    <h2>Concessions</h2>\n    <p>Under 26s and anyone receiving Universal Credit pay £9 on Tuesdays and Wednesdays. Bring proof when you collect your tickets. Essential companions come free.</p>\n  </section>\n</div>\n</main>\n<footer>Larkspur Playhouse is a registered charity. Box office open Monday to Saturday, 11am to 6pm.</footer>\n<script>\n(function () {\n  var sold = ['A3', 'A4', 'B1', 'C5', 'C6', 'D2', 'E4'];\n  var mine = [];\n  var delivery = null;\n  var house = document.getElementById('house');\n  var picker = document.getElementById('delivery');\n  var face = document.getElementById('delivery-face');\n  var note = document.getElementById('hold-note');\n\n  function draw() {\n    var out = '';\n    ['A', 'B', 'C', 'D', 'E'].forEach(function (r) {\n      out += '<div class=\"row\"><b>' + r + '</b>';\n      for (var n = 1; n <= 8; n++) {\n        var code = r + n;\n        var isSold = sold.indexOf(code) > -1;\n        var isMine = mine.indexOf(code) > -1;\n        out += '<div class=\"seat' + (isSold ? ' sold' : '') + (isMine ? ' mine' : '') + '\" id=\"seat-' + code.toLowerCase() + '\" data-seat=\"' + code + '\">' + (isSold ? '×' : isMine ? '✓ ' + n : n) + '</div>';\n        if (n === 4) out += '<span class=\"aisle\"></span>';\n      }\n      out += '</div>';\n    });\n    house.innerHTML = out;\n    document.getElementById('chosen-seats').textContent = mine.length ? mine.join(', ') : 'None chosen yet';\n    document.getElementById('chosen-total').textContent = '£' + (mine.length * 18 + (delivery === 'post' ? 1.5 : 0)).toFixed(2);\n  }\n\n  house.addEventListener('click', function (e) {\n    var s = e.target.closest('.seat');\n    if (!s || s.classList.contains('sold')) return;\n    var code = s.dataset.seat;\n    var at = mine.indexOf(code);\n    if (at > -1) mine.splice(at, 1);\n    else if (mine.length < 4) mine.push(code);\n    else { note.textContent = 'Four seats is the most you can hold online.'; return; }\n    draw();\n  });\n\n  face.addEventListener('click', function () {\n    picker.dataset.state = picker.dataset.state === 'open' ? 'closed' : 'open';\n  });\n  picker.querySelectorAll('li').forEach(function (li) {\n    li.addEventListener('click', function () {\n      delivery = li.dataset.v;\n      face.textContent = li.textContent;\n      picker.dataset.state = 'closed';\n      draw();\n    });\n  });\n  document.addEventListener('click', function (e) {\n    if (!picker.contains(e.target)) picker.dataset.state = 'closed';\n  });\n\n  document.getElementById('hold-seats').addEventListener('click', function () {\n    var name = document.getElementById('lead-name').value.trim();\n    var missing = [];\n    if (!mine.length) missing.push('a seat');\n    if (!delivery) missing.push('how you want your tickets');\n    if (!name) missing.push('a name for the booking');\n    if (missing.length) { note.textContent = 'Please choose or enter ' + missing.join(', ') + '.'; return; }\n    note.textContent = 'Seat ' + mine.join(', ') + ' held for ' + name + '. Your reference is LP-4471.';\n  });\n  draw();\n})();\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "hold-seat-d6",
+      "goal": "Hold seat D6 for The Glass Orchard with tickets sent by post",
+      "steps": [
+        {
+          "selector": "#seat-d6",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#chosen-seats",
+            "includes": "D6"
+          },
+          "description": "Choose seat D6 on the seating plan"
+        },
+        {
+          "selector": "#delivery-face",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#delivery",
+            "name": "data-state",
+            "equals": "open"
+          },
+          "description": "Open the ticket delivery list"
+        },
+        {
+          "selector": "#delivery-post",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#delivery-face",
+            "includes": "Post to my address"
+          },
+          "description": "Choose delivery by post"
+        },
+        {
+          "selector": "#lead-name",
+          "action": "type",
+          "value": "Imogen Tully",
+          "success": {
+            "kind": "value",
+            "selector": "#lead-name",
+            "equals": "Imogen Tully"
+          },
+          "description": "Enter the booking name"
+        },
+        {
+          "selector": "#hold-seats",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#hold-note",
+            "includes": "Seat D6 held for Imogen Tully"
+          },
+          "description": "Hold the seat"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#hold-note",
+        "includes": "Seat D6 held for Imogen Tully"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#seat-d6"
+    },
+    {
+      "kind": "custom-select",
+      "selector": "#delivery-face"
+    }
+  ]
+}

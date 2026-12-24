@@ -1,0 +1,84 @@
+{
+  "id": "quarry-lane-bulky-waste",
+  "title": "Penmoor District Council: bulky waste collection",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Penmoor District Council: Book a bulky waste collection</title>\n<style>\nBODY { font-family: Arial, sans-serif; font-size: 15px; margin: 0; background: #d8dfd3; color: #111; }\n#outer { width: 960px; margin: 0 auto; background: #fff; border-collapse: collapse; }\n#outer > tbody > tr > td { vertical-align: top; }\n.head { background: #274e13; color: #fff; padding: 14px 20px; font-size: 22px; font-weight: bold; }\n.left { width: 190px; background: #edf2e9; padding: 14px; }\n.left a { display: block; color: #1c3d0c; padding: 5px 0; }\n.body { padding: 16px 24px 30px; }\nh1 { font-size: 24px; margin: 4px 0 10px; }\nh2 { font-size: 17px; background: #edf2e9; padding: 7px 10px; margin: 24px 0 10px; }\n.cal { border-collapse: collapse; }\n.cal th { padding: 6px 10px; font-size: 14px; }\n.cal td { border: 1px solid #6c7d62; width: 62px; height: 46px; text-align: center; }\n.cal td.free { cursor: pointer; background: #fff; font-weight: bold; text-decoration: underline; color: #1c3d0c; }\n.cal td.free:hover { background: #dcebd2; }\n.cal td.none { background: #e4e4e4; color: #505050; }\n.cal td.on, .cal td.on:hover { background: #274e13; color: #fff; }\n.patch { cursor: pointer; }\n.patch path { fill: #c4d7b5; stroke: #274e13; stroke-width: 2; }\n.patch:hover path { fill: #a9c592; }\n.patch.on path { fill: #274e13; }\n.patch.on text { fill: #fff; }\n.patch text { font: bold 14px Arial; fill: #111; pointer-events: none; }\n.addpic { color: #1c3d0c; text-decoration: underline; cursor: pointer; font-weight: bold; }\n.send { font: bold 15px Arial; padding: 9px 20px; background: #274e13; color: #fff; border: 2px outset #7da065; cursor: pointer; }\ninput[type=text] { font: 15px Arial; padding: 5px; width: 260px; border: 1px solid #555; }\n.reply { border: 2px solid #274e13; padding: 10px; margin-top: 16px; }\n.reply:empty { display: none; }\n.foot { background: #edf2e9; padding: 10px 20px; font-size: 13px; }\n:focus { outline: 3px solid #b8480a; outline-offset: 1px; }\n</style>\n</head>\n<body>\n<table id=\"outer\" role=\"presentation\">\n<tr><td colspan=\"2\" class=\"head\" role=\"banner\">Penmoor District Council</td></tr>\n<tr>\n<td class=\"left\" role=\"navigation\" aria-label=\"Waste and recycling\">\n  <a href=\"#area\">Your area</a>\n  <a href=\"#cando\">What we take</a>\n  <a href=\"#price\">Charges</a>\n  <a href=\"#contact\">Contact the depot</a>\n</td>\n<td class=\"body\" role=\"main\">\n  <h1>Book a bulky waste collection</h1>\n  <p>We collect sofas, beds, wardrobes, fridges and other things too big for your bin. Leave the item outside by 7am on the day. The crew cannot come into your home.</p>\n\n  <h2 id=\"area\">1. Your area</h2>\n  <p>Click your part of the district on the map. Each area has its own crew.</p>\n  <svg id=\"area-map\" width=\"420\" height=\"230\" viewBox=\"0 0 420 230\">\n    <g class=\"patch\" id=\"patch-north\" data-name=\"Moor Top\"><path d=\"M20 20 210 10 220 95 120 120 30 100z\"/><text x=\"85\" y=\"66\">Moor Top</text></g>\n    <g class=\"patch\" id=\"patch-east\" data-name=\"Quarry Lane\"><path d=\"M210 10 400 30 390 130 300 140 220 95z\"/><text x=\"268\" y=\"76\">Quarry Lane</text></g>\n    <g class=\"patch\" id=\"patch-south\" data-name=\"Penmoor Town\"><path d=\"M30 100 120 120 220 95 300 140 390 130 370 215 60 220z\"/><text x=\"150\" y=\"176\">Penmoor Town</text></g>\n  </svg>\n  <p>Area chosen: <b id=\"area-out\" aria-live=\"polite\">none</b></p>\n\n  <h2>2. Collection day in April</h2>\n  <table class=\"cal\">\n    <thead><tr><th scope=\"col\">Mon</th><th scope=\"col\">Tue</th><th scope=\"col\">Wed</th><th scope=\"col\">Thu</th><th scope=\"col\">Fri</th></tr></thead>\n    <tbody id=\"cal-body\"></tbody>\n  </table>\n  <p>Grey days marked \"full\" have no room left. Day chosen: <b id=\"day-out\" aria-live=\"polite\">none</b></p>\n\n  <h2>3. The item</h2>\n  <p><label for=\"item-what\">What is it?</label><br><input type=\"text\" id=\"item-what\"></p>\n  <p>The crew needs a photo so they bring the right van.<br>\n  <a class=\"addpic\" id=\"add-photo\">Add a photo of the item</a>\n  <span id=\"photo-name\" aria-live=\"polite\">No photo yet</span></p>\n  <input type=\"file\" id=\"item-photo\" accept=\"image/*\" style=\"display:none\">\n\n  <p><button type=\"button\" class=\"send\" id=\"book-it\">Book collection</button></p>\n  <div class=\"reply\" id=\"reply\" role=\"status\"></div>\n\n  <h2 id=\"cando\">What we take</h2>\n  <ul><li>Furniture, mattresses and carpets (rolled, up to 2 metres)</li><li>Fridges, cookers and washing machines, emptied and disconnected</li><li>Garden furniture, but not sheds or fence panels</li></ul>\n  <h2 id=\"price\">Charges</h2>\n  <p>&pound;22 for the first item and &pound;8 for each extra one. The crew takes card payment on the day. There is no charge if you get Council Tax Support.</p>\n  <h2 id=\"contact\">Contact the depot</h2>\n  <p>Telephone 01632 960 447, weekdays 8am to 4pm. You can change or cancel up to midday the day before.</p>\n</td>\n</tr>\n<tr><td colspan=\"2\" class=\"foot\" role=\"contentinfo\">Penmoor District Council, The Old Tannery, Penmoor</td></tr>\n</table>\n<script>\nvar state = { area: '', day: 0 };\nvar full = { 1: 1, 2: 1, 8: 1, 14: 1, 15: 1, 22: 1, 24: 1 };\n\nfunction paintCalendar() {\n  var html = '', d = 1, start = 2;\n  for (var w = 0; w < 5; w++) {\n    html += '<tr>';\n    for (var c = 0; c < 5; c++) {\n      if ((w === 0 && c < start) || d > 30) { html += '<td></td>'; continue; }\n      if (full[d]) html += '<td class=\"none\" id=\"day-' + d + '\">' + d + '<br>full</td>';\n      else html += '<td class=\"free' + (state.day === d ? ' on' : '') + '\" id=\"day-' + d + '\" data-day=\"' + d + '\">' + d + '</td>';\n      d++;\n    }\n    d += 2;\n    html += '</tr>';\n  }\n  document.getElementById('cal-body').innerHTML = html;\n}\npaintCalendar();\n\ndocument.getElementById('cal-body').onclick = function (e) {\n  var td = e.target;\n  while (td && td.nodeName !== 'TD') td = td.parentNode;\n  if (!td || !td.getAttribute('data-day')) return;\n  state.day = +td.getAttribute('data-day');\n  paintCalendar();\n  document.getElementById('day-out').textContent = state.day + ' April';\n};\n\nvar patches = document.querySelectorAll('.patch');\nfor (var i = 0; i < patches.length; i++) {\n  patches[i].addEventListener('mouseup', function () {\n    for (var j = 0; j < patches.length; j++) patches[j].setAttribute('class', 'patch');\n    this.setAttribute('class', 'patch on');\n    state.area = this.getAttribute('data-name');\n    document.getElementById('area-out').textContent = state.area;\n  });\n}\n\ndocument.getElementById('add-photo').onclick = function () { document.getElementById('item-photo').click(); };\ndocument.getElementById('item-photo').onchange = function () {\n  document.getElementById('photo-name').textContent = this.files.length ? this.files[0].name : 'No photo yet';\n};\n\ndocument.getElementById('book-it').onclick = function () {\n  var what = document.getElementById('item-what').value.replace(/^\\s+|\\s+$/g, '');\n  var r = document.getElementById('reply');\n  if (!state.area) r.textContent = 'Choose your area on the map first.';\n  else if (!state.day) r.textContent = 'Choose a collection day.';\n  else if (!what) r.textContent = 'Tell us what the item is.';\n  else if (!document.getElementById('item-photo').files.length) r.textContent = 'Add a photo of the item so the crew brings the right van.';\n  else r.textContent = 'Booked. The ' + state.area + ' crew will collect your ' + what + ' on ' + state.day + ' April. Your booking number is BW-30918.';\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "book-sofa",
+      "goal": "Book a collection for a sofa in Quarry Lane on 17 April",
+      "steps": [
+        {
+          "selector": "#patch-east",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#area-out",
+            "includes": "Quarry Lane"
+          },
+          "description": "Choose Quarry Lane on the map"
+        },
+        {
+          "selector": "#day-17",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#day-out",
+            "includes": "17 April"
+          },
+          "description": "Choose 17 April in the calendar"
+        },
+        {
+          "selector": "#item-what",
+          "action": "type",
+          "value": "two-seat sofa",
+          "success": {
+            "kind": "value",
+            "selector": "#item-what",
+            "equals": "two-seat sofa"
+          },
+          "description": "Describe the item"
+        },
+        {
+          "selector": "#add-photo",
+          "action": "upload",
+          "value": "sofa.png",
+          "success": {
+            "kind": "file",
+            "selector": "#item-photo",
+            "equals": "sofa.png"
+          },
+          "description": "Add a photo of the sofa"
+        },
+        {
+          "selector": "#book-it",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#reply",
+            "includes": "The Quarry Lane crew will collect your two-seat sofa on 17 April"
+          },
+          "description": "Book the collection"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#reply",
+        "includes": "The Quarry Lane crew will collect your two-seat sofa on 17 April"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#patch-east"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#day-17"
+    },
+    {
+      "kind": "click-only-upload",
+      "selector": "#add-photo"
+    }
+  ]
+}

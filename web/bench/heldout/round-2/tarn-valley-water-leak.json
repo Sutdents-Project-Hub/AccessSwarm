@@ -1,0 +1,81 @@
+{
+  "id": "tarn-valley-water-leak",
+  "title": "Tarn Valley Water: claim a leak allowance",
+  "html": "<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Claim a leak allowance - Tarn Valley Water</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nhtml{font-family:Verdana,Arial,sans-serif;font-size:100%}\nbody{margin:0;color:#0b2239;background:#fff;line-height:1.6}\n#bar{background:#00416a;color:#fff;padding:12px 24px;font-weight:bold;font-size:1.2em}\n#crumbs{padding:10px 24px;font-size:.9em;background:#e6eff5}\n#crumbs a{color:#00416a}\nmain{max-width:720px;padding:8px 24px 40px}\nh1{font-size:1.8em;line-height:1.25}\ndetails{border:1px solid #6f8596;margin:0 0 14px;background:#fff}\nsummary{padding:14px 16px;font-weight:bold;cursor:pointer;background:#f2f6f9}\ndetails[open] summary{border-bottom:1px solid #6f8596}\n.in{padding:6px 18px 18px}\n.in label,.in .q{display:block;font-weight:bold;margin:14px 0 4px}\n.in input,.in select{font:inherit;padding:8px;border:2px solid #0b2239;width:16em;max-width:100%;box-sizing:border-box;background:#fff;color:#0b2239}\n.help{margin:0 0 6px;color:#3d5265;font-size:.92em}\n.stepper{display:inline-flex;border:2px solid #0b2239}\n.stepper span{padding:8px 18px;font-weight:bold}\n.stepper .pm{background:#dbe7ef;cursor:pointer;user-select:none}\n.stepper .pm:hover{background:#c0d5e3}\n.est{background:#e6eff5;border-left:6px solid #00416a;padding:12px 16px;margin:18px 0}\n.big{background:#00703c;color:#fff;font:inherit;font-weight:bold;border:0;padding:14px 26px;cursor:pointer;box-shadow:0 3px 0 #003d20}\n.big:active{transform:translateY(2px);box-shadow:none}\n#outcome{margin-top:20px}\n#outcome.bad{border:4px solid #b00020;padding:12px}\n#outcome.ok{border:4px solid #00703c;padding:12px}\na:focus,summary:focus,input:focus,select:focus,button:focus,.pm:focus{outline:4px solid #e08a00;outline-offset:1px}\nfooter{border-top:1px solid #6f8596;padding:16px 24px;font-size:.9em}\n</style>\n<script>\nvar days = 1;\nfunction bump(by) {\n  days = Math.min(60, Math.max(1, days + by));\n  document.getElementById('leak-days').innerText = days;\n  document.getElementById('estimate').innerText = '£' + (days * 2.35).toFixed(2);\n}\nfunction complain(html) {\n  var o = document.getElementById('outcome');\n  o.className = 'bad';\n  o.innerHTML = html;\n}\nfunction sendClaim() {\n  var acct = document.getElementById('account-no').value.replace(/\\s/g, '');\n  var where = document.getElementById('leak-where').value;\n  if (!/^\\d{8}$/.test(acct)) { complain('<b>Check your account number.</b> It has 8 digits and is at the top of your bill.'); return; }\n  if (!where) { complain('<b>Tell us where the leak was.</b> Open section 2 and choose a place.'); return; }\n  var o = document.getElementById('outcome');\n  o.className = 'ok';\n  o.innerHTML = '<b>Claim received.</b> We will take ' + days + (days === 1 ? ' day' : ' days') + ' of lost water off account ' + acct + ' within two bills.';\n}\n</script>\n</head>\n<body>\n<header id=\"bar\">Tarn Valley Water</header>\n<nav id=\"crumbs\" aria-label=\"Breadcrumb\"><a href=\"#top\">Your account</a> &rsaquo; <a href=\"#who\">Leaks</a> &rsaquo; Claim an allowance</nav>\n<main id=\"top\">\n<h1>Claim a leak allowance</h1>\n<p>If you had a leak on your own pipes and you have fixed it, we can take the cost of the lost water off your bill. You can claim once every two years.</p>\n<p>It takes about three minutes. You will need a recent bill.</p>\n\n<details open>\n  <summary id=\"sec-account\">1. Your account</summary>\n  <div class=\"in\">\n    <label for=\"account-no\">Account number</label>\n    <p class=\"help\" id=\"account-help\">8 digits, at the top right of your bill</p>\n    <input id=\"account-no\" type=\"text\" inputmode=\"numeric\" aria-describedby=\"account-help\">\n  </div>\n</details>\n\n<details id=\"part-leak\">\n  <summary id=\"sec-leak\">2. About the leak</summary>\n  <div class=\"in\">\n    <label for=\"leak-where\">Where was it?</label>\n    <select id=\"leak-where\">\n      <option value=\"\">Please choose</option>\n      <option value=\"garden\">Garden or drive</option>\n      <option value=\"kitchen\">Kitchen</option>\n      <option value=\"bathroom\">Bathroom or toilet</option>\n      <option value=\"loft\">Loft tank</option>\n    </select>\n    <span class=\"q\" id=\"days-q\">How many days did it run before you fixed it?</span>\n    <p class=\"help\">Count from the day you noticed it. We cover up to 60 days.</p>\n    <div class=\"stepper\" role=\"group\" aria-labelledby=\"days-q\">\n      <span class=\"pm\" id=\"days-less\" onclick=\"bump(-1)\">&minus;</span>\n      <span id=\"leak-days\" aria-live=\"polite\">1</span>\n      <span class=\"pm\" id=\"days-more\" onclick=\"bump(1)\">+</span>\n    </div>\n  </div>\n</details>\n\n<details>\n  <summary id=\"sec-evidence\">3. What we may ask for later</summary>\n  <div class=\"in\">\n    <p>We check about one claim in ten. If we pick yours we will write to you and ask for one of these:</p>\n    <ul><li>a plumber's invoice</li><li>a receipt for parts</li><li>a photo of the finished repair</li></ul>\n    <p>You do not need to send anything today.</p>\n  </div>\n</details>\n\n<p class=\"est\">Estimated allowance: <b id=\"estimate\">£2.35</b></p>\n\n<button type=\"button\" class=\"big\" id=\"send-claim\" onmousedown=\"sendClaim()\">Send my claim</button>\n<div id=\"outcome\" role=\"alert\"></div>\n\n<h2 id=\"who\">Who can claim</h2>\n<p>You can claim if you have a water meter and the leak was on a pipe you are responsible for. That is normally everything on your side of the boundary stop tap. Businesses, and homes without a meter, have a separate process.</p>\n<h2>How we work out the allowance</h2>\n<p>We compare your daily use while the pipe was leaking with your normal use at the same time last year. The estimate on this page uses an average for homes with a half-inch supply pipe, so the final figure can go up or down. We will show the sum on your next bill, under \"Other adjustments\".</p>\n<p>If you pay by Direct Debit you do not need to change anything. If the allowance is more than you owe, we carry the rest over, or send it to your bank if you ask.</p>\n<h2>If the leak is still running</h2>\n<p>Turn off your inside stop tap first. It is usually under the kitchen sink. Then call our leak line on 0808 157 0142, any time of day. We can recommend a plumber and, if you are over 65 or have a baby at home, bring bottled water the same day.</p>\n</main>\n<footer>Tarn Valley Water supplies 212,000 homes between Cold Fell and the estuary.</footer>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "claim-leak-allowance",
+      "goal": "Claim a leak allowance for a garden leak that lasted two days",
+      "steps": [
+        {
+          "selector": "#account-no",
+          "action": "type",
+          "value": "40718826",
+          "success": {
+            "kind": "value",
+            "selector": "#account-no",
+            "equals": "40718826"
+          },
+          "description": "Enter the account number"
+        },
+        {
+          "selector": "#sec-leak",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#part-leak",
+            "name": "open",
+            "equals": ""
+          },
+          "description": "Open the section about the leak"
+        },
+        {
+          "selector": "#leak-where",
+          "action": "select",
+          "value": "garden",
+          "success": {
+            "kind": "value",
+            "selector": "#leak-where",
+            "equals": "garden"
+          },
+          "description": "Say the leak was in the garden or drive"
+        },
+        {
+          "selector": "#days-more",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#leak-days",
+            "includes": "2"
+          },
+          "description": "Raise the number of days to two"
+        },
+        {
+          "selector": "#send-claim",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#outcome",
+            "includes": "2 days of lost water off account 40718826"
+          },
+          "description": "Send the claim"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#outcome",
+        "includes": "2 days of lost water off account 40718826"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#days-more"
+    },
+    {
+      "kind": "failed-submit",
+      "selector": "#send-claim"
+    }
+  ]
+}

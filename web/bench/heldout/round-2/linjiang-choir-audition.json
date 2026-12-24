@@ -1,0 +1,89 @@
+{
+  "id": "linjiang-choir-audition",
+  "title": "臨江室內合唱團：秋季團員徵選",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant-TW\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>臨江室內合唱團 秋季團員徵選</title>\n<style>\n  html { scroll-behavior: auto; }\n  body { margin: 0; font-family: \"Songti TC\", \"Noto Serif TC\", \"PMingLiU\", serif; font-size: 18px; line-height: 1.9; color: #1d1d1d; background: #fff; }\n  .cover { display: grid; grid-template-columns: 1.1fr .9fr; min-height: 300px; }\n  .cover-text { padding: 54px 48px; }\n  .cover-text h1 { font-size: 36px; line-height: 1.35; margin: 0 0 12px; }\n  .cover-art { background: repeating-linear-gradient(0deg, #14384a 0 22px, #f4efe2 22px 24px); }\n  .content { max-width: 820px; margin: 0 auto; padding: 24px 32px 60px; }\n  h2 { font-size: 24px; border-bottom: 1px solid #1d1d1d; padding-bottom: 6px; margin-top: 44px; }\n  .parts { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }\n  .parts li { border: 1px solid #8a8a8a; padding: 12px 18px; }\n  .parts b { font-size: 20px; }\n  .parts b.want { color: #a3161a; }\n  .parts b.closed { color: #1d1d1d; }\n  .entry { background: #f4efe2; padding: 26px 30px; }\n  .entry p { margin: 0 0 18px; }\n  .entry label { display: inline-block; width: 7em; font-weight: bold; }\n  .entry input[type=\"text\"], .entry input[type=\"tel\"], .entry select { font-family: inherit; font-size: 18px; width: 300px; padding: 7px 10px; border: 1px solid #555; background: #fff; color: #1d1d1d; box-sizing: border-box; }\n  .entry input.wrong { background: #ffecec; border-color: #a3161a; }\n  .entry label.check { width: auto; font-weight: normal; }\n  .submit { font-family: inherit; font-size: 18px; font-weight: bold; background: #14384a; color: #fff; border: none; padding: 12px 40px; cursor: pointer; }\n  .submit:focus { outline: none; }\n  a:focus, input:focus, select:focus { outline: 3px solid #0a6ebd; outline-offset: 2px; }\n  a { color: #14384a; }\n  .done { font-weight: bold; }\n  .foot { background: #14384a; color: #fff; padding: 20px 48px; }\n</style>\n</head>\n<body>\n<header class=\"cover\">\n  <div class=\"cover-text\">\n    <h1>臨江室內合唱團<br>秋季團員徵選</h1>\n    <p>我們每週二晚上在舊郵局二樓練唱，一年辦兩場音樂會。今年秋天的曲目是無伴奏的民謠與三首新委託作品。</p>\n    <a href=\"#signup\">直接看報名表</a>\n  </div>\n  <div class=\"cover-art\"></div>\n</header>\n<main class=\"content\">\n  <h2>這次缺哪些聲部</h2>\n  <p>以紅字標示的聲部有缺額。其他聲部仍可報名，會列入候補名單。</p>\n  <ul class=\"parts\">\n    <li><b id=\"part-soprano\" class=\"closed\">女高音</b><br>音域 C4 到 A5</li>\n    <li><b id=\"part-alto\" class=\"want\">女低音</b><br>音域 G3 到 D5</li>\n    <li><b id=\"part-tenor\" class=\"want\">男高音</b><br>音域 C3 到 G4</li>\n    <li><b id=\"part-bass\" class=\"closed\">男低音</b><br>音域 E2 到 C4</li>\n  </ul>\n\n  <h2>徵選當天</h2>\n  <p>九月十三日星期日下午，每人約十二分鐘。請準備一首自選曲，語言不限，兩分鐘以內。接著會有簡單的音階、節奏模唱，以及四小節視唱。鋼琴伴奏由本團提供，樂譜請在前一天寄達。</p>\n  <p>我們在意的是耳朵和合作的意願。聲音條件普通沒有關係，團裡有一半的人從來沒有上過聲樂課。</p>\n\n  <p>評審是指揮沈予安、聲樂指導葛若庭，以及兩位由團員推選的代表。當場不公布結果，也不會請你在其他報名者面前演唱。等候的時候可以在一樓的茶水間休息，那裡有熱水和一台直立鋼琴可以開嗓。</p>\n\n  <h2>今年的演出</h2>\n  <p>十二月十九日在河岸教堂唱冬季音樂會，隔年五月到山城的兩所小學校做巡迴。巡迴的交通和住宿由團裡支付，不想過夜的團員可以只參加第一天。新委託的三首作品，歌詞取自碼頭工人的家書，作曲家會在十月來參加兩次排練。</p>\n\n  <h2>費用與出席</h2>\n  <p>團費每季 2,400 元，學生減半。一季十二次練唱，請至少出席十次。團服可以向團裡借用。</p>\n\n  <h2>可以先聽聽我們</h2>\n  <p>八月二十五日與九月一日的練唱開放旁聽，從側門上樓就好，不必事先聯絡。那兩天會練三首山區採集來的民謠，也會把新曲目從頭讀一次譜，聽得到我們犯錯的樣子。結束後大家通常會去巷口吃豆花，歡迎一起來問問題。</p>\n\n  <h2 id=\"signup\">報名表</h2>\n  <form class=\"entry\" id=\"audition\" novalidate onsubmit=\"return handIn(event)\">\n    <p><label for=\"singer\">姓名</label><input type=\"text\" id=\"singer\" autocomplete=\"name\"></p>\n    <p><label for=\"singer-phone\">手機</label><input type=\"tel\" id=\"singer-phone\" autocomplete=\"tel\"></p>\n    <p><label for=\"voice\">聲部</label><select id=\"voice\">\n      <option value=\"S\">S　女高音</option>\n      <option value=\"A\">A　女低音</option>\n      <option value=\"T\">T　男高音</option>\n      <option value=\"B\">B　男低音</option>\n    </select></p>\n    <p><label class=\"check\" for=\"tuesday\"><input type=\"checkbox\" id=\"tuesday\"> 我星期二晚上七點到九點半可以固定練唱</label></p>\n    <button type=\"submit\" class=\"submit\" id=\"hand-in\">送出報名</button>\n    <p class=\"done\" id=\"audition-done\" role=\"status\"></p>\n  </form>\n</main>\n<footer class=\"foot\">臨江室內合唱團・舊郵局二樓排練室</footer>\n<script>\nfunction handIn(ev) {\n  ev.preventDefault();\n  var f = ev.target.elements, done = document.getElementById('audition-done');\n  var phone = f['singer-phone'];\n  done.textContent = '';\n  if (!f['singer'].value.trim()) { done.textContent = '請填寫姓名。'; f['singer'].focus(); return false; }\n  if (!/^09\\d{8}$/.test(phone.value)) {\n    phone.classList.add('wrong');\n    return false;\n  }\n  phone.classList.remove('wrong');\n  if (!f['tuesday'].checked) { done.textContent = '固定練唱是入團的基本條件，請確認星期二晚上可以出席。'; return false; }\n  done.textContent = f['singer'].value.trim() + '，報名完成。徵選時間會在九月八日前以簡訊通知。';\n  return false;\n}\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "sign-up-alto",
+      "goal": "報名女低音聲部的徵選",
+      "steps": [
+        {
+          "selector": "#singer",
+          "action": "type",
+          "value": "溫以晴",
+          "success": {
+            "kind": "value",
+            "selector": "#singer",
+            "equals": "溫以晴"
+          },
+          "description": "填寫姓名"
+        },
+        {
+          "selector": "#singer-phone",
+          "action": "type",
+          "value": "0900000654",
+          "success": {
+            "kind": "value",
+            "selector": "#singer-phone",
+            "equals": "0900000654"
+          },
+          "description": "填寫手機"
+        },
+        {
+          "selector": "#voice",
+          "action": "select",
+          "value": "A",
+          "success": {
+            "kind": "value",
+            "selector": "#voice",
+            "equals": "A"
+          },
+          "description": "選擇女低音"
+        },
+        {
+          "selector": "#tuesday",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#tuesday",
+            "equals": true
+          },
+          "description": "確認星期二可以練唱"
+        },
+        {
+          "selector": "#hand-in",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#audition-done",
+            "includes": "溫以晴，報名完成"
+          },
+          "description": "送出報名"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#audition-done",
+        "includes": "溫以晴，報名完成"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "silent-error",
+      "selector": "#singer-phone"
+    },
+    {
+      "kind": "removed-focus-ring",
+      "selector": "#hand-in"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#part-alto"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#part-tenor"
+    }
+  ]
+}

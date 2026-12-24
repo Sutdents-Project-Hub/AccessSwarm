@@ -1,0 +1,81 @@
+{
+  "id": "old-street-lost-property",
+  "title": "磚窯老街商圈：失物招領",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>磚窯老街商圈｜失物招領</title>\n<style>\nbody { background: #fffdf8; color: #33261d; font: 16px/1.8 \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; margin: 0 auto; max-width: 1000px; padding: 0 24px; }\nheader { border-bottom: 1px solid #b89f86; display: flex; gap: 20px; align-items: center; padding: 18px 0; }\nheader p { margin: 0; }\n.stamp { border: 3px double #9b2c1a; color: #9b2c1a; font-weight: 800; padding: 6px 12px; }\nh1 { font-size: 28px; margin: 26px 0 6px; }\n.items { width: 100%; border-collapse: collapse; margin: 20px 0 30px; }\n.items th { background: #f1e6d6; text-align: left; padding: 10px 12px; }\n.items td { border-bottom: 1px solid #d9c7b1; padding: 12px; vertical-align: middle; }\n.more { background: #fff; border: 1px solid #7a6350; border-radius: 6px; font: inherit; color: inherit; padding: 4px 14px; cursor: pointer; }\n.cell { position: relative; }\n.pop { position: absolute; right: 12px; top: 50px; background: #fff; border: 1px solid #7a6350; border-radius: 6px; min-width: 170px; box-shadow: 0 6px 16px rgba(60, 30, 0, .2); z-index: 5; }\n.pop[hidden] { display: none; }\n.pop div { padding: 9px 16px; cursor: pointer; }\n.pop div:hover { background: #f1e6d6; }\n.veil { position: fixed; inset: 0; background: rgba(40, 25, 15, .55); display: none; align-items: center; justify-content: center; z-index: 20; }\n.veil.show { display: flex; }\n.sheet { background: #fff; width: 460px; max-width: 92vw; border-radius: 10px; padding: 24px 28px; position: relative; }\n.sheet h2 { margin: 0 0 10px; font-size: 21px; }\n.sheet label { display: block; font-weight: 600; margin-top: 12px; }\n.sheet input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid #7a6350; border-radius: 5px; }\n.sheet .acts { margin-top: 20px; display: flex; gap: 12px; }\n.sheet button { font: inherit; padding: 9px 20px; border-radius: 6px; cursor: pointer; border: 1px solid #9b2c1a; background: #fff; color: #9b2c1a; }\n.sheet button.main { background: #9b2c1a; color: #fff; }\n.err { color: #9b2c1a; margin: 10px 0 0; font-weight: 600; }\n.receipt { border: 2px solid #2d6a3e; border-radius: 8px; padding: 12px 18px; }\n.receipt:empty { display: none; }\nbutton:focus-visible, input:focus-visible, .pop div:focus-visible { outline: 3px solid #0b63b5; outline-offset: 2px; }\n.info { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }\nfooter { border-top: 1px solid #b89f86; margin-top: 30px; padding: 16px 0 30px; font-size: 14px; }\n</style>\n</head>\n<body>\n<header><span class=\"stamp\">磚窯老街</span><p>商圈服務中心・茶行斜對面，每天 10:00–20:30</p></header>\n<main>\n  <h1>失物招領</h1>\n  <p>店家撿到的東西會在當天打烊前送到服務中心。看到自己的物品，請從右邊的「處理」登記認領，再帶證件來取。</p>\n  <div class=\"receipt\" id=\"receipt\" role=\"status\"></div>\n  <table class=\"items\">\n    <thead><tr><th scope=\"col\">編號</th><th scope=\"col\">物品</th><th scope=\"col\">撿到的地方</th><th scope=\"col\">日期</th><th scope=\"col\">登記</th></tr></thead>\n    <tbody>\n      <tr><td>B-207</td><td>深藍色摺疊傘，木頭握把</td><td>豆花店門口長椅</td><td>3 月 2 日</td>\n        <td class=\"cell\"><button type=\"button\" class=\"more\" id=\"more-umbrella\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"處理：深藍色摺疊傘\" onclick=\"toggleMenu(this)\">處理</button>\n          <div class=\"pop\" id=\"menu-umbrella\" role=\"menu\" aria-label=\"深藍色摺疊傘\" hidden>\n            <div role=\"menuitem\" tabindex=\"-1\" id=\"claim-umbrella\" onclick=\"openClaim('B-207','深藍色摺疊傘')\">這是我的，我要認領</div>\n            <div role=\"menuitem\" tabindex=\"-1\" id=\"keep-umbrella\" onclick=\"extend('B-207')\">請多保留七天</div>\n          </div></td></tr>\n      <tr><td>B-209</td><td>兒童水壺，恐龍圖案</td><td>戲台旁洗手間</td><td>3 月 3 日</td>\n        <td class=\"cell\"><button type=\"button\" class=\"more\" id=\"more-bottle\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"處理：兒童水壺\" onclick=\"toggleMenu(this)\">處理</button>\n          <div class=\"pop\" id=\"menu-bottle\" role=\"menu\" aria-label=\"兒童水壺\" hidden>\n            <div role=\"menuitem\" tabindex=\"-1\" id=\"claim-bottle\" onclick=\"openClaim('B-209','兒童水壺')\">這是我的，我要認領</div>\n            <div role=\"menuitem\" tabindex=\"-1\" id=\"keep-bottle\" onclick=\"extend('B-209')\">請多保留七天</div>\n          </div></td></tr>\n      <tr><td>B-212</td><td>鑰匙一串，掛著編織魚</td><td>停車場繳費機</td><td>3 月 5 日</td>\n        <td class=\"cell\"><button type=\"button\" class=\"more\" id=\"more-keys\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-label=\"處理：鑰匙一串\" onclick=\"toggleMenu(this)\">處理</button>\n          <div class=\"pop\" id=\"menu-keys\" role=\"menu\" aria-label=\"鑰匙一串\" hidden>\n            <div role=\"menuitem\" tabindex=\"-1\" id=\"claim-keys\" onclick=\"openClaim('B-212','鑰匙一串')\">這是我的，我要認領</div>\n            <div role=\"menuitem\" tabindex=\"-1\" id=\"keep-keys\" onclick=\"extend('B-212')\">請多保留七天</div>\n          </div></td></tr>\n    </tbody>\n  </table>\n  <div class=\"info\">\n    <section><h2>取件要帶什麼</h2><p>請帶有照片的證件，並說得出物品的一個特徵。現金、手機與證件類不會公布在網頁上，請直接打 04-0000-3318 詢問。</p></section>\n    <section><h2>保留多久</h2><p>一般物品保留三十天。食物當天處理，雨傘與水壺超過期限後會消毒，放在服務中心門口供人借用。</p></section>\n  </div>\n</main>\n<div class=\"veil\" id=\"veil\">\n  <div class=\"sheet\" id=\"claim-sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"claim-title\">\n    <h2 id=\"claim-title\">登記認領</h2>\n    <p id=\"claim-what\"></p>\n    <label for=\"claim-name\">您的稱呼</label><input id=\"claim-name\" type=\"text\">\n    <label for=\"claim-mark\">物品的特徵</label><input id=\"claim-mark\" type=\"text\">\n    <p class=\"err\" id=\"claim-err\" role=\"alert\"></p>\n    <div class=\"acts\"><button type=\"button\" class=\"main\" id=\"claim-send\" onclick=\"sendClaim()\">送出認領</button><button type=\"button\" id=\"claim-cancel\" onclick=\"closeClaim()\">先不要</button></div>\n  </div>\n</div>\n<footer>磚窯老街商圈發展協會</footer>\n<script>\nvar current = '', opener = null;\nvar veil = document.getElementById('veil');\nvar sheet = document.getElementById('claim-sheet');\n\nfunction closeMenus() {\n  document.querySelectorAll('.pop').forEach(function (p) { p.hidden = true; });\n  document.querySelectorAll('.more').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });\n}\nfunction toggleMenu(btn) {\n  var pop = btn.nextElementSibling, willOpen = pop.hidden;\n  closeMenus();\n  pop.hidden = !willOpen;\n  btn.setAttribute('aria-expanded', String(willOpen));\n  opener = btn;\n}\ndocument.addEventListener('click', function (e) { if (!e.target.closest('.cell')) closeMenus(); });\n\nfunction openClaim(no, what) {\n  closeMenus();\n  current = no;\n  document.getElementById('claim-what').textContent = no + '　' + what;\n  document.getElementById('claim-err').textContent = '';\n  veil.className = 'veil show';\n  document.getElementById('claim-name').focus();\n}\nfunction closeClaim() {\n  veil.className = 'veil';\n  if (opener) opener.focus();\n}\nfunction extend(no) {\n  closeMenus();\n  if (opener) opener.focus();\n  document.getElementById('receipt').textContent = no + ' 已延長保留七天。';\n}\nfunction sendClaim() {\n  var who = document.getElementById('claim-name').value.trim(), mark = document.getElementById('claim-mark').value.trim();\n  if (!who || !mark) { document.getElementById('claim-err').textContent = '請填寫稱呼與物品特徵。'; return; }\n  closeClaim();\n  document.getElementById('receipt').textContent = who + '，' + current + ' 已登記認領，請在七天內帶證件到服務中心取件。';\n}\n\nsheet.addEventListener('keydown', function (e) {\n  if (e.key !== 'Tab') return;\n  var stops = sheet.querySelectorAll('input');\n  var first = stops[0], last = stops[stops.length - 1];\n  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }\n  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "claim-umbrella",
+      "goal": "登記認領編號 B-207 的深藍色摺疊傘",
+      "steps": [
+        {
+          "selector": "#more-umbrella",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#more-umbrella",
+            "name": "aria-expanded",
+            "equals": "true"
+          },
+          "description": "打開摺疊傘的處理選單"
+        },
+        {
+          "selector": "#claim-umbrella",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#claim-what",
+            "includes": "B-207"
+          },
+          "description": "選擇認領"
+        },
+        {
+          "selector": "#claim-name",
+          "action": "type",
+          "value": "卓小姐",
+          "success": {
+            "kind": "value",
+            "selector": "#claim-name",
+            "equals": "卓小姐"
+          },
+          "description": "填寫稱呼"
+        },
+        {
+          "selector": "#claim-mark",
+          "action": "type",
+          "value": "握把刻了一個卓字",
+          "success": {
+            "kind": "value",
+            "selector": "#claim-mark",
+            "equals": "握把刻了一個卓字"
+          },
+          "description": "填寫物品特徵"
+        },
+        {
+          "selector": "#claim-send",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#receipt",
+            "includes": "卓小姐，B-207 已登記認領"
+          },
+          "description": "送出認領"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#receipt",
+        "includes": "卓小姐，B-207 已登記認領"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-menu",
+      "selector": "#menu-umbrella"
+    },
+    {
+      "kind": "focus-trap",
+      "selector": "#claim-sheet"
+    }
+  ]
+}

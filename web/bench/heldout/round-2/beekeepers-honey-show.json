@@ -1,0 +1,66 @@
+{
+  "id": "beekeepers-honey-show",
+  "title": "Saltmarsh Beekeepers' Association: enter the Honey Show",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Enter the Honey Show · Saltmarsh Beekeepers' Association</title>\n<style>\n:root { color-scheme: light; font-family: Optima, Candara, \"Segoe UI\", sans-serif; }\nbody { margin: 0; background: #fff; color: #2b2110; line-height: 1.6; font-size: 1.05rem; }\n.skip { position: absolute; left: -999px; }\n.skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 14px; z-index: 3; }\n.site { background: #f6c445; padding: 20px 5vw; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }\n.site p { margin: 0; font-weight: 700; font-size: 1.25rem; }\n.site ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }\na { color: #6b3d00; }\n.site a { color: #2b2110; }\nmain { padding: 10px 5vw 50px; max-width: 68rem; }\n.intro { display: flex; gap: 34px; align-items: center; }\n.intro img { flex: none; }\nh1 { font-size: 2.1rem; line-height: 1.2; }\nfieldset { border: 1px solid #8a6a2a; border-radius: 8px; margin: 0 0 22px; padding: 14px 22px 20px; }\nlegend { font-weight: 700; padding: 0 8px; }\n.pair { display: grid; grid-template-columns: 11rem minmax(0, 22rem); gap: 12px; align-items: center; }\ninput, select, button { font: inherit; }\n.pair input, .pair select { padding: 8px 10px; border: 1px solid #5d4718; border-radius: 5px; background: #fff; color: inherit; }\n.classes label { display: block; padding: 5px 0; }\n.classes input { width: 1.15rem; height: 1.15rem; margin-right: 8px; }\nbutton { background: #6b3d00; color: #fff; border: 0; border-radius: 6px; padding: 12px 28px; cursor: pointer; }\n.after { font-weight: 700; padding: 12px 0; }\n.after.problem { color: #9d1c1c; }\n:is(a, input, select, button, summary):focus-visible { outline: 3px solid #0057b8; outline-offset: 3px; }\ndetails { border-top: 1px solid #8a6a2a; padding: 10px 0; }\nsummary { font-weight: 700; cursor: pointer; }\nfooter { background: #2b2110; color: #fff; padding: 18px 5vw; }\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#entry\">Skip to the entry form</a>\n<header class=\"site\">\n  <p>Saltmarsh Beekeepers' Association</p>\n  <nav aria-label=\"Main\"><ul><li><a href=\"#entry\">Enter the show</a></li><li><a href=\"#rules\">Rules</a></li><li><a href=\"#day\">On the day</a></li></ul></nav>\n</header>\n<main>\n  <div class=\"intro\">\n    <img id=\"last-winner\" width=\"220\" height=\"180\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 180'%3E%3Crect width='220' height='180' fill='%23fff3d1'/%3E%3Crect x='30' y='60' width='60' height='80' rx='8' fill='%23d98a12'/%3E%3Crect x='34' y='48' width='52' height='14' fill='%235d4718'/%3E%3Ccircle cx='150' cy='80' r='34' fill='%239d1c1c'/%3E%3Ccircle cx='150' cy='80' r='20' fill='%23fff'/%3E%3Cpath d='M132 106l-10 46 18-10 8 14 4-46zM168 106l10 46-18-10-8 14-2-46z' fill='%239d1c1c'/%3E%3C/svg%3E\">\n    <div>\n      <h1>Enter the 74th Honey Show</h1>\n      <p>Saturday 26 September in Saltmarsh Village Hall. Anyone who keeps bees within twenty miles can enter, and first-time exhibitors are very welcome. You do not need to be a member.</p>\n    </div>\n  </div>\n\n  <form id=\"entry\" novalidate>\n    <h2>Your entry</h2>\n    <fieldset>\n      <legend>About you</legend>\n      <div class=\"pair\">\n        <label for=\"keeper\">Name</label><input id=\"keeper\" type=\"text\" autocomplete=\"name\">\n        <label for=\"hives\">Number of hives</label>\n        <select id=\"hives\"><option value=\"\">Select</option><option value=\"1-2\">1 to 2</option><option value=\"3-9\">3 to 9</option><option value=\"10+\">10 or more</option></select>\n      </div>\n    </fieldset>\n    <fieldset class=\"classes\">\n      <legend>Classes, £1 each</legend>\n      <label for=\"cl-light\"><input type=\"checkbox\" id=\"cl-light\" name=\"cl\" value=\"1\"> Class 1: two jars of light honey</label>\n      <label for=\"cl-dark\"><input type=\"checkbox\" id=\"cl-dark\" name=\"cl\" value=\"2\"> Class 2: two jars of dark honey</label>\n      <label for=\"cl-comb\"><input type=\"checkbox\" id=\"cl-comb\" name=\"cl\" value=\"3\"> Class 3: one frame of comb</label>\n      <label for=\"cl-cake\"><input type=\"checkbox\" id=\"cl-cake\" name=\"cl\" value=\"4\"> Class 4: honey cake, using the recipe in the rules</label>\n      <label for=\"cl-wax\"><input type=\"checkbox\" id=\"cl-wax\" name=\"cl\" value=\"5\"> Class 5: a block of beeswax, 200 to 250 g</label>\n    </fieldset>\n    <button type=\"submit\" id=\"enter-show\">Send my entry</button>\n    <div class=\"after\" id=\"after\" role=\"status\"></div>\n  </form>\n\n  <h2 id=\"rules\">Rules</h2>\n  <details><summary>Jars and labels</summary><p>Use plain 1 lb squat jars with gold lids. Stick the class number we send you 12 mm from the bottom of the jar. Any other label means the judge cannot look at it.</p></details>\n  <details><summary>Honey cake recipe</summary><p>225 g self-raising flour, 170 g honey, 110 g butter, 2 eggs and a pinch of salt. Bake in an 18 cm round tin at 160°C for about an hour and a quarter. Do not ice it.</p></details>\n  <details><summary>Judging</summary><p>Our judge this year is Mrs P. Okonjo-Reed. Her decision is final, and she writes a comment card for every entry, which most people find more useful than the prize.</p></details>\n  <h2 id=\"day\">On the day</h2>\n  <p>Bring entries between 8.30 and 10am. The hall closes for judging and opens to the public at 1pm. Prizes are at 3.30pm, and you can collect your jars from 4pm. The hall has level access, a hearing loop and parking for forty cars.</p>\n</main>\n<footer>Saltmarsh Beekeepers' Association, founded 1949. Swarm in your garden? Call 01632 960 733.</footer>\n<script type=\"module\">\nconst entry = document.querySelector('#entry');\nconst after = document.querySelector('#after');\nconst tell = (text, problem = false) => { after.textContent = text; after.classList.toggle('problem', problem); };\nentry.addEventListener('submit', (event) => {\n  event.preventDefault();\n  const classes = [...entry.querySelectorAll('[name=cl]:checked')].map((c) => c.value);\n  if (!entry.keeper.value.trim()) { tell('Please enter your name.', true); entry.keeper.focus(); return; }\n  if (!entry.hives.value) { tell('Please select how many hives you keep.', true); entry.hives.focus(); return; }\n  if (!classes.length) { tell('Please tick at least one class.', true); return; }\n  tell(`Entry received, ${entry.keeper.value.trim()}. You are in class ${classes.join(', ')}. Please bring £${classes.length} on the day.`);\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "enter-dark-honey",
+      "goal": "Enter Class 2, two jars of dark honey, in the Honey Show",
+      "steps": [
+        {
+          "selector": "#keeper",
+          "action": "type",
+          "value": "Gwen Aldous",
+          "success": {
+            "kind": "value",
+            "selector": "#keeper",
+            "equals": "Gwen Aldous"
+          },
+          "description": "Enter your name"
+        },
+        {
+          "selector": "#hives",
+          "action": "select",
+          "value": "3-9",
+          "success": {
+            "kind": "value",
+            "selector": "#hives",
+            "equals": "3-9"
+          },
+          "description": "Say you keep 3 to 9 hives"
+        },
+        {
+          "selector": "#cl-dark",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#cl-dark",
+            "equals": true
+          },
+          "description": "Tick Class 2"
+        },
+        {
+          "selector": "#enter-show",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#after",
+            "includes": "Entry received, Gwen Aldous. You are in class 2."
+          },
+          "description": "Send the entry"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#after",
+        "includes": "Entry received, Gwen Aldous. You are in class 2."
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-alt",
+      "selector": "#last-winner"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "norrfjord-air-sports-bags",
+  "title": "Norrfjord Air: add sports equipment",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Norrfjord Air | Travel with us</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nbody{font-family:\"Helvetica Neue\",Helvetica,Arial,sans-serif;margin:0;color:#12262b;background:#fff;font-size:16px;line-height:1.5}\n.nav{background:#0d3b46;display:flex;align-items:stretch;padding:0 32px}\n.nav .logo{color:#fff;font-size:22px;font-weight:300;letter-spacing:3px;padding:18px 40px 18px 0}\n.nav ul{list-style:none;margin:0;padding:0;display:flex}\n.nav>ul>li{position:relative}\n.nav>ul>li>a,.nav>ul>li>span{display:block;color:#fff;padding:20px 18px;text-decoration:none;cursor:default}\n.nav>ul>li>a{cursor:pointer}\n.nav li ul{display:none;position:absolute;left:0;top:100%;background:#fff;min-width:250px;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9}\n.nav li:hover>ul{display:flex}\n.nav li ul a{display:block;padding:13px 18px;color:#0d3b46;text-decoration:none;border-bottom:1px solid #d9e4e6}\n.nav li ul a:hover{background:#e4f0f2}\n.hero{background:linear-gradient(120deg,#0d3b46,#13606f);color:#fff;padding:56px 32px}\n.hero h1{margin:0;font-weight:300;font-size:40px}\n.hero p{max-width:36em;font-size:18px}\n.view{display:none;max-width:960px;margin:0 auto;padding:32px}\n.view.on{display:block}\n.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}\n.tile{border:2px solid #7d979c;border-radius:4px;padding:18px;cursor:pointer;background:#fff}\n.tile:hover{border-color:#0d3b46}\n.tile b{display:block;font-size:18px}\n.tile.picked{border-color:#0d3b46;background:#e4f0f2;box-shadow:inset 0 0 0 2px #0d3b46}\n.tile.picked b::before{content:\"✓ \"}\n.line{margin:16px 0}\n.line label{display:block;font-weight:bold}\n.line input{font:inherit;padding:10px;border:1px solid #4e686d;width:220px;text-transform:uppercase}\n.btn{background:#b3400e;color:#fff;border:0;font:bold 16px/1 Arial,sans-serif;padding:15px 28px;cursor:pointer}\n.say{font-weight:bold;min-height:24px}\n.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}\na:focus-visible,button:focus-visible,input:focus-visible,.tile:focus-visible,.nav span:focus-visible{outline:3px solid #ffb000;outline-offset:2px;box-shadow:0 0 0 2px #12262b}\nfooter{background:#e4f0f2;padding:24px 32px;margin-top:40px}\n</style>\n</head>\n<body>\n<header>\n<nav class=\"nav\" aria-label=\"Main\">\n  <div class=\"logo\">NORRFJORD</div>\n  <ul>\n    <li><a href=\"#home\" data-view=\"home\">Home</a></li>\n    <li id=\"nav-baggage\"><span id=\"nav-baggage-label\">Baggage</span>\n      <ul>\n        <li><a href=\"#cabin\" id=\"go-cabin\" data-view=\"cabin\">Cabin bags</a></li>\n        <li><a href=\"#sports\" id=\"go-sports\" data-view=\"sports\">Skis, bikes and boards</a></li>\n      </ul>\n    </li>\n    <li><a href=\"#airports\" data-view=\"airports\">Our airports</a></li>\n  </ul>\n</nav>\n</header>\n<main>\n  <section class=\"view on\" id=\"view-home\">\n    <div class=\"hero\"><h1>Eleven small airports, one long coast</h1><p>We fly 34-seat aircraft between the fjord towns every day of the year. When it snows we fly a bit later.</p></div>\n    <div class=\"cols\" style=\"margin-top:28px\">\n      <div><h2>Check in from home</h2><p>Opens 30 hours before departure and closes 45 minutes before. Most of our airports have one desk, so it saves queueing.</p></div>\n      <div><h2>Weather days</h2><p>If we cancel because of wind or snow, we move you to the next flight with space and pay for your meals while you wait.</p></div>\n      <div><h2>Small aircraft</h2><p>The hold is 1.1 metres high. Large items need a place booked in advance. Use the Baggage menu at the top of the page to add one.</p></div>\n    </div>\n  </section>\n  <section class=\"view\" id=\"view-cabin\">\n    <h1>Cabin bags</h1>\n    <p>You can bring one bag of up to 8 kg, no larger than 50 × 35 × 20 cm. The lockers are shallow, so we may ask you to put a wheeled case in the hold. There is no charge for that and you get it back at the aircraft steps.</p>\n  </section>\n  <section class=\"view\" id=\"view-sports\">\n    <h1>Add sports equipment</h1>\n    <p>Each flight has room for six large items. It costs 240 kr per item each way, and we refund you if there is no space left.</p>\n    <h2 id=\"kit-h\">What are you bringing?</h2>\n    <div class=\"tiles\" id=\"kit\" role=\"group\" aria-labelledby=\"kit-h\">\n      <div class=\"tile\" id=\"kit-ski\" role=\"button\" tabindex=\"0\" aria-pressed=\"false\" data-kit=\"Skis\"><b>Skis</b>Up to 2 pairs in one bag, 210 cm</div>\n      <div class=\"tile\" id=\"kit-bike\" role=\"button\" tabindex=\"0\" aria-pressed=\"false\" data-kit=\"Bicycle\"><b>Bicycle</b>Boxed, pedals off, tyres soft</div>\n      <div class=\"tile\" id=\"kit-board\" role=\"button\" tabindex=\"0\" aria-pressed=\"false\" data-kit=\"Surfboard\"><b>Surfboard</b>Up to 200 cm, fins removed</div>\n      <div class=\"tile\" id=\"kit-golf\" role=\"button\" tabindex=\"0\" aria-pressed=\"false\" data-kit=\"Golf clubs\"><b>Golf clubs</b>One bag, up to 15 kg</div>\n    </div>\n    <form id=\"kit-form\">\n      <div class=\"line\"><label for=\"booking-ref\">Booking reference (6 letters)</label><input id=\"booking-ref\" maxlength=\"6\" autocomplete=\"off\"></div>\n      <button class=\"btn\" id=\"add-kit\">Add to my booking</button>\n      <p class=\"say\" id=\"kit-say\" role=\"status\"></p>\n    </form>\n  </section>\n  <section class=\"view\" id=\"view-airports\">\n    <h1>Our airports</h1>\n    <p>Skarvøy, Lillenes, Tindvik, Hestmark, Oterholmen, Bruneset, Vestre Sand, Gullbukta, Kvitneset, Storelva and Norrfjord. All have free parking for seven days and a heated waiting room that opens one hour before the first flight.</p>\n  </section>\n</main>\n<footer>Norrfjord Air AS. Customer desk open 06:00 to 22:00 every day.</footer>\n<script>\nvar chosenKit = '';\ndocument.addEventListener('click', function (ev) {\n  var link = ev.target.closest('[data-view]');\n  if (link) {\n    ev.preventDefault();\n    document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === 'view-' + link.dataset.view); });\n    return;\n  }\n  var tile = ev.target.closest('.tile');\n  if (tile) {\n    chosenKit = tile.dataset.kit;\n    document.querySelectorAll('.tile').forEach(function (t) {\n      t.classList.toggle('picked', t === tile);\n      t.setAttribute('aria-pressed', String(t === tile));\n    });\n  }\n});\ndocument.getElementById('kit-form').addEventListener('submit', function (ev) {\n  ev.preventDefault();\n  var ref = document.getElementById('booking-ref').value.trim().toUpperCase();\n  var say = document.getElementById('kit-say');\n  if (!chosenKit) { say.textContent = 'Choose what you are bringing first.'; return; }\n  if (!/^[A-Z]{6}$/.test(ref)) { say.textContent = 'Enter the six letters from your booking email.'; return; }\n  say.textContent = chosenKit + ' added to booking ' + ref + '. Please be at the desk 60 minutes before departure.';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "add-skis",
+      "goal": "Add skis to booking QKTRMA",
+      "steps": [
+        {
+          "selector": "#go-sports",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#view-sports",
+            "name": "class",
+            "equals": "view on"
+          },
+          "description": "Open \"Skis, bikes and boards\" from the Baggage menu"
+        },
+        {
+          "selector": "#kit-ski",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#kit-ski",
+            "name": "aria-pressed",
+            "equals": "true"
+          },
+          "description": "Choose skis"
+        },
+        {
+          "selector": "#booking-ref",
+          "action": "type",
+          "value": "QKTRMA",
+          "success": {
+            "kind": "value",
+            "selector": "#booking-ref",
+            "equals": "QKTRMA"
+          },
+          "description": "Enter the booking reference"
+        },
+        {
+          "selector": "#add-kit",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#kit-say",
+            "includes": "Skis added to booking QKTRMA"
+          },
+          "description": "Add the skis to the booking"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#kit-say",
+        "includes": "Skis added to booking QKTRMA"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "hover-menu",
+      "selector": "#nav-baggage"
+    },
+    {
+      "kind": "failed-activation",
+      "selector": "#kit-ski"
+    }
+  ]
+}

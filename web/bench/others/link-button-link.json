@@ -1,0 +1,34 @@
+{
+  "id": "link-button-link",
+  "title": "Two links with a button between them",
+  "html": "<!DOCTYPE html>\n<!--\n  Original title: Focusable element has no keyboard trap via standard navigation (ACT rule a1b64e), code example\n  Author: ACT Rules Community Group (Anne Thyme Nørregaard, Carlos Duarte, Dagfinn Rømen, Geir Sindre Fossøy, Malin Øvrebø, Shadi Abou-Zahra, Stein Erik Skotkjerra, Tom Brunet)\n  Source: https://github.com/act-rules/act-rules.github.io/blob/9741a95ebe8921d568d1b69af73c1a2ed02532ef/_rules/focusable-no-keyboard-trap-standard-nav-a1b64e.md#L138-L142\n  Licence: W3C Software and Document Notice and License. Full text: LICENSES/act-rules-W3C-Software-and-Document.txt\n  This software or document includes material copied from or derived from \"Focusable element has no keyboard trap via standard navigation\" (source above). Copyright © 2026 W3C® (MIT, ERCIM, Keio, Beihang).\n  Changes made to move the page into one file:\n  - The example is a fragment, so a doctype, html (lang), head, meta charset, a neutral title and body were put around it.\n  - The links are placeholders (href=\"#\"), so an added script shows the name of an opened link in an added #page-notice paragraph.\n-->\n<html lang=\"en\">\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>ACT rule a1b64e code example</title>\n</head>\n<body>\n<a href=\"#\">Link 1</a>\n<button onblur=\"setTimeout(() => this.focus(), 10)\">\n\tButton1\n</button>\n<a href=\"#\">Link 2</a>\n<p id=\"page-notice\"></p>\n<script>\n// Added for the stand-alone copy: shows a result as text on the page.\nfunction showNotice(text) {\n  document.getElementById('page-notice').textContent = text;\n}\n// Added for the stand-alone copy: links show a line of text instead of navigating.\n['click', 'auxclick'].forEach(function (type) {\n  document.addEventListener(type, function (event) {\n    var link = event.target.closest ? event.target.closest('a[href]') : null;\n    if (!link || event.defaultPrevented) return;\n    var href = link.getAttribute('href');\n    if (href.charAt(0) !== '#') event.preventDefault();\n    showNotice('Link opened: ' + link.textContent.trim() + (href.charAt(0) === '#' ? '' : ' (' + href + ')'));\n  });\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "open-link-2",
+      "goal": "Open \"Link 2\".",
+      "steps": [
+        {
+          "selector": "a:nth-of-type(2)",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#page-notice",
+            "includes": "Link opened: Link 2"
+          },
+          "description": "Open \"Link 2\""
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#page-notice",
+        "includes": "Link opened: Link 2"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "focus-trap",
+      "selector": "button"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "shiguang-watch-care",
+  "title": "時光鐘錶行：寄件保養",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>寄件保養 — 時光鐘錶行</title>\n<style>\nbody { margin: 0; background: #202124; font-family: \"Helvetica Neue\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; color: #1f1f1f; line-height: 1.75; }\n.paper { background: #faf9f7; max-width: 820px; margin: 0 auto; padding: 36px 52px 48px; }\n.shop { display: flex; align-items: center; gap: 18px; }\n.shop svg { width: 64px; height: 64px; }\n.shop span { font-size: 22px; letter-spacing: 6px; }\nh1 { font-size: 30px; margin: 30px 0 8px; }\nh2 { font-size: 20px; margin: 34px 0 10px; }\n.plans { border-collapse: collapse; width: 100%; }\n.plans th, .plans td { border: 1px solid #8f8b84; padding: 10px 12px; text-align: left; }\n.plans thead th { background: #ece8e0; }\n.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }\n.grid label, .full label { display: block; font-weight: 600; margin-bottom: 4px; }\n.grid input, .grid select, .full textarea { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: #fff; padding: 9px 11px; border: 1px solid #6a665f; }\n.full { margin: 18px 0; }\n.send { font: inherit; font-weight: 600; background: #1f1f1f; color: #fff; border: 0; padding: 13px 44px; cursor: pointer; }\n.send:hover { background: #45423c; }\n.slip { margin-top: 20px; }\n.slip p { margin: 0; padding: 14px 18px; border-left: 5px solid #7a5c1e; background: #ece8e0; }\n.insure { font-size: 8.5px; line-height: 1.6; color: #1f1f1f; }\na { color: #6a4a08; }\na:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .send:focus-visible { outline: 3px solid #1660c4; outline-offset: 2px; }\n</style>\n</head>\n<body>\n<div class=\"paper\">\n<header>\n  <div class=\"shop\">\n    <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"none\" stroke=\"#1f1f1f\" stroke-width=\"3\"/><path d=\"M32 14v18l12 8\" fill=\"none\" stroke=\"#7a5c1e\" stroke-width=\"4\"/></svg>\n    <span>時光鐘錶行</span>\n  </div>\n</header>\n<main>\n  <h1>機械錶寄件保養</h1>\n  <p>住得遠也可以把錶交給我們。填好下面的資料，隔天會收到一個附緩衝墊的寄件盒，把錶放進去交給超商就好。師傅收到後先檢查，報價經過您同意才動工。</p>\n\n  <h2>保養方案</h2>\n  <table class=\"plans\">\n    <thead><tr><th scope=\"col\">方案</th><th scope=\"col\">內容</th><th scope=\"col\">工作天</th><th scope=\"col\">費用</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">A　基礎</th><td>清潔錶殼、更換防水圈、校準</td><td>7 天</td><td>1,800 元</td></tr>\n      <tr><th scope=\"row\">B　完整</th><td>機芯全拆、清洗上油、更換發條</td><td>21 天</td><td>6,500 元起</td></tr>\n      <tr><th scope=\"row\">C　古董錶</th><td>完整保養，另外估價訂製零件</td><td>45 天以上</td><td>依狀況報價</td></tr>\n    </tbody>\n  </table>\n\n  <h2>申請寄件盒</h2>\n  <form id=\"care-form\" novalidate>\n    <div class=\"grid\">\n      <div><label for=\"owner\">收件人</label><input type=\"text\" id=\"owner\" autocomplete=\"name\"></div>\n      <div><label for=\"plan\">方案</label><select id=\"plan\"><option value=\"\">請選擇方案</option><option value=\"A\">A 基礎保養</option><option value=\"B\">B 完整保養</option><option value=\"C\">C 古董錶</option></select></div>\n    </div>\n    <div class=\"full\"><label for=\"ship-to\">寄送地址</label><input type=\"text\" id=\"ship-to\" autocomplete=\"street-address\" style=\"width:100%;box-sizing:border-box;font:inherit;color:inherit;background:#fff;padding:9px 11px;border:1px solid #6a665f\"></div>\n    <div class=\"full\"><label for=\"symptom\">錶的狀況（可以不填）</label><textarea id=\"symptom\" rows=\"3\"></textarea></div>\n    <button type=\"submit\" class=\"send\" id=\"request-box\">申請寄件盒</button>\n    <div class=\"slip\" id=\"slip\" aria-live=\"polite\"></div>\n  </form>\n\n  <h2>保險與責任</h2>\n  <p class=\"insure\" id=\"insure-text\">寄送途中由本行投保，單件上限為新臺幣三十萬元，超過此金額請改為親送或另行加保。寄件前請拍攝錶面、錶背與錶帶照片留存。錶盒、保證書與非原廠配件請勿一併寄出。報價後十四天未獲回覆，將以到付方式寄回。拆卸過程中發現先前維修造成的零件缺損，會先拍照通知。</p>\n\n  <h2>錶到店裡之後</h2>\n  <p>師傅會先拍下錶面與機芯的樣子，量走時誤差、擺幅與防水，再把結果和報價寄給您。您回覆同意之後才會拆錶。保養完成後，我們會把錶放在轉錶器上觀察三天，確認走時穩定才寄回，並附上換下來的舊零件和一張手寫的保養紀錄。</p>\n\n  <h2>常被問到的事</h2>\n  <p><b>石英錶也收嗎？</b><br>收。更換電池與防水測壓可以直接到店，不必寄件，大約二十分鐘就能取回。</p>\n  <p><b>怎麼知道該保養了？</b><br>機械錶每天快慢超過三十秒、上鍊時有沙沙聲，或錶面內側起霧，就請先停止配戴。平常沒有異狀的話，大約每五年保養一次。</p>\n  <p><b>修好之後有保固嗎？</b><br>完整保養後保固一年，基礎保養後保固三個月。進水與摔傷不在範圍內，但我們仍會先替您檢查，不另外收檢查費。</p>\n\n  <h2>想先聊聊</h2>\n  <p>每週二到週六下午兩點後，師傅會在店裡接電話。您也可以寫信到 <a href=\"mailto:bench@shiguang.example\">bench@shiguang.example</a>，附上錶背的照片，通常隔天回覆。</p>\n</main>\n</div>\n<script>\nvar careForm = document.getElementById('care-form');\ncareForm.onsubmit = function () {\n  var owner = this.owner.value.trim(), plan = this.plan, address = this['ship-to'].value.trim();\n  var line = document.createElement('p');\n  if (!owner) line.append('請填寫收件人。');\n  else if (!plan.value) line.append('請選擇保養方案。');\n  else if (!address) line.append('請填寫寄送地址。');\n  else line.append(owner + '，寄件盒明天寄出。方案：' + plan.options[plan.selectedIndex].text + '。');\n  document.getElementById('slip').replaceChildren(line);\n  return false;\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "request-shipping-box",
+      "goal": "申請完整保養方案的寄件盒",
+      "steps": [
+        {
+          "selector": "#owner",
+          "action": "type",
+          "value": "喬柏勳",
+          "success": {
+            "kind": "value",
+            "selector": "#owner",
+            "equals": "喬柏勳"
+          },
+          "description": "填寫收件人"
+        },
+        {
+          "selector": "#plan",
+          "action": "select",
+          "value": "B",
+          "success": {
+            "kind": "value",
+            "selector": "#plan",
+            "equals": "B"
+          },
+          "description": "選擇完整保養"
+        },
+        {
+          "selector": "#ship-to",
+          "action": "type",
+          "value": "花蓮縣白浪鄉燈塔路 12 號",
+          "success": {
+            "kind": "value",
+            "selector": "#ship-to",
+            "equals": "花蓮縣白浪鄉燈塔路 12 號"
+          },
+          "description": "填寫寄送地址"
+        },
+        {
+          "selector": "#request-box",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#slip",
+            "includes": "喬柏勳，寄件盒明天寄出"
+          },
+          "description": "申請寄件盒"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#slip",
+        "includes": "喬柏勳，寄件盒明天寄出"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "very-small-text",
+      "selector": "#insure-text"
+    }
+  ]
+}

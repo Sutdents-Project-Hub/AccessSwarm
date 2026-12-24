@@ -1,0 +1,101 @@
+{
+  "id": "old-mill-photo-archive",
+  "title": "Withy Bridge Photographic Archive: order prints",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Order prints: Flood of 1953 — Withy Bridge Photographic Archive</title>\n<style>\n  @media (max-width: 700px) { .sheet { grid-template-columns: 1fr !important; } }\n  body { font-family: \"Gill Sans\", \"Trebuchet MS\", sans-serif; font-size: 18px; line-height: 1.5; color: #222; background: #f4f1ea; margin: 0; }\n  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }\n  .banner { border-bottom: 1px solid #222; padding: 24px 0 14px; }\n  .banner .name { font-size: 26px; letter-spacing: 1px; }\n  .banner a { color: #222; margin-right: 18px; }\n  h1 { font-weight: normal; font-size: 32px; }\n  .sheet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }\n  figure { margin: 0; background: #fff; padding: 12px; border: 1px solid #cfc8b8; }\n  figure img { width: 100%; height: auto; display: block; }\n  figcaption { padding-top: 8px; }\n  .catno { display: block; color: #a8a294; background: #fff; font-size: 16px; }\n  .want { display: flex; align-items: center; gap: 8px; margin-top: 10px; }\n  .want input { width: 22px; height: 22px; }\n  .order { background: #fff; border: 1px solid #cfc8b8; padding: 20px 24px; margin: 28px 0; }\n  .order table { border-collapse: collapse; }\n  .order td { padding: 8px 18px 8px 0; }\n  .order input[type=text], .order input[type=email], .order select { font: inherit; padding: 7px 9px; border: 1px solid #555; border-radius: 0; background: #fff; color: #222; }\n  .order button { font: inherit; background: #222; color: #fff; border: 0; padding: 11px 24px; cursor: pointer; }\n  .order output { display: block; margin-top: 14px; font-weight: bold; }\n  a:focus, input:focus, select:focus, button:focus { outline: 3px solid #1a5fb4; outline-offset: 2px; }\n</style>\n</head>\n<body>\n<header class=\"banner\"><div class=\"wrap\">\n  <div class=\"name\">Withy Bridge Photographic Archive</div>\n  <nav aria-label=\"Collections\"><a href=\"#sheet\">Contact sheet</a><a href=\"#order\">Order prints</a><a href=\"#about\">About the collection</a></nav>\n</div></header>\n<main class=\"wrap\">\n  <h1>The flood of February 1953</h1>\n  <p>Edith Marlowe ran the chemist's on Mill Street and photographed the flood from her upstairs window and, later, from a borrowed punt. Her daughter gave us the negatives in 2008.</p>\n  <div class=\"sheet\" id=\"sheet\">\n    <figure>\n      <img id=\"photo-mill\" width=\"300\" height=\"200\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23b9b5ab'/%3E%3Crect y='130' width='300' height='70' fill='%23757169'/%3E%3Cpath d='M70 140V60l50-30 50 30v80z' fill='%2345423c'/%3E%3Ccircle cx='190' cy='120' r='34' fill='none' stroke='%2322201c' stroke-width='7'/%3E%3C/svg%3E\">\n      <figcaption>Mill Street, first morning <span class=\"catno\" id=\"catno-mill\">EM/53/014</span></figcaption>\n      <label class=\"want\"><input type=\"checkbox\" id=\"want-mill\" value=\"EM/53/014\"> Add to order</label>\n    </figure>\n    <figure>\n      <img id=\"photo-punt\" width=\"300\" height=\"200\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23cbc7bd'/%3E%3Crect y='110' width='300' height='90' fill='%2387837a'/%3E%3Cpath d='M60 130h170l-22 24H84z' fill='%23302d28'/%3E%3Ccircle cx='120' cy='100' r='11' fill='%23302d28'/%3E%3Cpath d='M110 112h20v20h-20zM175 70l5 62' stroke='%23302d28' stroke-width='4' fill='%23302d28'/%3E%3C/svg%3E\">\n      <figcaption>Second day <span class=\"catno\" id=\"catno-punt\">EM/53/021</span></figcaption>\n      <label class=\"want\"><input type=\"checkbox\" id=\"want-punt\" value=\"EM/53/021\"> Add to order</label>\n    </figure>\n    <figure>\n      <img width=\"300\" height=\"200\" alt=\"Seven people pass sandbags along the church wall in the dark, lit by one car's headlamps\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%2326241f'/%3E%3Cpath d='M0 150 300 90v80L0 180z' fill='%23a5a094'/%3E%3Cg fill='%23100f0d'%3E%3Ccircle cx='60' cy='120' r='9'/%3E%3Ccircle cx='105' cy='114' r='9'/%3E%3Ccircle cx='150' cy='108' r='9'/%3E%3Ccircle cx='195' cy='102' r='9'/%3E%3Cpath d='M50 130h20v40H50zM95 124h20v44H95zM140 118h20v46h-20zM185 112h20v46h-20z'/%3E%3C/g%3E%3C/svg%3E\">\n      <figcaption>Sandbags at St Osyth's <span class=\"catno\" id=\"catno-bags\">EM/53/030</span></figcaption>\n      <label class=\"want\"><input type=\"checkbox\" id=\"want-bags\" value=\"EM/53/030\"> Add to order</label>\n    </figure>\n  </div>\n\n  <form class=\"order\" id=\"order\" name=\"order\" novalidate>\n    <h2>Order prints</h2>\n    <p>Prints are made on fibre paper by our volunteers and cost £12 each, including postage in the UK.</p>\n    <table role=\"presentation\">\n      <tr><td>Size</td><td><select id=\"print-size\"><option value=\"8x6\">8 × 6 inches</option><option value=\"10x8\">10 × 8 inches</option><option value=\"12x9\">12 × 9 inches</option></select></td></tr>\n      <tr><td><label for=\"buyer\">Your name</label></td><td><input type=\"text\" id=\"buyer\" autocomplete=\"name\"></td></tr>\n      <tr><td>Email</td><td><input type=\"email\" id=\"buyer-email\" autocomplete=\"email\"></td></tr>\n    </table>\n    <p><button type=\"submit\" id=\"place-order\">Place order</button></p>\n    <output id=\"order-said\" for=\"buyer buyer-email print-size\"></output>\n  </form>\n\n  <section id=\"about\">\n    <h2>About the collection</h2>\n    <p>We hold about 9,400 negatives and glass plates from the town and the four villages upstream. Volunteers scan them on Thursday afternoons in the old mill office. If you recognise somebody in a picture, please tell us, because fewer than one in five has a name attached.</p>\n    <p>You may use our pictures in schoolwork and family histories without asking. For books, films and exhibitions, write to the keeper first.</p>\n  </section>\n</main>\n<footer class=\"wrap\"><p>The Old Mill Office, Withy Bridge. Open Thursdays, 1pm to 5pm, or by arrangement.</p></footer>\n<script>\nconst form = document.forms.order;\nform.addEventListener('submit', event => {\n  event.preventDefault();\n  const said = document.getElementById('order-said');\n  const picked = Array.from(document.querySelectorAll('.want input:checked'), box => box.value);\n  const { value: name } = document.getElementById('buyer');\n  const { value: email } = document.getElementById('buyer-email');\n  if (picked.length === 0) said.value = 'Tick at least one photograph above.';\n  else if (!name.trim()) said.value = 'Enter your name so we can address the parcel.';\n  else if (!email.trim()) said.value = 'Enter your email address so we can send the invoice.';\n  else said.value = `Thank you, ${name.trim()}. We will print ${picked.join(', ')} at ${document.getElementById('print-size').value} and email an invoice for £${picked.length * 12}.`;\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "order-punt-print",
+      "goal": "Order a 12 × 9 inch print of photograph EM/53/021",
+      "steps": [
+        {
+          "selector": "#want-punt",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#want-punt",
+            "equals": true
+          },
+          "description": "Add photograph EM/53/021 to the order"
+        },
+        {
+          "selector": "#print-size",
+          "action": "select",
+          "value": "12x9",
+          "success": {
+            "kind": "value",
+            "selector": "#print-size",
+            "equals": "12x9"
+          },
+          "description": "Choose 12 × 9 inches"
+        },
+        {
+          "selector": "#buyer",
+          "action": "type",
+          "value": "Rowan Hesketh",
+          "success": {
+            "kind": "value",
+            "selector": "#buyer",
+            "equals": "Rowan Hesketh"
+          },
+          "description": "Enter your name"
+        },
+        {
+          "selector": "#buyer-email",
+          "action": "type",
+          "value": "rowan@hesketh.example",
+          "success": {
+            "kind": "value",
+            "selector": "#buyer-email",
+            "equals": "rowan@hesketh.example"
+          },
+          "description": "Enter your email address"
+        },
+        {
+          "selector": "#place-order",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#order-said",
+            "includes": "We will print EM/53/021 at 12x9"
+          },
+          "description": "Place the order"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#order-said",
+        "includes": "We will print EM/53/021 at 12x9"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-alt",
+      "selector": "#photo-mill"
+    },
+    {
+      "kind": "missing-alt",
+      "selector": "#photo-punt"
+    },
+    {
+      "kind": "missing-label",
+      "selector": "#print-size"
+    },
+    {
+      "kind": "missing-label",
+      "selector": "#buyer-email"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#catno-mill"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#catno-punt"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#catno-bags"
+    }
+  ]
+}

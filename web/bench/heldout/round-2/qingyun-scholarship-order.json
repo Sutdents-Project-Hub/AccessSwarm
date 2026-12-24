@@ -1,0 +1,58 @@
+{
+  "id": "qingyun-scholarship-order",
+  "title": "青耘獎助學金：志願排序",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-TW\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>志願排序 - 青耘獎助學金申請系統</title>\n<style>\n*,*::before,*::after{box-sizing:border-box}\nbody{margin:0;min-height:100vh;display:grid;grid-template-columns:230px 1fr;font-family:\"Noto Sans TC\",\"PingFang TC\",sans-serif;color:#1c2333;background:#f5f6fa;line-height:1.7}\n.side{background:#1f2a52;color:#fff;padding:28px 20px}\n.side__logo{font-size:20px;font-weight:700;margin-bottom:28px}\n.side__list{list-style:none;margin:0;padding:0}\n.side__item{padding:9px 12px;border-radius:6px;margin-bottom:4px}\n.side__item--now{background:#fff;color:#1f2a52;font-weight:700}\n.side__help{margin-top:36px;font-size:14px}\n.side__help a{color:#fff}\n.page{padding:34px 44px;max-width:900px}\n.page__title{margin:0 0 4px;font-size:26px}\n.page__lead{margin:0 0 24px}\n.panel{background:#fff;border:1px solid #cfd4e4;border-radius:10px;padding:22px 26px;margin-bottom:24px}\n.panel__title{margin:0 0 12px;font-size:18px}\n.wish{list-style:none;margin:0;padding:0}\n.wish__row{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #9aa3bf;border-radius:8px;padding:12px 16px;margin-bottom:10px;cursor:grab;touch-action:none;user-select:none}\n.wish__row--lifted{background:#e8ecfb;border-color:#1f2a52;cursor:grabbing;box-shadow:0 6px 18px rgba(31,42,82,.25)}\n.wish__grip{letter-spacing:-3px;color:#4d5674}\n.wish__no{width:74px;font-weight:700}\n.wish__name{flex:1}\n.wish__meta{color:#4d5674;font-size:14px}\n.lockbtn{display:inline-block;background:#1f2a52;color:#fff;padding:12px 30px;border-radius:8px;font-weight:700;cursor:pointer}\n.lockbtn:hover{background:#32417a}\n.lockbtn:focus,.side a:focus,.agree input:focus,.wish__row:focus{outline:3px solid #d2691e;outline-offset:3px}\n.agree{display:flex;gap:10px;align-items:flex-start;margin-bottom:18px}\n.agree input{width:20px;height:20px;margin-top:4px}\n.result{margin:16px 0 0;font-weight:700}\ntable{border-collapse:collapse;width:100%}\nth,td{border-bottom:1px solid #cfd4e4;text-align:left;padding:8px 6px}\n</style>\n</head>\n<body>\n<header class=\"side\">\n  <div class=\"side__logo\">青耘獎助學金</div>\n  <ol class=\"side__list\">\n    <li class=\"side__item\">1　基本資料（已完成）</li>\n    <li class=\"side__item\">2　自傳與成績（已完成）</li>\n    <li class=\"side__item side__item--now\" aria-current=\"step\">3　志願排序</li>\n    <li class=\"side__item\">4　等候面談通知</li>\n  </ol>\n  <p class=\"side__help\">有問題請寫信到<br><a href=\"mailto:hello@qingyun.example\">hello@qingyun.example</a></p>\n</header>\n<main class=\"page\">\n  <h1 class=\"page__title\">把想申請的組別排出先後</h1>\n  <p class=\"page__lead\">你在上一步勾選了四個組別。評審會從第一志願開始看，前面的組別錄取後，後面的就不再審查。</p>\n\n  <section class=\"panel\" aria-labelledby=\"wish-title\">\n    <h2 class=\"panel__title\" id=\"wish-title\">我的志願</h2>\n    <p>拖曳整列可以調整順序。</p>\n    <ol class=\"wish\" id=\"wish\"></ol>\n  </section>\n\n  <section class=\"panel\" aria-labelledby=\"lock-title\">\n    <h2 class=\"panel__title\" id=\"lock-title\">確認並鎖定</h2>\n    <label class=\"agree\" for=\"agree\"><input type=\"checkbox\" id=\"agree\"><span>我了解鎖定之後，要更改志願必須由導師來信申請。</span></label>\n    <div class=\"lockbtn\" id=\"lock-order\" role=\"button\" tabindex=\"0\">鎖定志願順序</div>\n    <p class=\"result\" id=\"lock-result\" role=\"status\"></p>\n  </section>\n\n  <section class=\"panel\" aria-labelledby=\"info-title\">\n    <h2 class=\"panel__title\" id=\"info-title\">各組名額與金額</h2>\n    <table>\n      <thead><tr><th scope=\"col\">組別</th><th scope=\"col\">名額</th><th scope=\"col\">每學期金額</th><th scope=\"col\">額外要求</th></tr></thead>\n      <tbody>\n        <tr><td>傳統工藝</td><td>6 名</td><td>25,000 元</td><td>每月到工坊見習一次</td></tr>\n        <tr><td>海洋生態</td><td>4 名</td><td>32,000 元</td><td>暑假參加兩週潮間帶調查</td></tr>\n        <tr><td>偏鄉教育</td><td>10 名</td><td>28,000 元</td><td>每學期陪讀三十小時</td></tr>\n        <tr><td>農業創新</td><td>5 名</td><td>30,000 元</td><td>期末繳交一份田間紀錄</td></tr>\n      </tbody>\n    </table>\n  </section>\n</main>\n<script>\nclass WishList {\n  constructor(root, items) {\n    this.root = root;\n    this.items = items;\n    this.lifted = null;\n    root.addEventListener('pointerdown', (e) => this.lift(e));\n    window.addEventListener('pointermove', (e) => this.move(e));\n    window.addEventListener('pointerup', () => this.drop());\n    this.render();\n  }\n  render() {\n    this.root.replaceChildren(...this.items.map((it, i) => {\n      const li = document.createElement('li');\n      li.id = 'wish-' + it.key;\n      li.className = 'wish__row' + (it.key === this.lifted ? ' wish__row--lifted' : '');\n      li.innerHTML = `<span class=\"wish__grip\" aria-hidden=\"true\">⋮⋮</span><span class=\"wish__no\">第 ${i + 1} 志願</span><span class=\"wish__name\">${it.name}</span><span class=\"wish__meta\">${it.meta}</span>`;\n      return li;\n    }));\n  }\n  lift(e) {\n    const row = e.target.closest('.wish__row');\n    if (!row) return;\n    this.lifted = row.id.slice(5);\n    this.render();\n  }\n  move(e) {\n    if (!this.lifted) return;\n    const from = this.items.findIndex((it) => it.key === this.lifted);\n    const rows = [...this.root.children];\n    const to = rows.findIndex((r) => { const b = r.getBoundingClientRect(); return e.clientY >= b.top && e.clientY <= b.bottom; });\n    if (to < 0 || to === from) return;\n    this.items.splice(to, 0, this.items.splice(from, 1)[0]);\n    this.render();\n  }\n  drop() {\n    if (!this.lifted) return;\n    this.lifted = null;\n    this.render();\n  }\n}\n\nconst wishes = new WishList(document.getElementById('wish'), [\n  { key: 'craft', name: '傳統工藝組', meta: '6 名' },\n  { key: 'marine', name: '海洋生態組', meta: '4 名' },\n  { key: 'rural', name: '偏鄉教育組', meta: '10 名' },\n  { key: 'farm', name: '農業創新組', meta: '5 名' },\n]);\n\ndocument.getElementById('lock-order').addEventListener('click', () => {\n  const out = document.getElementById('lock-result');\n  if (!document.getElementById('agree').checked) { out.textContent = '請先勾選上方的說明，再鎖定志願。'; return; }\n  out.textContent = '已鎖定。你的第一志願是' + wishes.items[0].name + '，面談通知會在四月十日前寄出。';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "rank-and-lock",
+      "goal": "把海洋生態組移到第一志願並鎖定順序",
+      "steps": [
+        {
+          "selector": "#wish-marine",
+          "action": "arrow-up",
+          "success": {
+            "kind": "before",
+            "selector": "#wish-marine",
+            "other": "#wish-craft"
+          },
+          "description": "把海洋生態組往上移一位"
+        },
+        {
+          "selector": "#agree",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#agree",
+            "equals": true
+          },
+          "description": "勾選已了解鎖定規則"
+        },
+        {
+          "selector": "#lock-order",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#lock-result",
+            "includes": "第一志願是海洋生態組"
+          },
+          "description": "鎖定志願順序"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#lock-result",
+        "includes": "第一志願是海洋生態組"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "drag-only-ordering",
+      "selector": "#wish-marine"
+    },
+    {
+      "kind": "failed-activation",
+      "selector": "#lock-order"
+    }
+  ]
+}

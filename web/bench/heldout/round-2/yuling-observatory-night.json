@@ -1,0 +1,87 @@
+{
+  "id": "yuling-observatory-night",
+  "title": "雨陵天文台：四月觀星夜",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-TW\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>四月觀星夜｜雨陵天文台</title>\n<style>\nbody{margin:0;background:#0b1026;color:#eef0ff;font-family:\"Noto Sans TC\",\"PingFang TC\",sans-serif;line-height:1.8}\na{color:#a9c4ff}\n.sky{padding:60px 20px 44px;text-align:center;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 45% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 70%,#fff,transparent),#0b1026}\n.sky h1{font-size:38px;margin:0;letter-spacing:.12em;font-weight:500}\n.sky p{margin:8px auto 0;max-width:34em}\n.box{max-width:760px;margin:0 auto 30px;padding:26px 30px;background:#161d3f;border-radius:16px}\n.box h2{margin:0 0 12px;font-size:21px;font-weight:600}\n.nights{display:grid;gap:12px}\n.night{display:grid;grid-template-columns:20px 9em 1fr;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;background:#222b57;border:2px solid #7280bd;border-radius:10px;padding:13px 16px;cursor:pointer}\n.night[aria-pressed=true]{border-color:#ffe08a;background:#33407c}\n.night[aria-pressed=true] .day::after{content:\" ✓\"}\n.lamp{width:14px;height:14px;border-radius:50%}\n.lamp.g{background:#3fbf6b}\n.lamp.r{background:#d9534f}\n.lamp.y{background:#d9a441}\n.moon{color:#5d679b;background:#161d3f;font-size:15px;margin:14px 0 0}\n.row{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:18px}\n.row label{display:block;font-weight:600}\n.row input,.row select{font:inherit;padding:8px 10px;border-radius:7px;border:1px solid #aab4e6;background:#fff;color:#111}\n.ok{background:#ffe08a;color:#1a1a1a;border:0;border-radius:8px;padding:11px 30px;font:inherit;font-weight:700;cursor:pointer}\n.reply{margin:14px 0 0;font-weight:600}\n.fine{font-size:9px;line-height:1.5;margin:18px 0 0;color:#eef0ff}\n:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}\n.sky a:focus-visible{outline-offset:1px}\nfooter{text-align:center;padding:10px 20px 40px;font-size:15px}\n</style>\n</head>\n<body>\n<header class=\"sky\">\n  <h1>雨陵天文台</h1>\n  <p>海拔 1,420 公尺，離最近的路燈有六公里。每個月開放四個晚上，讓一般民眾使用口徑 61 公分的反射鏡。</p>\n</header>\n<main>\n<section class=\"box\">\n  <h2>選一個晚上</h2>\n  <div class=\"nights\" id=\"nights\">\n    <button type=\"button\" class=\"night\" id=\"night-0409\" aria-pressed=\"false\" data-night=\"4 月 9 日\" data-left=\"0\"><span class=\"lamp r\" id=\"lamp-0409\"></span><span class=\"day\">4 月 9 日（五）</span><span>19:30 集合・木星與四顆衛星</span></button>\n    <button type=\"button\" class=\"night\" id=\"night-0410\" aria-pressed=\"false\" data-night=\"4 月 10 日\" data-left=\"11\"><span class=\"lamp g\" id=\"lamp-0410\"></span><span class=\"day\">4 月 10 日（六）</span><span>19:30 集合・獵戶座大星雲</span></button>\n    <button type=\"button\" class=\"night\" id=\"night-0416\" aria-pressed=\"false\" data-night=\"4 月 16 日\" data-left=\"2\"><span class=\"lamp y\" id=\"lamp-0416\"></span><span class=\"day\">4 月 16 日（五）</span><span>20:00 集合・上弦月的環形山</span></button>\n    <button type=\"button\" class=\"night\" id=\"night-0417\" aria-pressed=\"false\" data-night=\"4 月 17 日\" data-left=\"0\"><span class=\"lamp r\" id=\"lamp-0417\"></span><span class=\"day\">4 月 17 日（六）</span><span>20:00 集合・獅子座星系群</span></button>\n  </div>\n  <p class=\"moon\" id=\"moon-note\">雲量超過七成時改為室內講解，當天下午四點會寄信通知，票券可以保留到下個月。</p>\n</section>\n<section class=\"box\">\n  <h2>登記資料</h2>\n  <form id=\"star-form\" novalidate>\n    <div class=\"row\">\n      <div><label for=\"visitor\">聯絡人</label><input id=\"visitor\" type=\"text\" autocomplete=\"name\"></div>\n      <div><label for=\"party\">人數</label>\n        <select id=\"party\"><option value=\"\">請選擇</option><option value=\"1\">1 位</option><option value=\"2\">2 位</option><option value=\"3\">3 位</option><option value=\"4\">4 位</option></select></div>\n    </div>\n    <button class=\"ok\" id=\"reserve\">登記這一晚</button>\n    <p class=\"reply\" id=\"star-reply\" role=\"status\"></p>\n    <p class=\"fine\" id=\"fine-print\">入園後請關閉車燈與手機閃光燈。山區夜間氣溫約 6 至 9 度，天文台不提供外套借用。未滿十二歲的孩子需有大人陪同，請勿攜帶寵物、雷射筆與酒精飲料。未到場且未於前一日取消者，三個月內無法再次登記。</p>\n  </form>\n</section>\n<section class=\"box\">\n  <h2>怎麼上山</h2>\n  <p>從雨陵車站搭接駁車約五十分鐘，集合前一小時發車，21:45 與 22:30 各有一班下山。自行開車請停在第二停車場，再沿著地上的紅色小燈步行八分鐘。步道有緩坡，輪椅可以通行，需要從側門直接進觀測室的朋友，請寫信到 <a href=\"mailto:night@yuling.example\">night@yuling.example</a>。</p>\n</section>\n</main>\n<footer>雨陵天文台・週一休館・白天開放參觀太陽望遠鏡</footer>\n<script>\n(() => {\n  let night = null;\n  const reply = document.querySelector('#star-reply');\n  document.querySelector('#nights').addEventListener('click', ({ target }) => {\n    const b = target.closest('.night');\n    if (!b) return;\n    if (b.dataset.left === '0') { reply.textContent = `${b.dataset.night}的名額已滿，請改選其他晚上。`; return; }\n    night = b;\n    reply.textContent = '';\n    for (const n of document.querySelectorAll('.night')) n.setAttribute('aria-pressed', n === b);\n  });\n  document.querySelector('#star-form').addEventListener('submit', (e) => {\n    e.preventDefault();\n    const who = document.querySelector('#visitor').value.trim();\n    const party = Number(document.querySelector('#party').value);\n    if (!night) reply.textContent = '請先選一個晚上。';\n    else if (!who) reply.textContent = '請填寫聯絡人。';\n    else if (!party) reply.textContent = '請選擇人數。';\n    else if (party > Number(night.dataset.left)) reply.textContent = `${night.dataset.night}只剩 ${night.dataset.left} 個名額。`;\n    else reply.textContent = `${who}，已為你登記 ${night.dataset.night}，共 ${party} 位。請提早十分鐘到大門口。`;\n  });\n})();\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "reserve-orion-night",
+      "goal": "登記 4 月 10 日的觀星夜，共兩位",
+      "steps": [
+        {
+          "selector": "#night-0410",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#night-0410",
+            "name": "aria-pressed",
+            "equals": "true"
+          },
+          "description": "選擇 4 月 10 日"
+        },
+        {
+          "selector": "#visitor",
+          "action": "type",
+          "value": "范書豪",
+          "success": {
+            "kind": "value",
+            "selector": "#visitor",
+            "equals": "范書豪"
+          },
+          "description": "填寫聯絡人"
+        },
+        {
+          "selector": "#party",
+          "action": "select",
+          "value": "2",
+          "success": {
+            "kind": "value",
+            "selector": "#party",
+            "equals": "2"
+          },
+          "description": "選擇兩位"
+        },
+        {
+          "selector": "#reserve",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#star-reply",
+            "includes": "已為你登記 4 月 10 日，共 2 位"
+          },
+          "description": "送出登記"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#star-reply",
+        "includes": "已為你登記 4 月 10 日，共 2 位"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "colour-only-status",
+      "selector": "#lamp-0409"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#lamp-0410"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#lamp-0416"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#lamp-0417"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#moon-note"
+    },
+    {
+      "kind": "very-small-text",
+      "selector": "#fine-print"
+    }
+  ]
+}

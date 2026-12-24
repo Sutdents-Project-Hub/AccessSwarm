@@ -1,0 +1,82 @@
+{
+  "id": "maple-paw-adoption",
+  "title": "楓掌動物之家：領養申請",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant-TW\">\n<head>\n<meta charset=\"utf-8\">\n<title>領養申請：豆皮｜楓掌動物之家</title>\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>\nbody{margin:0;background:#eef3ec;color:#22301f;font-family:\"PingFang TC\",\"Noto Sans TC\",\"Microsoft JhengHei\",sans-serif;font-size:16px;line-height:1.75}\n.top{background:#fff;border-bottom:4px solid #2f6b3a}\n.top>div,.wrap{width:min(860px,92vw);margin:auto}\n.top>div{display:flex;justify-content:space-between;align-items:center;padding:14px 0}\n.top strong{font-size:20px;color:#2f6b3a}\n.top a{color:#22301f;margin-left:18px}\n.pet{display:flex;gap:24px;background:#fff;border-radius:14px;padding:22px;margin:26px 0}\n.pet svg{flex:none;width:190px;height:170px;border-radius:10px;background:#f7dfb8}\n.pet h1{margin:0 0 6px;font-size:27px}\n.pet ul{margin:8px 0 0;padding-left:20px}\n.card{background:#fff;border-radius:14px;padding:24px;margin-bottom:26px}\n.card h2{margin-top:0;font-size:20px;border-left:6px solid #2f6b3a;padding-left:10px}\n.f{margin-bottom:22px}\n.f>label,.f>.cap{display:block;font-weight:600;margin-bottom:6px}\n.hint{font-size:14px;color:#4c5a49;margin:4px 0}\ninput[type=text],input[type=tel]{font:inherit;width:100%;max-width:380px;padding:9px 11px;border:1px solid #6b7a67;border-radius:8px;box-sizing:border-box}\n.drop{border:2px dashed #6b7a67;border-radius:12px;padding:26px;text-align:center;cursor:pointer;background:#f8faf7}\n.drop:hover,.drop.over{background:#e2eedf}\n.drop em{font-style:normal;color:#1d5a2a;text-decoration:underline}\ntextarea{font:inherit;width:100%;box-sizing:border-box;min-height:130px;padding:11px;border:1px solid #6b7a67;border-radius:8px}\n.go{background:#2f6b3a;color:#fff;border:none;border-radius:999px;padding:12px 38px;font:600 17px/1.4 inherit;font-family:inherit;cursor:pointer}\n.msg{margin-top:16px;font-weight:600}\n.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}\n.steps li{background:#f1f6ef;border-radius:10px;padding:14px}\nfooter{padding:20px 0 36px;font-size:14px;color:#3f4d3c}\ninput:focus,textarea:focus,button:focus-visible,a:focus-visible,.drop:focus-visible{outline:3px solid #c05a00;outline-offset:2px}\n</style>\n</head>\n<body>\n<header class=\"top\"><div><strong>楓掌動物之家</strong><nav aria-label=\"網站選單\"><a href=\"#flow\">領養流程</a><a href=\"#faq\">常見問題</a></nav></div></header>\n<main class=\"wrap\">\n  <section class=\"pet\">\n    <svg viewBox=\"0 0 190 170\" role=\"img\" aria-label=\"豆皮，淺棕色短毛的米克斯，左耳垂下\"><circle cx=\"95\" cy=\"92\" r=\"52\" fill=\"#c98d4b\"/><path d=\"M52 62 40 18l38 24zM138 62l22 4-14 40z\" fill=\"#8f5b28\"/><circle cx=\"77\" cy=\"84\" r=\"6\"/><circle cx=\"113\" cy=\"84\" r=\"6\"/><ellipse cx=\"95\" cy=\"106\" rx=\"10\" ry=\"7\"/><path d=\"M82 120q13 12 26 0\" fill=\"none\" stroke=\"#000\" stroke-width=\"3\"/></svg>\n    <div>\n      <h1>豆皮</h1>\n      <p>三歲・公・已結紮・11.4 公斤。去年秋天在河堤邊被發現，剛來時怕掃把，現在會自己叼著牽繩來找志工。</p>\n      <ul><li>可以和其他狗相處，還沒和貓一起生活過</li><li>每天需要兩次、每次約四十分鐘的散步</li><li>對打雷敏感，雨天需要有人陪</li></ul>\n    </div>\n  </section>\n\n  <form class=\"card\" id=\"adopt-form\" novalidate>\n    <h2>我想帶豆皮回家</h2>\n    <div class=\"f\"><label for=\"applicant\">申請人姓名</label><input type=\"text\" id=\"applicant\" autocomplete=\"name\"></div>\n    <div class=\"f\"><label for=\"mobile\">手機號碼</label><input type=\"tel\" id=\"mobile\" autocomplete=\"tel\"></div>\n    <div class=\"f\">\n      <span class=\"cap\">居家環境照片</span>\n      <p class=\"hint\">請拍狗狗平常會待的空間，陽台或大門也可以。一張就好，10 MB 以內。</p>\n      <div class=\"drop\" id=\"home-photo-drop\"><em>點這裡選擇照片</em>，或把檔案拖進來</div>\n      <input type=\"file\" id=\"home-photo\" accept=\"image/*\" hidden>\n      <p class=\"hint\" id=\"photo-state\" role=\"status\">尚未選擇照片</p>\n    </div>\n    <div class=\"f\">\n      <label for=\"story\">說說你的生活作息，以及為什麼想領養豆皮</label>\n      <p class=\"hint\" id=\"story-hint\">按 Tab 鍵可以在段落開頭空兩格。</p>\n      <textarea id=\"story\" aria-describedby=\"story-hint\"></textarea>\n    </div>\n    <button class=\"go\" id=\"send-application\">送出申請</button>\n    <p class=\"msg\" id=\"apply-msg\" role=\"status\"></p>\n  </form>\n\n  <section class=\"card\" id=\"flow\">\n    <h2>領養流程</h2>\n    <ol class=\"steps\">\n      <li><b>書面審核</b><br>志工會在三個工作天內讀完你的申請並回電。</li>\n      <li><b>見面散步</b><br>請全家人一起來，和豆皮走一段平常的路線。</li>\n      <li><b>試養兩週</b><br>我們提供牽繩、飼料與胸背帶，期間可隨時詢問。</li>\n    </ol>\n  </section>\n  <section class=\"card\" id=\"faq\">\n    <h2>常見問題</h2>\n    <p><b>租屋可以領養嗎？</b><br>可以，請先和房東確認，試養簽約當天帶同意書來。</p>\n    <p><b>需要付費嗎？</b><br>領養本身免費。晶片登記與狂犬病疫苗共 800 元，由領養人負擔。</p>\n    <p><b>如果真的不適合怎麼辦？</b><br>試養期內都能把豆皮送回來，我們不會責怪你，也請不要自行轉送。</p>\n  </section>\n</main>\n<footer class=\"wrap\">楓掌動物之家・週三至週日 10:00–17:00 開放見面・週一、週二讓動物休息</footer>\n<script>\nconst $ = s => document.querySelector(s);\nconst drop = $('#home-photo-drop'), file = $('#home-photo');\nconst showPhoto = () => { $('#photo-state').textContent = file.files.length ? `已選擇：${file.files[0].name}` : '尚未選擇照片'; };\n\ndrop.onclick = () => file.click();\nfile.onchange = showPhoto;\ndrop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };\ndrop.ondragleave = () => drop.classList.remove('over');\ndrop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); file.files = e.dataTransfer.files; showPhoto(); };\n\n$('#story').addEventListener('keydown', e => {\n  if (e.key === 'Tab') {\n    e.preventDefault();\n    const t = e.target, at = t.selectionStart;\n    t.setRangeText('　　', at, t.selectionEnd, 'end');\n  }\n});\n\n$('#adopt-form').addEventListener('submit', e => {\n  e.preventDefault();\n  const need = [];\n  if (!$('#applicant').value.trim()) need.push('申請人姓名');\n  if (!$('#mobile').value.trim()) need.push('手機號碼');\n  if (!file.files.length) need.push('居家環境照片');\n  if (!$('#story').value.trim()) need.push('生活作息');\n  $('#apply-msg').textContent = need.length\n    ? '還缺少：' + need.join('、')\n    : `${$('#applicant').value.trim()}，申請已送出，志工會在三個工作天內打電話給你。`;\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "apply-to-adopt",
+      "goal": "附上居家環境照片並送出豆皮的領養申請",
+      "steps": [
+        {
+          "selector": "#applicant",
+          "action": "type",
+          "value": "簡采瑜",
+          "success": {
+            "kind": "value",
+            "selector": "#applicant",
+            "equals": "簡采瑜"
+          },
+          "description": "填寫申請人姓名"
+        },
+        {
+          "selector": "#mobile",
+          "action": "type",
+          "value": "0900000321",
+          "success": {
+            "kind": "value",
+            "selector": "#mobile",
+            "equals": "0900000321"
+          },
+          "description": "填寫手機號碼"
+        },
+        {
+          "selector": "#home-photo-drop",
+          "action": "upload",
+          "value": "balcony.png",
+          "success": {
+            "kind": "file",
+            "selector": "#home-photo",
+            "equals": "balcony.png"
+          },
+          "description": "選擇一張居家環境照片"
+        },
+        {
+          "selector": "#story",
+          "action": "type",
+          "value": "我在家工作，早晚都能陪牠散步。",
+          "success": {
+            "kind": "value",
+            "selector": "#story",
+            "equals": "我在家工作，早晚都能陪牠散步。"
+          },
+          "description": "說明生活作息"
+        },
+        {
+          "selector": "#send-application",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#apply-msg",
+            "includes": "簡采瑜，申請已送出"
+          },
+          "description": "送出申請"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#apply-msg",
+        "includes": "簡采瑜，申請已送出"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "click-only-upload",
+      "selector": "#home-photo-drop"
+    },
+    {
+      "kind": "focus-trap",
+      "selector": "#story"
+    }
+  ]
+}

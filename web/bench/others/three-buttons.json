@@ -1,0 +1,38 @@
+{
+  "id": "three-buttons",
+  "title": "Three buttons",
+  "html": "<!DOCTYPE html>\n<!--\n  Original title: Focusable element has no keyboard trap via standard navigation (ACT rule a1b64e), code example\n  Author: ACT Rules Community Group (Anne Thyme Nørregaard, Carlos Duarte, Dagfinn Rømen, Geir Sindre Fossøy, Malin Øvrebø, Shadi Abou-Zahra, Stein Erik Skotkjerra, Tom Brunet)\n  Source: https://github.com/act-rules/act-rules.github.io/blob/9741a95ebe8921d568d1b69af73c1a2ed02532ef/_rules/focusable-no-keyboard-trap-standard-nav-a1b64e.md#L150-L158\n  Licence: W3C Software and Document Notice and License. Full text: LICENSES/act-rules-W3C-Software-and-Document.txt\n  This software or document includes material copied from or derived from \"Focusable element has no keyboard trap via standard navigation\" (source above). Copyright © 2026 W3C® (MIT, ERCIM, Keio, Beihang).\n  Changes made to move the page into one file:\n  - The example is a fragment, so a doctype, html (lang), head, meta charset, a neutral title and body were put around it.\n  - The buttons do nothing in the original, so an added script shows the name of a pressed button in an added #page-notice paragraph.\n-->\n<html lang=\"en\">\n<head>\n\t<meta charset=\"utf-8\">\n\t<title>ACT rule a1b64e code example</title>\n</head>\n<body>\n<button onblur=\"setTimeout(() => this.nextElementSibling.focus(), 10)\">\n\tButton1\n</button>\n<button onblur=\"setTimeout(() => this.previousElementSibling.focus(), 10)\">\n\tButton2\n</button>\n<button>\n\tButton3\n</button>\n<p id=\"page-notice\"></p>\n<script>\n// Added for the stand-alone copy: shows a result as text on the page.\nfunction showNotice(text) {\n  document.getElementById('page-notice').textContent = text;\n}\n// Added for the stand-alone copy: pressing a button shows a line of text.\ndocument.addEventListener('click', function (event) {\n  if (event.target.tagName === 'BUTTON') showNotice('Button pressed: ' + event.target.textContent.trim());\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "press-button-3",
+      "goal": "Press \"Button3\".",
+      "steps": [
+        {
+          "selector": "button:nth-of-type(3)",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#page-notice",
+            "includes": "Button pressed: Button3"
+          },
+          "description": "Press \"Button3\""
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#page-notice",
+        "includes": "Button pressed: Button3"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "focus-trap",
+      "selector": "button:nth-of-type(1)"
+    },
+    {
+      "kind": "focus-trap",
+      "selector": "button:nth-of-type(2)"
+    }
+  ]
+}
