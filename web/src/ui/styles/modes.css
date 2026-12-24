@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .loading-dots i, .speech-now { animation: none !important; background: var(--path-ok); }
+}
+
+/* Windows contrast themes replace backgrounds. Shapes and line styles still tell the states apart. */
+@media (forced-colors: active) {
+  :focus-visible, [data-held] { outline-color: Highlight; }
+  .button-primary { border-width: 4px; }
+  .shell-nav a.active { outline: 3px solid LinkText; outline-offset: -5px; }
+  .filters input:checked + span, .speeds input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .filters input:checked + span b { color: HighlightText; }
+  .page-window, .page-scroller, .compare, .keyboard, .agent, .token, .unit, .stamp { forced-color-adjust: none; }
+  .mark-tag, .compare-name, .compare-line { forced-color-adjust: none; }
+  .pictogram, .pictogram .hop, .pictogram .ok, .pictogram .faint { stroke: CanvasText; }
+  .scrub::-webkit-slider-thumb { border-color: Highlight; background: Canvas; }
+  .scrub::-webkit-slider-runnable-track { background: CanvasText; }
+  .scrub::-moz-range-track { background: CanvasText; }
+  .token-stuck path, .token-empty path { stroke: CanvasText; }
+  .language svg { color: CanvasText; }
+  .speech, .card, .tray, .group, .set, .site { border-color: CanvasText; }
+}

@@ -1,0 +1,75 @@
+/* The window around a tested page and everything drawn on top of it. */
+.page-window { overflow: hidden; border: 3px solid #b1c2e3; border-radius: 16px; background: #fff; transition: border-color .2s; }
+.page-window-ok { border-color: var(--path-ok); }
+.page-window-fail { border-color: var(--barrier); }
+.page-bar { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 5px 16px; background: #dce6fa; color: #1b3357; font-weight: 600; line-height: 1.3; }
+.page-bar i { width: 11px; height: 11px; border-radius: 50%; background: #93a8cf; flex: none; }
+.page-bar span { margin-left: 8px; font-style: normal; }
+.page-window-ok .page-bar { background: #c9f2e6; }
+.page-window-fail .page-bar { background: #ffe7bf; }
+
+.page-scroller { position: relative; overflow: hidden auto; max-height: var(--stage-height, 560px); background: #fff; scrollbar-color: #7286aa #eef2fa; scrollbar-width: thin; }
+.page-scroller-full { max-height: none; overflow: hidden; }
+.page-waiting { height: var(--stage-height, 560px); background: repeating-linear-gradient(#fff 0 28px, #eef2fa 28px 40px); }
+.page-canvas { position: relative; overflow: hidden; background: #c6d4ee; }
+.page-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.page-host { position: absolute; inset: 0; }
+.page-host > iframe { position: absolute; inset: 0; width: 100% !important; height: 100% !important; border: 0; opacity: 0; background: #fff; }
+.page-overlay { position: absolute; inset: 0; pointer-events: none; }
+
+.focus-path { position: absolute; inset: 0; overflow: visible; }
+.hop-under { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; }
+.hop-line-top { fill: none; stroke: var(--path-ok); stroke-width: 4; stroke-linecap: round; }
+.hop-jump .hop-under { stroke-width: 8; stroke-dasharray: 2 13; }
+.hop-jump .hop-line-top { stroke: var(--barrier); stroke-width: 4.5; stroke-dasharray: 2 13; }
+.leader { fill: none; stroke: #0b6e57; stroke-width: 3; stroke-dasharray: 1 7; stroke-linecap: round; }
+.dot-back { fill: var(--ink); }
+.dot-face { fill: var(--ink); stroke: var(--path-ok); stroke-width: 3.5; }
+.dot text { fill: #fff; font-family: var(--sans); }
+.dot-repaired .dot-face { fill: var(--path-ok); }
+.dot-repaired text { fill: var(--ink); }
+.mark rect { fill: none; }
+.mark-under { stroke: var(--ink); stroke-width: 7; }
+.mark-line { stroke-width: 4; }
+.mark-open .mark-line { stroke: var(--barrier); stroke-dasharray: 11 8; }
+.mark-open .mark-under { stroke-dasharray: 11 8; }
+.mark-fail .mark-line { stroke: var(--fail); stroke-dasharray: 3 6; }
+.mark-fixed .mark-line { stroke: var(--path-ok); }
+.mark-ask .mark-line { stroke: var(--art-ice); stroke-dasharray: 2 9; stroke-linecap: round; }
+.mark-ask .mark-under { stroke: #35507d; }
+.mark-tag { position: absolute; width: max-content; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 9px; font: 700 1rem/1.25 var(--sans); color: var(--ink); }
+.mark-tag-open { background: var(--barrier); }
+.mark-tag-fail { background: var(--fail); }
+.mark-tag-fixed { background: var(--path-ok); }
+.mark-tag-ask { background: var(--art-ice); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hop-new:not(.hop-jump) path { stroke-dasharray: 1; animation: draw .2s linear both; }
+  .hop-new.hop-jump path { animation: appear .2s both; }
+  .dot-new circle, .dot-new text { animation: land .2s var(--ease) both .08s; }
+  .mark-tag { animation: rise .2s var(--ease) both; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes land { from { transform: scale(.3); opacity: 0; } }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } }
+
+.keyboard { position: relative; container-type: inline-size; }
+.keyboard svg { display: block; width: 100%; height: auto; }
+.keycap-side { fill: #0f2140; }
+.keycap-top rect { fill: #33496e; }
+.keycap-top text { fill: #a9b9d3; font-family: var(--sans); }
+.keycap-top { color: #f7faff; transition: transform .08s; }
+.keycap-live .keycap-side { fill: #6d7fa1; }
+.keycap-live .keycap-top rect { fill: #f2e3c8; }
+.keycap-live .keycap-top { color: #0a1f3a; }
+.keycap-live .keycap-top text { fill: #0a1f3a; }
+.keycap-invite .keycap-side { fill: #4f9c87; }
+.keycap-invite .keycap-top rect { fill: #98e2cf; }
+.keycap-down .keycap-top { transform: translateY(4px); }
+.keycap-down .keycap-top rect { fill: #98e2cf; }
+.keycap-down .keycap-side { fill: #4f9c87; }
+.keyboard-hit { position: absolute; border: 0; background: none; border-radius: 10px; cursor: pointer; padding: 0; }
+.keyboard-hit:focus-visible { outline-offset: -1px; }
+.steps { margin: 0 0 10px; padding-left: 22px; list-style: decimal; }
+.steps li { padding: 3px 0; }

@@ -1,0 +1,130 @@
+import { describe, expect, it } from 'vitest'
+import { modelStatus } from '../../../api/model'
+import { RunStopped } from '../../engine/budget'
+import { runSwarm } from '../../engine/coordinator'
+import type { Inspection, PagePort, Task } from '../../engine/contracts'
+import { strategies } from '../../engine/developer'
+import { en } from '../../i18n/en'
+import { zhHant } from '../../i18n/zh-Hant'
+import { createDirector, explain } from './director'
+import { pack, unpack } from './pack'
+import { recordPort } from './recorder'
+import type { LiveCheck, LogEntry } from './types'
+import { labelText, personText, sceneText, strategyText } from './words'
+
+const html = '<main><h1>Test</h1><div id="choose">Choose file</div><input id="file" type="file" hidden></main>'
+const task: Task = {
+  id: 'upload', goal: 'Send a file',
+  steps: [{ selector: '#choose', action: 'upload', value: 'notes.txt', success: { kind: 'file', selector: '#file', equals: 'notes.txt' } }],
+  success: { kind: 'file', selector: '#file', equals: 'notes.txt' },
+}
+const seen: Inspection = { order: [{ selector: '#choose', label: 'Choose file' }] as Inspection['order'], issues: [], controls: [], forms: [] }
+
+/** Accepts the page once a repair opens the file window, the way a browser would report it. */
+const port: PagePort = {
+  inspect: async () => structuredClone(seen),
+  runTask: async (page) => {
+    const pass = page.html.includes('control.click()')
+    return { taskId: task.id, pass, hiddenFocus: [], focusPath: [], steps: [{ selector: '#choose', action: 'upload', reached: true, pass, detail: '' }] }
+  },
+}
+
+async function record(signal?: AbortSignal) {
+  const log: LogEntry[] = []
+  const live: LiveCheck[] = []
+  const outcome = await runSwarm(recordPort(port, { note: (entry) => log.push(entry), live: (check) => live.push(check) }), {
+    source: { mode: 'fixture', html }, tasks: [task], signal, onEvent: (event) => log.push({ type: 'event', event }),
+  })
+  return { log, live, outcome }
+}
+
+describe('the played run', () => {
+  it('shows only what the engine recorded, one agent at a time', async () => {
+    const { log, live, outcome } = await record()
+    const director = createDirector(html)
+    for (const entry of log) director.push(entry)
+    const { scenes } = director
+    const proposals = outcome.events.filter((event) => event.type === 'developer.proposed')
+    const verdicts = outcome.events.filter((event) => event.type === 'reviewer.decided')
+    expect(scenes.filter((scene) => scene.kind === 'propose').map((scene) => scene.attempt?.strategy)).toEqual(proposals.map((event) => event.data.strategy))
+    expect(scenes.filter((scene) => scene.kind === 'verdict').map((scene) => scene.pass)).toEqual(verdicts.map((event) => event.data.pass))
+    expect(verdicts.some((event) => !event.data.pass)).toBe(true)
+    // A refused card goes back to the developer before the next try.
+    const refused = scenes.findIndex((scene) => scene.kind === 'verdict' && !scene.pass)
+    expect(scenes[refused + 1]).toMatchObject({ kind: 'return', agent: 'developer' })
+    expect(scenes[refused].reason).toEqual({ type: 'picker' })
+    expect(scenes.at(-1)).toMatchObject({ kind: 'finish', html: outcome.html, totals: { passed: 1, total: 1, people: 0 } })
+    expect(live.length).toBeGreaterThan(0)
+  })
+
+  it('says every step in ten words or fewer, in both languages', async () => {
+    const { log } = await record()
+    const director = createDirector(html)
+    for (const entry of log) director.push(entry)
+    for (const scene of director.scenes) {
+      expect(sceneText(en, scene).split(/\s+/).length, sceneText(en, scene)).toBeLessThanOrEqual(10)
+      expect(sceneText(zhHant, scene)).toMatch(/[\u4e00-\u9fff]/)
+    }
+  })
+
+  it('ends without a result when stopped before the first look', async () => {
+    const abort = new AbortController()
+    abort.abort()
+    await expect(record(abort.signal)).rejects.toBeInstanceOf(RunStopped)
+  })
+
+  it('turns the failing check into one plain reason', () => {
+    const check = (name: string, detail: string) => [{ name, pass: false, detail }]
+    expect(explain(check('Previously working steps', '#a, #b'), undefined)).toEqual({ type: 'broke', count: 2 })
+    expect(explain(check('No new axe violations', 'label #a'), undefined)).toEqual({ type: 'new-problems', count: 1 })
+    expect(explain(check('Text entry', '#a'), undefined)).toEqual({ type: 'text-entry' })
+    expect(explain(check('State styles', '#a'), undefined)).toEqual({ type: 'state-hidden' })
+    expect(explain(check('Page scripts', 'x is not defined'), undefined)).toEqual({ type: 'script-broke' })
+    expect(explain(undefined, { selector: '#a', action: 'enter', reached: false, pass: false, detail: '' })).toEqual({ type: 'skipped' })
+  })
+})
+
+describe('storage and status', () => {
+  it('stores many versions of one page in little room and restores them exactly', () => {
+    const page = '<p>' + 'words '.repeat(4000) + '</p>'
+    const versions = Array.from({ length: 12 }, (_, index) => page.replace('words', '<b id="n' + index + '">words</b>'))
+    const run = { source: page, versions, note: 'short', again: versions[3] }
+    const packed = pack(run)
+    expect(unpack(packed)).toEqual(run)
+    expect(packed.length).toBeLessThan(page.length * 1.5)
+  })
+
+  it('reports GPT as available only with a key, and never returns the key', async () => {
+    expect(await modelStatus({}).json()).toEqual({ enabled: false })
+    expect(await modelStatus({ credential: 'secret-value', model: 'bad name!' }).json()).toEqual({ enabled: false })
+    const text = await modelStatus({ credential: 'secret-value' }).text()
+    expect(JSON.parse(text)).toMatchObject({ enabled: true })
+    expect(text).not.toContain('secret-value')
+  })
+})
+
+describe('dictionaries', () => {
+  const shape = (value: unknown): unknown => typeof value === 'object' && value !== null
+    ? Object.fromEntries(Object.entries(value).sort(([left], [right]) => left.localeCompare(right)).map(([key, entry]) => [key, shape(entry)])) : typeof value
+  it('have the same entries in both languages', () => expect(shape(zhHant)).toEqual(shape(en)))
+  it('describe every repair rule of the engine in ten words or fewer', () => {
+    for (const { id, ...rule } of strategies) {
+      for (const strategy of [id, ...('outline' in rule ? [id + '-with-visible-focus'] : [])]) {
+        expect(strategyText(en, strategy), strategy).not.toBe(en.strategyFallback)
+        expect(strategyText(en, strategy).split(/\s+/).length, strategyText(en, strategy)).toBeLessThanOrEqual(10)
+        expect(strategyText(zhHant, strategy), strategy).not.toBe(zhHant.strategyFallback)
+      }
+    }
+    expect(strategyText(en, 'something-new')).toBe(en.strategyFallback)
+  })
+  it('explain open checks without showing engine sentences as names', () => {
+    const description = 'The mouse action also failed. Confirm the workflow.'
+    expect(personText(zhHant, { description, reason: 'uncertain' }).title).toBe(zhHant.result.peopleMouse[0])
+    expect(personText(en, { description: 'A page script failed in the preview: x is not defined', reason: 'uncertain', code: 'script-error' })).toMatchObject({ detail: 'x is not defined' })
+    expect(personText(en, { description: 'Quiet hours', reason: 'no-observed-effect' })).toMatchObject({ title: 'Quiet hours', fromPage: true })
+  })
+  it('name controls that arrive without a name', () => {
+    expect(labelText(en, 'img')).toBe('Picture')
+    expect(labelText(zhHant, 'Send photo')).toBe('Send photo')
+  })
+})

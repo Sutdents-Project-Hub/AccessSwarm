@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "api", "cli", "bench", "scripts", "tests", "*.ts"]
+  "include": ["src", "api", "cli", "bench", "scripts", "tests", "e2e", "*.ts"]
 }
