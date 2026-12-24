@@ -15,7 +15,7 @@ A GenHacks 2026 project. The [project overview](docs/project-overview.md) says w
 | ![The start screen. Tab went past the upload box, and the page says that you are stuck.](docs/images/try-it.png) | **1. Submit a form without a mouse.** Press Tab, type a name, and try to add the file. |
 | ![Three agents next to the page. Reviewer sends the first repair back because Enter opens no file window.](docs/images/run.png) | **2. Send in the swarm.** Explorer finds the barrier, Developer changes the code, and Reviewer repeats the task. Work that fails goes back. |
 | ![The result screen. A divider separates the page before and after, next to the download buttons.](docs/images/result.png) | **3. Compare.** Drag the divider, use the repaired page yourself, read the code change and download it. |
-| ![A pasted page with two things left for a person to check.](docs/images/your-page.png) | **4. Bring your own page.** Drop or paste HTML. It stays in the browser. Anything the swarm cannot judge is listed for a person. |
+| ![A pasted page with two things left for a person to check.](docs/images/your-page.png) | **4. Bring your own page.** Drop an HTML file or the whole folder of a site. Styles, scripts and pictures are checked with it. It all stays in the browser unless you agree to ask GPT. Anything the swarm cannot judge is listed for a person. |
 
 The interface is in English and Traditional Chinese. It works by mouse, by keyboard and on a phone.
 
@@ -45,7 +45,7 @@ Other tools also [repeat a keyboard task after a repair](docs/market.md#existing
 - The app simulates key presses inside the page. Real key presses are used only by the command line and the benchmark.
 - Finishing a task by keyboard is not the same as meeting WCAG. Please ask people with disabilities to test your site too.
 - Disabled people have not tested this project yet.
-- Pages that depend on scripts or styles in other files, a sign-in or a server cannot be checked fully. The result names what was not loaded.
+- Pages that need another website, a sign-in or a server cannot be checked fully. The same goes for scripts that import further scripts, and for sites above 1 MB. The result names what was not loaded.
 - A short page takes about a minute. A long one is checked for up to five, and you can ask for the result early. What was not tried is listed.
 - The built-in pages are made up, and nothing you type in them is sent.
 

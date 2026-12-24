@@ -180,6 +180,16 @@ passed only if `verificationStatus` says so. `not-verified` has its own title,
 and cards the check never reached are listed as **Not tried**. A reason the
 interface does not know yet still appears, with a general sentence.
 
+Small sites keep styles and scripts in files of their own, and a checked page may
+not load any. When someone drops a folder or several files, `src/ui/gather.ts`
+writes the local styles, scripts, fonts and pictures the page asks for into one
+copy. Deferred scripts move to the end of the body, where a browser would run them.
+Scripts that import others, files that do not fit and files nobody handed over are
+named before the check starts. The engine only ever sees the one copy. Before
+anything is shown or downloaded, `separate` puts the visitor's own tags back, so the
+code change and the page fit into the original folder. If a repair changed
+one of those files, that file stays inside the page.
+
 Real pages are long, so three things keep them readable. On a visitor's own page,
 **Show the result now** ends the check and keeps every repair approved so far.
 Three or more findings of the same kind share one entry that opens to list the

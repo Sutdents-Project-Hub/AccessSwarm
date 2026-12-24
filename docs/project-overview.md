@@ -20,7 +20,7 @@ A student finishes a science project but cannot enter the competition. The uploa
 2. **Send in the swarm.** Explorer walks the page by keyboard. Developer edits the code. Reviewer repeats the task without being told which repair was tried. A failed review goes back with the reason.
 3. **Compare.** The page before and after, side by side, with the focus path drawn on both.
 4. **Approve.** The maintainer reads the diff and the test log, then downloads the patch. Nothing is deployed automatically.
-5. **Use your own page.** Paste or open an HTML file and run the same process on it.
+5. **Use your own page.** Drop an HTML file or a site's folder and run the same process on it.
 
 ## How we judge success
 
