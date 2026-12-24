@@ -3,9 +3,10 @@ import { modelStatus } from '../../../api/model'
 import { RunStopped } from '../../engine/budget'
 import { runSwarm } from '../../engine/coordinator'
 import type { Inspection, PagePort, Task } from '../../engine/contracts'
-import { strategies } from '../../engine/developer'
+import { strategies, unifiedDiff } from '../../engine/developer'
 import { en } from '../../i18n/en'
 import { zhHant } from '../../i18n/zh-Hant'
+import { readableDiff } from './diff-lines'
 import { createDirector, explain } from './director'
 import { pack, unpack } from './pack'
 import { recordPort } from './recorder'
@@ -196,5 +197,18 @@ describe('dictionaries', () => {
   it('name controls that arrive without a name', () => {
     expect(labelText(en, 'img')).toBe('Picture')
     expect(labelText(zhHant, 'Send photo')).toBe('Send photo')
+  })
+})
+
+describe('the code change', () => {
+  const picture = 'data:image/png;base64,' + 'A'.repeat(5000)
+  it('shows what changed on a page saved as one long line', () => {
+    const page = (words: string) => '<main><h1>Boats</h1>' + '<p>Text</p>'.repeat(200) + '<img src="' + picture + '"' + words + '><p>End</p></main>'
+    const lines = readableDiff(unifiedDiff(page(''), page(' alt="A teal boat"')))
+    expect(lines).toEqual(['@@ -1,1 +1,1 @@', ' …', ' </p>', '-<img src="data:image/png…">', '+<img src="data:image/png…" alt="A teal boat">', ' …'])
+  })
+  it('leaves readable lines as they are', () => {
+    expect(readableDiff(unifiedDiff('<p>a</p>\n<div>b</div>\n', '<p>a</p>\n<button>b</button>\n')))
+      .toEqual(['@@ -1,2 +1,2 @@', ' <p>a</p>', '-<div>b</div>', '+<button>b</button>'])
   })
 })

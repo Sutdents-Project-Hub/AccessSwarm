@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, Flag, Pause, Play, RotateCcw, SkipForward, Square, Trash2 } from 'lucide-react'
 import { useText } from '../../i18n'
 import type { Outcome } from '../../engine/contracts'
@@ -9,6 +9,7 @@ import { useModelStatus } from '../model/client'
 import { PageWindow } from '../parts'
 import { Link, ScreenTitle, useRouter } from '../router'
 import { RunStage } from '../run/RunStage'
+import { readableDiff } from '../run/diff-lines'
 import { SwarmBoard } from '../run/SwarmBoard'
 import { finishRun, forgetPage, getOwnPage, holdRun, ownPageId, restoreRun, saveRun, startRun, stopRun, updateRun, useRun } from '../run/store'
 import { useExport } from '../run/own-files'
@@ -162,13 +163,10 @@ export function CodeChange({ session, outcome }: { session: RunSession; outcome:
   return <DiffView diff={useExport(session, outcome).diff}/>
 }
 
-/** A picture written into a page is one line of many thousand letters. */
-const readable = (line: string) => line.length > 600 ? line.slice(0, 400) + ' … ' + line.slice(-120) : line
-
 function DiffView({ diff }: { diff: string }) {
-  const lines = diff.split('\n').filter((line) => !/^(={3,}|---|\+\+\+)/.test(line))
+  const lines = useMemo(() => readableDiff(diff), [diff])
   return <pre className="diff" tabIndex={0} lang="en"><code>{lines.map((line, index) =>
-    <span key={index} className={line.startsWith('+') ? 'diff-add' : line.startsWith('-') ? 'diff-remove' : line.startsWith('@') ? 'diff-place' : undefined}>{readable(line) + '\n'}</span>)}</code></pre>
+    <span key={index} className={line.startsWith('+') ? 'diff-add' : line.startsWith('-') ? 'diff-remove' : line.startsWith('@') ? 'diff-place' : undefined}>{line + '\n'}</span>)}</code></pre>
 }
 
 export default function Run({ id }: { id: string }) {
@@ -198,7 +196,7 @@ export default function Run({ id }: { id: string }) {
     <header className="run-head">
       <ScreenTitle page={title} first={restarted}><span lang={own ? undefined : 'en'}>{title}</span></ScreenTitle>
       {running && own && <div className="actions">
-        {!session.rechecking && session.scenes.length > 0 && <button type="button" className="button" disabled={session.hurried || !scanned} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
+        {!session.rechecking && <button type="button" className="button" disabled={session.hurried || !scanned} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
         <button type="button" className="button button-quiet" onClick={() => stopRun(id)}><Square aria-hidden="true"/>{t.run.cancel}<small>{t.run.cancelHint}</small></button></div>}
     </header>
     <section className="run-stage" aria-label={t.run.page}>
