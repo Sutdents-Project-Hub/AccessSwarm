@@ -1,0 +1,75 @@
+{
+  "id": "council-ballot",
+  "title": "榕園社區｜公共基金工程意向投票",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>榕園社區｜公共基金工程意向投票</title>\n<style>\n:root{--ink:#22201c;--paper:#fbf8f1;--line:#c9bfa8;--accent:#8a3b12}\nbody{margin:0;background:var(--paper);color:var(--ink);font-family:\"Songti TC\",\"Noto Serif TC\",serif;font-size:17px;line-height:1.8}\narticle{max-width:680px;margin:0 auto;padding:32px 20px 64px}\nh1{font-size:29px;line-height:1.4;margin:0 0 4px}\nh2{font-size:20px;margin:34px 0 10px;color:var(--accent)}\n.meta{margin:0;border-bottom:4px double var(--line);padding-bottom:14px;color:#57503f}\ndetails{border-bottom:1px solid var(--line);padding:10px 0}\nsummary{cursor:pointer;font-weight:700}\nol.ranking{list-style:none;counter-reset:rank;padding:0;margin:0}\nol.ranking li{counter-increment:rank;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0;cursor:grab;user-select:none}\nol.ranking li::before{content:counter(rank);font-weight:700;font-size:22px;color:var(--accent);min-width:1.2em;text-align:center}\nol.ranking li.moving{opacity:.45}\n.grip{margin-left:auto;color:#6b6353}\n.cost{display:block;font-size:14px;color:#57503f;line-height:1.4}\ninput[type=text]{font:inherit;padding:6px 10px;border:1px solid #6b6353;border-radius:4px;background:#fff}\nbutton{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:10px 28px;cursor:pointer}\n.alert{color:#9a1b0c;font-weight:700}\n.receipt{border-left:4px solid #2c6b35;padding-left:12px;font-weight:700}\n.receipt:empty{display:none}\ntable{border-collapse:collapse;width:100%;font-size:15px}\nth,td{border:1px solid var(--line);padding:6px 10px;text-align:left}\nfooter{margin-top:40px;font-size:14px;color:#57503f}\n</style>\n</head>\n<body>\n<main>\n<article>\n  <h1>115 年度公共基金工程意向投票</h1>\n  <p class=\"meta\">榕園社區管理委員會 ・ 投票期間 12 月 20 日至 1 月 10 日 ・ 每戶一票</p>\n\n  <p>本年度公共基金可動支約 86 萬元，無法一次完成所有修繕。請各戶依自己認為的急迫程度，將下列四項工程排出優先順序。管委會將以第一順位四分、第二順位三分的方式累計，依總分安排施工。</p>\n\n  <h2>投票說明</h2>\n  <details>\n    <summary>誰可以投票？</summary>\n    <p>區分所有權人本人，或持書面委託的同住家屬、承租人。同一戶重複送出時，以最後一次為準。</p>\n  </details>\n  <details>\n    <summary>投票結果有拘束力嗎？</summary>\n    <p>本次為意向調查。實際預算仍須於 1 月 24 日區分所有權人會議決議通過後執行。</p>\n  </details>\n  <details>\n    <summary>不方便線上投票怎麼辦？</summary>\n    <p>可至一樓管理室領取紙本選票，填妥後投入意見箱，截止時間相同。</p>\n  </details>\n\n  <h2>工程估價</h2>\n  <table>\n    <tr><th scope=\"col\">項目</th><th scope=\"col\">預估費用</th><th scope=\"col\">工期</th></tr>\n    <tr><td>頂樓防水層重鋪</td><td>52 萬元</td><td>18 天</td></tr>\n    <tr><td>電梯車廂與控制盤汰換</td><td>68 萬元</td><td>25 天</td></tr>\n    <tr><td>地下停車場照明更新</td><td>21 萬元</td><td>6 天</td></tr>\n    <tr><td>中庭鋪面與排水整修</td><td>34 萬元</td><td>12 天</td></tr>\n  </table>\n\n  <h2>排出您的優先順序</h2>\n  <p>按住項目往上或往下拖曳，最上面是最優先。</p>\n  <ol class=\"ranking\" id=\"priority-list\">\n    <li id=\"item-roof\" draggable=\"true\" data-name=\"頂樓防水層重鋪\"><span>頂樓防水層重鋪<span class=\"cost\">頂樓住戶反映雨後天花板滲水</span></span><span class=\"grip\" aria-hidden=\"true\">⣿</span></li>\n    <li id=\"item-lift\" draggable=\"true\" data-name=\"電梯車廂與控制盤汰換\"><span>電梯車廂與控制盤汰換<span class=\"cost\">使用滿 21 年，今年故障 5 次</span></span><span class=\"grip\" aria-hidden=\"true\">⣿</span></li>\n    <li id=\"item-light\" draggable=\"true\" data-name=\"地下停車場照明更新\"><span>地下停車場照明更新<span class=\"cost\">B2 三成燈管不亮，汰換為感應式</span></span><span class=\"grip\" aria-hidden=\"true\">⣿</span></li>\n    <li id=\"item-yard\" draggable=\"true\" data-name=\"中庭鋪面與排水整修\"><span>中庭鋪面與排水整修<span class=\"cost\">地磚翹起，大雨時積水</span></span><span class=\"grip\" aria-hidden=\"true\">⣿</span></li>\n  </ol>\n\n  <h2>確認身分並送出</h2>\n  <p><label for=\"house\">戶號（例：5 號 7 樓）</label><br><input type=\"text\" id=\"house\"></p>\n  <p><label><input type=\"checkbox\" id=\"confirm-read\"> 本人為有投票資格之住戶或受託人</label></p>\n  <p><button type=\"button\" id=\"cast\">送出排序</button></p>\n  <p class=\"alert\" id=\"ballot-alert\" role=\"alert\"></p>\n  <p class=\"receipt\" id=\"ballot-result\" role=\"status\"></p>\n\n  <footer>管理室電話分機 0 ・ 值班時間 07:00–23:00 ・ 開票結果公告於一樓布告欄</footer>\n</article>\n</main>\n<script>\nconst list = document.querySelector('#priority-list');\nlet dragged = null;\n\nlist.addEventListener('dragstart', (event) => {\n  dragged = event.target.closest('li');\n  dragged.classList.add('moving');\n  event.dataTransfer.effectAllowed = 'move';\n  event.dataTransfer.setData('text/plain', dragged.id);\n});\n\nlist.addEventListener('dragover', (event) => {\n  event.preventDefault();\n  const over = event.target.closest('li');\n  if (!dragged || !over || over === dragged) return;\n  const items = [...list.children];\n  if (items.indexOf(dragged) > items.indexOf(over)) {\n    list.insertBefore(dragged, over);\n  } else {\n    list.insertBefore(dragged, over.nextSibling);\n  }\n});\n\nlist.addEventListener('drop', (event) => event.preventDefault());\n\nlist.addEventListener('dragend', () => {\n  if (dragged) dragged.classList.remove('moving');\n  dragged = null;\n});\n\ndocument.querySelector('#cast').addEventListener('click', () => {\n  const house = document.querySelector('#house').value.trim();\n  const agreed = document.querySelector('#confirm-read').checked;\n  const alertBox = document.querySelector('#ballot-alert');\n  const receipt = document.querySelector('#ballot-result');\n  receipt.textContent = '';\n  if (!house || !agreed) {\n    alertBox.textContent = '請填寫戶號並勾選身分確認。';\n    return;\n  }\n  alertBox.textContent = '';\n  const names = [...list.children].map((li) => li.dataset.name);\n  receipt.textContent = `已收到 ${house} 的排序。第一順位：${names[0]}；其後依序為 ${names.slice(1).join('、')}。`;\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "rank-lighting-first",
+      "goal": "把「地下停車場照明更新」排在第一順位，以「5 號 7 樓」的身分送出排序",
+      "steps": [
+        {
+          "selector": "#item-light",
+          "action": "arrow-up",
+          "success": {
+            "kind": "before",
+            "selector": "#item-light",
+            "other": "#item-lift"
+          },
+          "description": "把照明更新往上移一位"
+        },
+        {
+          "selector": "#item-light",
+          "action": "arrow-up",
+          "success": {
+            "kind": "before",
+            "selector": "#item-light",
+            "other": "#item-roof"
+          },
+          "description": "再往上移到第一位"
+        },
+        {
+          "selector": "#house",
+          "action": "type",
+          "value": "5 號 7 樓",
+          "success": {
+            "kind": "value",
+            "selector": "#house",
+            "equals": "5 號 7 樓"
+          },
+          "description": "填戶號"
+        },
+        {
+          "selector": "#confirm-read",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#confirm-read",
+            "equals": true
+          },
+          "description": "勾選身分確認"
+        },
+        {
+          "selector": "#cast",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#ballot-result",
+            "includes": "已收到"
+          },
+          "description": "送出排序"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#ballot-result",
+        "includes": "第一順位：地下停車場照明更新"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "drag-only-ordering",
+      "selector": "#item-light"
+    }
+  ]
+}

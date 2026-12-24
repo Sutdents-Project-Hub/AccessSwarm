@@ -1,0 +1,91 @@
+{
+  "id": "parking-permit",
+  "title": "Wexmoor Borough — apply for a resident parking permit",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Wexmoor Borough — apply for a resident parking permit</title>\n<style>\nbody{margin:0;background:#f3f2f1;color:#0b0c0c;font-family:\"Helvetica Neue\",Arial,sans-serif;font-size:17px;line-height:1.45}\n.govbar{background:#0b0c0c;color:#fff;padding:12px 24px;border-bottom:10px solid #5b2a86;font-weight:700}\n.layout{display:flex;flex-wrap:wrap;gap:32px;max-width:980px;margin:0 auto;padding:24px}\n.col-main{flex:1 1 560px;background:#fff;padding:28px}\n.col-side{flex:1 1 240px}\n.crumbs{font-size:15px;margin:0 0 12px;padding:0;list-style:none;display:flex;gap:8px}\n.crumbs a{color:#1d4f91}\nh1{font-size:32px;margin:6px 0 16px}\nh2{font-size:21px}\n.group{margin-bottom:24px}\n.group>label{display:block;font-weight:700;margin-bottom:4px}\n.sub{display:block;color:#484949;margin-bottom:6px;font-size:16px}\n.ctl{font:inherit;border:2px solid #0b0c0c;padding:6px 8px;height:42px;box-sizing:border-box;background:#fff;color:#0b0c0c;min-width:280px}\n.datewrap{position:relative;display:inline-block}\n.datewrap .ctl{cursor:pointer}\n.cal{display:none;position:absolute;top:46px;left:0;z-index:6;background:#fff;border:2px solid #0b0c0c;padding:10px;width:300px;box-shadow:6px 6px 0 rgba(0,0,0,.15)}\n.cal[data-open=\"true\"]{display:block}\n.cal-head{display:flex;justify-content:space-between;align-items:center}\n.cal-head button{font:inherit;border:1px solid #0b0c0c;background:#f3f2f1;cursor:pointer;padding:2px 10px}\n.cal table{width:100%;border-collapse:collapse;margin-top:8px;text-align:center}\n.cal th{font-size:14px;padding:4px 0}\n.cal td{padding:6px 0}\n.cal td.day{cursor:pointer}\n.cal td.day:hover{background:#ffdd00}\n.cal td.chosen{background:#5b2a86;color:#fff;font-weight:700;text-decoration:underline}\nfieldset{border:0;padding:0;margin:0 0 24px}\nlegend{font-weight:700;margin-bottom:4px}\nfieldset label{display:block;padding:5px 0}\n.apply{font:inherit;font-weight:700;background:#00703c;color:#fff;border:0;box-shadow:0 3px 0 #002d18;padding:10px 20px;cursor:pointer}\n.problem{color:#b10e1e;font-weight:700}\n.receipt:not(:empty){background:#00703c;color:#fff;padding:18px;font-weight:700}\n.side-box{border-top:5px solid #5b2a86;padding-top:8px}\ntable.fees{border-collapse:collapse;width:100%}\ntable.fees th,table.fees td{border-bottom:1px solid #8b8d8f;padding:6px 4px;text-align:left}\nfooter{border-top:2px solid #5b2a86;padding:20px 24px;font-size:14px;color:#484949}\n</style>\n</head>\n<body>\n<header class=\"govbar\">Borough of Wexmoor</header>\n<main class=\"layout\">\n  <div class=\"col-main\">\n    <nav aria-label=\"Breadcrumb\">\n      <ol class=\"crumbs\">\n        <li><a href=\"#top\">Home</a> ›</li>\n        <li><a href=\"#top\">Parking</a> ›</li>\n        <li>Resident permit</li>\n      </ol>\n    </nav>\n    <h1 id=\"top\">Apply for a resident parking permit</h1>\n    <p>You need one permit per vehicle. It is linked to the registration number, so there is nothing to display in the windscreen.</p>\n\n    <form id=\"permit\" novalidate>\n      <div class=\"group\">\n        <label for=\"reg\">Vehicle registration</label>\n        <span class=\"sub\" id=\"reg-sub\">As shown on your number plate</span>\n        <input class=\"ctl\" type=\"text\" id=\"reg\" aria-describedby=\"reg-sub\" autocomplete=\"off\">\n      </div>\n\n      <div class=\"group\">\n        <label for=\"street\">Street</label>\n        <select class=\"ctl\" id=\"street\">\n          <option value=\"\">Select your street</option>\n          <option value=\"alder-close\">Alder Close</option>\n          <option value=\"larch-row\">Larch Row</option>\n          <option value=\"mill-terrace\">Mill Terrace</option>\n          <option value=\"orchard-gate\">Orchard Gate</option>\n        </select>\n      </div>\n\n      <div class=\"group\">\n        <label for=\"start-date\">Permit start date</label>\n        <span class=\"sub\" id=\"start-sub\">Weekdays only, up to three months ahead</span>\n        <div class=\"datewrap\">\n          <input class=\"ctl\" type=\"text\" id=\"start-date\" readonly placeholder=\"Choose a date\" aria-describedby=\"start-sub\">\n          <div class=\"cal\" id=\"calendar\" data-open=\"false\"></div>\n        </div>\n      </div>\n\n      <fieldset>\n        <legend>Length of permit</legend>\n        <label><input type=\"radio\" name=\"length\" id=\"dur-3\" value=\"3\"> 3 months (£24)</label>\n        <label><input type=\"radio\" name=\"length\" id=\"dur-6\" value=\"6\"> 6 months (£42)</label>\n        <label><input type=\"radio\" name=\"length\" id=\"dur-12\" value=\"12\"> 12 months (£75)</label>\n      </fieldset>\n\n      <button type=\"submit\" class=\"apply\" id=\"apply\">Submit application</button>\n      <p class=\"problem\" id=\"problem\" role=\"alert\"></p>\n      <p class=\"receipt\" id=\"receipt\" role=\"status\"></p>\n    </form>\n  </div>\n\n  <aside class=\"col-side\">\n    <div class=\"side-box\">\n      <h2>Before you apply</h2>\n      <p>We check your council tax record to confirm your address. If you moved in during the last month, email a tenancy agreement to the parking team first.</p>\n    </div>\n    <div class=\"side-box\">\n      <h2>Controlled hours</h2>\n      <table class=\"fees\">\n        <tr><th scope=\"col\">Zone</th><th scope=\"col\">Hours</th></tr>\n        <tr><td>Central</td><td>8am to 8pm</td></tr>\n        <tr><td>Station</td><td>7am to 7pm</td></tr>\n        <tr><td>Riverside</td><td>10am to 4pm</td></tr>\n      </table>\n    </div>\n    <div class=\"side-box\">\n      <h2>Visitor vouchers</h2>\n      <p>Books of ten day vouchers cost £15 and are sold at the Town Hall reception.</p>\n    </div>\n  </aside>\n</main>\n<footer>Parking Services, Town Hall, Wexmoor. Enquiries answered within three working days.</footer>\n<script>\n(() => {\n  const MONTHS = ['January', 'February', 'March'];\n  const YEAR = 2027;\n  const field = document.getElementById('start-date');\n  const cal = document.getElementById('calendar');\n  let month = 0;\n  let chosen = '';\n\n  const pad = n => String(n).padStart(2, '0');\n\n  function draw() {\n    const first = (new Date(YEAR, month, 1).getDay() + 6) % 7;\n    const total = new Date(YEAR, month + 1, 0).getDate();\n    let cells = '<td></td>'.repeat(first);\n    for (let d = 1; d <= total; d++) {\n      const key = `${YEAR}-${pad(month + 1)}-${pad(d)}`;\n      const weekday = (first + d - 1) % 7;\n      if (weekday > 4 || (month === 0 && d === 1)) {\n        cells += `<td>–</td>`;\n      } else {\n        const text = `${d} ${MONTHS[month]} ${YEAR}`;\n        cells += `<td class=\"day${chosen === text ? ' chosen' : ''}\" id=\"day-${key}\" data-text=\"${text}\">${d}</td>`;\n      }\n      if (weekday === 6 && d < total) cells += '</tr><tr>';\n    }\n    cal.innerHTML = `\n      <div class=\"cal-head\">\n        <button type=\"button\" id=\"cal-prev\" aria-label=\"Previous month\">‹</button>\n        <strong aria-live=\"polite\">${MONTHS[month]} ${YEAR}</strong>\n        <button type=\"button\" id=\"cal-next\" aria-label=\"Next month\">›</button>\n      </div>\n      <table>\n        <tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr>\n        <tr>${cells}</tr>\n      </table>`;\n  }\n\n  function setOpen(open) {\n    cal.dataset.open = String(open);\n  }\n\n  field.addEventListener('click', () => {\n    draw();\n    setOpen(true);\n  });\n\n  cal.addEventListener('click', event => {\n    event.stopPropagation();\n    if (event.target.id === 'cal-prev') { month = Math.max(0, month - 1); draw(); return; }\n    if (event.target.id === 'cal-next') { month = Math.min(MONTHS.length - 1, month + 1); draw(); return; }\n    const day = event.target.closest('td.day');\n    if (!day) return;\n    chosen = day.dataset.text;\n    field.value = chosen;\n    setOpen(false);\n  });\n\n  document.addEventListener('click', event => {\n    if (event.target !== field && !cal.contains(event.target)) setOpen(false);\n  });\n\n  document.getElementById('permit').addEventListener('submit', event => {\n    event.preventDefault();\n    const reg = document.getElementById('reg').value.trim().toUpperCase();\n    const street = document.getElementById('street');\n    const length = document.querySelector('input[name=\"length\"]:checked');\n    const problem = document.getElementById('problem');\n    const receipt = document.getElementById('receipt');\n    receipt.textContent = '';\n    if (!reg || !street.value || !field.value || !length) {\n      problem.textContent = 'Enter your registration, street, start date and permit length.';\n      return;\n    }\n    problem.textContent = '';\n    receipt.textContent = `Application received for ${reg} on ${street.options[street.selectedIndex].text}. ` +\n      `Your ${length.value}-month permit starts on ${field.value}.`;\n  });\n\n  draw();\n})();\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "apply-permit",
+      "goal": "Apply for a 3-month permit for WX24 KTR on Larch Row starting 11 January 2027",
+      "steps": [
+        {
+          "selector": "#reg",
+          "action": "type",
+          "value": "WX24 KTR",
+          "success": {
+            "kind": "value",
+            "selector": "#reg",
+            "equals": "WX24 KTR"
+          },
+          "description": "Enter the registration"
+        },
+        {
+          "selector": "#street",
+          "action": "select",
+          "value": "larch-row",
+          "success": {
+            "kind": "value",
+            "selector": "#street",
+            "equals": "larch-row"
+          },
+          "description": "Choose the street"
+        },
+        {
+          "selector": "#start-date",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#calendar",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "Open the calendar"
+        },
+        {
+          "selector": "#day-2027-01-11",
+          "action": "enter",
+          "success": {
+            "kind": "value",
+            "selector": "#start-date",
+            "equals": "11 January 2027"
+          },
+          "description": "Pick 11 January"
+        },
+        {
+          "selector": "#dur-3",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#dur-3",
+            "equals": true
+          },
+          "description": "Choose three months"
+        },
+        {
+          "selector": "#apply",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#receipt",
+            "includes": "Application received"
+          },
+          "description": "Submit the application"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#receipt",
+        "includes": "permit starts on 11 January 2027"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "failed-activation",
+      "selector": "#start-date"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#day-2027-01-11"
+    }
+  ]
+}

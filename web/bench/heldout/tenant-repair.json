@@ -1,0 +1,113 @@
+{
+  "id": "tenant-repair",
+  "title": "和禾居租賃管理｜線上報修",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>和禾居租賃管理｜線上報修</title>\n<style>\n  *{box-sizing:border-box}\n  body{margin:0;font-family:\"PingFang TC\",\"Noto Sans TC\",sans-serif;background:#f4f1ea;color:#2b2a27;line-height:1.65}\n  header{background:#2f4a3c;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}\n  header .brand{font-size:20px;font-weight:700;letter-spacing:.06em}\n  header nav a{color:#fff;margin-left:18px;font-size:15px}\n  main{max-width:880px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}\n  h1{grid-column:1/-1;margin:0;font-size:26px}\n  .lead{grid-column:1/-1;margin:-14px 0 0;color:#55524a}\n  .card{background:#fff;border:1px solid #ddd6c6;border-radius:14px;padding:22px}\n  .field{margin-bottom:16px}\n  .field label,.field .cap{display:block;font-weight:600;margin-bottom:6px}\n  input[type=text],input[type=tel],textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #8c877a;border-radius:8px;background:#fffdf8;color:#2b2a27}\n  textarea{min-height:92px;resize:vertical}\n  .pick{position:relative}\n  .pick-face{border:1px solid #8c877a;border-radius:8px;padding:9px 11px;background:#fffdf8;cursor:pointer;display:flex;justify-content:space-between}\n  .pick-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #8c877a;border-radius:8px;z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.14)}\n  .pick.is-open .pick-list{display:block}\n  .pick-list li{padding:7px 14px;cursor:pointer}\n  .pick-list li:hover{background:#e6efe9}\n  .drop{border:2px dashed #6f8b7a;border-radius:10px;padding:22px;text-align:center;cursor:pointer;background:#f7faf8}\n  .drop.has-file{border-style:solid;background:#e9f3ec}\n  .drop small{display:block;font-size:13px;color:#4d5a52}\n  fieldset{border:1px solid #ddd6c6;border-radius:10px;margin:0 0 18px;padding:10px 14px}\n  legend{font-weight:600;padding:0 6px}\n  fieldset label{display:inline-block;margin-right:18px}\n  button.primary{background:#2f4a3c;color:#fff;border:0;border-radius:8px;padding:11px 26px;font:inherit;font-weight:700;cursor:pointer}\n  .warn{color:#9b2c1d;margin:10px 0 0;font-weight:600}\n  .done{margin-top:14px;font-weight:600;color:#1f5133}\n  aside h2{margin-top:0;font-size:18px}\n  aside ol{padding-left:20px;margin:0 0 16px}\n  aside table{width:100%;border-collapse:collapse;font-size:14px}\n  aside td{border-top:1px solid #ddd6c6;padding:6px 0}\n  footer{text-align:center;padding:18px;color:#55524a;font-size:13px}\n  @media (max-width:720px){main{grid-template-columns:1fr}}\n</style>\n</head>\n<body>\n<header>\n  <div class=\"brand\">和禾居租賃管理</div>\n  <nav aria-label=\"住戶服務\">\n    <a href=\"#form-card\">線上報修</a>\n    <a href=\"#side-card\">處理時程</a>\n    <a href=\"#contact\">聯絡管家</a>\n  </nav>\n</header>\n<main>\n  <h1>住戶線上報修</h1>\n  <p class=\"lead\">漏水、跳電、門鎖或家電故障，請填寫下方表單。附上現場照片可以讓師傅先備料，少跑一趟。</p>\n\n  <section class=\"card\" id=\"form-card\" aria-label=\"報修表單\">\n    <form id=\"repair-form\" novalidate>\n      <div class=\"field\">\n        <label for=\"unit\">房號</label>\n        <input type=\"text\" id=\"unit\" autocomplete=\"off\" placeholder=\"例如：A2-301\">\n      </div>\n      <div class=\"field\">\n        <label for=\"phone\">聯絡電話</label>\n        <input type=\"tel\" id=\"phone\" autocomplete=\"off\">\n      </div>\n      <div class=\"field\">\n        <span class=\"cap\">問題類別</span>\n        <div class=\"pick\" id=\"cat-box\" data-open=\"false\">\n          <div class=\"pick-face\" id=\"cat-trigger\"><span id=\"cat-value\">請選擇類別</span><span aria-hidden=\"true\">▾</span></div>\n          <ul class=\"pick-list\" id=\"cat-list\">\n            <li id=\"cat-opt-water\" data-key=\"water\">漏水／排水</li>\n            <li id=\"cat-opt-power\" data-key=\"power\">電路／照明</li>\n            <li id=\"cat-opt-lock\" data-key=\"lock\">門窗／門鎖</li>\n            <li id=\"cat-opt-appliance\" data-key=\"appliance\">冷氣／熱水器／家電</li>\n            <li id=\"cat-opt-other\" data-key=\"other\">其他</li>\n          </ul>\n        </div>\n      </div>\n      <div class=\"field\">\n        <label for=\"desc\">狀況說明</label>\n        <textarea id=\"desc\" placeholder=\"什麼時候開始、在哪個位置、有沒有越來越嚴重\"></textarea>\n      </div>\n      <div class=\"field\">\n        <span class=\"cap\">現場照片（必附）</span>\n        <div class=\"drop\" id=\"photo-drop\">\n          <strong id=\"photo-name\">點一下選擇照片，或把檔案拖到這裡</strong>\n          <small>支援 JPG、PNG，單張 10 MB 以內</small>\n        </div>\n        <input type=\"file\" id=\"photo-input\" accept=\"image/*\" style=\"display:none\">\n      </div>\n      <fieldset>\n        <legend>可到府時段</legend>\n        <label><input type=\"radio\" name=\"slot\" id=\"slot-day\" value=\"平日白天\"> 平日白天</label>\n        <label><input type=\"radio\" name=\"slot\" id=\"slot-evening\" value=\"平日晚間\"> 平日晚間</label>\n        <label><input type=\"radio\" name=\"slot\" id=\"slot-weekend\" value=\"週末\"> 週末</label>\n      </fieldset>\n      <button type=\"submit\" class=\"primary\" id=\"send\">送出報修</button>\n      <p class=\"warn\" id=\"problem\" role=\"alert\"></p>\n      <p class=\"done\" id=\"result\" role=\"status\"></p>\n    </form>\n  </section>\n\n  <aside class=\"card\" id=\"side-card\">\n    <h2>處理時程</h2>\n    <ol>\n      <li>收到後一個工作天內由管家回電</li>\n      <li>急件（漏水、跳電、無法上鎖）當天派工</li>\n      <li>一般案件三至五個工作天完成</li>\n    </ol>\n    <table>\n      <caption>費用分擔原則</caption>\n      <tbody>\n        <tr><td>自然耗損</td><td>房東負擔</td></tr>\n        <tr><td>人為損壞</td><td>房客負擔</td></tr>\n        <tr><td>耗材（燈泡、電池）</td><td>房客負擔</td></tr>\n      </tbody>\n    </table>\n    <p id=\"contact\">管家服務時間：週一至週六 09:00–20:00<br>夜間緊急狀況請撥社區值班室分機 9。</p>\n  </aside>\n</main>\n<footer>和禾居租賃管理股份有限公司 · 本表單資料僅用於安排維修</footer>\n<script>\n(function () {\n  var box = document.getElementById('cat-box');\n  var face = document.getElementById('cat-trigger');\n  var valueEl = document.getElementById('cat-value');\n  var drop = document.getElementById('photo-drop');\n  var fileInput = document.getElementById('photo-input');\n  var nameEl = document.getElementById('photo-name');\n  var category = '';\n  var photo = '';\n\n  function setOpen(open) {\n    box.classList.toggle('is-open', open);\n    box.dataset.open = String(open);\n  }\n  face.addEventListener('click', function () {\n    setOpen(!box.classList.contains('is-open'));\n  });\n  document.getElementById('cat-list').addEventListener('click', function (e) {\n    var item = e.target.closest('li');\n    if (!item) return;\n    category = item.textContent;\n    valueEl.textContent = category;\n    setOpen(false);\n  });\n  document.addEventListener('click', function (e) {\n    if (!box.contains(e.target)) setOpen(false);\n  });\n\n  function takeFile(file) {\n    if (!file) return;\n    photo = file.name;\n    nameEl.textContent = '已選擇：' + photo;\n    drop.classList.add('has-file');\n  }\n  drop.addEventListener('click', function () { fileInput.click(); });\n  drop.addEventListener('dragover', function (e) { e.preventDefault(); });\n  drop.addEventListener('drop', function (e) {\n    e.preventDefault();\n    takeFile(e.dataTransfer.files[0]);\n  });\n  fileInput.addEventListener('change', function () { takeFile(fileInput.files[0]); });\n\n  document.getElementById('repair-form').addEventListener('submit', function (e) {\n    e.preventDefault();\n    var problem = document.getElementById('problem');\n    var result = document.getElementById('result');\n    var unit = document.getElementById('unit').value.trim();\n    var phone = document.getElementById('phone').value.trim();\n    var desc = document.getElementById('desc').value.trim();\n    var slot = document.querySelector('input[name=slot]:checked');\n    var missing = [];\n    if (!unit) missing.push('房號');\n    if (!phone) missing.push('聯絡電話');\n    if (!category) missing.push('問題類別');\n    if (!desc) missing.push('狀況說明');\n    if (!photo) missing.push('現場照片');\n    if (!slot) missing.push('可到府時段');\n    result.textContent = '';\n    if (missing.length) {\n      problem.textContent = '還缺少：' + missing.join('、');\n      return;\n    }\n    problem.textContent = '';\n    result.textContent = '已收到您的報修（' + unit + '，' + category + '，附件 ' + photo + '）。管家將於' + slot.value + '與您聯繫。';\n  });\n})();\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "report-leak",
+      "goal": "替 B3-402 送出一件附照片的漏水報修，請管家安排平日白天到府",
+      "steps": [
+        {
+          "selector": "#unit",
+          "action": "type",
+          "value": "B3-402",
+          "success": {
+            "kind": "value",
+            "selector": "#unit",
+            "equals": "B3-402"
+          },
+          "description": "填房號"
+        },
+        {
+          "selector": "#phone",
+          "action": "type",
+          "value": "0900-123-456",
+          "success": {
+            "kind": "value",
+            "selector": "#phone",
+            "equals": "0900-123-456"
+          },
+          "description": "填聯絡電話"
+        },
+        {
+          "selector": "#cat-trigger",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#cat-box",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "打開問題類別"
+        },
+        {
+          "selector": "#cat-opt-water",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#cat-trigger",
+            "includes": "漏水"
+          },
+          "description": "選漏水／排水"
+        },
+        {
+          "selector": "#desc",
+          "action": "type",
+          "value": "浴室洗手台下方水管持續滴水",
+          "success": {
+            "kind": "value",
+            "selector": "#desc",
+            "equals": "浴室洗手台下方水管持續滴水"
+          },
+          "description": "描述狀況"
+        },
+        {
+          "selector": "#photo-drop",
+          "action": "upload",
+          "value": "leak.jpg",
+          "success": {
+            "kind": "text",
+            "selector": "#photo-name",
+            "includes": "leak.jpg"
+          },
+          "description": "附上現場照片"
+        },
+        {
+          "selector": "#slot-day",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#slot-day",
+            "equals": true
+          },
+          "description": "選平日白天"
+        },
+        {
+          "selector": "#send",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#result",
+            "includes": "已收到您的報修"
+          },
+          "description": "送出報修"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#result",
+        "includes": "已收到您的報修"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "custom-select",
+      "selector": "#cat-trigger"
+    },
+    {
+      "kind": "click-only-upload",
+      "selector": "#photo-drop"
+    }
+  ]
+}

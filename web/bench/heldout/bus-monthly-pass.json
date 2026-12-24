@@ -1,0 +1,91 @@
+{
+  "id": "bus-monthly-pass",
+  "title": "澄川市公車｜定期票線上續購",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>澄川市公車｜定期票線上續購</title>\n<style>\nbody{margin:0;background:#eef3f8;color:#10243a;font:16px/1.7 system-ui,\"Microsoft JhengHei\",sans-serif}\n.topbar{background:#0b4f8a;color:#fff;padding:10px 20px;font-size:14px}\n.wrap{width:min(640px,94%);margin:24px auto 60px}\n.hero{border-left:8px solid #e8a317;padding-left:16px;margin-bottom:22px}\n.hero h1{margin:0;font-size:28px;line-height:1.35}\n.hero p{margin:6px 0 0;color:#40546b}\n.panel{background:#fff;border-radius:4px;box-shadow:0 2px 10px rgba(16,36,58,.1);padding:20px 24px;margin-bottom:18px}\n.panel h2{font-size:18px;margin:0 0 12px;border-bottom:2px solid #0b4f8a;padding-bottom:6px}\n.row{margin:0 0 14px}\n.row > label,.row > .label{display:block;font-weight:700;font-size:15px}\n.row input[type=text],.row select{font:inherit;width:100%;box-sizing:border-box;padding:8px;border:2px solid #7b8da1;border-radius:3px;background:#fff;color:#10243a}\n.kinds{display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0 0 14px}\n.kinds legend{font-weight:700;font-size:15px;width:100%}\n.kinds label{border:2px solid #c5d2df;border-radius:6px;padding:8px 14px;cursor:pointer}\n.zone{position:relative}\n.zone-face{border:2px solid #7b8da1;border-radius:3px;padding:8px;cursor:pointer;background:#fff}\n.zone-menu{display:none;position:absolute;z-index:3;width:100%;background:#fff;border:2px solid #0b4f8a;box-sizing:border-box}\n.zone[data-open=\"true\"] .zone-menu{display:block}\n.zone-menu div{display:flex;justify-content:space-between;padding:8px 12px;cursor:pointer;border-bottom:1px solid #e1e8ef}\n.zone-menu div:hover{background:#e3eef9}\n.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #7b8da1;padding-top:10px}\n.price strong{font-size:30px;color:#0b4f8a}\n.buy{font:inherit;font-weight:700;width:100%;margin-top:14px;padding:13px;border:0;border-radius:4px;background:#0b4f8a;color:#fff;cursor:pointer}\n.status{min-height:1.7em;font-weight:700;color:#0d5c2e}\n.err{color:#a11d12;font-weight:700}\ndl dt{font-weight:700}\ndl dd{margin:0 0 10px;color:#40546b}\nfooter{font-size:13px;color:#40546b;text-align:center}\n</style>\n</head>\n<body>\n<header class=\"topbar\">澄川市政府交通局 · 公車票證服務</header>\n<main class=\"wrap\">\n  <div class=\"hero\">\n    <h1>定期票線上續購</h1>\n    <p>續購後 30 分鐘內生效。下次上車刷卡即可啟用，不必到轉運站臨櫃辦理。</p>\n  </div>\n\n  <form id=\"pass-form\" autocomplete=\"off\">\n    <section class=\"panel\">\n      <h2>一、票卡資料</h2>\n      <div class=\"row\">\n        <label for=\"card-no\">票卡卡號（卡片背面 12 碼）</label>\n        <input type=\"text\" id=\"card-no\" inputmode=\"numeric\">\n      </div>\n      <fieldset class=\"kinds\">\n        <legend>票種</legend>\n        <label><input type=\"radio\" name=\"kind\" id=\"type-adult\" value=\"adult\" checked> 全票</label>\n        <label><input type=\"radio\" name=\"kind\" id=\"type-student\" value=\"student\"> 學生票</label>\n        <label><input type=\"radio\" name=\"kind\" id=\"type-senior\" value=\"senior\"> 敬老愛心票</label>\n      </fieldset>\n    </section>\n\n    <section class=\"panel\">\n      <h2>二、路線範圍與期間</h2>\n      <div class=\"row\">\n        <span class=\"label\">適用範圍</span>\n        <div class=\"zone\" id=\"zone-picker\" data-open=\"false\">\n          <div class=\"zone-face\" id=\"zone-trigger\" tabindex=\"0\">請選擇適用範圍 ▾</div>\n          <div class=\"zone-menu\" id=\"zone-menu\"></div>\n        </div>\n      </div>\n      <div class=\"row\">\n        <label for=\"start-month\">起始月份</label>\n        <select id=\"start-month\">\n          <option value=\"2027-01\">2027 年 1 月</option>\n          <option value=\"2027-02\">2027 年 2 月</option>\n          <option value=\"2027-03\">2027 年 3 月</option>\n        </select>\n      </div>\n      <div class=\"price\">\n        <span>應付金額（30 日票）</span>\n        <strong id=\"amount\">—</strong>\n      </div>\n    </section>\n\n    <section class=\"panel\">\n      <h2>三、確認付款</h2>\n      <label><input type=\"checkbox\" id=\"agree\"> 我已閱讀並同意定期票使用規約，款項由票卡綁定帳戶扣款。</label>\n      <button type=\"button\" class=\"buy\" id=\"buy\">確認續購</button>\n      <p class=\"err\" id=\"order-error\" role=\"alert\"></p>\n      <p class=\"status\" id=\"order-status\" role=\"status\"></p>\n    </section>\n  </form>\n\n  <section class=\"panel\">\n    <h2>常見問題</h2>\n    <dl>\n      <dt>買錯範圍可以退嗎？</dt>\n      <dd>尚未啟用的定期票可於七日內全額退費，啟用後按日扣除。</dd>\n      <dt>學生票需要附證明嗎？</dt>\n      <dd>票卡已完成學生身分註記者不需另附，註記有效期限至當學年八月底。</dd>\n      <dt>跨區路線怎麼算？</dt>\n      <dd>全區票適用本市所有市公車與社區接駁車，不含國道客運。</dd>\n    </dl>\n  </section>\n  <footer>客服專線 1999 轉 票證組 · 服務時間每日 07:00–22:00</footer>\n</main>\n<script>\nvar zones = [\n  { id: 'zone-opt-1', name: '市區一段', price: { adult: 699, student: 499, senior: 299 } },\n  { id: 'zone-opt-2', name: '市區二段', price: { adult: 899, student: 649, senior: 399 } },\n  { id: 'zone-opt-3', name: '全區通用', price: { adult: 1280, student: 899, senior: 560 } }\n];\nvar selectedZone = null;\nvar picker = document.getElementById('zone-picker');\nvar face = document.getElementById('zone-trigger');\nvar menu = document.getElementById('zone-menu');\n\nfunction fare() {\n  var kind = document.querySelector('input[name=kind]:checked').value;\n  return selectedZone ? selectedZone.price[kind] : null;\n}\nfunction paint() {\n  face.textContent = (selectedZone ? selectedZone.name : '請選擇適用範圍') + ' ▾';\n  var v = fare();\n  document.getElementById('amount').textContent = v ? 'NT$ ' + v : '—';\n}\nfunction drawMenu() {\n  var kind = document.querySelector('input[name=kind]:checked').value;\n  menu.innerHTML = zones.map(function (z) {\n    return '<div id=\"' + z.id + '\"><span>' + z.name + '</span><span>NT$ ' + z.price[kind] + '</span></div>';\n  }).join('');\n  Array.prototype.forEach.call(menu.children, function (node, i) {\n    node.onclick = function () {\n      selectedZone = zones[i];\n      picker.dataset.open = 'false';\n      menu.innerHTML = '';\n      paint();\n    };\n  });\n}\nface.onclick = function () {\n  if (picker.dataset.open === 'true') {\n    picker.dataset.open = 'false';\n    menu.innerHTML = '';\n  } else {\n    drawMenu();\n    picker.dataset.open = 'true';\n  }\n};\ndocument.getElementById('pass-form').addEventListener('change', paint);\ndocument.getElementById('pass-form').addEventListener('submit', function (e) { e.preventDefault(); });\ndocument.getElementById('buy').addEventListener('pointerup', function () {\n  var error = document.getElementById('order-error');\n  var status = document.getElementById('order-status');\n  var card = document.getElementById('card-no').value.replace(/[^0-9]/g, '');\n  status.textContent = '';\n  if (card.length !== 12) { error.textContent = '請輸入 12 碼票卡卡號。'; return; }\n  if (!selectedZone) { error.textContent = '請選擇適用範圍。'; return; }\n  if (!document.getElementById('agree').checked) { error.textContent = '請先勾選同意使用規約。'; return; }\n  error.textContent = '';\n  var month = document.getElementById('start-month');\n  status.textContent = '續購完成：' + selectedZone.name + '，' + month.options[month.selectedIndex].text + '起，扣款 NT$ ' + fare() + '。';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "renew-pass",
+      "goal": "續購市區二段全票定期票，從 2027 年 2 月起生效",
+      "steps": [
+        {
+          "selector": "#card-no",
+          "action": "type",
+          "value": "6420 1187 3305",
+          "success": {
+            "kind": "value",
+            "selector": "#card-no",
+            "equals": "6420 1187 3305"
+          },
+          "description": "填票卡卡號"
+        },
+        {
+          "selector": "#zone-trigger",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#zone-picker",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "打開適用範圍"
+        },
+        {
+          "selector": "#zone-opt-2",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#zone-trigger",
+            "includes": "市區二段"
+          },
+          "description": "選市區二段"
+        },
+        {
+          "selector": "#start-month",
+          "action": "select",
+          "value": "2027-02",
+          "success": {
+            "kind": "value",
+            "selector": "#start-month",
+            "equals": "2027-02"
+          },
+          "description": "選起始月份"
+        },
+        {
+          "selector": "#agree",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#agree",
+            "equals": true
+          },
+          "description": "同意使用規約"
+        },
+        {
+          "selector": "#buy",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#order-status",
+            "includes": "續購完成"
+          },
+          "description": "確認續購"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#order-status",
+        "includes": "續購完成：市區二段"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "custom-select",
+      "selector": "#zone-trigger"
+    },
+    {
+      "kind": "failed-submit",
+      "selector": "#buy"
+    }
+  ]
+}

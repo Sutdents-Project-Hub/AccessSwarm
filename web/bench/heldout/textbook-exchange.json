@@ -1,0 +1,92 @@
+{
+  "id": "textbook-exchange",
+  "title": "Northfield College Book Shelf — second-hand course texts",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Northfield College Book Shelf — second-hand course texts</title>\n<style>\n*{margin:0;padding:0;box-sizing:border-box}\nbody{font-family:Verdana,Geneva,sans-serif;font-size:15px;line-height:1.55;background:#1d2233;color:#eef0f7}\nheader{display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;border-bottom:1px solid #39415e}\nheader strong{font-size:19px}\nheader a{color:#ffd166;margin-left:20px}\nmain{padding:28px 4vw 40px;max-width:1040px;margin:0 auto}\nh1{font-size:30px;margin-bottom:8px}\n.intro{color:#c5cae0;max-width:60ch;margin-bottom:22px}\n.toolbar{position:relative;display:inline-block;margin-bottom:22px}\n.menu-btn{background:#ffd166;color:#1d2233;font-weight:bold;padding:10px 18px;border-radius:20px;cursor:pointer;user-select:none}\n.menu-list{display:none;position:absolute;top:46px;left:0;width:250px;background:#fff;color:#1d2233;border-radius:8px;overflow:hidden;z-index:4}\n.menu-list.show{display:block}\n.menu-list div{padding:10px 16px;cursor:pointer}\n.menu-list div:hover{background:#ffeab5}\nh2{font-size:19px;margin:6px 0 14px}\n.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}\n.book{background:#272e45;border:1px solid #434c6e;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}\n.book h3{font-size:16px}\n.book .by{color:#c5cae0}\n.book .price{font-size:20px;color:#ffd166}\n.hold{margin-top:auto;border:2px solid #ffd166;border-radius:6px;text-align:center;padding:8px;cursor:pointer;color:#ffd166;font-weight:bold}\n.hold:hover{background:#ffd166;color:#1d2233}\n.sheet{display:none;margin-top:28px;background:#fff;color:#1d2233;border-radius:12px;padding:22px}\n.sheet.show{display:block}\n.sheet label{display:block;font-weight:bold;margin-top:10px}\n.sheet input,.sheet select{font:inherit;padding:8px;border:1px solid #59607a;border-radius:6px;min-width:260px;background:#fff;color:#1d2233}\n.sheet button{font:inherit;font-weight:bold;margin-top:16px;padding:10px 24px;border:0;border-radius:6px;background:#1d2233;color:#fff;cursor:pointer}\n.sheet .bad{color:#9c1c1c;margin-top:8px}\n.sheet .good{color:#14612f;font-weight:bold;margin-top:8px}\n.how{margin-top:36px;border-top:1px solid #39415e;padding-top:20px}\n.how li{margin-left:20px;color:#c5cae0}\nfooter{padding:18px 4vw;font-size:13px;color:#c5cae0;border-top:1px solid #39415e}\n</style>\n</head>\n<body>\n<header>\n  <strong>Northfield College Book Shelf</strong>\n  <nav aria-label=\"Site\">\n    <a href=\"#how\">How holds work</a>\n    <a href=\"#contact\">Contact the volunteers</a>\n  </nav>\n</header>\n<main>\n  <h1>Course texts, passed on</h1>\n  <p class=\"intro\">Students drop off last term's books and we sell them on at a fraction of the shop price. Choose your course to see what is on the shelf this week, then put a copy on hold.</p>\n\n  <div class=\"toolbar\">\n    <div class=\"menu-btn\" id=\"course-menu\" data-action=\"menu\">Choose your course ▾</div>\n    <div class=\"menu-list\" id=\"course-list\" data-open=\"false\">\n      <div id=\"course-econ\" data-action=\"course\" data-course=\"econ\">Economics</div>\n      <div id=\"course-nursing\" data-action=\"course\" data-course=\"nursing\">Nursing</div>\n      <div id=\"course-design\" data-action=\"course\" data-course=\"design\">Graphic Design</div>\n    </div>\n  </div>\n\n  <h2 id=\"shelf-title\">No course chosen yet</h2>\n  <div class=\"shelf\" id=\"shelf\"></div>\n\n  <section class=\"sheet\" id=\"hold-panel\" data-open=\"false\" aria-label=\"Hold a copy\">\n    <h2 id=\"hold-title\">Hold a copy</h2>\n    <label for=\"student-no\">Student number</label>\n    <input type=\"text\" id=\"student-no\" autocomplete=\"off\">\n    <label for=\"pickup\">Collection day</label>\n    <select id=\"pickup\">\n      <option value=\"\">Pick a day</option>\n      <option value=\"mon\">Monday lunchtime</option>\n      <option value=\"wed\">Wednesday lunchtime</option>\n      <option value=\"thu\">Thursday after 4pm</option>\n    </select>\n    <div><button type=\"button\" id=\"confirm-hold\" data-action=\"confirm\">Confirm hold</button></div>\n    <p class=\"bad\" id=\"hold-error\" role=\"alert\"></p>\n    <p class=\"good\" id=\"hold-status\" role=\"status\"></p>\n  </section>\n\n  <section class=\"how\" id=\"how\">\n    <h2>How holds work</h2>\n    <ul>\n      <li>A held copy waits for you until the end of the week.</li>\n      <li>Pay by card or cash at the desk in the Learning Commons.</li>\n      <li>Unwanted within seven days? Bring it back for a full refund.</li>\n      <li>Selling? Drop books off on any collection day with your student card.</li>\n    </ul>\n  </section>\n</main>\n<footer id=\"contact\">Run by student volunteers from the Sustainability Society. Desk open Monday, Wednesday and Thursday in term time.</footer>\n<script>\nconst CATALOGUE = {\n  econ: { label: 'Economics', books: [\n    { key: 'macro', title: 'Macroeconomics, 9th edition', by: 'Halloran & Teague', note: 'Some highlighting in chapters 3 to 6', price: '£14' },\n    { key: 'micro', title: 'Intermediate Microeconomics', by: 'P. Osei', note: 'Good condition, spine creased', price: '£12' },\n    { key: 'stats', title: 'Statistics for Economists', by: 'M. Lindqvist', note: 'As new', price: '£18' }\n  ]},\n  nursing: { label: 'Nursing', books: [\n    { key: 'anat', title: 'Anatomy in Practice', by: 'R. Banerjee', note: 'Pencil notes throughout', price: '£22' },\n    { key: 'pharm', title: 'Pharmacology Pocket Guide', by: 'J. Whitcombe', note: 'Cover worn', price: '£7' }\n  ]},\n  design: { label: 'Graphic Design', books: [\n    { key: 'type', title: 'Thinking with Letterforms', by: 'A. Moreau', note: 'As new', price: '£16' },\n    { key: 'grid', title: 'The Working Grid', by: 'S. Harada', note: 'One page dog-eared', price: '£11' }\n  ]}\n};\nlet wanted = null;\n\nconst actions = {\n  menu() {\n    const list = document.getElementById('course-list');\n    const open = list.classList.toggle('show');\n    list.dataset.open = String(open);\n  },\n  course(el) {\n    const course = CATALOGUE[el.dataset.course];\n    const list = document.getElementById('course-list');\n    list.classList.remove('show');\n    list.dataset.open = 'false';\n    document.getElementById('shelf-title').textContent = 'On the shelf for ' + course.label;\n    document.getElementById('shelf').innerHTML = course.books.map(b => `\n      <div class=\"book\">\n        <h3>${b.title}</h3>\n        <p class=\"by\">${b.by}</p>\n        <p>${b.note}</p>\n        <p class=\"price\">${b.price}</p>\n        <div class=\"hold\" role=\"button\" tabindex=\"0\" id=\"hold-${b.key}\" data-action=\"hold\" data-title=\"${b.title}\">Hold this copy</div>\n      </div>`).join('');\n  },\n  hold(el) {\n    wanted = el.dataset.title;\n    const panel = document.getElementById('hold-panel');\n    panel.classList.add('show');\n    panel.dataset.open = 'true';\n    document.getElementById('hold-title').textContent = 'Hold a copy: ' + wanted;\n    document.getElementById('hold-status').textContent = '';\n  },\n  confirm() {\n    const number = document.getElementById('student-no').value.trim();\n    const day = document.getElementById('pickup');\n    const error = document.getElementById('hold-error');\n    const status = document.getElementById('hold-status');\n    status.textContent = '';\n    if (!number || !day.value) {\n      error.textContent = 'Add your student number and a collection day.';\n      return;\n    }\n    error.textContent = '';\n    status.textContent = `Copy held: ${wanted}. Collect on ${day.options[day.selectedIndex].text}.`;\n  }\n};\n\ndocument.addEventListener('click', event => {\n  const target = event.target.closest('[data-action]');\n  if (target) actions[target.dataset.action](target);\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "hold-macro-book",
+      "goal": "Hold the Economics copy of Macroeconomics for student NF20417, collecting on Thursday",
+      "steps": [
+        {
+          "selector": "#course-menu",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#course-list",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "Open the course menu"
+        },
+        {
+          "selector": "#course-econ",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#shelf-title",
+            "includes": "Economics"
+          },
+          "description": "Choose Economics"
+        },
+        {
+          "selector": "#hold-macro",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#hold-panel",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "Ask to hold Macroeconomics"
+        },
+        {
+          "selector": "#student-no",
+          "action": "type",
+          "value": "NF20417",
+          "success": {
+            "kind": "value",
+            "selector": "#student-no",
+            "equals": "NF20417"
+          },
+          "description": "Enter the student number"
+        },
+        {
+          "selector": "#pickup",
+          "action": "select",
+          "value": "thu",
+          "success": {
+            "kind": "value",
+            "selector": "#pickup",
+            "equals": "thu"
+          },
+          "description": "Choose Thursday"
+        },
+        {
+          "selector": "#confirm-hold",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#hold-status",
+            "includes": "Copy held"
+          },
+          "description": "Confirm the hold"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#hold-status",
+        "includes": "Copy held: Macroeconomics"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-menu",
+      "selector": "#course-menu"
+    },
+    {
+      "kind": "failed-activation",
+      "selector": "#hold-macro"
+    }
+  ]
+}

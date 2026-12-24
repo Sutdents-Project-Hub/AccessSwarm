@@ -1,0 +1,81 @@
+{
+  "id": "city-pool-lanes",
+  "title": "南灣市立游泳館",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<title>南灣市立游泳館</title>\n<style>\nBODY { margin:0; font-family:\"Heiti TC\",\"Microsoft JhengHei\",sans-serif; font-size:15px; background:#fff; color:#06283d }\n.head { width:100%; border-collapse:collapse; background:#04506b; color:#fff }\n.head td { padding:12px 18px; vertical-align:middle }\n.logo { font-size:22px; font-weight:bold; margin:0 }\n.navcell { text-align:right }\n.navitem { display:inline-block; position:relative; margin-left:8px }\n.navbtn { background:none; border:1px solid #9fd3e6; color:#fff; font:inherit; padding:6px 14px; cursor:pointer }\n.navlink { color:#fff; margin-left:14px }\n.sub { display:none; position:absolute; right:0; top:100%; background:#fff; border:1px solid #04506b; min-width:170px; text-align:left; z-index:9 }\n.navitem[data-open=\"true\"] .sub { display:block }\n.sub a { display:block; padding:9px 14px; color:#04506b; text-decoration:none }\n.sub a:hover { background:#d9f0f8 }\n#page { width:960px; max-width:96%; margin:18px auto; border-collapse:collapse }\n#page > tbody > tr > td { vertical-align:top; padding:8px 12px }\n.side { width:240px; background:#eef8fb; font-size:14px }\nh2 { font-size:19px; color:#04506b; border-bottom:3px double #04506b }\n.panel { display:none }\n.panel[data-open=\"true\"] { display:block }\n.slots { border-collapse:collapse; width:100% }\n.slots th, .slots td { border:1px solid #7aaec2; padding:9px; text-align:center }\n.slots th { background:#d9f0f8 }\n.slots td.free { cursor:pointer }\n.slots td.free:hover { background:#fff3c4 }\n.slots td.chosen { background:#ffd95a; font-weight:bold }\n.slots td.full { background:#e8e8e8; color:#333 }\n.go { font:inherit; font-weight:bold; padding:8px 22px; background:#04506b; color:#fff; border:0; cursor:pointer }\n.ok { color:#0b5d1e; font-weight:bold }\n.no { color:#a30000; font-weight:bold }\n.hours td { padding:2px 10px 2px 0 }\n.foot { text-align:center; font-size:12px; color:#33505f; border-top:1px solid #7aaec2; padding:12px }\n</style>\n</head>\n<body>\n<header>\n<table class=\"head\" role=\"presentation\">\n<tr>\n<td><p class=\"logo\">南灣市立游泳館</p>南灣市體育局委託營運</td>\n<td class=\"navcell\">\n  <nav aria-label=\"主選單\">\n    <a class=\"navlink\" href=\"#news\">最新公告</a>\n    <a class=\"navlink\" href=\"#rules\">入場須知</a>\n    <span class=\"navitem\" id=\"nav-online\" data-open=\"false\" onmouseenter=\"showSub(true)\" onmouseleave=\"showSub(false)\">\n      <button type=\"button\" class=\"navbtn\" id=\"menu-online\" aria-expanded=\"false\">線上服務 ▾</button>\n      <span class=\"sub\">\n        <a href=\"#lane-panel\" id=\"link-lane\" onclick=\"openPanel('lane-panel'); return false\">水道預約</a>\n        <a href=\"#class-panel\" id=\"link-class\" onclick=\"openPanel('class-panel'); return false\">游泳課程</a>\n        <a href=\"#locker-panel\" id=\"link-locker\" onclick=\"openPanel('locker-panel'); return false\">季租置物櫃</a>\n      </span>\n    </span>\n  </nav>\n</td>\n</tr>\n</table>\n</header>\n\n<main>\n<table id=\"page\" role=\"presentation\">\n<tr>\n<td>\n  <h1>泳池服務</h1>\n  <section id=\"news\">\n    <h2>最新公告</h2>\n    <ul>\n      <li>1 月 4 日起，晨泳時段提前至 05:30 開放。</li>\n      <li>兒童池濾材更換工程預計 1 月中完成，期間暫停使用。</li>\n      <li>寒假分級游泳班自 12 月 28 日起受理報名。</li>\n    </ul>\n  </section>\n\n  <section class=\"panel\" id=\"lane-panel\" data-open=\"false\" aria-label=\"水道預約\">\n    <h2>水道預約（本週末與下週一）</h2>\n    <p>每人每次限預約一個時段，每時段 60 分鐘。請點選仍有空位的格子。</p>\n    <table class=\"slots\">\n      <caption>50 公尺池剩餘水道</caption>\n      <tr><th scope=\"col\">時段</th><th scope=\"col\">週六 1/2</th><th scope=\"col\">週日 1/3</th><th scope=\"col\">週一 1/4</th></tr>\n      <tr><th scope=\"row\">07:00</th>\n        <td class=\"full\">額滿</td>\n        <td class=\"free\" id=\"slot-sun-07\" onclick=\"pick(this,'週日 07:00')\">剩 1 道</td>\n        <td class=\"free\" id=\"slot-mon-07\" onclick=\"pick(this,'週一 07:00')\">剩 3 道</td></tr>\n      <tr><th scope=\"row\">12:00</th>\n        <td class=\"free\" id=\"slot-sat-12\" onclick=\"pick(this,'週六 12:00')\">剩 2 道</td>\n        <td class=\"full\">額滿</td>\n        <td class=\"free\" id=\"slot-mon-12\" onclick=\"pick(this,'週一 12:00')\">剩 4 道</td></tr>\n      <tr><th scope=\"row\">18:00</th>\n        <td class=\"free\" id=\"slot-sat-18\" onclick=\"pick(this,'週六 18:00')\">剩 2 道</td>\n        <td class=\"free\" id=\"slot-sun-18\" onclick=\"pick(this,'週日 18:00')\">剩 2 道</td>\n        <td class=\"full\">額滿</td></tr>\n    </table>\n    <p id=\"picked\" role=\"status\">尚未選擇時段</p>\n    <p><label for=\"swimmer\">泳客姓名</label> <input type=\"text\" id=\"swimmer\" size=\"18\"></p>\n    <p><button type=\"button\" class=\"go\" id=\"confirm-lane\" onclick=\"book()\">送出預約</button></p>\n    <p class=\"no\" id=\"lane-error\" role=\"alert\"></p>\n    <p class=\"ok\" id=\"lane-result\" role=\"status\"></p>\n  </section>\n\n  <section class=\"panel\" id=\"class-panel\" data-open=\"false\" aria-label=\"游泳課程\">\n    <h2>游泳課程</h2>\n    <p>寒假班分初級、中級、成人自由式三種，每班 8 人，共 10 堂。費用 NT$ 2,400，含入場。</p>\n  </section>\n\n  <section class=\"panel\" id=\"locker-panel\" data-open=\"false\" aria-label=\"季租置物櫃\">\n    <h2>季租置物櫃</h2>\n    <p>男女更衣室各 40 格，每季 NT$ 600，押金 NT$ 200。目前第一季尚有 11 格可租，請洽櫃台。</p>\n  </section>\n\n  <section id=\"rules\">\n    <h2>入場須知</h2>\n    <ol>\n      <li>請穿著泳衣、泳帽入池，未滿 120 公分兒童須由成人陪同。</li>\n      <li>預約時段開始 15 分鐘後未報到，水道將開放現場候補。</li>\n      <li>雷雨警報發布時，戶外池暫停開放，已預約者可改期一次。</li>\n    </ol>\n  </section>\n</td>\n<td class=\"side\">\n  <h2>開放時間</h2>\n  <table class=\"hours\">\n    <tr><td>週一至週五</td><td>05:30–21:30</td></tr>\n    <tr><td>週六、週日</td><td>07:00–21:00</td></tr>\n    <tr><td>清池日</td><td>每月第二個週四</td></tr>\n  </table>\n  <h2>票價</h2>\n  <table class=\"hours\">\n    <tr><td>全票</td><td>NT$ 110</td></tr>\n    <tr><td>學生票</td><td>NT$ 80</td></tr>\n    <tr><td>敬老、身心障礙</td><td>NT$ 55</td></tr>\n  </table>\n  <p>地址：南灣市港東路 218 號<br>服務台分機 101</p>\n</td>\n</tr>\n</table>\n</main>\n<footer class=\"foot\">南灣市立游泳館 版權所有 · 建議使用 1024×768 以上解析度瀏覽</footer>\n<script>\nvar chosen = '';\nfunction showSub(on) {\n  document.getElementById('nav-online').setAttribute('data-open', on ? 'true' : 'false');\n  document.getElementById('menu-online').setAttribute('aria-expanded', on ? 'true' : 'false');\n}\nfunction openPanel(id) {\n  var list = document.querySelectorAll('.panel');\n  for (var i = 0; i < list.length; i++) {\n    list[i].setAttribute('data-open', list[i].id === id ? 'true' : 'false');\n  }\n  showSub(false);\n}\nfunction pick(cell, label) {\n  var old = document.querySelector('.slots td.chosen');\n  if (old) old.className = 'free';\n  cell.className = 'free chosen';\n  chosen = label;\n  document.getElementById('picked').textContent = '已選時段：' + label;\n}\nfunction book() {\n  var name = document.getElementById('swimmer').value.replace(/^\\s+|\\s+$/g, '');\n  var err = document.getElementById('lane-error');\n  var ok = document.getElementById('lane-result');\n  ok.textContent = '';\n  if (!chosen) { err.textContent = '請先點選一個時段。'; return; }\n  if (!name) { err.textContent = '請填寫泳客姓名。'; return; }\n  err.textContent = '';\n  ok.textContent = '預約成功：' + name + '，' + chosen + '。請提前 10 分鐘至櫃台報到。';\n}\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "book-lane",
+      "goal": "以「林小安」的名字預約週六 18:00 的水道",
+      "steps": [
+        {
+          "selector": "#menu-online",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#nav-online",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "打開線上服務選單"
+        },
+        {
+          "selector": "#link-lane",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#lane-panel",
+            "name": "data-open",
+            "equals": "true"
+          },
+          "description": "進入水道預約"
+        },
+        {
+          "selector": "#slot-sat-18",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#picked",
+            "includes": "週六 18:00"
+          },
+          "description": "點選週六 18:00"
+        },
+        {
+          "selector": "#swimmer",
+          "action": "type",
+          "value": "林小安",
+          "success": {
+            "kind": "value",
+            "selector": "#swimmer",
+            "equals": "林小安"
+          },
+          "description": "填泳客姓名"
+        },
+        {
+          "selector": "#confirm-lane",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#lane-result",
+            "includes": "預約成功"
+          },
+          "description": "送出預約"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#lane-result",
+        "includes": "預約成功：林小安，週六 18:00"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "hover-menu",
+      "selector": "#menu-online"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#slot-sat-18"
+    }
+  ]
+}

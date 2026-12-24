@@ -1,0 +1,98 @@
+{
+  "id": "vaccine-booking",
+  "title": "Harbourside Health Partnership | Winter vaccination booking",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Harbourside Health Partnership | Winter vaccination booking</title>\n<style>\n  html { background: #e9edf0; }\n  body { max-width: 720px; margin: 0 auto; background: #fff; color: #1b1f23; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; min-height: 100vh; }\n  header { background: #005a5b; color: #fff; padding: 20px 28px; }\n  header p { margin: 0; }\n  header .org { font-weight: bold; font-size: 1.1rem; }\n  main { padding: 8px 28px 36px; }\n  h1 { font-size: 1.8rem; margin: 18px 0 8px; }\n  h2 { font-size: 1.15rem; margin-top: 28px; }\n  .notice { border-left: 6px solid #b85c00; background: #fff6ea; padding: 10px 16px; }\n  .q { margin: 18px 0; }\n  .q > label { display: block; font-weight: bold; }\n  .hint { display: block; color: #4a5258; font-size: 0.9rem; }\n  input[type=text], select, textarea { font: inherit; border: 2px solid #1b1f23; border-radius: 0; padding: 7px 9px; background: #fff; color: #1b1f23; }\n  input[type=text] { width: 20rem; max-width: 100%; }\n  textarea { width: 100%; box-sizing: border-box; min-height: 7rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.95rem; }\n  fieldset { border: 0; padding: 0; margin: 18px 0; }\n  legend { font-weight: bold; }\n  .choice { display: block; padding: 4px 0; }\n  button[type=submit] { font: inherit; font-weight: bold; color: #fff; background: #00703c; border: 0; border-bottom: 3px solid #002d18; padding: 10px 22px; cursor: pointer; }\n  .errors { color: #a1260d; font-weight: bold; }\n  .confirm { background: #e3f4ea; font-weight: bold; }\n  .confirm:not(:empty) { padding: 14px 16px; border: 2px solid #00703c; }\n  footer { border-top: 4px solid #005a5b; padding: 14px 28px; font-size: 0.85rem; color: #4a5258; }\n</style>\n</head>\n<body>\n<header>\n  <p class=\"org\">Harbourside Health Partnership</p>\n  <p>Winter vaccination sessions at Quayside Hall</p>\n</header>\n<main>\n  <h1>Book a vaccination appointment</h1>\n  <p>Appointments take about ten minutes, plus a fifteen-minute wait afterwards. Please wear a top with sleeves that roll up easily.</p>\n  <div class=\"notice\">\n    <p><strong>Do not attend if you feel feverish.</strong> Call the booking desk and we will move your appointment to a later session.</p>\n  </div>\n\n  <form id=\"booking\" novalidate>\n    <h2>About you</h2>\n    <div class=\"q\">\n      <label for=\"full-name\">Full name</label>\n      <input type=\"text\" id=\"full-name\" autocomplete=\"off\">\n    </div>\n    <div class=\"q\">\n      <label for=\"dob\">Date of birth</label>\n      <span class=\"hint\" id=\"dob-hint\">For example, 14 3 1958</span>\n      <input type=\"text\" id=\"dob\" aria-describedby=\"dob-hint\" autocomplete=\"off\">\n    </div>\n\n    <fieldset>\n      <legend>Which vaccine do you need?</legend>\n      <label class=\"choice\"><input type=\"radio\" name=\"vaccine\" id=\"vax-flu\" value=\"seasonal flu\"> Seasonal flu</label>\n      <label class=\"choice\"><input type=\"radio\" name=\"vaccine\" id=\"vax-pneumo\" value=\"pneumococcal\"> Pneumococcal</label>\n      <label class=\"choice\"><input type=\"radio\" name=\"vaccine\" id=\"vax-covid\" value=\"COVID-19 booster\"> COVID-19 booster</label>\n    </fieldset>\n\n    <div class=\"q\">\n      <label for=\"session\">Session</label>\n      <select id=\"session\">\n        <option value=\"\">Choose a session</option>\n        <option value=\"tue-am\">Tuesday 5 January, morning</option>\n        <option value=\"thu-pm\">Thursday 7 January, afternoon</option>\n        <option value=\"sat-am\">Saturday 9 January, morning</option>\n      </select>\n    </div>\n\n    <div class=\"q\">\n      <label for=\"health-notes\">Allergies and current medicines</label>\n      <span class=\"hint\" id=\"notes-hint\">Required. Put one item per line, or write \"none\". The nurse reads this before your jab.</span>\n      <textarea id=\"health-notes\" aria-describedby=\"notes-hint\" spellcheck=\"false\"></textarea>\n    </div>\n\n    <div class=\"q\">\n      <label class=\"choice\"><input type=\"checkbox\" id=\"consent\"> I agree to Harbourside sharing this record with my GP practice.</label>\n    </div>\n\n    <button type=\"submit\" id=\"book\">Book appointment</button>\n    <p class=\"errors\" id=\"errors\" role=\"alert\"></p>\n    <p class=\"confirm\" id=\"confirmation\" role=\"status\"></p>\n  </form>\n\n  <h2>After your appointment</h2>\n  <ul>\n    <li>A sore arm or mild headache is common and usually passes within two days.</li>\n    <li>Do not drive for fifteen minutes after your vaccination.</li>\n    <li>If you have breathing difficulty or facial swelling, ring 999 straight away.</li>\n  </ul>\n</main>\n<footer>\n  <p>Booking desk: weekdays 9am to 4pm, extension 2 at your practice. Step-free entrance on Rope Walk.</p>\n</footer>\n<script>\n  const notes = document.getElementById('health-notes');\n\n  notes.addEventListener('keydown', function (event) {\n    if (event.key !== 'Tab') return;\n    event.preventDefault();\n    const start = notes.selectionStart;\n    const end = notes.selectionEnd;\n    if (event.shiftKey) {\n      const lineStart = notes.value.lastIndexOf('\\n', start - 1) + 1;\n      if (notes.value.slice(lineStart, lineStart + 2) === '  ') {\n        notes.value = notes.value.slice(0, lineStart) + notes.value.slice(lineStart + 2);\n        notes.selectionStart = notes.selectionEnd = Math.max(lineStart, start - 2);\n      }\n      return;\n    }\n    notes.value = notes.value.slice(0, start) + '  ' + notes.value.slice(end);\n    notes.selectionStart = notes.selectionEnd = start + 2;\n  });\n\n  document.getElementById('booking').addEventListener('submit', function (event) {\n    event.preventDefault();\n    const name = document.getElementById('full-name').value.trim();\n    const dob = document.getElementById('dob').value.trim();\n    const vaccine = document.querySelector('input[name=\"vaccine\"]:checked');\n    const session = document.getElementById('session');\n    const errors = document.getElementById('errors');\n    const done = document.getElementById('confirmation');\n    const problems = [];\n    if (!name) problems.push('enter your name');\n    if (!dob) problems.push('enter your date of birth');\n    if (!vaccine) problems.push('choose a vaccine');\n    if (!session.value) problems.push('choose a session');\n    if (!notes.value.trim()) problems.push('list allergies and medicines, or write none');\n    if (!document.getElementById('consent').checked) problems.push('tick the record sharing box');\n    done.textContent = '';\n    if (problems.length) {\n      errors.textContent = 'Please ' + problems.join(', ') + '.';\n      return;\n    }\n    errors.textContent = '';\n    done.textContent = 'Appointment reserved for ' + name + ': ' + vaccine.value + ', ' +\n      session.options[session.selectedIndex].text + '. Bring photo ID.';\n  });\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "book-flu-jab",
+      "goal": "Book a seasonal flu appointment for Joan Ashdown on Thursday afternoon",
+      "steps": [
+        {
+          "selector": "#full-name",
+          "action": "type",
+          "value": "Joan Ashdown",
+          "success": {
+            "kind": "value",
+            "selector": "#full-name",
+            "equals": "Joan Ashdown"
+          },
+          "description": "Enter the name"
+        },
+        {
+          "selector": "#dob",
+          "action": "type",
+          "value": "14 3 1958",
+          "success": {
+            "kind": "value",
+            "selector": "#dob",
+            "equals": "14 3 1958"
+          },
+          "description": "Enter the date of birth"
+        },
+        {
+          "selector": "#vax-flu",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#vax-flu",
+            "equals": true
+          },
+          "description": "Choose seasonal flu"
+        },
+        {
+          "selector": "#session",
+          "action": "select",
+          "value": "thu-pm",
+          "success": {
+            "kind": "value",
+            "selector": "#session",
+            "equals": "thu-pm"
+          },
+          "description": "Choose the Thursday session"
+        },
+        {
+          "selector": "#health-notes",
+          "action": "type",
+          "value": "none",
+          "success": {
+            "kind": "value",
+            "selector": "#health-notes",
+            "equals": "none"
+          },
+          "description": "Fill in allergies and medicines"
+        },
+        {
+          "selector": "#consent",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#consent",
+            "equals": true
+          },
+          "description": "Agree to record sharing"
+        },
+        {
+          "selector": "#book",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#confirmation",
+            "includes": "Appointment reserved"
+          },
+          "description": "Book the appointment"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#confirmation",
+        "includes": "Appointment reserved for Joan Ashdown"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "focus-trap",
+      "selector": "#health-notes"
+    }
+  ]
+}

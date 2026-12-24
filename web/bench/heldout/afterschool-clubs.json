@@ -1,0 +1,81 @@
+{
+  "id": "afterschool-clubs",
+  "title": "沐禾國小｜下學期課後社團報名",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>沐禾國小｜下學期課後社團報名</title>\n<style>\nbody{margin:0;background:#fff7ec;color:#3a2410;font-family:\"Yuanti TC\",\"Microsoft JhengHei\",sans-serif;line-height:1.7}\n.top{background:#ffb648;color:#2c1800;padding:22px 16px;text-align:center;border-radius:0 0 32px 32px}\n.top h1{margin:0;font-size:27px}\n.top p{margin:4px 0 0}\n.page{max-width:780px;margin:0 auto;padding:20px 16px 48px}\n.clubs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;border:0;padding:0;margin:0}\n.clubs legend{font-size:20px;font-weight:bold;margin-bottom:10px}\n.club{display:block;background:#fff;border:3px solid #f0d5ab;border-radius:18px;padding:14px 16px;cursor:pointer}\n.club.on{border-color:#a5480a;background:#fff1dc}\n.club b{font-size:18px}\n.club span{display:block;font-size:14px;color:#6a4a28}\n.kid{background:#fff;border-radius:18px;padding:18px 20px;margin-top:20px}\n.kid h2{margin:0 0 10px;font-size:20px}\n.f{margin-bottom:12px}\n.f label{display:block;font-weight:bold}\n.f input,.f select{font:inherit;width:100%;max-width:340px;box-sizing:border-box;padding:8px 12px;border:2px solid #a98a62;border-radius:10px;background:#fff;color:#3a2410}\n.f.bad input,.f.bad select{border-color:#d2261a;background:#fff0ef}\n.f.bad label{color:#b01d12}\n.fee{color:#c4b49c;font-size:14px}\n.send{font:inherit;font-weight:bold;font-size:18px;background:#a5480a;color:#fff;border:0;border-radius:24px;padding:10px 34px;cursor:pointer}\n.oops{color:#b01d12;font-weight:bold}\n.yay{color:#1d5e20;font-weight:bold}\n.info{margin-top:24px;font-size:15px}\n.info dt{font-weight:bold}\n.info dd{margin:0 0 8px}\nfooter{text-align:center;font-size:13px;color:#6a4a28;padding-bottom:20px}\n@media(max-width:560px){.clubs{grid-template-columns:1fr}}\n</style>\n</head>\n<body>\n<header class=\"top\">\n  <h1>沐禾國小課後社團報名</h1>\n  <p>114 學年度下學期 ・ 2 月 22 日開課 ・ 每週一次，共 16 週</p>\n</header>\n<main class=\"page\">\n  <form id=\"signup\" novalidate>\n    <fieldset class=\"clubs\" id=\"clubs\">\n      <legend>選一個社團</legend>\n      <label class=\"club\"><input type=\"radio\" name=\"club\" id=\"club-robot\" value=\"積木機器人\"> <b>積木機器人</b><span>週二 16:00–17:30 ・ 電腦教室 ・ 三至六年級 ・ 尚有 6 名</span></label>\n      <label class=\"club\"><input type=\"radio\" name=\"club\" id=\"club-drum\" value=\"節奏打擊\"> <b>節奏打擊</b><span>週三 13:30–15:00 ・ 音樂教室 ・ 一至六年級 ・ 尚有 11 名</span></label>\n      <label class=\"club\"><input type=\"radio\" name=\"club\" id=\"club-garden\" value=\"小小農夫\"> <b>小小農夫</b><span>週四 16:00–17:30 ・ 頂樓菜園 ・ 一至四年級 ・ 尚有 3 名</span></label>\n      <label class=\"club\"><input type=\"radio\" name=\"club\" id=\"club-badminton\" value=\"羽球基礎\"> <b>羽球基礎</b><span>週五 16:00–17:30 ・ 活動中心 ・ 三至六年級 ・ 尚有 9 名</span></label>\n    </fieldset>\n\n    <section class=\"kid\" aria-labelledby=\"kid-h\">\n      <h2 id=\"kid-h\">學生與家長資料</h2>\n      <div class=\"f\">\n        <label for=\"child\">學生姓名</label>\n        <input type=\"text\" id=\"child\" autocomplete=\"off\">\n      </div>\n      <div class=\"f\">\n        <label for=\"grade\">班級</label>\n        <select id=\"grade\">\n          <option value=\"\">請選擇</option>\n          <option value=\"301\">三年 1 班</option>\n          <option value=\"302\">三年 2 班</option>\n          <option value=\"401\">四年 1 班</option>\n          <option value=\"501\">五年 1 班</option>\n        </select>\n      </div>\n      <div class=\"f\">\n        <label for=\"guardian\">家長聯絡手機</label>\n        <input type=\"tel\" id=\"guardian\" autocomplete=\"off\">\n      </div>\n      <p class=\"fee\" id=\"fee-note\">每社團材料費 800 元，開課後由學校發放繳費單；清寒及原住民學生可申請全額補助。</p>\n      <button type=\"submit\" class=\"send\" id=\"send\">送出報名</button>\n      <div class=\"oops\" id=\"form-error\"></div>\n      <p class=\"yay\" id=\"signup-result\" role=\"status\"></p>\n    </section>\n  </form>\n\n  <dl class=\"info\">\n    <dt>報名期間</dt>\n    <dd>即日起至 1 月 15 日（五）中午，超過名額以抽籤決定，1 月 20 日公告。</dd>\n    <dt>放學接送</dt>\n    <dd>社團結束後請於南側門接回，17:45 以後請至警衛室。</dd>\n    <dt>請假方式</dt>\n    <dd>當日中午前以聯絡簿或電話向學務處登記。</dd>\n    <dt>退費規定</dt>\n    <dd>開課前退出者全額退費；開課未滿三分之一退出者退還三分之二材料費，超過三分之一不予退費。</dd>\n    <dt>停課與補課</dt>\n    <dd>遇停班停課或校慶活動時停課一次，由指導老師另訂時間補足堂數，時間以聯絡簿通知。</dd>\n    <dt>各社團需自備物品</dt>\n    <dd>小小農夫請自備工作手套與水壺；羽球基礎請穿運動鞋，球拍可向體育組借用；節奏打擊的鼓棒由學校提供。</dd>\n  </dl>\n</main>\n<footer>沐禾國小學務處訓育組 ・ 分機 231</footer>\n<script>\nconst form = document.getElementById('signup');\n\ndocument.getElementById('clubs').addEventListener('change', (e) => {\n  document.querySelectorAll('.club').forEach((card) => card.classList.toggle('on', card.contains(e.target)));\n});\n\nform.onsubmit = (event) => {\n  event.preventDefault();\n  const club = form.querySelector('input[name=club]:checked');\n  const fields = ['child', 'grade', 'guardian'].map((id) => document.getElementById(id));\n  const missing = club ? [] : ['社團'];\n  fields.forEach((el) => {\n    const empty = el.value.trim() === '';\n    el.closest('.f').classList.toggle('bad', empty);\n    if (empty) missing.push(el.closest('.f').querySelector('label').textContent);\n  });\n  const error = document.getElementById('form-error');\n  const result = document.getElementById('signup-result');\n  result.textContent = '';\n  if (missing.length) {\n    error.textContent = `尚未填寫：${missing.join('、')}。`;\n    return;\n  }\n  error.textContent = '';\n  const grade = fields[1];\n  result.textContent = `報名已送出：${fields[0].value.trim()}（${grade.options[grade.selectedIndex].text}）－${club.value}。抽籤結果 1 月 20 日公告。`;\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "join-robot-club",
+      "goal": "替四年 1 班的陳語彤報名積木機器人社團",
+      "steps": [
+        {
+          "selector": "#club-robot",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#club-robot",
+            "equals": true
+          },
+          "description": "選積木機器人"
+        },
+        {
+          "selector": "#child",
+          "action": "type",
+          "value": "陳語彤",
+          "success": {
+            "kind": "value",
+            "selector": "#child",
+            "equals": "陳語彤"
+          },
+          "description": "填學生姓名"
+        },
+        {
+          "selector": "#grade",
+          "action": "select",
+          "value": "401",
+          "success": {
+            "kind": "value",
+            "selector": "#grade",
+            "equals": "401"
+          },
+          "description": "選班級"
+        },
+        {
+          "selector": "#guardian",
+          "action": "type",
+          "value": "0900-222-333",
+          "success": {
+            "kind": "value",
+            "selector": "#guardian",
+            "equals": "0900-222-333"
+          },
+          "description": "填家長手機"
+        },
+        {
+          "selector": "#send",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#signup-result",
+            "includes": "報名已送出"
+          },
+          "description": "送出報名"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#signup-result",
+        "includes": "報名已送出：陳語彤"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "silent-error",
+      "selector": "#form-error"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#fee-note"
+    }
+  ]
+}

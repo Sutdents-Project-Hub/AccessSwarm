@@ -1,0 +1,102 @@
+{
+  "id": "museum-audio-guide",
+  "title": "Tidewater Maritime Museum · Plan your audio tour",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Tidewater Maritime Museum · Plan your audio tour</title>\n<style>\n:root { --sea: #12384f; --sand: #f6f1e7; }\nbody { margin: 0; font-family: Georgia, \"Times New Roman\", serif; background: var(--sand); color: #1c2a33; line-height: 1.6; }\n.masthead { background: var(--sea); color: #fff; text-align: center; padding: 34px 16px 26px; }\n.masthead h1 { margin: 0; font-weight: normal; font-size: 2.2rem; letter-spacing: .04em; }\n.masthead p { margin: 6px 0 0; }\n.shell { max-width: 940px; margin: 0 auto; padding: 24px 18px 50px; }\n.stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }\n.stop { background: #fff; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }\n.stop img { width: 100%; height: 150px; object-fit: cover; display: block; }\n.stop .in { padding: 12px 16px 16px; }\n.stop h3 { margin: 0 0 4px; }\n.meta { font-family: Arial, sans-serif; font-size: 13px; color: #56636b; margin: 0 0 8px; }\nsummary { cursor: pointer; color: #0d5578; }\n.add { font: inherit; margin-top: 10px; border: 1px solid var(--sea); background: #fff; color: var(--sea); padding: 6px 14px; cursor: pointer; }\n.add[aria-pressed=\"true\"] { background: var(--sea); color: #fff; }\n.booking { margin-top: 30px; background: #fff; padding: 22px 24px; border-top: 6px solid var(--sea); }\n.booking fieldset { border: 1px solid #9fb0ba; margin: 0 0 14px; }\n.booking label { margin-right: 16px; }\n.booking input[type=text], .booking select { font: inherit; padding: 6px 8px; border: 1px solid #56636b; background: #fff; color: #1c2a33; }\n.row { margin: 12px 0; }\n.price-note { font-family: Arial, sans-serif; font-size: 14px; color: #a9b4bb; }\n#reserve { font: inherit; background: #9a3b16; color: #fff; border: 0; padding: 11px 30px; border-radius: 30px; cursor: pointer; }\n#reserve:focus { outline: none; box-shadow: none; }\n.tally { font-weight: bold; }\n.alert { color: #8f1d0e; }\n.reserved { font-size: 1.1rem; color: #14532d; font-weight: bold; }\nfooter { background: var(--sea); color: #fff; text-align: center; padding: 16px; font-size: .9rem; }\n</style>\n</head>\n<body>\n<header class=\"masthead\">\n  <h1>Tidewater Maritime Museum</h1>\n  <p>Build an audio tour before you arrive and collect your handset at the front desk.</p>\n</header>\n<main class=\"shell\">\n  <h2>Choose your stops</h2>\n  <div class=\"stops\">\n    <article class=\"stop\">\n      <img id=\"img-lighthouse\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150'%3E%3Crect width='300' height='150' fill='%23233e63'/%3E%3Cpolygon points='135,140 145,40 165,40 175,140' fill='%23f4f0e6'/%3E%3Crect x='143' y='25' width='24' height='18' fill='%23ffd166'/%3E%3Cpolygon points='167,32 300,5 300,60' fill='%23ffd166' opacity='.35'/%3E%3Crect y='132' width='300' height='18' fill='%23111f33'/%3E%3C/svg%3E\">\n      <div class=\"in\">\n        <h3>The Keeper's Lamp</h3>\n        <p class=\"meta\">Gallery 1 · 6 minutes</p>\n        <details>\n          <summary>About this stop</summary>\n          <p>The rotating lens that guided ships past Gannet Point for sixty-one years, and the logbook of the family who tended it.</p>\n        </details>\n        <button type=\"button\" class=\"add\" id=\"add-lighthouse\" aria-pressed=\"false\" data-stop=\"The Keeper's Lamp\">Add to my tour</button>\n      </div>\n    </article>\n    <article class=\"stop\">\n      <img id=\"img-astrolabe\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150'%3E%3Crect width='300' height='150' fill='%233b2f24'/%3E%3Ccircle cx='150' cy='75' r='60' fill='none' stroke='%23c9a227' stroke-width='9'/%3E%3Ccircle cx='150' cy='75' r='32' fill='none' stroke='%23c9a227' stroke-width='3'/%3E%3Cline x1='100' y1='110' x2='205' y2='38' stroke='%23f0dc9c' stroke-width='5'/%3E%3C/svg%3E\">\n      <div class=\"in\">\n        <h3>Finding the Way</h3>\n        <p class=\"meta\">Gallery 2 · 8 minutes</p>\n        <details>\n          <summary>About this stop</summary>\n          <p>A brass astrolabe, three generations of sextant, and how a navigator fixed a position with the noon sun.</p>\n        </details>\n        <button type=\"button\" class=\"add\" id=\"add-astrolabe\" aria-pressed=\"false\" data-stop=\"Finding the Way\">Add to my tour</button>\n      </div>\n    </article>\n    <article class=\"stop\">\n      <img id=\"img-lifeboat\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150'%3E%3Crect width='300' height='150' fill='%23a9cbd9'/%3E%3Cpath d='M55 80 H245 L215 118 H85 Z' fill='%23c2410c'/%3E%3Crect x='75' y='68' width='150' height='12' fill='%23ffffff'/%3E%3Cpath d='M0 112 Q40 98 80 112 T160 112 T240 112 T320 112 V150 H0 Z' fill='%23235b78'/%3E%3C/svg%3E\">\n      <div class=\"in\">\n        <h3>Launch in Any Weather</h3>\n        <p class=\"meta\">Boat Hall · 10 minutes</p>\n        <details>\n          <summary>About this stop</summary>\n          <p>Climb beside the 1934 pulling lifeboat and hear crew members recall the night of the Marigold rescue.</p>\n        </details>\n        <button type=\"button\" class=\"add\" id=\"add-lifeboat\" aria-pressed=\"false\" data-stop=\"Launch in Any Weather\">Add to my tour</button>\n      </div>\n    </article>\n  </div>\n\n  <section class=\"booking\" aria-labelledby=\"bk-h\">\n    <h2 id=\"bk-h\">Reserve a handset</h2>\n    <p class=\"tally\" id=\"tour-count\" role=\"status\">Your tour has 0 stops.</p>\n    <form id=\"guide-form\" novalidate>\n      <fieldset>\n        <legend>Narration language</legend>\n        <label><input type=\"radio\" name=\"lang\" id=\"lang-en\" value=\"English\"> English</label>\n        <label><input type=\"radio\" name=\"lang\" id=\"lang-fr\" value=\"French\"> French</label>\n        <label><input type=\"radio\" name=\"lang\" id=\"lang-bsl\" value=\"BSL video\"> BSL video</label>\n      </fieldset>\n      <div class=\"row\">\n        <label for=\"visit-day\">Visit day</label>\n        <select id=\"visit-day\">\n          <option value=\"\">Choose a day</option>\n          <option value=\"2027-01-02\">Saturday 2 January</option>\n          <option value=\"2027-01-03\">Sunday 3 January</option>\n          <option value=\"2027-01-06\">Wednesday 6 January</option>\n        </select>\n      </div>\n      <div class=\"row\">\n        <label for=\"guest\">Name for collection</label>\n        <input type=\"text\" id=\"guest\" autocomplete=\"off\">\n      </div>\n      <p class=\"price-note\" id=\"price-note\">Handsets are £3.50, payable on collection. Free for members and carers.</p>\n      <button type=\"submit\" id=\"reserve\">Reserve my audio guide</button>\n      <p class=\"alert\" id=\"reserve-alert\" role=\"alert\"></p>\n      <p class=\"reserved\" id=\"reserve-status\" role=\"status\"></p>\n    </form>\n  </section>\n</main>\n<footer>Open Wednesday to Sunday, 10am–5pm · Old Customs Wharf · Step-free access throughout the ground floor</footer>\n<script>\nconst picked = new Set();\nconst tally = document.querySelector('#tour-count');\n\ndocument.querySelectorAll('.add').forEach(btn => {\n  btn.addEventListener('click', () => {\n    const name = btn.dataset.stop;\n    picked.has(name) ? picked.delete(name) : picked.add(name);\n    const on = picked.has(name);\n    btn.setAttribute('aria-pressed', on);\n    btn.textContent = on ? '✓ In my tour' : 'Add to my tour';\n    tally.textContent = `Your tour has ${picked.size} stop${picked.size === 1 ? '' : 's'}.`;\n  });\n});\n\ndocument.querySelector('#guide-form').addEventListener('submit', e => {\n  e.preventDefault();\n  const lang = document.querySelector('input[name=lang]:checked');\n  const day = document.querySelector('#visit-day');\n  const guest = document.querySelector('#guest').value.trim();\n  const alertLine = document.querySelector('#reserve-alert');\n  const done = document.querySelector('#reserve-status');\n  done.textContent = '';\n  if (!picked.size || !lang || !day.value || !guest) {\n    alertLine.textContent = 'Pick at least one stop, a language, a day and a name.';\n    return;\n  }\n  alertLine.textContent = '';\n  done.textContent = `Audio guide reserved for ${guest}: ${picked.size} stops in ${lang.value}, ${day.options[day.selectedIndex].text}.`;\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "reserve-guide",
+      "goal": "Reserve an English audio guide with two stops for Priya on Sunday 3 January",
+      "steps": [
+        {
+          "selector": "#add-lighthouse",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#tour-count",
+            "includes": "1 stop"
+          },
+          "description": "Add the lighthouse stop"
+        },
+        {
+          "selector": "#add-astrolabe",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#tour-count",
+            "includes": "2 stops"
+          },
+          "description": "Add the navigation stop"
+        },
+        {
+          "selector": "#lang-en",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#lang-en",
+            "equals": true
+          },
+          "description": "Choose English"
+        },
+        {
+          "selector": "#visit-day",
+          "action": "select",
+          "value": "2027-01-03",
+          "success": {
+            "kind": "value",
+            "selector": "#visit-day",
+            "equals": "2027-01-03"
+          },
+          "description": "Choose Sunday"
+        },
+        {
+          "selector": "#guest",
+          "action": "type",
+          "value": "Priya",
+          "success": {
+            "kind": "value",
+            "selector": "#guest",
+            "equals": "Priya"
+          },
+          "description": "Enter the collection name"
+        },
+        {
+          "selector": "#reserve",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#reserve-status",
+            "includes": "Audio guide reserved"
+          },
+          "description": "Reserve the guide"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#reserve-status",
+        "includes": "Audio guide reserved for Priya: 2 stops"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-alt",
+      "selector": "#img-lighthouse"
+    },
+    {
+      "kind": "missing-alt",
+      "selector": "#img-astrolabe"
+    },
+    {
+      "kind": "missing-alt",
+      "selector": "#img-lifeboat"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#price-note"
+    },
+    {
+      "kind": "removed-focus-ring",
+      "selector": "#reserve"
+    }
+  ]
+}

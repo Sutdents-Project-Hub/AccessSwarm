@@ -1,0 +1,97 @@
+{
+  "id": "library-renewals",
+  "title": "青溪鎮立圖書館－個人借閱續借",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<title>青溪鎮立圖書館－個人借閱續借</title>\n<style type=\"text/css\">\nbody { margin: 0; background: #dfe6d8; font-family: \"PMingLiU\", \"Songti TC\", serif; font-size: 16px; color: #1d2b14; }\n.frame { width: 860px; margin: 0 auto; background: #ffffff; border-collapse: collapse; border: 1px solid #5c7a45; }\n.banner { background: #3f5f2a; color: #ffffff; padding: 14px 20px; }\n.banner h1 { margin: 0; font-size: 24px; }\n.menu { background: #eef3e8; width: 170px; vertical-align: top; padding: 14px; border-right: 1px solid #b7c7a8; }\n.menu a { display: block; color: #24430f; padding: 4px 0; }\n.body { vertical-align: top; padding: 18px 22px; }\n.login td { padding: 4px 8px 4px 0; }\ninput.box { border: 1px solid #5c7a45; padding: 4px 6px; font-size: 16px; }\ninput.btn { font-size: 16px; background: #3f5f2a; color: #ffffff; border: 2px outset #7c9c63; padding: 4px 18px; cursor: pointer; }\n.loans { width: 100%; border-collapse: collapse; margin-top: 8px; }\n.loans th { background: #d5e2c8; border: 1px solid #8aa476; padding: 6px; }\n.loans td { border: 1px solid #8aa476; padding: 6px; }\n.mid { text-align: center; }\n.lamp { display: inline-block; width: 14px; height: 14px; border-radius: 7px; }\n.lamp-g { background: #2e9e3a; }\n.lamp-r { background: #d0342c; }\n.lamp-y { background: #e2a400; }\n.hide { display: none; }\n.fine { font-size: 9px; color: #333333; line-height: 1.3; margin-top: 16px; }\n.msg { font-weight: bold; color: #1f5b13; }\n.warn { font-weight: bold; color: #9a1a10; }\n.foot { background: #eef3e8; text-align: center; font-size: 13px; padding: 8px; border-top: 1px solid #b7c7a8; }\n</style>\n</head>\n<body>\n<table class=\"frame\" role=\"presentation\">\n<tr>\n<td colspan=\"2\" class=\"banner\">\n  <header><h1>青溪鎮立圖書館</h1>讀者個人服務區</header>\n</td>\n</tr>\n<tr>\n<td class=\"menu\">\n  <nav aria-label=\"讀者服務\">\n    <a href=\"#query\">借閱查詢</a>\n    <a href=\"#renew-rules\">續借規則</a>\n    <a href=\"#hours\">開館時間</a>\n  </nav>\n  <aside id=\"hours\" aria-label=\"開館時間\"><p>週二至週日<br>09:00－21:00<br>週一及國定假日休館</p></aside>\n</td>\n<td class=\"body\">\n<main>\n  <h2 id=\"query\">借閱查詢與續借</h2>\n  <p>請輸入借閱證號與密碼（預設密碼為出生月日四碼）。</p>\n  <form id=\"f1\">\n    <table class=\"login\" role=\"presentation\">\n      <tr>\n        <td>借閱證號</td>\n        <td><input class=\"box\" type=\"text\" id=\"reader-no\" name=\"reader\" autocomplete=\"off\"></td>\n      </tr>\n      <tr>\n        <td>密　　碼</td>\n        <td><input class=\"box\" type=\"password\" id=\"reader-pin\" name=\"pin\" autocomplete=\"off\"></td>\n      </tr>\n      <tr>\n        <td></td>\n        <td><input class=\"btn\" type=\"submit\" id=\"lookup\" value=\"查詢借閱\"></td>\n      </tr>\n    </table>\n  </form>\n  <p class=\"warn\" id=\"login-msg\" role=\"alert\"></p>\n\n  <div class=\"hide\" id=\"loan-area\" data-shown=\"false\">\n    <h2>目前借閱中（3 冊）</h2>\n    <p>燈號說明：綠燈可續借，紅燈不可續借，黃燈續借次數即將用完。</p>\n    <form id=\"f2\">\n      <table class=\"loans\">\n        <tr><th scope=\"col\">選取</th><th scope=\"col\">書名</th><th scope=\"col\">應還日期</th><th scope=\"col\">狀態</th></tr>\n        <tr>\n          <td class=\"mid\"><input type=\"checkbox\" id=\"pick-1\" aria-label=\"選取《山城的植物日記》\"></td>\n          <td>山城的植物日記</td>\n          <td id=\"due-1\">2026/12/29</td>\n          <td class=\"mid\"><span class=\"lamp lamp-g\" id=\"st-1\"></span></td>\n        </tr>\n        <tr>\n          <td class=\"mid\"><input type=\"checkbox\" id=\"pick-2\" aria-label=\"選取《夜行列車的郵差》\"></td>\n          <td>夜行列車的郵差</td>\n          <td id=\"due-2\">2026/12/29</td>\n          <td class=\"mid\"><span class=\"lamp lamp-r\" id=\"st-2\"></span></td>\n        </tr>\n        <tr>\n          <td class=\"mid\"><input type=\"checkbox\" id=\"pick-3\" aria-label=\"選取《家常醃漬四十八帖》\"></td>\n          <td>家常醃漬四十八帖</td>\n          <td id=\"due-3\">2027/01/05</td>\n          <td class=\"mid\"><span class=\"lamp lamp-y\" id=\"st-3\"></span></td>\n        </tr>\n      </table>\n      <p><input class=\"btn\" type=\"submit\" id=\"renew\" value=\"續借勾選的書\"></p>\n    </form>\n    <p class=\"msg\" id=\"renew-msg\" role=\"status\"></p>\n  </div>\n\n  <div class=\"fine\" id=\"renew-rules\">\n    續借規則：每冊圖書最多續借兩次，每次自原到期日起延長十四天。已有其他讀者預約之圖書、逾期圖書、視聽資料及過期期刊恕不受理續借。讀者如有逾期未還紀錄，停借天數以逾期冊數乘以天數累計計算。本館保留因館藏調度需要催還已續借圖書之權利，催還通知以電子郵件寄送至讀者登記信箱。\n  </div>\n</main>\n</td>\n</tr>\n<tr>\n<td colspan=\"2\" class=\"foot\"><footer>青溪鎮立圖書館　地址：青溪鎮文昌街 36 號　讀者服務台分機 12</footer></td>\n</tr>\n</table>\n<script type=\"text/javascript\">\nvar due = { 1: '2027/01/12', 2: null, 3: '2027/01/19' };\n\ndocument.getElementById('f1').onsubmit = function () {\n  var no = document.getElementById('reader-no').value;\n  var pin = document.getElementById('reader-pin').value;\n  var msg = document.getElementById('login-msg');\n  if (no === '' || pin === '') {\n    msg.innerHTML = '請輸入借閱證號與密碼。';\n    return false;\n  }\n  msg.innerHTML = '';\n  var area = document.getElementById('loan-area');\n  area.className = '';\n  area.setAttribute('data-shown', 'true');\n  return false;\n};\n\ndocument.getElementById('f2').onsubmit = function () {\n  var ok = [];\n  var no = [];\n  for (var i = 1; i <= 3; i++) {\n    var box = document.getElementById('pick-' + i);\n    if (!box.checked) continue;\n    var title = box.parentNode.parentNode.cells[1].innerHTML;\n    if (due[i]) {\n      document.getElementById('due-' + i).innerHTML = due[i];\n      ok.push('《' + title + '》至 ' + due[i]);\n    } else {\n      no.push('《' + title + '》已有人預約');\n    }\n    box.checked = false;\n  }\n  var out = document.getElementById('renew-msg');\n  if (!ok.length && !no.length) {\n    out.innerHTML = '尚未勾選任何圖書。';\n  } else {\n    out.innerHTML = (ok.length ? '續借完成：' + ok.join('、') + '。' : '') + (no.length ? '無法續借：' + no.join('、') + '。' : '');\n  }\n  return false;\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "renew-one-book",
+      "goal": "登入借閱證 Q108-2231，續借《山城的植物日記》",
+      "steps": [
+        {
+          "selector": "#reader-no",
+          "action": "type",
+          "value": "Q108-2231",
+          "success": {
+            "kind": "value",
+            "selector": "#reader-no",
+            "equals": "Q108-2231"
+          },
+          "description": "填借閱證號"
+        },
+        {
+          "selector": "#reader-pin",
+          "action": "type",
+          "value": "0412",
+          "success": {
+            "kind": "value",
+            "selector": "#reader-pin",
+            "equals": "0412"
+          },
+          "description": "填密碼"
+        },
+        {
+          "selector": "#lookup",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#loan-area",
+            "name": "data-shown",
+            "equals": "true"
+          },
+          "description": "查詢借閱"
+        },
+        {
+          "selector": "#pick-1",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#pick-1",
+            "equals": true
+          },
+          "description": "勾選要續借的書"
+        },
+        {
+          "selector": "#renew",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#renew-msg",
+            "includes": "續借完成"
+          },
+          "description": "送出續借"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#renew-msg",
+        "includes": "續借完成：《山城的植物日記》"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-label",
+      "selector": "#reader-no"
+    },
+    {
+      "kind": "missing-label",
+      "selector": "#reader-pin"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#st-1"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#st-2"
+    },
+    {
+      "kind": "colour-only-status",
+      "selector": "#st-3"
+    },
+    {
+      "kind": "very-small-text",
+      "selector": "#renew-rules"
+    }
+  ]
+}

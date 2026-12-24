@@ -1,0 +1,77 @@
+{
+  "id": "parent-teacher-meeting",
+  "title": "澄嶼高中｜親師面談時段預約",
+  "html": "<!DOCTYPE html>\n<html lang=\"zh-Hant\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>澄嶼高中｜親師面談時段預約</title>\n<style>\nbody{margin:0;background:#f7f7fb;color:#1e1e33;font-family:\"Noto Sans TC\",\"PingFang TC\",sans-serif;line-height:1.65}\nheader{display:flex;align-items:center;gap:14px;background:#2d2a6e;color:#fff;padding:14px 22px}\nheader img{width:52px;height:52px}\nheader div strong{display:block;font-size:19px}\nmain{max-width:720px;margin:22px auto;padding:0 16px}\nh1{font-size:24px}\n.box{background:#fff;border:1px solid #cfcde6;border-radius:12px;padding:18px 22px;margin-bottom:18px}\ntable{width:100%;border-collapse:collapse}\nth,td{border-bottom:1px solid #cfcde6;padding:9px 6px;text-align:left}\ntd label{cursor:pointer}\n.taken{color:#55536e}\n.q{margin-bottom:12px}\n.q label{display:block;font-weight:700}\n.q input,.q select,.q textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #66648a;border-radius:8px;background:#fff;color:#1e1e33}\nbutton{font:inherit;border-radius:8px;padding:9px 22px;cursor:pointer;border:2px solid #2d2a6e;background:#2d2a6e;color:#fff}\nbutton.ghost{background:#fff;color:#2d2a6e}\ndialog{border:0;border-radius:14px;max-width:440px;width:90%;padding:22px;box-shadow:0 20px 60px rgba(20,18,60,.35)}\ndialog::backdrop{background:rgba(20,18,60,.5)}\ndialog h2{margin-top:0}\n.actions{display:flex;gap:10px;justify-content:flex-end}\n.error{color:#a3142a;font-weight:700}\n.success{color:#155c38;font-weight:700}\nfooter{text-align:center;font-size:13px;color:#4b4969;padding:14px 0 30px}\n</style>\n</head>\n<body>\n<header>\n  <img id=\"school-crest\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M26 3 L47 11 V27 C47 40 37 47 26 50 C15 47 5 40 5 27 V11 Z' fill='%23f4c95d'/%3E%3Cpath d='M15 30 L26 16 L37 30 Z' fill='%232d2a6e'/%3E%3Crect x='19' y='32' width='14' height='6' fill='%232d2a6e'/%3E%3C/svg%3E\">\n  <div><strong>澄嶼高級中學</strong>輔導室・親師面談</div>\n</header>\n<main>\n  <h1>高一忠班導師面談時段預約</h1>\n  <p>面談日期為 1 月 9 日（六），每組 20 分鐘。每位學生限預約一個時段，送出後如需更改請直接聯絡導師。</p>\n\n  <form id=\"meet\" novalidate>\n    <section class=\"box\" aria-labelledby=\"slot-h\">\n      <h2 id=\"slot-h\">可預約時段</h2>\n      <table>\n        <thead><tr><th scope=\"col\">時間</th><th scope=\"col\">地點</th><th scope=\"col\">狀態</th></tr></thead>\n        <tbody>\n          <tr><td><label><input type=\"radio\" name=\"time\" id=\"t-0900\" value=\"09:00\"> 09:00–09:20</label></td><td>忠班教室</td><td>可預約</td></tr>\n          <tr class=\"taken\"><td><label><input type=\"radio\" name=\"time\" id=\"t-0920\" value=\"09:20\" disabled> 09:20–09:40</label></td><td>忠班教室</td><td>已額滿</td></tr>\n          <tr><td><label><input type=\"radio\" name=\"time\" id=\"t-0940\" value=\"09:40\"> 09:40–10:00</label></td><td>忠班教室</td><td>可預約</td></tr>\n          <tr><td><label><input type=\"radio\" name=\"time\" id=\"t-1020\" value=\"10:20\"> 10:20–10:40</label></td><td>輔導室晤談間</td><td>可預約</td></tr>\n          <tr><td><label><input type=\"radio\" name=\"time\" id=\"t-1100\" value=\"11:00\"> 11:00–11:20</label></td><td>輔導室晤談間</td><td>可預約</td></tr>\n        </tbody>\n      </table>\n    </section>\n\n    <section class=\"box\" aria-labelledby=\"who-h\">\n      <h2 id=\"who-h\">聯絡資料</h2>\n      <div class=\"q\">\n        <label for=\"student\">學生姓名</label>\n        <input type=\"text\" id=\"student\" autocomplete=\"off\">\n      </div>\n      <div class=\"q\">\n        <label for=\"mode\">面談方式</label>\n        <select id=\"mode\">\n          <option value=\"onsite\">到校面談</option>\n          <option value=\"video\">視訊面談</option>\n          <option value=\"phone\">電話聯繫</option>\n        </select>\n      </div>\n      <div class=\"q\">\n        <label for=\"topic\">想與導師討論的事項（選填）</label>\n        <textarea id=\"topic\" rows=\"3\"></textarea>\n      </div>\n      <button type=\"button\" id=\"review\">確認預約內容</button>\n      <p class=\"error\" id=\"meet-error\" role=\"alert\"></p>\n      <p class=\"success\" id=\"meet-result\" role=\"status\"></p>\n    </section>\n  </form>\n\n  <section class=\"box\" aria-labelledby=\"prep-h\">\n    <h2 id=\"prep-h\">面談前可以先準備</h2>\n    <ul>\n      <li>孩子最近一次段考後的讀書時間與睡眠狀況。</li>\n      <li>家中觀察到的情緒、人際或手機使用變化。</li>\n      <li>對高二類組選擇的想法，以及孩子本人的意願。</li>\n    </ul>\n    <p>到校家長請由和平路側門進入，於警衛室換證後依指標前往。當天校內不開放汽車停放，建議搭乘大眾運輸工具。若臨時無法出席，請最晚於前一天下午五點前來電，方便導師把時段讓給候補的家長。</p>\n  </section>\n\n  <dialog id=\"summary\" aria-labelledby=\"sum-h\">\n    <h2 id=\"sum-h\">請確認</h2>\n    <p id=\"sum-text\"></p>\n    <div class=\"actions\">\n      <button type=\"button\" class=\"ghost\" id=\"back\">返回修改</button>\n      <button type=\"button\" id=\"confirm\">送出預約</button>\n    </div>\n  </dialog>\n</main>\n<footer>澄嶼高中輔導室　分機 305　週一至週五 08:00–17:00</footer>\n<script>\nconst dialog = document.getElementById('summary');\nconst errorLine = document.getElementById('meet-error');\nconst resultLine = document.getElementById('meet-result');\nlet booking = '';\n\nfunction collect() {\n  const time = document.querySelector('input[name=time]:checked');\n  const student = document.getElementById('student').value.trim();\n  const mode = document.getElementById('mode');\n  if (!time || !student) return '';\n  return student + '，1 月 9 日 ' + time.value + '，' + mode.options[mode.selectedIndex].text;\n}\n\ndocument.getElementById('meet').addEventListener('submit', e => e.preventDefault());\n\ndocument.getElementById('review').addEventListener('click', () => {\n  booking = collect();\n  resultLine.textContent = '';\n  if (!booking) {\n    errorLine.textContent = '請選擇時段並填寫學生姓名。';\n    return;\n  }\n  errorLine.textContent = '';\n  document.getElementById('sum-text').textContent = booking;\n  dialog.showModal();\n});\n\ndocument.getElementById('back').addEventListener('click', () => dialog.close());\n\ndocument.getElementById('confirm').addEventListener('click', () => {\n  dialog.close();\n  resultLine.textContent = '預約成功：' + booking + '。導師將於面談前一天以簡訊提醒。';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "book-meeting",
+      "goal": "替張以恩預約 09:00 的視訊面談",
+      "steps": [
+        {
+          "selector": "#t-0900",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#t-0900",
+            "equals": true
+          },
+          "description": "選 09:00 時段"
+        },
+        {
+          "selector": "#student",
+          "action": "type",
+          "value": "張以恩",
+          "success": {
+            "kind": "value",
+            "selector": "#student",
+            "equals": "張以恩"
+          },
+          "description": "填學生姓名"
+        },
+        {
+          "selector": "#mode",
+          "action": "select",
+          "value": "video",
+          "success": {
+            "kind": "value",
+            "selector": "#mode",
+            "equals": "video"
+          },
+          "description": "選視訊面談"
+        },
+        {
+          "selector": "#review",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#summary",
+            "name": "open",
+            "equals": ""
+          },
+          "description": "打開確認視窗"
+        },
+        {
+          "selector": "#confirm",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#meet-result",
+            "includes": "預約成功"
+          },
+          "description": "送出預約"
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#meet-result",
+        "includes": "預約成功：張以恩，1 月 9 日 09:00，視訊面談"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-alt",
+      "selector": "#school-crest"
+    }
+  ]
+}
