@@ -2,7 +2,52 @@
 
 Can independent review and retry improve keyboard task completion on unseen pages?
 
-## What happened
+## Results on unseen pages
+
+We froze the engine, published its hash, added the pages and ran each group
+once. The [commit history](https://github.com/Sutdents-Project-Hub/AccessSwarm/commits/main)
+shows that order. Nothing was changed afterwards.
+
+| Real-key tasks finished | Untouched | Strong single pass | Swarm |
+| --- | --- | --- | --- |
+| [Round one](../web/bench/results/heldout-round-1.json), first version, 12 unseen pages | 3 | not run | 3 |
+| [Round two](../web/bench/results/heldout-round-2.json), current version, 12 unseen pages | 5 | 6 | **9** |
+| [Pages by others](../web/bench/results/others.json), current version, 12 public pages | 1 | 7 | **8** |
+
+- **Round two:** Swarm unlocked 4 of the 7 blocked tasks. It found 19 of 34
+  seeded barriers and removed 18. The strong single pass removed 16.
+- **Pages by others:** Swarm unlocked 7 of the 11 blocked tasks and left the one
+  accessible page unchanged. In most of the finished pages the report still asks a
+  person to look at something, such as a heading axe complains about. It removed 6 of 17 seeded barriers as the task author
+  listed them. Two more were repaired under another name or on a parent element,
+  so they do not count.
+- No repair broke a step that worked before, and none added an axe violation.
+
+Who wrote the pages:
+
+- Both rounds were written by AI models that were not shown our engine.
+  Round two was written by the same model family that helped build it, so the
+  two may share habits.
+- The third group comes from Microsoft, the UK government, MDN and the W3C's
+  ACT rules community. Those pages were public, so a model may have seen them.
+  An AI model that was not shown the engine moved each into one file and wrote the
+  tasks. [Sources, changes and licences](../web/bench/others/README.md).
+- No disabled person has tested the tool yet.
+
+What it still cannot do:
+
+| Page | What stopped it |
+| --- | --- |
+| `old-street-lost-property` | A dialog that keeps Tab between two fields, so the send button is never reached. The menu before it was repaired. |
+| `qingyun-scholarship-order` | Items dragged with pointer events, redrawn by the page |
+| `quarry-lane-bulky-waste` | A clickable area in an SVG map. The engine could not confirm the first step with a mouse either, so it asked a person and never reached the two later barriers. |
+| `school-trip-payment` | A slider that only reacts to dragging |
+| `two-links`, `link-button-link`, `three-buttons` | Links and buttons that grab focus back. Our trap repair only fits text fields and dialogs. |
+
+It also missed colour-only status on six items in round two and a form error that is shown
+only by colour. All seven unfinished pages are reported as failed or as needing a person, never as passed.
+
+## How we got here
 
 The original 14 development pages had one task each. Nine already worked
 untouched, and Swarm completed the other five. On the
@@ -11,8 +56,6 @@ untouched, and Swarm completed the other five. On the
 It found **11 of 27** seeded barriers and removed **6 of 27**. The scanner
 makes no changes, so its task count is also the count for untouched pages.
 
-The pages of round one were written by another AI model that was not shown
-our engine. No person outside the project has written a test page yet.
 The original result file has SHA-256
 `874a8f26e00f479493bf8138ff58e34deb8d913dfc05fd1c136a50c52ea35337`.
 Its [authoring notes](../web/bench/heldout/round-1/AUTHORING.md) and fixtures
@@ -51,9 +94,8 @@ next section was measured again with it.
 
 **Round one is now public regression material. These pages have been seen and
 are not independent evidence.** 這些頁已看過，不是獨立證據。
-A second author must supply 12 unseen pages after the new freeze. Round two
-has not been run. The development pages, the review pages and the public rerun
-do not measure transfer to unseen pages.
+The development pages, the review pages and the public rerun do not measure
+transfer to unseen pages. Only the groups at the top of this page do.
 
 ## Methods and scoring
 
@@ -246,7 +288,7 @@ Run from `web/`. The current SHA-256 is
 All results above were made with it. The runner then gained a set for pages by
 others and the hash became
 `45a1b6dc03a01687e2cc606da6a36cf478eb4e6d4c575fdf343279b1d12a4c96`. No engine
-file changed. This is the frozen version for the two unseen groups.
+file changed. This is the frozen version used for round two and the pages by others.
 The second version was `977bda4b277da6cc95c58a87425972bffea70b792f31c95c5a76dc6594a43948`.
 It covers the engine TypeScript sources, benchmark runner, CLI harness and
 runtime files, model check and proposal handler. The original hash predates
@@ -266,8 +308,9 @@ pnpm bench --set heldout --round 2 --freeze <sha>
 pnpm bench --set others --freeze <sha>
 ```
 
-Only run round two after independent fixtures arrive and have been reviewed.
-Its output uses exclusive creation. With explicit permission for a paid run,
+Round two and the pages by others have been run once. Their files are created
+exclusively, so a second run stops instead of replacing them. Any later engine
+can be tried on them, but they have now been seen. With explicit permission for a paid run,
 append `--model --max-cost-usd 1` to select only the model-assisted Swarm arm.
 It writes a separate `-model.json` file with calls, tokens and estimated USD.
 The default limit is one US dollar. The local gate reserves a conservative
