@@ -1,3 +1,5 @@
+import { cpSync, readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { bookingPage, expect, expectNoOverflow, longPage, test, wrap } from './support'
 import type { Page } from '@playwright/test'
 
@@ -24,9 +26,9 @@ test('every input problem says what to do and keeps the text', async ({ page }) 
   await page.getByRole('button', { name: 'Check my page' }).click()
   await expect(page.getByRole('alert')).toContainText('does not look like HTML')
   await expect(box).toHaveValue('only words')
-  const files = page.locator('input[type=file]')
+  const files = page.locator('input[type=file]').first()
   await files.setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('x') })
-  await expect(page.getByRole('alert')).toContainText('ends in .html')
+  await expect(page.getByRole('alert')).toContainText('Choose an .html file')
   await files.setInputFiles({ name: 'big.html', mimeType: 'text/html', buffer: Buffer.alloc(1024 * 1024 + 1, 'a') })
   await expect(page.getByRole('alert')).toContainText('over 1 MB')
   await files.setInputFiles({ name: 'boats.html', mimeType: 'text/html', buffer: Buffer.from(bookingPage) })
@@ -38,7 +40,75 @@ test('every input problem says what to do and keeps the text', async ({ page }) 
   await page.getByRole('button', { name: 'Approve the fix' }).click()
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Download page' }).click()
-  expect((await download).suggestedFilename()).toBe('page-repaired.html')
+  expect((await download).suggestedFilename()).toBe('boats-repaired.html')
+})
+
+const bakeSale = fileURLToPath(new URL('./bake-sale', import.meta.url))
+
+test('a whole folder is checked together, and the repaired page fits back into it', async ({ page, context }, info) => {
+  await page.goto('/your-page')
+  await page.getByLabel('Choose folder').setInputFiles(bakeSale)
+  await expect(page.locator('.drop-file')).toContainText('index.html')
+  await expect(page.locator('.own-files')).toContainText('Checked together with style.css, app.js, cake.png.')
+  await page.getByRole('button', { name: 'Check my page' }).click()
+  await finish(page)
+  await page.getByRole('button', { name: 'See what is left' }).click()
+  // The picture is there to be described, although the page only names its file.
+  await expect(page.locator('.group-words img')).toHaveAttribute('src', /^data:image\/png/)
+  await page.getByLabel('What does this picture show?').fill('A lemon cake')
+  await page.getByRole('button', { name: 'Save and check again' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).not.toContainText('waiting', { timeout: 25_000 })
+  await expect(page.getByText('Put it back in its folder.')).toBeVisible()
+  await page.getByText('Code change').click()
+  await expect(page.locator('.diff')).toContainText('<img src="pics/cake.png" width="96" height="72" alt="A lemon cake">')
+  await expect(page.locator('.diff')).not.toContainText('accessswarm-file')
+  // After a reload the files are gone, but the page still knows which parts were theirs.
+  await page.reload()
+  const waiting = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Download page' }).click()
+  const download = await waiting
+  expect(download.suggestedFilename()).toBe('index-repaired.html')
+  const html = readFileSync(await download.path(), 'utf8')
+  expect(html).toContain('<link rel="stylesheet" href="css/style.css">')
+  expect(html).toContain('<script defer src="js/app.js"></script>')
+  expect(html).not.toMatch(/data:|data-accessswarm/)
+  // Back in its folder, the page works with its own files and without a mouse.
+  const folder = info.outputPath('site')
+  cpSync(bakeSale, folder, { recursive: true })
+  writeFileSync(folder + '/index.html', html)
+  const site = await context.newPage()
+  await site.goto('file://' + folder + '/index.html')
+  await expect(site.locator('header')).toHaveCSS('background-color', 'rgb(138, 59, 18)')
+  for (const key of ['Tab', 'Enter', 'Tab', 'Tab', 'Enter']) await site.keyboard.press(key)
+  await expect(site.locator('#order')).toHaveText('Carrot cake is yours.')
+})
+
+test('a folder can be dropped, and a site with several pages lets the visitor pick one', async ({ page, context }, info) => {
+  const folder = info.outputPath('stall')
+  cpSync(bakeSale, folder, { recursive: true })
+  writeFileSync(folder + '/about.html', '<!doctype html><html lang="en"><title>About</title><main><h1>About us</h1></main></html>')
+  await page.goto('/your-page')
+  const box = (await page.locator('.drop').boundingBox())!
+  const browser = await context.newCDPSession(page)
+  for (const type of ['dragEnter', 'dragOver', 'drop'] as const) await browser.send('Input.dispatchDragEvent', {
+    type, x: box.x + 40, y: box.y + 40, data: { items: [], files: [folder], dragOperationsMask: 1 },
+  })
+  await expect(page.locator('.drop-file')).toContainText('index.html')
+  await expect(page.locator('.own-files')).toContainText('Checked together with style.css, app.js, cake.png.')
+  await page.getByLabel('Page to check').selectOption('stall/about.html')
+  await expect(page.locator('.drop-file')).toContainText('about.html')
+  await expect(page.getByText('Checked together')).toHaveCount(0)
+})
+
+test('a page on its own says which files it still needs and takes them later', async ({ page }) => {
+  await page.goto('/your-page')
+  await page.getByLabel('Choose files').setInputFiles(bakeSale + '/index.html')
+  await expect(page.locator('.own-missing')).toContainText('The page also asks for style.css, app.js, cake.png.')
+  await page.getByLabel('Add files').setInputFiles([bakeSale + '/css/style.css', bakeSale + '/js/app.js'])
+  await expect(page.locator('.own-files')).toContainText('Checked together with style.css, app.js.')
+  await expect(page.locator('.own-missing')).toContainText('The page also asks for cake.png.')
+  await page.getByRole('button', { name: 'Remove' }).click()
+  await expect(page.locator('.own-files')).toHaveCount(0)
 })
 
 test('a running check can be stopped with the button and with Escape', async ({ page }) => {

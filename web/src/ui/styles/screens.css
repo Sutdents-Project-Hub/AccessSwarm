@@ -39,6 +39,15 @@
 .drop label:focus-within { outline: 3px solid var(--barrier); outline-offset: 3px; }
 .drop-file { display: flex; align-items: center; gap: 14px; font-size: 1.1875rem; }
 .drop-file > svg { width: 28px; height: 28px; flex: none; color: var(--path-ok); }
+.drop-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.own-files { display: grid; gap: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); }
+.own-files p { display: flex; gap: 12px; align-items: flex-start; margin: 0; overflow-wrap: anywhere; }
+.own-files svg { width: 24px; height: 24px; flex: none; color: var(--path-ok); }
+.own-missing { display: grid; gap: 12px; justify-items: start; }
+.own-missing p svg { color: var(--barrier); }
+.own-files label:focus-within { outline: 3px solid var(--barrier); outline-offset: 3px; }
+.own-which { display: grid; gap: 6px; font-weight: 700; }
+.own-which select { min-height: 48px; width: 100%; }
 .own-others { display: grid; gap: 16px; }
 .own-others > .button { justify-self: start; }
 .own-others textarea { margin: 2px 0 16px; font-family: var(--mono); resize: vertical; }

@@ -1,0 +1,6 @@
+body { margin: 0; font-family: "Trebuchet MS", sans-serif; color: #33231a; background: #fff8ef; }
+header { padding: 16px 24px; color: #fff; background: #8a3b12; }
+main { padding: 24px; }
+.menu-button { display: inline-block; padding: 12px 20px; border-radius: 999px; color: #fff; background: #8a3b12; cursor: pointer; }
+.menu-list { width: 200px; margin-top: 8px; border: 2px solid #8a3b12; border-radius: 12px; }
+.cake { padding: 12px 16px; cursor: pointer; }

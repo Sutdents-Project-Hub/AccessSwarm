@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { DragEvent } from 'react'
-import { ArrowRight, FileCheck, FolderOpen, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, FileCheck, FilePlus, FileQuestion, FolderOpen, Paperclip, ShieldCheck, X } from 'lucide-react'
 import { useText } from '../../i18n'
 import { PageUnderLamp } from '../art/Scenes'
+import { fromDrop, fromPicker, gather, pagesIn } from '../gather'
+import type { Gathered, SiteFile } from '../gather'
 import { useModelStatus } from '../model/client'
 import { ScreenTitle, useRouter } from '../router'
 import { forgetPage, getOwnPage, ownPageId, setOwnPage, startRun } from '../run/store'
@@ -10,7 +12,12 @@ import { samplePage } from '../samplePage'
 
 const limit = 1024 * 1024
 type Problem = 'empty' | 'size' | 'html' | 'read' | 'type'
-interface Chosen { html: string; name: string }
+interface Chosen extends Partial<Omit<Gathered, 'html'>> { html: string; name: string }
+
+/** The visitor's files. They stay in memory, so a page can be completed after a first check. */
+let pile: SiteFile[] = []
+let latest: Chosen | undefined
+const nameOf = (path: string) => path.slice(path.lastIndexOf('/') + 1)
 
 const bytes = (text: string) => new TextEncoder().encode(text).length
 
@@ -28,7 +35,7 @@ export default function OwnPage() {
   const problemText = useRef<HTMLParagraphElement>(null)
   const [chosen, setChosen] = useState<Chosen | undefined>(() => {
     const kept = getOwnPage()
-    return kept && { html: kept.html, name: kept.title }
+    return kept && (latest?.html === kept.html ? latest : { html: kept.html, name: kept.title, pieces: kept.pieces })
   })
   const [pasted, setPasted] = useState('')
   const [problem, setProblem] = useState<Problem>()
@@ -36,44 +43,68 @@ export default function OwnPage() {
   const [agreed, setAgreed] = useState(false)
   useEffect(() => { if (problem) problemText.current?.focus() }, [problem])
 
-  async function take(file: File | undefined) {
-    if (!file) return
-    setOver(false)
-    if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') { setProblem('type'); return }
-    if (file.size > limit) { setProblem('size'); return }
+  async function open(files: SiteFile[], page: string) {
+    if (files.find((entry) => entry.path === page)!.file.size > limit) { setProblem('size'); return }
     try {
-      const html = await file.text()
+      const { html, ...rest } = await gather(files, page)
       const found = check(html)
       setProblem(found)
-      if (!found) setChosen({ html, name: file.name })
+      if (found) return
+      pile = files
+      latest = { html, name: page, ...rest }
+      setChosen(latest)
     } catch { setProblem('read') }
+  }
+  /** New files with a page in them start over. Files without one complete the page that is already here. */
+  async function take(incoming: SiteFile[] | Promise<SiteFile[]>) {
+    setOver(false)
+    let files: SiteFile[]
+    try { files = await incoming } catch { setProblem('read'); return }
+    if (!files.length) return
+    const [page] = pagesIn(files)
+    if (page) await open(files, page)
+    else if (pile.length && chosen) await open([...pile.filter((old) => !files.some((entry) => entry.path === old.path)), ...files], chosen.name)
+    else setProblem('type')
   }
   function start() {
     const page = chosen ?? (pasted.trim() ? { html: pasted, name: titleOf(pasted) ?? t.own.pasted } : undefined)
     const found = page ? check(page.html) : 'empty'
     setProblem(found)
     if (found || !page) return
-    setOwnPage({ html: page.html, title: page.name })
+    setOwnPage({ html: page.html, title: page.name, ...(chosen?.pieces?.length && { pieces: chosen.pieces }) })
     void startRun({ id: ownPageId, title: page.name, source: { html: page.html, mode: 'user' }, model: status.enabled && agreed })
     go('/run/' + ownPageId)
   }
   const drag = (event: DragEvent, inside: boolean) => { event.preventDefault(); setOver(inside) }
+  const pages = chosen && pile.length ? pagesIn(pile) : []
+  const folders = 'webkitdirectory' in HTMLInputElement.prototype && matchMedia('(pointer: fine)').matches
+  const picker = (folder: boolean) => <input ref={folder ? undefined : input} className="visually-hidden" type="file" multiple {...(folder && { webkitdirectory: '' })}
+    onChange={(event) => { void take(fromPicker(event.target.files ?? [])); event.target.value = '' }}/>
+  const list = (paths: string[]) => paths.slice(0, 4).map(nameOf).join(t.own.comma) + (paths.length > 4 ? t.own.others(paths.length - 4) : '')
   const size = chosen && (bytes(chosen.html) / 1024).toLocaleString(t.htmlLang, { maximumFractionDigits: 1 }) + ' KB'
 
   return <div className="own">
     <section className={'drop' + (over ? ' drop-over' : '') + (chosen ? ' drop-ready' : '')}
       onDragEnter={(event) => drag(event, true)} onDragOver={(event) => drag(event, true)} onDragLeave={(event) => drag(event, false)}
-      onDrop={(event) => { event.preventDefault(); void take(event.dataTransfer.files[0]) }}>
+      onDrop={(event) => { event.preventDefault(); void take(fromDrop(event.dataTransfer)) }}>
       <PageUnderLamp className="drop-art"/>
-      {chosen ? <p className="drop-file"><FileCheck aria-hidden="true"/><strong>{t.own.ready(chosen.name, size ?? '')}</strong>
-        <button type="button" className="round" aria-label={t.own.remove} title={t.own.remove} onClick={() => { forgetPage(); setChosen(undefined); setPasted(''); input.current?.focus() }}><X aria-hidden="true"/></button></p>
+      {chosen ? <p className="drop-file"><FileCheck aria-hidden="true"/><strong>{t.own.ready(nameOf(chosen.name), size ?? '')}</strong>
+        <button type="button" className="round" aria-label={t.own.remove} title={t.own.remove} onClick={() => { forgetPage(); pile = []; latest = undefined; setChosen(undefined); setPasted(''); input.current?.focus() }}><X aria-hidden="true"/></button></p>
         : <><p className="drop-words" aria-hidden="true">{over ? t.own.dropNow : t.own.drop}</p>
-          <label className="button"><FolderOpen aria-hidden="true"/>{t.own.choose}
-            <input ref={input} className="visually-hidden" type="file" accept=".html,.htm,text/html" onChange={(event) => { void take(event.target.files?.[0]); event.target.value = '' }}/></label></>}
+          <div className="drop-ways"><label className="button"><FilePlus aria-hidden="true"/>{t.own.choose}{picker(false)}</label>
+            {folders && <label className="button"><FolderOpen aria-hidden="true"/>{t.own.chooseFolder}{picker(true)}</label>}</div></>}
     </section>
     <section className="own-words">
       <ScreenTitle page={t.nav.own}>{t.own.title}</ScreenTitle>
       <p className="lead">{t.own.line}</p>
+      {chosen && (pages.length > 1 || !!chosen.joined?.length || !!chosen.missing?.length || !!chosen.left?.length) && <div className="own-files">
+        {pages.length > 1 && <label className="own-which">{t.own.which}<select value={chosen.name} onChange={(event) => void open(pile, event.target.value)}>
+          {pages.map((path) => <option key={path}>{path}</option>)}</select></label>}
+        {!!chosen.joined?.length && <p><Paperclip aria-hidden="true"/><span>{t.own.joined(list(chosen.joined))}</span></p>}
+        {!!chosen.left?.length && <p><FileQuestion aria-hidden="true"/><span>{t.own.left(list(chosen.left))}</span></p>}
+        {!!chosen.missing?.length && <div className="own-missing"><p><FileQuestion aria-hidden="true"/><span>{t.own.missing(list(chosen.missing))}</span></p>
+          <label className="button"><FilePlus aria-hidden="true"/>{t.own.addFiles}{picker(false)}</label></div>}
+      </div>}
       {!chosen && <div className="own-others">
         <button type="button" className="button" onClick={() => { setChosen({ html: samplePage, name: t.own.sampleName }); setProblem(undefined) }}>{t.own.sample}</button>
         <details className="fold" open={!!pasted || undefined}><summary>{t.own.paste}</summary>

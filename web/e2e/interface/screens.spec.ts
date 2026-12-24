@@ -37,6 +37,14 @@ const states: Record<string, (page: Page) => Promise<void>> = {
   },
   'result, try it': async (page) => { await page.goto('/run/science-fair/result'); await page.locator('.stage-note .button').click(); await expect(page.locator('.try iframe')).toHaveCSS('opacity', '1') },
   'your page': async (page) => { await page.goto('/your-page'); for (const summary of await page.locator('.own summary').all()) await summary.click(); await page.locator('.own .button-large').click(); await expect(page.locator('.error')).toBeVisible() },
+  'your page, several files': async (page) => {
+    await page.goto('/your-page')
+    const about = { name: 'about.html', mimeType: 'text/html', buffer: Buffer.from('<p>About</p>') }
+    const [index, script] = ['index.html', 'js/app.js'].map((name) => ({ name: name.split('/').at(-1)!, mimeType: '', buffer: readFileSync(new URL('./bake-sale/' + name, import.meta.url)) }))
+    await page.locator('input[type=file]').first().setInputFiles([about, index, script])
+    await expect(page.locator('.own-which select')).toBeVisible()
+    await expect(page.locator('.own-missing')).toBeVisible()
+  },
   'your page, open ends': async (page) => {
     await page.goto('/your-page')
     await page.locator('.own summary').first().click()

@@ -22,8 +22,9 @@ import type { RunSession } from '../run/store'
 import { Author } from '../run/SwarmBoard'
 import type { Card } from '../run/types'
 import { drawnLater, labelText, personText, problemTitle, reasonText, strategyText } from '../run/words'
-import { DiffView, NoPage, RunProblem, useSession } from './Run'
+import { CodeChange, NoPage, RunProblem, useSession } from './Run'
 import { ownPageId } from '../run/store'
+import { useExport } from '../run/own-files'
 
 /** Steps that passed, up to the first failure, so each side shows how far a keyboard gets. */
 function reachedSteps(outcome: Outcome, results: TaskResult[]): ReplayStep[] {
@@ -279,6 +280,19 @@ function TestLog({ session }: { session: RunSession }) {
   </li>))}</ol>
 }
 
+function Downloads({ session, outcome, approve }: { session: RunSession; outcome: Outcome; approve: () => void }) {
+  const t = useText()
+  const own = session.id === ownPageId
+  const { html, diff, folder } = useExport(session, outcome)
+  const file = own ? session.title.slice(session.title.lastIndexOf('/') + 1).match(/^(.+)\.html?$/i)?.[1] ?? 'page' : session.id
+  const asPatch = { name: t.result.download, Icon: Download, save: () => download('accessswarm-' + file + '.patch', diff) }
+  // Whoever brings a page wants the page back. The patch is for the people who keep its code.
+  const asPage = { name: t.result.downloadPage, Icon: FileDown, save: () => download(file + '-repaired.html', html, 'text/html') }
+  return <>{(own ? [asPage, asPatch] : [asPatch, asPage]).map(({ name, Icon, save }, index) =>
+    <button key={name} type="button" className={'button' + (index ? '' : ' button-primary button-large')} onClick={() => { if (!index) approve(); save() }}><Icon aria-hidden="true"/>{name}</button>)}
+    {folder && <p className="hint">{t.result.backInFolder}</p>}</>
+}
+
 export default function Result({ id }: { id: string }) {
   const t = useText()
   const { session, missing, again } = useSession(id)
@@ -332,12 +346,8 @@ export default function Result({ id }: { id: string }) {
     const line = words ? t.result.described(words) : card.attempts.length ? strategyText(t, card.attempts.findLast((attempt) => attempt.passed)?.strategy ?? '') : t.lines.solved
     return { key: card.id, kind: card.kind, title, line, group: title, name: labelText(t, card.label), ...(card.attempts.length && { note: t.result.tries(card.attempts.length) }) }
   }
-  const file = own ? 'page' : id
   const lang = own ? undefined : 'en'
   const approve = () => { if (clear && !session.approved) { updateRun(id, { approved: true }); saveRun(id) } }
-  const asPatch = { name: t.result.download, Icon: Download, save: () => download('accessswarm-' + file + '.patch', outcome.diff) }
-  // Whoever brings a page wants the page back. The patch is for the people who keep its code.
-  const asPage = { name: t.result.downloadPage, Icon: FileDown, save: () => download(file + '-repaired.html', outcome.html, 'text/html') }
   return <div className="result">
     <header className="result-head">
       <p className="result-site" lang={lang}>{session.title}</p>
@@ -354,10 +364,7 @@ export default function Result({ id }: { id: string }) {
     <aside className="result-side">
       <div className="result-actions">
         {session.approved && clear && <p className="approved"><BadgeCheck aria-hidden="true"/>{t.result.approved}</p>}
-        {changed ? <>
-          {(own ? [asPage, asPatch] : [asPatch, asPage]).map(({ name, Icon, save }, index) =>
-            <button key={name} type="button" className={'button' + (index ? '' : ' button-primary button-large')} onClick={() => { if (!index) approve(); save() }}><Icon aria-hidden="true"/>{name}</button>)}
-        </> : <p>{t.result.noChange}</p>}
+        {changed ? <Downloads session={session} outcome={outcome} approve={approve}/> : <p>{t.result.noChange}</p>}
         <Link to={'/run/' + id} className="button button-quiet" onClick={() => updateRun(id, { index: 0, playing: true, skipping: false })}><Play aria-hidden="true"/>{t.result.watch}</Link>
       </div>
       {own && !untested && outcome.tasks.length > 0 && <p className="effort-note"><Hand aria-hidden="true"/>{t.result.unseen}</p>}
@@ -371,7 +378,7 @@ export default function Result({ id }: { id: string }) {
       {fixed.length > 0 && <section className="group group-fixed"><h2>{t.result.fixedTitle}</h2><Entries entries={fixed.map(fixedEntry)} className="item-fixed"/></section>}
     </aside>
     <section className="result-more">
-      {changed && <details className="fold"><summary>{t.result.codeTitle}</summary><DiffView diff={outcome.diff}/></details>}
+      {changed && <details className="fold"><summary>{t.result.codeTitle}</summary><CodeChange session={session} outcome={outcome}/></details>}
       {cards.some((card) => card.attempts.length) && <details className="fold"><summary>{t.result.logTitle}</summary><TestLog session={session}/></details>}
       {own && outcome.exclusions.length > 0 && <details className="fold"><summary>{t.result.excludedTitle}</summary><ul className="plain" lang="en">{outcome.exclusions.map((item) => <li key={item}>{item}</li>)}</ul></details>}
       <p className="hint">{t.result.limits}{session.elapsedMs ? t.space + t.result.elapsed(t.seconds(session.elapsedMs)) : ''}</p>

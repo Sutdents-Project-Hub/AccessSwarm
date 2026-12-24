@@ -11,6 +11,7 @@ import { Link, ScreenTitle, useRouter } from '../router'
 import { RunStage } from '../run/RunStage'
 import { SwarmBoard } from '../run/SwarmBoard'
 import { finishRun, getOwnPage, ownPageId, restoreRun, saveRun, startRun, stopRun, updateRun, useRun } from '../run/store'
+import { useExport } from '../run/own-files'
 import type { RunSession, Speed } from '../run/store'
 import { sceneText } from '../run/words'
 
@@ -138,14 +139,22 @@ function Finish({ session }: { session: RunSession }) {
           if (changed && passed) { updateRun(session.id, { approved: true }); saveRun(session.id) }
           go('/run/' + session.id + '/result')
         }}>{passed ? t.run.approve : t.run.seeOpen}<ArrowRight aria-hidden="true"/></button>}
-    {changed && <details className="fold"><summary>{t.run.code}</summary><DiffView diff={outcome.diff}/></details>}
+    {changed && <details className="fold"><summary>{t.run.code}</summary><CodeChange session={session} outcome={outcome}/></details>}
   </div>
 }
 
-export function DiffView({ diff }: { diff: string }) {
+/** The change as it applies to the visitor's own file. */
+export function CodeChange({ session, outcome }: { session: RunSession; outcome: Outcome }) {
+  return <DiffView diff={useExport(session, outcome).diff}/>
+}
+
+/** A picture written into a page is one line of many thousand letters. */
+const readable = (line: string) => line.length > 600 ? line.slice(0, 400) + ' … ' + line.slice(-120) : line
+
+function DiffView({ diff }: { diff: string }) {
   const lines = diff.split('\n').filter((line) => !/^(={3,}|---|\+\+\+)/.test(line))
   return <pre className="diff" tabIndex={0} lang="en"><code>{lines.map((line, index) =>
-    <span key={index} className={line.startsWith('+') ? 'diff-add' : line.startsWith('-') ? 'diff-remove' : line.startsWith('@') ? 'diff-place' : undefined}>{line + '\n'}</span>)}</code></pre>
+    <span key={index} className={line.startsWith('+') ? 'diff-add' : line.startsWith('-') ? 'diff-remove' : line.startsWith('@') ? 'diff-place' : undefined}>{readable(line) + '\n'}</span>)}</code></pre>
 }
 
 export default function Run({ id }: { id: string }) {

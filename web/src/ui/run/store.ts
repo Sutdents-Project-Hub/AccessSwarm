@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { Outcome, Task } from '../../engine/contracts'
+import type { Piece } from '../gather'
 import type { PageSource } from '../preview/frame'
 import { createDirector } from './director'
 import { pack, unpack } from './pack'
@@ -71,7 +72,8 @@ function tryStorage<T>(action: () => T): T | undefined {
   try { return action() } catch { return undefined }
 }
 
-export interface OwnPage { html: string; title: string }
+/** `pieces` say which parts of the page came from the visitor's other files. */
+export interface OwnPage { html: string; title: string; pieces?: Piece[] }
 
 export function rememberPage(page: OwnPage) {
   tryStorage(() => {
