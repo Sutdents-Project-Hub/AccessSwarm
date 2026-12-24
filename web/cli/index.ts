@@ -1,3 +1,4 @@
+import { configuredModel, costLimit } from './model'
 import { lstat, mkdtemp, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -37,17 +38,23 @@ async function save(path: string, content: string, force: boolean) {
 async function main(): Promise<number> {
   const { values } = parseArgs({
     options: {
+      model: { type: 'boolean' }, consent: { type: 'boolean' }, 'max-cost-usd': { type: 'string' },
       site: { type: 'string' }, file: { type: 'string' }, output: { type: 'string' }, write: { type: 'string' }, force: { type: 'boolean', default: false },
       method: { type: 'string', default: 'swarm' }, help: { type: 'boolean' },
     },
   })
   if (values.help) {
-    console.log('Usage: pnpm check-page (--site science-fair | --file page.html) [--method swarm|single-pass|scanner] [--output run.json] [--write repaired.html] [--force]')
+    console.log('Usage: pnpm check-page (--site science-fair | --file page.html) [--method swarm|single-pass|scanner] [--output run.json] [--write repaired.html] [--force] [--model --consent --max-cost-usd 1]')
     return 0
   }
   const args = z.strictObject({
+    model: z.boolean().optional(), consent: z.boolean().optional(), 'max-cost-usd': costLimit,
     site: z.string().optional(), file: z.string().optional(), output: z.string().optional(), write: z.string().optional(), force: z.boolean(), method: methodSchema,
   }).refine((value) => Boolean(value.site) !== Boolean(value.file), 'Pass exactly one of --site and --file.').parse(values)
+  if (args.model && args.method !== 'swarm') throw new Error('--model requires the swarm method.')
+  if (args.model && args.file && !args.consent) throw new Error('Sending imported HTML to OpenAI requires explicit --consent.')
+  const client = configuredModel(!!args.model, args['max-cost-usd'])
+  if (args.model && !client) process.stderr.write('No API key. Using built-in rules only.\n')
   const site = args.site ? lookupSite(args.site) : undefined
   if (args.site && !site) throw new Error('Unknown built-in site: ' + args.site)
   if (args.file) {
@@ -82,21 +89,22 @@ async function main(): Promise<number> {
     const page = await browser.newPage()
     await openHarness(page, url)
     const start = performance.now()
-    const outcome = await runEngine(page, source, site?.tasks, args.method)
-    const patched = { ...source, html: outcome.html }
     const originalOrder = await checkTabOrder(page, source)
-    const repairedOrder = await checkTabOrder(page, patched)
+    const outcome = await runEngine(page, source, site?.tasks, args.method, client, originalOrder)
+    const patched = { ...source, html: outcome.html }
+    const unchanged = source.html === patched.html
+    const repairedOrder = unchanged ? originalOrder : await checkTabOrder(page, patched)
     const original = []
     const repaired = []
     for (const task of outcome.tasks) {
       original.push(await replayWithKeys(page, source, task))
-      repaired.push(await replayWithKeys(page, patched, task))
+      repaired.push(unchanged ? original.at(-1)! : await replayWithKeys(page, patched, task))
     }
     const manualChecks = manualChecksFor(outcome.beforeInspection, [...outcome.before, ...outcome.after, ...original, ...repaired], outcome.navigation)
     const verificationStatus = verificationStatusFor(manualChecks, outcome.remaining.length > 0
-      || repaired.some((task) => !task.pass) || !originalOrder.matches || !repairedOrder.matches)
+      || repaired.some((task) => !task.pass) || !repairedOrder.matches)
     return {
-      format: 1, manualChecks, verificationStatus, pageId: site?.id ?? 'local-html', elapsedMs: Math.round(performance.now() - start),
+      format: 1, model: client?.report() ?? { status: 'not-run' }, manualChecks, verificationStatus, pageId: site?.id ?? 'local-html', elapsedMs: Math.round(performance.now() - start),
       outcome, keyboard: { original, repaired, originalOrder, repairedOrder },
     }
   })
@@ -108,7 +116,8 @@ async function main(): Promise<number> {
     await save(patchPath, result.outcome.diff, args.force)
   }
   const { keyboard, outcome } = result
-  const findings = outcome.events.find((event) => event.type === 'explorer.completed')?.data.barriers ?? []
+  const findings = outcome.events.flatMap((event) => event.type === 'explorer.completed' ? event.data.barriers
+    : event.type === 'board.changed' && event.data.discovered ? [event.data.discovered] : [])
   const remainingIds = new Set(outcome.remaining.map((barrier) => barrier.id))
   const summarize = (label: string, barriers: typeof findings) => {
     process.stderr.write(label + ' (' + barriers.length + ')\n')
@@ -127,7 +136,8 @@ async function main(): Promise<number> {
   if (result.manualChecks.length) {
     process.stderr.write('Needs manual confirmation (' + result.manualChecks.length + ')\n')
     for (const item of result.manualChecks) {
-      const reason = item.reason === 'interrupted' ? 'Inspection was interrupted' : 'No observable effect from a click'
+      const reason = item.reason === 'interrupted' ? 'Inspection was interrupted'
+        : item.reason === 'uncertain' ? 'Confirm the observed behaviour' : 'No observable effect from a click'
       process.stderr.write('  ' + item.description + ' — ' + reason + (item.selector ? ' (' + item.selector + ')' : '') + '\n')
     }
   }

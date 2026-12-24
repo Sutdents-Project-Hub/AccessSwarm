@@ -1,3 +1,4 @@
+import type { ModelClient } from './model'
 import { createServer } from 'vite'
 import { chromium } from '@playwright/test'
 import type { Browser, FileChooser, FrameLocator, Page } from '@playwright/test'
@@ -7,7 +8,7 @@ import type { Method, Source, Step, Task, TaskResult } from '../src/engine/contr
 const viewport = { width: 1000, height: 850 }
 
 export async function withBrowser<T>(operation: (browser: Browser, url: string) => Promise<T>): Promise<T> {
-  const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false } })
+  const server = await createServer({ mode: 'verification', server: { host: '127.0.0.1', port: 0, open: false } })
   try {
     await server.listen(0)
     const address = server.httpServer?.address()
@@ -29,9 +30,30 @@ export async function openHarness(page: Page, url: string): Promise<void> {
   await page.waitForFunction(() => !!window.accessSwarmHarness)
 }
 
-export async function runEngine(page: Page, source: Source, tasks: Task[] | undefined, method: Method) {
+const clients = new WeakMap<Page, ModelClient>()
+const walks = new WeakSet<Page>()
+export async function runEngine(page: Page, source: Source, tasks: Task[] | undefined, method: Method, client?: ModelClient,
+  order?: Awaited<ReturnType<typeof checkTabOrder>>) {
+  const stall = method === 'scanner' ? undefined : order?.stall
+  if (stall && !walks.has(page)) {
+    const harnessUrl = page.url()
+    await page.exposeBinding('repeatTabWalk', async ({ frame }, html: string) => {
+      if (frame !== page.mainFrame() || frame.url() !== harnessUrl) throw new Error('Invalid playback origin.')
+      return (await checkTabOrder(page, { html, mode: source.mode })).stall
+    })
+    walks.add(page)
+  }
+  if (client && !clients.has(page)) {
+    const harnessUrl = page.url()
+    await page.exposeBinding('requestProposal', ({ frame }, request) => {
+      if (frame !== page.mainFrame() || frame.url() !== harnessUrl) throw new Error('Invalid proposal origin.')
+      return clients.get(page)?.propose(request)
+    })
+    clients.set(page, client)
+  }
   return outcomeSchema.parse(await page.evaluate(
-    ({ source, tasks, method }) => window.accessSwarmHarness.run(source, tasks, method), { source, tasks, method },
+    ({ source, tasks, method, enabled, stall }) => window.accessSwarmHarness.run(source, tasks, method, enabled, stall),
+    { source, tasks, method, enabled: !!client, stall },
   ))
 }
 
@@ -39,12 +61,13 @@ function frame(page: Page): FrameLocator {
   return page.frameLocator('#preview iframe')
 }
 
-async function activeSelector(getFrame: FrameLocator): Promise<string | null> {
-  return getFrame.locator('html').evaluate((root) => {
+async function activeControl(page: Page) {
+  return frame(page).locator('html').evaluate((root) => {
     const element = root.ownerDocument.activeElement
     if (!element || element === root.ownerDocument.body || element === root) return null
+    const exit = element.getAttribute('data-tab-exit') === 'Escape'
     const id = element.id
-    if (id && /^[A-Za-z_][\w-]*$/.test(id) && root.querySelectorAll('#' + id).length === 1) return '#' + id
+    if (id && /^[A-Za-z_][\w-]*$/.test(id) && root.querySelectorAll('#' + id).length === 1) return { selector: '#' + id, exit }
     const parts: string[] = []
     let node = element
     while (node.parentElement) {
@@ -54,7 +77,7 @@ async function activeSelector(getFrame: FrameLocator): Promise<string | null> {
       node = node.parentElement
     }
     parts.unshift(node.localName)
-    return parts.join(' > ')
+    return { selector: parts.join(' > '), exit }
   })
 }
 
@@ -63,6 +86,7 @@ export async function checkTabOrder(page: Page, source: Source) {
   const expected = source.mode === 'fixture' ? initial : []
   const actual: string[] = []
   await page.locator('#start').focus()
+  let exit: boolean | undefined
   let current: string | null = null
   const visited = new Set<string>()
   const limit = source.mode === 'fixture' ? initial.length + 5 : 255
@@ -74,11 +98,14 @@ export async function checkTabOrder(page: Page, source: Source) {
       const next = order[index + 1]
       if (next && !expected.includes(next)) expected.push(next)
     }
+    if (exit) await page.keyboard.press('Escape')
     await page.keyboard.press('Tab')
-    const selector = await activeSelector(frame(page))
+    const active = await activeControl(page)
+    exit = active?.exit
+    const selector = active?.selector ?? null
     if (selector === null && !(await page.locator('#preview iframe').evaluate((node) => node === document.activeElement))) break
     if (selector === null) continue
-    if (visited.has(selector) && source.mode === 'user') {
+    if (visited.has(selector)) {
       actual.push(selector)
       break
     }
@@ -86,21 +113,27 @@ export async function checkTabOrder(page: Page, source: Source) {
     actual.push(selector)
     current = selector
   }
-  return { expected, actual, matches: expected.length === actual.length && expected.every((node, index) => node === actual[index]) }
+  const last = actual.at(-1)
+  const stall = last && actual.at(-2) === last && initial.indexOf(last) >= 0 && initial.indexOf(last) < initial.length - 1
+    ? last : undefined
+  return { expected, actual, ...(stall && { stall }), matches: expected.length === actual.length && expected.every((node, index) => node === actual[index]) }
 }
 
 async function reachable(page: Page, step: Step, path: string[]): Promise<boolean> {
   const getFrame = frame(page)
   const visited = new Set<string | null>()
   const limit = Math.min(250, (await getFrame.locator('body *').count()) + 4)
+  let active = await activeControl(page)
   for (let count = 0; count < limit; count++) {
-    const selector = await activeSelector(getFrame)
+    const selector = active?.selector ?? null
     if (selector === step.selector) return true
     if (visited.has(selector)) return false
     if (selector !== null) visited.add(selector)
+    if (active?.exit) await page.keyboard.press('Escape')
     await page.keyboard.press('Tab')
-    const next = await activeSelector(getFrame)
-    if (next) path.push(next)
+    active = await activeControl(page)
+    if (active) path.push(active.selector)
+    else if (!visited.size && count > 1) return false
   }
   return false
 }
@@ -160,10 +193,16 @@ async function useKey(page: Page, step: Step & { action: Exclude<Step['action'],
       : [])
     const index = options.findIndex((option) => option.value === (step.value ?? ''))
     if (index < 0) return
-    // Type-ahead commits in Chromium even where the native popup does not receive Playwright arrows.
-    for (const character of options[index].label) {
-      await page.keyboard.type(character)
-      if (await select.inputValue() === step.value) return
+    // keyboard.type uses insertText for non-US characters, bypassing Chromium's select type-ahead.
+    const session = await page.context().newCDPSession(page)
+    try {
+      for (const key of options[index].label) {
+        await session.send('Input.dispatchKeyEvent', { type: 'keyDown', key, text: key, unmodifiedText: key })
+        await session.send('Input.dispatchKeyEvent', { type: 'keyUp', key })
+        if (await select.inputValue() === step.value) return
+      }
+    } finally {
+      await session.detach()
     }
     await page.keyboard.press('Home')
     for (let count = 0; count < index; count++) await page.keyboard.press('ArrowDown')
@@ -205,6 +244,7 @@ export async function replayWithKeys(page: Page, source: Source, task: Task): Pr
   }
   return taskResultSchema.parse({
     taskId: task.id, steps, focusPath, hiddenFocus: [],
-    pass: steps.length === task.steps.length && steps.every((step) => step.pass) && await page.evaluate((predicate) => window.accessSwarmHarness.check(predicate), task.success),
+    pass: steps.length === task.steps.length && steps.every((step) => step.pass) && (JSON.stringify(task.success) === JSON.stringify(task.steps.at(-1)?.success)
+      || await page.evaluate((predicate) => window.accessSwarmHarness.check(predicate), task.success)),
   })
 }
