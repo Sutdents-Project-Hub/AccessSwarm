@@ -1,13 +1,44 @@
 # Deployment
 
-Not deployed yet. The plan is a Vercel project named `accessswarm` with root directory `web`, install `pnpm install --frozen-lockfile`, build `pnpm build` and output `dist`. The main flow needs no environment variables.
+No deployment has been made. The planned Vercel project is `accessswarm`
+with root directory `web`, install command `pnpm install --frozen-lockfile`,
+build command `pnpm build` and output `dist`. The static demo and rule engine
+work without credentials. Use Node 24 for deployment.
 
-| Variable | Needed | Purpose |
-| --- | --- | --- |
-| `LLM_API_KEY` | No | Turns on the optional model function in `web/api`. Server only. |
-| `LLM_MODEL` | With a key | Model name |
-| `LLM_BASE_URL` | No | Another OpenAI-compatible endpoint |
+## Optional proposals
 
-Adding a key creates costs for anyone who opens the public site. Set a spending limit with the provider first.
+Only enable this feature with approval for the costs and source disclosure.
+Configure the server environment or a private, untracked `web/.env.local`.
+Never prefix these variables with `VITE_`. Restart the server after changes.
 
-To roll back, promote the previous deployment in Vercel. There is no stored data to migrate.
+| Name | Meaning |
+| --- | --- |
+| `OPENAI_API_KEY` | Enables server-side requests to OpenAI. Leave unset for rules only. |
+| `OPENAI_MODEL` | Defaults to `gpt-6.2-sol`. The CLI also has local pricing for `gpt-6-luna`. |
+
+Before exposing the endpoint, configure **Project settings → Limits → Edit spend limit → Enforce a hard limit**.
+[OpenAI spend limits](https://developers.openai.com/api/docs/guides/spend-limits)
+apply across instances. The local estimate and in-memory counters cannot enforce
+a project-wide budget. An Origin check is not authentication. A public endpoint
+can be called by anyone, including clients that omit Origin.
+
+`pnpm dev` and `pnpm exec vite preview` route POST `/api/propose` to the same
+Web Request handler as Vercel. The function has a 75-second execution allowance.
+It accepts 12 KiB of source within a 32 KiB JSON body, requires explicit consent,
+rejects other origins when supplied and permits eight valid requests per instance
+per minute. The upstream deadline is 60 seconds. Requests use low reasoning effort,
+a 4,096-token output budget and [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
+It sends the current source, one finding and optional review feedback.
+Obtain explicit approval for each imported page. Never submit sensitive material.
+`store: false` disables response storage. [Abuse monitoring logs](https://developers.openai.com/api/docs/guides/your-data)
+can still retain content for up to 30 days. Local run reports and patches can
+contain source. Review edits and behavior before using or distributing the result.
+
+`pnpm model:check` runs three fixed label repairs against the live API when a
+key is present. It reports accepted cases, elapsed time, token counts and
+estimated USD. This is a paid operation. Without a key it reports not run.
+Only fake-provider tests have been performed. Live model behavior and the
+deployment remain unverified.
+
+Remove the key to disable the endpoint. To roll back, promote the previous
+deployment in Vercel. There is no application database to migrate.
