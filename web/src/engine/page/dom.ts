@@ -30,13 +30,22 @@ export function target(selector: string): HTMLElement | null {
   }
 }
 
+/** The text a visitor sees, with a space where the page starts a new line. */
+function wording(element: Element): string {
+  if (!element.childElementCount) return element.textContent ?? ''
+  return Array.from(element.childNodes, (node) => {
+    if (!(node instanceof Element)) return node.nodeType === Node.TEXT_NODE ? node.textContent ?? '' : ''
+    return getComputedStyle(node).display === 'inline' ? wording(node) : ' ' + wording(node) + ' '
+  }).join('')
+}
+
 export function caption(element: Element): string {
   const references = element.getAttribute('aria-labelledby')?.trim().split(/\s+/) ?? []
   const labelled = references.map((id) => byId(id)?.textContent?.trim() ?? '').join(' ').trim()
   const labels = 'labels' in element && element.labels instanceof NodeList
     ? [...element.labels].map((label: Node) => label.textContent?.trim()).join(' ').trim() : ''
   return (labelled || element.getAttribute('aria-label') || labels || element.getAttribute('alt')
-    || element.textContent?.trim() || element.getAttribute('placeholder') || element.getAttribute('name')
+    || wording(element).trim() || element.getAttribute('placeholder') || element.getAttribute('name')
     || element.localName).replace(/\s+/g, ' ').slice(0, 180)
 }
 

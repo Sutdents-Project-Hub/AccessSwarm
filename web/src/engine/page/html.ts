@@ -4,6 +4,7 @@ import { sourceSchema } from '../contracts'
 import type { ManualCheck, Source } from '../contracts'
 import { idSelector } from '../selector'
 import { instrumentPreview } from './loop-budget'
+import { originalAddress } from './protocol'
 
 export type ElementNode = T.Element
 type Parent = T.ParentNode
@@ -178,7 +179,7 @@ export function preparePage(source: Source, options?: PreviewOptions): { html: s
       return true
     })
     if (['a', 'area'].includes(tag) && originalHref !== undefined && !fragment.test(originalHref)) {
-      setAttr(element, 'data-accessswarm-navigation', originalHref.startsWith('javascript:') ? '' : originalHref)
+      setAttr(element, originalAddress, originalHref.startsWith('javascript:') ? '' : originalHref)
     }
     if (attr(element, 'style')?.match(/url\s*\(/i) || (tag === 'style' && /(?:url\s*\(|@import\b)/i.test(nodeText(element)))) {
       excluded.add('External CSS URLs and imports are blocked by the sandbox.')

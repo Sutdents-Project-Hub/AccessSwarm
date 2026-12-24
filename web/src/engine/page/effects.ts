@@ -133,11 +133,16 @@ export function listeningContainers(element: Element): string[] {
   return found
 }
 
+/** The outer edge of what the page itself shows as one thing to click, such as a card with a heading and a price. */
+const pointed = (element: Element) => !!element.textContent?.trim() && getComputedStyle(element).cursor === 'pointer'
+  && !!element.parentElement && getComputedStyle(element.parentElement).cursor !== 'pointer'
+
 export function delegationRoot(element: Element): string | undefined {
   if (!element.matches(delegateTargets) || element.matches('main,body,html,[role=main]')) return
   const informative = element.matches('article,tr,img,[data-action],[data-href],[tabindex]')
     || (element.textContent?.trim() && ([...element.children].every((child) => child.matches(textMarkup))
       || [...element.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim())))
+    || pointed(element)
   if (!informative) return
   for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
     if (hasMouseHandler(ancestor)) return selectorFor(ancestor)

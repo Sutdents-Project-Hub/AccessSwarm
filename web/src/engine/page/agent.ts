@@ -11,8 +11,9 @@ import {
 import { installEnvironment, pageProblems } from './environment'
 import { colourRule, fieldLimits, isTextEntry, nearbyText, repeatablePattern, stateStyle, stepsBefore } from './evidence'
 import { clearHover, hoverIssues, revealByHover } from './hover'
+import { installOriginalAddresses } from './links'
 import { presentationIssues, validationIssues } from './presentation'
-import { budgetKey, channel, locationCallKey, locationSetKey, requestSchema } from './protocol'
+import { budgetKey, channel, locationCallKey, locationSetKey, originalAddress, requestSchema } from './protocol'
 import type { Request, Response } from './protocol'
 import { clock, installTimerTracking, settle, waitFor, waitForTransitions, waitUntilQuiet } from './timing'
 import { rendered, visible } from './visibility'
@@ -33,6 +34,7 @@ const post = parentWindow.postMessage.bind(parentWindow)
 const stopPropagation = Event.prototype.stopImmediatePropagation
 const preventDefault = Event.prototype.preventDefault
 const nativeFocus = HTMLElement.prototype.focus
+const getAttribute = Element.prototype.getAttribute
 const Keyboard = KeyboardEvent
 const selectAll = document.querySelectorAll.bind(document)
 const selectOne = document.querySelector.bind(document)
@@ -58,6 +60,8 @@ if (!nonce || !parentOrigin) throw new Error('Incomplete page agent configuratio
 
 let activated = new WeakSet<Element>()
 let submitted = new WeakSet<Element>()
+/** What each condition pointed at before the key, because many pages redraw the control that was pressed. */
+const pressed = new Map<string, Element>()
 let clickedFile: HTMLInputElement | undefined
 let simulating = false
 let internalTask = false
@@ -77,6 +81,7 @@ function followFragment(fragment: string) {
 }
 
 if (userPage) {
+  installOriginalAddresses()
   Object.defineProperty(window, locationSetKey, {
     value(receiver: object, property: string, value: unknown, lexicalAssign?: (input: unknown) => void) {
       if (receiver === localLocation || receiver === window || receiver === document) {
@@ -129,7 +134,7 @@ listen.call(document, 'click', (event: Event) => {
   const link = event.target.closest('a[href],area[href]')
   const control = event.target.closest('button,input')
   if (link) afterBubble(event, () => {
-    const destination = link.getAttribute('data-accessswarm-navigation') ?? link.getAttribute('href') ?? ''
+    const destination = link.getAttribute(originalAddress) ?? link.getAttribute('href') ?? ''
     preventDefault.call(event)
     if (destination.startsWith('#')) followFragment(destination)
     else noteNavigation(destination)
@@ -233,7 +238,7 @@ function inventory(among: Iterable<Element> = selectAll('body *'), hidden = fals
       selector: selectorFor(element), tag: element.localName, role: element.getAttribute('role') ?? '',
       label: caption(element), description: describe(element), disabled: element.matches(':disabled,[aria-disabled=true]'),
       type, required: source.matches(':required'), form: form ? selectorFor(form) : null,
-      href: element.getAttribute('href'),
+      href: getAttribute.call(element, 'href'),
       options: element instanceof HTMLSelectElement
         ? [...element.options].filter((option) => !option.disabled && !option.closest('optgroup[disabled]')).map((option) => option.value)
         : [],
@@ -346,15 +351,20 @@ function pressArrowDown(element: HTMLElement, log: WalkLog) {
 }
 
 function check(predicate: Predicate): boolean {
+  if (predicate.kind === 'effect') {
+    const observed = currentEffects()
+    return predicate.effects.every((expected) => includesEffect(observed, expected))
+  }
   const element = selectOne(predicate.selector)
+  if (predicate.kind === 'activated' || predicate.kind === 'submitted') {
+    const before = pressed.get(predicate.selector) ?? element
+    if (!before) return false
+    pressed.set(predicate.selector, before)
+    return (predicate.kind === 'activated' ? activated : submitted).has(before)
+  }
   if (!element) return false
   switch (predicate.kind) {
     case 'focus': return document.activeElement === element
-    case 'effect': {
-      const observed = currentEffects()
-      return predicate.effects.every((expected) => includesEffect(observed, expected))
-    }
-    case 'activated': return activated.has(element)
     case 'file': return element instanceof HTMLInputElement && element.files?.[0]?.name === predicate.equals
     case 'text': return element.textContent?.includes(predicate.includes) ?? false
     case 'attribute': return element.getAttribute(predicate.name) === predicate.equals
@@ -366,7 +376,6 @@ function check(predicate: Predicate): boolean {
       const other = selectOne(predicate.other)
       return other !== null && Boolean(element.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING)
     }
-    case 'submitted': return submitted.has(element)
   }
 }
 
@@ -616,6 +625,7 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
   const steps: TaskResult['steps'] = []
   activated = new WeakSet()
   submitted = new WeakSet()
+  pressed.clear()
   internalTask = true
   simulating = true
   try {
@@ -634,6 +644,7 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
         if (trigger) evidence.trigger = selectorFor(trigger)
       }
       beginEffect()
+      pressed.clear()
       const already = check(step.success)
       const reached = element !== null && (mouse ? rendered(element) : await walkTo(step.selector, log))
       if (log.trap) evidence.trap = log.trap
@@ -696,6 +707,8 @@ async function dispatch(request: Request): Promise<Reply> {
     case 'begin': {
       if (request.selector) await appears(request.selector)
       const element = request.selector && target(request.selector)
+      pressed.clear()
+      for (const node of element ? [element, element.closest('form')] : []) if (node) pressed.set(selectorFor(node), node)
       if (element) reportInteraction(element)
       beginEffect()
       return { id, command, result: true }

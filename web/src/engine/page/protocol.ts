@@ -4,6 +4,8 @@ import { focusNodeSchema, inspectionSchema, navigationNoticeSchema, observationS
 export const locationSetKey = '__accessswarmPreviewLocationSet'
 export const locationCallKey = '__accessswarmPreviewLocationCall'
 export const budgetKey = '__accessswarmPreviewBudget'
+/** Holds the address a link had before the sandbox replaced it with `#`. */
+export const originalAddress = 'data-accessswarm-navigation'
 export const channel = 'accessswarm-page-v1'
 const envelope = {
   channel: z.literal(channel),
