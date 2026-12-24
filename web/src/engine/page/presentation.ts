@@ -1,8 +1,9 @@
 import type { Issue, ManualCheck } from '../contracts'
 import { describe, selectorFor } from './dom'
-import { mouseClick, settle, userEffectWindowMs } from './effects'
+import { beginEffect, mouseClick } from './effects'
+import { waitUntilQuiet } from './timing'
+import { visible } from './visibility'
 
-const visible = (node: Element) => !!node.getClientRects().length && getComputedStyle(node).visibility === 'visible'
 const live = '[role=alert],[role=status],[role=log],output,[aria-live=polite],[aria-live=assertive]'
 
 function finding(node: Element, kind: Issue['kind'], evidence: string, ...wcag: string[]): Issue {
@@ -58,7 +59,7 @@ export function presentationIssues(): Issue[] {
 }
 
 // Run last, on the disposable inspection frame. Never submit to the network.
-export async function validationIssues(uncertain: ManualCheck[], user: boolean): Promise<Issue[]> {
+export async function validationIssues(uncertain: ManualCheck[]): Promise<Issue[]> {
   const issues: Issue[] = []
   for (const form of [...document.forms].slice(0, 8)) {
     const submit = [...form.elements].find((node) => node instanceof HTMLElement
@@ -71,8 +72,9 @@ export async function validationIssues(uncertain: ManualCheck[], user: boolean):
     const messages = () => [...document.querySelectorAll('p,div,span,small,li,strong,section,aside')]
       .filter((node) => !node.closest(live + ',button,label') && !node.querySelector('button,input,textarea,select,form'))
     const initial = new Map(messages().map((node) => [node, visible(node) ? node.textContent?.trim() : '']))
+    beginEffect()
     mouseClick(submit)
-    await settle(user ? userEffectWindowMs : 0)
+    await waitUntilQuiet()
     const revealed = messages().filter((node) => !initial.get(node) && visible(node) && node.textContent?.trim()
       && node.textContent.length <= 512 && !node.contains(document.activeElement) && !node.querySelector(live))
     for (const node of revealed) {

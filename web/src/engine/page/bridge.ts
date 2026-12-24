@@ -13,6 +13,14 @@ type Pending = {
   timeout: ReturnType<typeof setTimeout>
 }
 const timeoutMs = 8_000
+/** Each step may wait up to 1.8 seconds for its result, once per walker action. */
+const perStepMs = 2_500
+function timeoutFor(body: RequestBody): number {
+  if (body.command === 'inspect') return timeoutMs * 4
+  if (body.command === 'task') return timeoutMs + body.task.steps.length * perStepMs
+  if (body.command === 'observe') return timeoutMs + ((body.setup?.length ?? 0) * 2 + 1) * perStepMs
+  return timeoutMs
+}
 
 export class PreviewNavigation extends Error {
   constructor(readonly notice: NavigationNotice) {
@@ -148,7 +156,7 @@ export function mountSandbox(container: HTMLElement, source: Source, options?: {
         pending.delete(id)
         reject(new Error('The page stopped responding during ' + body.command + '. The preview was closed.'))
         close()
-      }, timeoutMs)
+      }, timeoutFor(body))
       pending.set(id, { command: body.command, timeout, resolve, reject })
       frame.contentWindow?.postMessage(message, '*')
     })
@@ -214,6 +222,9 @@ export function createBrowserPagePort(container: HTMLElement): PagePort {
           ...step, mousePass: mouse.steps[index]?.pass === true,
           ...(mouse.steps[index]?.interaction && { interaction: mouse.steps[index].interaction }),
           ...(mouse.steps[index]?.dynamic && { dynamic: true }),
+          ...(mouse.steps[index]?.trigger && { trigger: mouse.steps[index].trigger }),
+          ...(mouse.steps[index]?.pattern && { pattern: mouse.steps[index].pattern }),
+          ...(mouse.steps[index]?.textEntry && { textEntry: true }),
         })) }
       } catch (error) {
         if (!(error instanceof PreviewNavigation)) throw error

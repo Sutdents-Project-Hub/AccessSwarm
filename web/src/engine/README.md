@@ -26,6 +26,7 @@ interruptions attributed to controls where available. Read `manualChecks`
 with `verificationStatus` before showing a pass. The list includes controls
 with no observed click effect, interrupted checks and uncertain observations. If there are entries,
 the status is `needs-manual-confirmation`, even with zero remaining barriers.
+A page with scripts but no derived task is `not-verified`.
 The CLI also merges interruptions from real-key playback into those report
 fields. Imported code shares the agent's realm and can interfere with this
 evidence.
@@ -53,6 +54,54 @@ does not use randomness. The sandbox nonce is independent of the run report.
 Individual requests time out after eight seconds. For timings see the
 [benchmark and workload definitions](../../../docs/evaluation.md).
 
+## Options for a run
+
+| Option | Meaning |
+| --- | --- |
+| `method` | `scanner`, `single-pass`, `single-pass-best` or `swarm` (default) |
+| `signal` | An `AbortSignal`. Repairs accepted so far are returned. The promise rejects with `RunStopped` only if no first scan exists yet |
+| `timeBudgetMs` | Total time for the run, 300,000 ms by default (`defaultTimeBudgetMs`). Same behaviour as `signal` when it runs out |
+
+`single-pass-best` applies the rule that fits each finding best, once and
+without review. `single-pass` always applies the first rule and is kept so
+that older results stay comparable.
+
+## Fields for the interface
+
+All of these are optional additions. Older saved runs do not have them.
+
+| Field | Meaning |
+| --- | --- |
+| `Outcome.effort[]` | One entry per task: `taskId`, `before`, `after`, `comparable` and sometimes `notice` |
+| `effort[].before`, `.after` | `{ keys, stops }`. `keys` counts every key press, including the ones that operate a control. `stops` counts the controls that received focus on the way |
+| `effort[].comparable` | False when the task could not be finished before, so the two numbers do not describe the same journey |
+| `effort[].notice` | `increased` when the repaired page needs at least 8 more keys and 1.5 times as many, `long-path` from 100 stops. Show it as a reminder. It never decides a status |
+| `TaskResult.effort`, `StepResult.keys` | The same counts for one replay and one step |
+| `Outcome.stopped` | `{ reason: 'aborted' or 'time-budget', unprocessed }`. `unprocessed` holds the ids of cards nobody finished |
+| `manualChecks[].code` | The cause behind `reason`, see below |
+| `StepResult.trap.undisclosed` | Escape then Tab does leave the field, but nothing visible says so |
+
+| `code` | Shown when |
+| --- | --- |
+| `external-script`, `external-style`, `embedded-content` | The preview leaves this part of the page out |
+| `blocked-request` | The page asked the network for data |
+| `script-error` | A page script failed in the preview |
+| `custom-element` | A component or shadow tree was not looked into |
+| `hover-rule` | A `:hover` rule could not be read |
+| `unsupported-event` | Double click, right click, touch or a single draggable item |
+| `page-csp` | The policy of the page would block scripts that a repair adds |
+| `candidate-limit` | More controls or states than one run explores |
+| `time-budget` | The run ended before everything was checked |
+| `direct-reorder` | A repair moves a list item itself, so check that the page saves the order |
+
+In the app the keys are counted during simulated playback. The CLI report has
+its own `effort` list from real key presses.
+
+Reviewer checks are named `Target task or check`, `No new axe violations`,
+`Previously working steps`, `Visible focus`, `Text entry`, `State styles` and
+`Page scripts`. When the target fails, the other tasks are not replayed, and
+`Previously working steps` and `State styles` are absent.
+
 ## Incremental verification
 
 Read the initial findings from `explorer.completed` and append later
@@ -68,13 +117,14 @@ cancelled Tab or immediate refocus to the control holding focus.
 `StepResult.dynamic` marks a runtime insertion and `interaction` records a
 mouse-based classification. `TaskResult.issues` carries presentation findings
 visible during replay. `Inspection.uncertain` can add manual checks with
-reason `uncertain`. Controls can have `readOnly`, `hover` and `draggableBefore`
-hints. An observed pointer entry can set `Observation.hover`.
+reason `uncertain`. Controls can have `readOnly` and `draggableBefore`
+hints. `Step.hover` marks a step where pointing alone was enough for a mouse. An observed pointer entry can set `Observation.hover`.
 `mountSandbox` accepts `playbackOnly: true` for frames that never call inspect.
 The CLI records a repeated Tab stop in `originalOrder.stall` when more
 controls follow and repeats this real-key check during review. The in-app
-walk remains simulated. An editor exit uses Escape followed by Tab or
-Shift+Tab. Plain Tab retains the original editor behavior.
+walk remains simulated. Both follow the rule in `walker.ts`. An editor exit
+uses Escape followed by Tab or Shift+Tab, and a visible sentence next to the
+field says so. Plain Tab retains the original editor behavior.
 
 ## Optional model adapter
 
@@ -83,8 +133,10 @@ the current source. The adapter must POST the `ModelProposal` as JSON to
 `/api/propose` and return its parsed response. This replaces the older
 whole-document answer format with `{ edits: [{ find, replace }], model, usage? }`.
 Matches must be unique, non-overlapping ranges of the original document.
-A proposal cannot change the DOM skeleton, scripts, handlers or protected
-attributes. Human review before exporting or using code is still necessary.
+A proposal cannot change the DOM skeleton, visible text, scripts, handlers or
+protected attributes. Protected attributes include everything that loads or
+links to another address, such as `src`, `srcset`, `poster`, `background`,
+`ping` and `url(` in a style, and everything that hides content. Human review before exporting or using code is still necessary.
 
 The engine tries up to three rules, then at most two model calls per card
 and six calls per run. It sends the actual review reason and a failed

@@ -1,16 +1,23 @@
 import type Axe from 'axe-core'
 import { z } from 'zod'
-import { tabbable } from 'tabbable'
-import type { Control, FocusNode, Inspection, Issue, Observation, Predicate, Step, Task, TaskResult } from '../contracts'
-import { presentationIssues, validationIssues } from './presentation'
-import { hoverIssues } from './hover'
+import type { Control, Inspection, Issue, Observation, Predicate, Step, StepResult, Task, TaskResult } from '../contracts'
+import { includesEffect } from '../effect-match'
+import { blindSpots, installShadowDiscovery } from './coverage'
 import { ancestorSelectors, selectorFor, caption, describe, target } from './dom'
+import {
+  beginEffect, click, currentEffects, defer, delegationRoot, dispatchEvent, hasClickBehavior, hasHoverHandler, hasMouseHandler,
+  installListenerDiscovery, listen, mouseClick, mouseDrag, mouseEnter, noteIntent, noteNavigation, observedEffects,
+} from './effects'
+import { installEnvironment, pageProblems } from './environment'
+import { colourRule, fieldLimits, isTextEntry, nearbyText, repeatablePattern, stateStyle } from './evidence'
+import { clearHover, hoverIssues, revealByHover } from './hover'
+import { presentationIssues, validationIssues } from './presentation'
 import { budgetKey, channel, locationCallKey, locationSetKey, requestSchema } from './protocol'
 import type { Request, Response } from './protocol'
-import {
-  beginEffect, click, clock, defer, delegationRoot, dispatchEvent, hasClickBehavior,
-  installListenerDiscovery, listen, hasHoverHandler, mouseClick, mouseDrag, mouseEnter, noteIntent, noteNavigation, observedEffects, settle, userEffectWindowMs,
-} from './effects'
+import { clock, installTimerTracking, settle, waitFor, waitForTransitions, waitUntilQuiet } from './timing'
+import { rendered, visible } from './visibility'
+import { closeModal, focusWithIndicator, keyEvent, positionFor, tabPath, walkTo } from './walk'
+import type { WalkLog } from './walk'
 
 z.config({ jitless: true })
 
@@ -31,6 +38,9 @@ const selectOne = document.querySelector.bind(document)
 const getStyle = getComputedStyle.bind(window)
 config.remove()
 installListenerDiscovery()
+installTimerTracking()
+installShadowDiscovery()
+installEnvironment({ listen, intent: noteIntent, navigate: noteNavigation })
 let budgetStarted = 0
 let lastCheckpoint = 0
 Object.defineProperty(window, budgetKey, {
@@ -58,12 +68,19 @@ function submitIntent(form: HTMLFormElement, submitter?: HTMLElement) {
   dispatchEvent.call(form, new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter }))
 }
 
+const localLocation = window.location
+/** Links and scripts that stay on the page work as usual, so hash routes and skip links can be tested. */
+function followFragment(fragment: string) {
+  noteIntent('navigation', fragment)
+  localLocation.hash = fragment
+}
+
 if (userPage) {
-  const localLocation = window.location
   Object.defineProperty(window, locationSetKey, {
     value(receiver: object, property: string, value: unknown, lexicalAssign?: (input: unknown) => void) {
       if (receiver === localLocation || receiver === window || receiver === document) {
-        noteNavigation(String(value))
+        if (property === 'hash' || String(value).startsWith('#')) followFragment(String(value))
+        else noteNavigation(String(value))
       } else if (lexicalAssign) lexicalAssign(value)
       else Reflect.set(receiver, property, value)
       return value
@@ -111,8 +128,9 @@ listen.call(document, 'click', (event: Event) => {
   const control = event.target.closest('button,input')
   if (link) afterBubble(event, () => {
     const destination = link.getAttribute('data-accessswarm-navigation') ?? link.getAttribute('href') ?? ''
-    noteNavigation(destination)
     preventDefault.call(event)
+    if (destination.startsWith('#')) followFragment(destination)
+    else noteNavigation(destination)
   })
   if (userPage && (control instanceof HTMLButtonElement || control instanceof HTMLInputElement)
     && (control.type === 'submit' || control.type === 'image') && control.form && !control.disabled) {
@@ -155,7 +173,7 @@ listen.call(window, 'click', (event: Event) => {
 if (userPage && window.navigation) {
   listen.call(window.navigation, 'navigate', (event: Event) => {
     const navigationEvent = event as NavigateEvent
-    if (!navigationEvent.cancelable) return
+    if (!navigationEvent.cancelable || navigationEvent.hashChange) return
     noteNavigation(navigationEvent.destination.url)
     preventDefault.call(event)
   })
@@ -172,107 +190,55 @@ function send(response: Reply): void {
   post({ channel, nonce, ...response }, parentOrigin ?? '*')
 }
 
-function tabElements(): HTMLElement[] {
-  const modal = selectOne('dialog:modal')
-  const root = modal instanceof HTMLElement ? modal : document.body
-  const candidates = tabbable(root, { includeContainer: modal !== null })
-  // Chrome includes the first enabled radio when no radio in the group is checked.
-  const groups = new Map<string, Set<HTMLInputElement>>()
-  for (const element of candidates) {
-    if (element instanceof HTMLInputElement && element.type === 'radio' && element.name) {
-      const key = JSON.stringify([element.form && selectorFor(element.form), element.name])
-      const group = groups.get(key) ?? new Set()
-      group.add(element)
-      groups.set(key, group)
-    }
-  }
-  const redundant = new Set([...groups.values()].flatMap((group) => [...group].slice(1)))
-  return candidates.filter((element): element is HTMLElement => element instanceof HTMLElement
-    && !(element instanceof HTMLInputElement && redundant.has(element)))
-}
-
-function tabPath(): FocusNode[] {
-  return tabElements().map((element) => {
-    const { left, top, width, height } = element.getBoundingClientRect()
-    return {
-      selector: selectorFor(element), label: caption(element), tabIndex: element.tabIndex,
-      rect: { x: left + scrollX, y: top + scrollY, width, height },
-    }
-  })
-}
-
 const implicitSubmitTypes = 'text,search,url,tel,email,password,date,time,number,week,month,datetime-local'.split(',')
 
-function inventory(): Control[] {
-  const native = 'input:not([type=hidden]),button,select,textarea,a[href],area[href],summary,[contenteditable]:not([contenteditable=false]),[tabindex],[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link]'
-  return [...selectAll('body *')].flatMap((element) => {
+const native = 'input:not([type=hidden]),button,select,textarea,a[href],area[href],summary,[contenteditable]:not([contenteditable=false]),[tabindex],[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link]'
+const reactsToMouse = (element: Element) => hasClickBehavior(element) || hasHoverHandler(element) || !!delegationRoot(element)
+
+/** A label often stands in for a file field or a checkbox that nobody can see or focus. */
+function hiddenField(element: Element): HTMLInputElement | undefined {
+  const field = element instanceof HTMLLabelElement ? element.control : null
+  return field instanceof HTMLInputElement && ['file', 'checkbox', 'radio'].includes(field.type) && !field.disabled && !rendered(field) ? field : undefined
+}
+
+/** Elements that share this text are written the same way, so a shared handler treats them the same. */
+const lookalike = (element: Element) => [element.parentElement, element].map((node) => node && [node.localName, ...node.classList,
+  ...[...node.attributes].filter(({ name }) => name.startsWith('data-') && !name.startsWith('data-accessswarm')).map(({ name }) => name)].join('.')).join('>').slice(0, 512)
+
+function inventory(among: Iterable<Element> = selectAll('body *'), hidden = false): Control[] {
+  return [...among].flatMap((element) => {
+    if (!(element instanceof HTMLElement)) return []
     const hover = hasHoverHandler(element)
+    const field = hiddenField(element)
     const prior = element.previousElementSibling
     const draggableBefore = element.matches('[draggable=true]') && prior?.matches('[draggable=true]') ? selectorFor(prior) : undefined
-    const direct = hasClickBehavior(element) || !!draggableBefore || (hover && !element.querySelector('button,a[href],[tabindex]'))
+    const direct = hasClickBehavior(element) || !!draggableBefore || !!field || (hover && !element.querySelector('button,a[href],[tabindex]'))
     const delegate = !direct ? delegationRoot(element) : undefined
     const scripted = element !== document.body && (direct || !!delegate)
     if (!element.matches(native) && !scripted) return []
-    if (!(element instanceof HTMLElement) || element.getClientRects().length === 0
-      || getStyle(element).visibility !== 'visible' || element.closest('[inert]')) return []
-    const form = (element instanceof HTMLInputElement || element instanceof HTMLButtonElement
-      || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement) ? element.form : null
-    const type = 'type' in element && typeof element.type === 'string' ? element.type : ''
+    // A transparent native field on top of a styled box still takes the click and the focus.
+    if (!hidden && !(element.matches('input,select,textarea') ? rendered(element) : visible(element))) return []
+    const source = field ?? element
+    const form = (source instanceof HTMLInputElement || source instanceof HTMLButtonElement
+      || source instanceof HTMLSelectElement || source instanceof HTMLTextAreaElement) ? source.form : null
+    const type = 'type' in source && typeof source.type === 'string' ? source.type : ''
     return [{
       selector: selectorFor(element), tag: element.localName, role: element.getAttribute('role') ?? '',
       label: caption(element), description: describe(element), disabled: element.matches(':disabled,[aria-disabled=true]'),
-      type, required: element.matches(':required'), form: form ? selectorFor(form) : null,
+      type, required: source.matches(':required'), form: form ? selectorFor(form) : null,
       href: element.getAttribute('href'),
       options: element instanceof HTMLSelectElement
         ? [...element.options].filter((option) => !option.disabled && !option.closest('optgroup[disabled]')).map((option) => option.value)
         : [],
-      ...(draggableBefore && { draggableBefore }), ...(hover && { hover: true }),
-      ...(element.matches('input[readonly],textarea[readonly]') && { readOnly: true }),
-      behaviorExcluded: false, scripted, ...(delegate && { delegate, ancestors: ancestorSelectors(element) }),
+      ...(draggableBefore && { draggableBefore }), ...(field && { labelFor: selectorFor(field) }),
+      ...(element.matches('input[readonly],textarea[readonly]') && { readOnly: true }), ...fieldLimits(element),
+      ...(getStyle(element).cursor === 'pointer' && { pointer: true }),
+      ...((element.matches('[aria-selected=true],[aria-checked=true],[aria-current]:not([aria-current=false])')
+        || (source instanceof HTMLInputElement && source.type === 'radio' && source.checked)) && { chosen: true }),
+      ...(isTextEntry(element) && hasMouseHandler(element) && { opensOnClick: true }),
+      behaviorExcluded: false, scripted, ...(delegate && { delegate, ancestors: ancestorSelectors(element), lookalike: lookalike(element) }),
     }]
   })
-}
-
-function keyEvent(element: HTMLElement, type: 'keydown' | 'keyup', key: string): boolean {
-  return dispatchEvent.call(element, new Keyboard(type, { key, bubbles: true, cancelable: true, composed: true }))
-}
-
-type Trap = NonNullable<TaskResult['steps'][number]['trap']>
-function walkTo(element: HTMLElement, path: string[], hidden: Set<string>, trapped: (trap: Trap) => void): boolean {
-  const visited = new Set<Element>()
-  const limit = tabElements().length + 2
-  for (let count = 0; count < limit; count++) {
-    const current = document.activeElement
-    if (current === element) return true
-    if (current && visited.has(current)) return false
-    if (current) visited.add(current)
-    const nodes = tabElements()
-    const index = current instanceof HTMLElement ? nodes.indexOf(current) : -1
-    const destination = nodes[(index + 1) % nodes.length]
-    if (!destination) return false
-    const origin = current instanceof HTMLElement ? current : document.body
-    if (origin.hasAttribute('data-tab-exit')) {
-      keyEvent(origin, 'keydown', 'Escape')
-      keyEvent(origin, 'keyup', 'Escape')
-    }
-    const allowed = keyEvent(origin, 'keydown', 'Tab')
-    if (allowed && document.activeElement === current) {
-      const before = focusStyle(destination)
-      nativeFocus.call(destination)
-      if (document.activeElement === destination) {
-        path.push(selectorFor(destination))
-        if (missingFocus(destination, before)) hidden.add(selectorFor(destination))
-      }
-      keyEvent(destination, 'keyup', 'Tab')
-    } else if (document.activeElement instanceof HTMLElement && document.activeElement !== current) {
-      path.push(selectorFor(document.activeElement))
-    }
-    if (document.activeElement === origin && origin !== destination && origin !== document.body && nodes.includes(element)) {
-      trapped({ selector: selectorFor(origin), reason: allowed ? 'refocused' : 'cancelled' })
-      return false
-    }
-  }
-  return document.activeElement === element
 }
 
 function sampleFile(input: HTMLInputElement, name: string): void {
@@ -292,24 +258,60 @@ function nativeClick(element: HTMLElement, key: string): boolean {
   return element.matches('a[href],area[href]') && key === 'Enter'
 }
 
-function editValue(element: HTMLElement, value: string): boolean {
-  if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
-    if (element.disabled || ('readOnly' in element && element.readOnly)) return false
-    element.value = value
-  } else if (element.isContentEditable) element.textContent = value
-  else return false
-  element.dispatchEvent(new Event('input', { bubbles: true }))
-  element.dispatchEvent(new Event('change', { bubbles: true }))
-  return true
+type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+const isField = (element: Element): element is Field => element instanceof HTMLInputElement
+  || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement
+const setters = [HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement]
+  .map((type) => ({ type, set: Object.getOwnPropertyDescriptor(type.prototype, 'value')!.set! }))
+
+/** Frameworks replace the setter on their own fields, so go through the browser's. */
+function setValue(element: HTMLElement, value: string) {
+  if (isField(element)) setters.find(({ type }) => element instanceof type)!.set.call(element, value)
+  else element.textContent = value
+}
+const announce = (element: HTMLElement, type: string) => dispatchEvent.call(element, new Event(type, { bubbles: true }))
+
+/** Types one key at a time, because a page can cancel single keys and limit the length. */
+function typeText(element: HTMLElement, value: string, log: WalkLog) {
+  const read = () => isField(element) ? element.value : element.textContent ?? ''
+  const limit = 'maxLength' in element && typeof element.maxLength === 'number' && element.maxLength >= 0 ? element.maxLength : Infinity
+  let started = false
+  for (const key of value) {
+    log.keys++
+    if (keyEvent(element, 'keydown', key) && keyEvent(element, 'keypress', key)
+      && dispatchEvent.call(element, new InputEvent('beforeinput', { data: key, inputType: 'insertText', bubbles: true, cancelable: true, composed: true }))) {
+      const text = started ? read() : ''
+      if (text.length < limit) {
+        setValue(element, text + key)
+        started = true
+        dispatchEvent.call(element, new InputEvent('input', { data: key, inputType: 'insertText', bubbles: true, composed: true }))
+      }
+    }
+    keyEvent(element, 'keyup', key)
+  }
+  if (started) announce(element, 'change')
 }
 
-function activate(element: HTMLElement, step: Step): boolean {
-  if (step.action === 'focus') return document.activeElement === element
-  if (step.action === 'type' || step.action === 'select') return editValue(element, step.value ?? '')
+function editValue(element: HTMLElement, value: string, log: WalkLog) {
+  if (isField(element) ? element.disabled || ('readOnly' in element && element.readOnly) : !element.isContentEditable) return
+  if (isTextEntry(element)) { typeText(element, value, log); return }
+  if (element instanceof HTMLSelectElement) {
+    const index = [...element.options].findIndex((option) => option.value === value)
+    log.keys += Math.max(1, Math.abs(index - element.selectedIndex))
+  } else log.keys += Math.max(1, value.replace(/\D/g, '').length)
+  setValue(element, value)
+  announce(element, 'input')
+  announce(element, 'change')
+}
+
+function activate(element: HTMLElement, step: Step, log: WalkLog) {
+  if (step.action === 'focus') return
+  if (step.action === 'type' || step.action === 'select') { editValue(element, step.value ?? '', log); return }
   const key = ({
     enter: 'Enter', upload: 'Enter', space: ' ', escape: 'Escape', 'arrow-up': 'ArrowUp',
   } as const)[step.action]
   clickedFile = undefined
+  log.keys++
   const release = key === ' '
   const triggerDefault = keyEvent(element, 'keydown', key)
   if (triggerDefault && !release && nativeClick(element, key)) click.call(element)
@@ -319,15 +321,18 @@ function activate(element: HTMLElement, step: Step): boolean {
     if (submitter instanceof HTMLElement && !submitter.matches(':disabled')) click.call(submitter)
     else if (!submitter) element.form.requestSubmit()
   }
-  if (triggerDefault && key === 'Escape' && element.closest('dialog:modal') instanceof HTMLDialogElement) {
-    const dialog = element.closest('dialog:modal') as HTMLDialogElement
-    const cancel = new Event('cancel', { cancelable: true })
-    if (dialog.dispatchEvent(cancel)) dialog.close()
-  }
-  const keyup = keyEvent(element, 'keyup', key)
-  if (triggerDefault && keyup && release && nativeClick(element, key)) click.call(element)
+  if (triggerDefault && key === 'Escape') closeModal(element)
+  // The release lands wherever focus is by then. A button only reacts when it saw both halves.
+  const holder = document.activeElement ?? element
+  const keyup = keyEvent(holder, 'keyup', key)
+  if (triggerDefault && keyup && release && holder === element && nativeClick(element, key)) click.call(element)
   if (clickedFile && step.action === 'upload') sampleFile(clickedFile, step.value ?? 'sample.txt')
-  return true
+}
+
+function pressArrowDown(element: HTMLElement, log: WalkLog) {
+  log.keys++
+  keyEvent(element, 'keydown', 'ArrowDown')
+  keyEvent(document.activeElement ?? element, 'keyup', 'ArrowDown')
 }
 
 function check(predicate: Predicate): boolean {
@@ -335,7 +340,10 @@ function check(predicate: Predicate): boolean {
   if (!element) return false
   switch (predicate.kind) {
     case 'focus': return document.activeElement === element
-    case 'effect': return predicate.effects.every((expected) => observedEffects().includes(expected))
+    case 'effect': {
+      const observed = currentEffects()
+      return predicate.effects.every((expected) => includesEffect(observed, expected))
+    }
     case 'activated': return activated.has(element)
     case 'file': return element instanceof HTMLInputElement && element.files?.[0]?.name === predicate.equals
     case 'text': return element.textContent?.includes(predicate.includes) ?? false
@@ -357,49 +365,55 @@ const axeKinds: Record<string, Issue['kind']> = {
   'color-contrast': 'low-contrast',
 }
 
-function focusStyle(element: HTMLElement) {
-  const style = getStyle(element)
-  return {
-    outlined: style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0,
-    shadow: style.boxShadow,
-    border: style.borderColor,
-    background: style.backgroundColor,
-  }
-}
-
-function missingFocus(element: HTMLElement, before: ReturnType<typeof focusStyle>): boolean {
-  const after = focusStyle(element)
-  if (after.outlined || before.shadow !== after.shadow || before.border !== after.border || before.background !== after.background) {
-    return false
-  }
-  return element.matches(':focus-visible') || /(?:^|;)\s*outline\s*:\s*(?:none|0)/i.test(element.getAttribute('style') ?? '')
-}
-
-function extraIssues(order: FocusNode[]): Issue[] {
+function extraIssues(order: Inspection['order']): Issue[] {
   const issues: Issue[] = []
-  const add = (kind: Issue['kind'], node: Element, evidence: string, wcag: string[]) => {
-    issues.push({ kind, selector: selectorFor(node), description: describe(node), evidence, wcag })
+  const add = (kind: Issue['kind'], node: Element, evidence: string, wcag: string[], more?: Partial<Issue>) => {
+    issues.push({ kind, selector: selectorFor(node), description: describe(node), evidence, wcag, ...more })
   }
   for (const node of selectAll('input[placeholder],textarea[placeholder]')) {
     if (!(node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) || !node.getClientRects().length) continue
     if (node.labels?.length || node.getAttribute('aria-label')?.trim() || node.getAttribute('title')?.trim()
       || node.getAttribute('aria-labelledby')?.split(/\s+/).some((id) => document.getElementById(id)?.textContent?.trim())) continue
-    add('missing-label', node, 'Placeholder text is the only field label.', ['3.3.2'])
+    const nearby = nearbyText(node)
+    add('missing-label', node, 'Placeholder text is the only field label.', ['3.3.2'], nearby && { nearbyText: nearby })
   }
   issues.push(...presentationIssues())
   const initial = document.activeElement
   for (const { selector } of order) {
     const node = target(selector)
-    if (!node) continue
-    const before = focusStyle(node)
-    node.focus({ preventScroll: true })
-    if (document.activeElement === node && missingFocus(node, before)) {
+    if (node && !focusWithIndicator(node)) {
       add('removed-focus-ring', node, 'No focus indicator was observed on this control.', ['2.4.7'])
     }
   }
   if (initial instanceof HTMLElement && initial !== document.body) initial.focus({ preventScroll: true })
   else if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
   return issues
+}
+
+/** Measured values behind a finding, so that a repair can be the smallest one that works. */
+function axeEvidence(rule: string, element: Element, data: unknown): Partial<Issue> {
+  if (axeKinds[rule] === 'missing-label') {
+    const nearby = nearbyText(element)
+    return nearby ? { nearbyText: nearby } : {}
+  }
+  if (rule !== 'color-contrast' || !data || typeof data !== 'object') return {}
+  const { fgColor, bgColor, expectedContrastRatio } = data as Record<string, unknown>
+  const required = Number.parseFloat(String(expectedContrastRatio))
+  if (typeof fgColor !== 'string' || typeof bgColor !== 'string' || !required) return {}
+  const source = colourRule(element)
+  return { contrast: { foreground: fgColor, background: bgColor, required, ...(source && { rule: source }) } }
+}
+
+/** Text fields where the page swallows the space key. Runs last, because it presses a real handler. */
+function spaceBlocked(): string[] {
+  return [...selectAll('input,textarea,[contenteditable]')].flatMap((element) => {
+    if (!(element instanceof HTMLElement) || !isTextEntry(element) || !rendered(element)
+      || element.matches(':disabled,[readonly],[type=number],[type=email],[type=url]')) return []
+    nativeFocus.call(element, { preventScroll: true })
+    const typed = keyEvent(element, 'keydown', ' ') && keyEvent(element, 'keypress', ' ')
+    keyEvent(element, 'keyup', ' ')
+    return typed ? [] : [selectorFor(element)]
+  })
 }
 
 async function inspect(extras: boolean): Promise<Inspection> {
@@ -412,21 +426,29 @@ async function inspect(extras: boolean): Promise<Inspection> {
       if (typeof first !== 'string') return []
       const element = selectOne(first)
       if (!element) return []
+      // The rule predates browsers that let Tab reach a scrolling box by itself.
+      if (violation.id === 'scrollable-region-focusable' && order.some((stop) => stop.selector === selectorFor(element))) return []
       return [{
         ancestors: ancestorSelectors(element), kind: axeKinds[violation.id] ?? 'axe', description: describe(element),
         selector: selectorFor(element), evidence: violation.help, rule: violation.id,
-        wcag: violation.tags.filter((tag) => /^wcag\d{3,4}$/.test(tag)),
+        wcag: violation.tags.filter((tag) => /^wcag\d{3,4}$/.test(tag)), ...axeEvidence(violation.id, element, node.any[0]?.data),
       }]
     }),
   )
   const result: Inspection = { order, issues, controls: inventory(), forms: [...document.forms].map(selectorFor) }
   if (extras) {
-    issues.push(...extraIssues(order), ...hoverIssues())
     const uncertain: NonNullable<Inspection['uncertain']> = []
+    const hover = hoverIssues(uncertain)
+    issues.push(...extraIssues(order), ...hover.issues)
+    result.controls.push(...inventory(hover.controls, true))
+    uncertain.push(...blindSpots())
     simulating = true
     try {
-      issues.push(...await validationIssues(uncertain, userPage))
+      issues.push(...await validationIssues(uncertain))
+      const blocked = spaceBlocked()
+      if (blocked.length) result.spaceBlocked = blocked
     } finally { simulating = false }
+    uncertain.push(...pageProblems())
     if (uncertain.length) result.uncertain = uncertain
   }
   return result
@@ -436,22 +458,40 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
   simulating = true
   try {
     for (const step of setup) {
+      await appears(step.selector)
       const control = target(step.selector)
       if (!control) return { effects: [], controls: [] }
       reportInteraction(control)
+      beginEffect()
       mouseStep(control, step)
-      await settle(userPage ? userEffectWindowMs : 0)
+      if (!await waitFor(() => check(step.success))) return { effects: [], controls: [] }
+      await waitUntilQuiet()
     }
     const control = target(selector)
     if (!control) return { effects: [], controls: [] }
     reportInteraction(control)
+    if (!visible(control)) revealByHover(control)
+    const words = () => document.body.innerText
+    const before = words()
     beginEffect()
     mouseEnter(control)
-    const hover = observedEffects().length > 0
-    mouseClick(control)
-    // Allow browser-side navigation policy and the frame's load event to settle as well as DOM callbacks.
-    await settle(userPage ? userEffectWindowMs : 0)
-    return { effects: observedEffects(), controls: inventory(), hover }
+    await settle(0)
+    const pointing = observedEffects()
+    const revealed = pointing.length > 0 && words() !== before
+    beginEffect()
+    mouseClick(control, true)
+    // Allow browser-side navigation policy and the frame's load event to settle as well as page timers.
+    await waitUntilQuiet()
+    // Arriving at the control already focuses it for a keyboard user.
+    const all = observedEffects().filter((effect) => effect !== 'focus:' + selector)
+    // Keyboard focus scrolls the page as well, so a scroll position only counts when nothing else happened.
+    const lasting = all.filter((effect) => !effect.startsWith('scroll:'))
+    const clicked = lasting.length ? lasting : all
+    const hover = pointing.length > 0 && !clicked.length
+    const problems = pageProblems()
+    if (revealed && !hover) problems.push({ reason: 'uncertain', code: 'hover-rule', selector,
+      description: 'Pointing at "' + describe(control).slice(0, 80) + '" also shows something. Check that keyboard focus shows it too.' })
+    return { effects: hover ? pointing : clicked, controls: inventory(), hover, ...(problems.length && { manual: problems }) }
   } finally {
     simulating = false
   }
@@ -459,7 +499,12 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
 
 function mouseStep(element: HTMLElement, step: Step) {
   if (step.action === 'focus') { nativeFocus.call(element); return }
-  if (step.action === 'type' || step.action === 'select') { activate(element, step); return }
+  if (step.action === 'type' || step.action === 'select') {
+    const field = element instanceof HTMLLabelElement && element.control ? element.control : element
+    nativeFocus.call(field)
+    editValue(field, step.value ?? '', { path: [], hidden: new Set(), keys: 0 })
+    return
+  }
   if (step.action === 'arrow-up' && step.success.kind === 'before') {
     const item = target(step.success.selector)
     const destination = target(step.success.other)
@@ -474,10 +519,43 @@ function mouseStep(element: HTMLElement, step: Step) {
   if (clickedFile && step.action === 'upload') sampleFile(clickedFile, step.value ?? 'sample.txt')
 }
 
+type Evidence = Pick<StepResult, 'trap' | 'interaction' | 'dynamic' | 'trigger' | 'pattern' | 'textEntry' | 'restyled'>
+
+/** What a mouse user has to do for this step, which tells the kind of barrier apart. */
+async function mouseReplay(task: Task, index: number, element: HTMLElement, evidence: Evidence) {
+  const step = task.steps[index]
+  const nextStep = task.steps[index + 1]
+  const next = nextStep && target(nextStep.selector)
+  const hiddenBefore = next && !visible(next)
+  const before = check(step.success)
+  mouseEnter(element)
+  const hover = !before && check(step.success)
+  mouseStep(element, step)
+  await waitFor(() => check(step.success))
+  const choice = nextStep?.success
+  if (hover) evidence.interaction = 'hover-menu'
+  else if (choice && (choice.kind === 'text' || choice.kind === 'value') &&
+    !element.matches('input[readonly]') && element.contains(target(choice.selector)) && hiddenBefore) evidence.interaction = 'custom-select'
+  else if (hiddenBefore && next && visible(next) && step.success.kind === 'attribute'
+    && !element.matches('input,[role=button]') && !next.closest('table,dialog,[role=dialog],[role=grid]')
+    && nextStep.action !== 'upload') evidence.interaction = 'unreachable-menu'
+  else if (!nextStep && element.closest('form') && element.matches('button,input[type=submit],[role=button]')
+    && ['text', 'submitted'].includes(step.success.kind)) evidence.interaction = 'failed-submit'
+}
+
+function outcomeText(step: StepResult): string {
+  if (step.trap?.undisclosed) return 'Escape then Tab leaves ' + step.trap.selector + ', but nothing visible says so.'
+  if (step.trap) return 'Tab ' + step.trap.reason + ' at ' + step.trap.selector + ' before ' + step.selector
+  return step.pass ? 'Observed the expected result.' : step.reached
+    ? 'The key did not produce the expected result.' : 'Tab did not reach the control.'
+}
+
+/** The step before may still be opening the part of the page that holds this control. */
+const appears = (selector: string) => waitFor(() => { const element = target(selector); return !!element && rendered(element) })
+
 async function runTask(task: Task, mouse = false): Promise<TaskResult> {
   const initial = new Set(selectAll('body *'))
-  const focusPath: string[] = []
-  const hidden = new Set<string>()
+  const log: WalkLog = { path: [], hidden: new Set(), keys: 0 }
   const issues = new Map<string, Issue>()
   const steps: TaskResult['steps'] = []
   activated = new WeakSet()
@@ -485,50 +563,65 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
   internalTask = true
   simulating = true
   try {
-    for (const step of task.steps) {
+    for (const [index, step] of task.steps.entries()) {
+      await appears(step.selector)
       const element = target(step.selector)
-      const evidence: Pick<TaskResult['steps'][number], 'trap' | 'interaction' | 'dynamic'> = {}
+      const evidence: Evidence = {}
+      const keysBefore = log.keys
       if (element && !initial.has(element)) evidence.dynamic = true
-      const reached = element !== null && (mouse ? !!element.getClientRects().length && getStyle(element).visibility === 'visible'
-        : walkTo(element, focusPath, hidden, (trap) => { evidence.trap = trap }))
-      if (step.success.kind === 'effect') beginEffect()
+      if (element && isTextEntry(element)) evidence.textEntry = true
+      delete log.trap
+      if (mouse) {
+        clearHover()
+        const trigger = element && !visible(element) ? revealByHover(element) : undefined
+        if (trigger) evidence.trigger = selectorFor(trigger)
+      }
+      beginEffect()
+      const already = check(step.success)
+      const reached = element !== null && (mouse ? rendered(element) : await walkTo(step.selector, log))
+      if (log.trap) evidence.trap = log.trap
       if (reached) {
         if (userPage) reportInteraction(element)
-        if (mouse) {
-          const nextStep = task.steps[steps.length + 1]
-          const next = nextStep && target(nextStep.selector)
-          const hiddenBefore = next && !next.getClientRects().length
-          const before = check(step.success)
-          mouseEnter(element)
-          const hover = !before && check(step.success)
-          mouseStep(element, step)
-          const choice = nextStep?.success
-          if (hover) evidence.interaction = 'hover-menu'
-          else if (choice && (choice.kind === 'text' || choice.kind === 'value') &&
-            !element.matches('input[readonly]') && element.contains(target(choice.selector)) && hiddenBefore) evidence.interaction = 'custom-select'
-          else if (hiddenBefore && next?.getClientRects().length && step.success.kind === 'attribute'
-            && !element.matches('input,[role=button]') && !next.closest('table,dialog,[role=dialog],[role=grid]')
-            && nextStep.action !== 'upload') evidence.interaction = 'unreachable-menu'
-          else if (!nextStep && element.closest('form') && element.matches('button,input[type=submit],[role=button]')
-            && ['text', 'submitted'].includes(step.success.kind)) evidence.interaction = 'failed-submit'
+        if (mouse) await mouseReplay(task, index, element, evidence)
+        // Focus or arrow keys can produce the result on their own. Pressing again could undo it.
+        else if (already || !check(step.success)) {
+          const focused = document.activeElement instanceof HTMLElement ? document.activeElement : element
+          const style = stateStyle(focused)
+          // Text fields open their list with the arrow key, because Enter may already have another meaning.
+          const list = step.action === 'enter' && step.success.kind !== 'submitted' && isTextEntry(focused)
+          if (list) pressArrowDown(focused, log)
+          if (!list || !await waitFor(() => check(step.success))) {
+            activate(focused, step, log)
+            await waitFor(() => check(step.success))
+          }
+          if (focused.isConnected) {
+            const after = stateStyle(focused)
+            const restyled = Object.keys(style).filter((name) => style[name] !== after[name])
+            if (restyled.length) evidence.restyled = restyled
+          }
         }
-        else activate(element, step)
       }
-      if (reached) await settle(userPage && step.success.kind === 'effect' ? userEffectWindowMs : 0)
+      if (!mouse && !reached && element && !visible(element)) {
+        const trigger = revealByHover(element, true)
+        if (trigger) evidence.trigger = selectorFor(trigger)
+        clearHover()
+      }
       const pass = reached && check(step.success)
+      if (!pass && element) {
+        const pattern = repeatablePattern(element, reactsToMouse)
+        if (pattern) evidence.pattern = pattern
+      }
       if (!mouse && pass && ['enter', 'space', 'select'].includes(step.action)) {
         for (const issue of presentationIssues()) issues.set(issue.kind + ' ' + issue.selector, issue)
       }
-      steps.push({
-        selector: step.selector, action: step.action, reached, pass, ...evidence,
-        detail: evidence.trap ? 'Tab ' + evidence.trap.reason + ' at ' + evidence.trap.selector + ' before ' + step.selector
-          : pass ? 'Observed the expected result.' : reached
-          ? 'The key did not produce the expected result.' : 'Tab did not reach the control.',
-      })
+      const result: StepResult = { selector: step.selector, action: step.action, reached, pass, ...evidence, keys: log.keys - keysBefore, detail: '' }
+      steps.push({ ...result, detail: outcomeText(result) })
     }
+    const problems = pageProblems()
     return {
-      taskId: task.id, steps, ...(issues.size && { issues: [...issues.values()] }), focusPath, hiddenFocus: [...hidden],
-      pass: steps.every((step) => step.pass) && check(task.success),
+      taskId: task.id, steps, ...(issues.size && { issues: [...issues.values()] }), focusPath: log.path, hiddenFocus: [...log.hidden],
+      pass: steps.every((step) => step.pass) && await waitFor(() => check(task.success)),
+      ...(!mouse && { effort: { keys: log.keys, stops: log.path.length } }), ...(problems.length && { manual: problems }),
     }
   } finally {
     internalTask = false
@@ -543,15 +636,19 @@ async function dispatch(request: Request): Promise<Reply> {
     case 'path': return { id, command, result: tabPath() }
     case 'task': return { id, command, result: await runTask(request.task, request.mouse) }
     case 'begin': {
+      if (request.selector) await appears(request.selector)
       const element = request.selector && target(request.selector)
       if (element) reportInteraction(element)
       beginEffect()
       return { id, command, result: true }
     }
     case 'observe': return { id, command, result: await observe(request.selector, request.setup) }
-    case 'check':
-      if (userPage && request.predicate.kind === 'effect') await settle(userEffectWindowMs)
-      return { id, command, result: check(request.predicate) }
+    case 'position': {
+      await waitForTransitions()
+      return { id, command, result: positionFor(request.selector) }
+    }
+    case 'check': return { id, command, result: request.immediate
+      ? check(request.predicate) : await waitFor(() => check(request.predicate)) }
     case 'focus': {
       const element = target(request.selector)
       element?.focus()
@@ -561,8 +658,10 @@ async function dispatch(request: Request): Promise<Reply> {
       const element = target(request.step.selector)
       simulating = true
       try {
-        return { id, command, result: !!element && document.activeElement === element
-          && activate(element, request.step) && check(request.step.success) }
+        if (!element || document.activeElement !== element) return { id, command, result: false }
+        beginEffect()
+        activate(element, request.step, { path: [], hidden: new Set(), keys: 0 })
+        return { id, command, result: await waitFor(() => check(request.step.success)) }
       } finally {
         simulating = false
       }

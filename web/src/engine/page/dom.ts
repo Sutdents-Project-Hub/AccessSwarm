@@ -1,10 +1,15 @@
+import { idSelector } from '../selector'
+
 const query = document.querySelector.bind(document)
 const queryAll = document.querySelectorAll.bind(document)
 const byId = document.getElementById.bind(document)
 
 export function selectorFor(element: Element): string {
   const id = element.getAttribute('id')
-  if (id && /^[A-Za-z_][\w-]*$/.test(id) && queryAll('#' + id).length === 1) return '#' + id
+  if (id) {
+    const selector = idSelector(id)
+    if (queryAll(selector).length === 1) return selector
+  }
   if (!element.parentElement) return element.localName
   const siblings = [...element.parentElement.children].filter((sibling) => sibling.localName === element.localName)
   return selectorForPath(element.parentElement) + ' > ' + element.localName + ':nth-of-type(' + (siblings.indexOf(element) + 1) + ')'

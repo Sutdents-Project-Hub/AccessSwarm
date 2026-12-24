@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { checkTabOrder, openHarness, replayWithKeys, runEngine } from '../cli/browser'
 import type { Source, Task } from '../src/engine/contracts'
 
-const url = 'http://127.0.0.1:5181/cli/harness.html'
+const url = '/cli/harness.html'
 const source = (body: string, css = ''): Source => ({
   mode: 'user',
   html: '<!doctype html><html lang="en"><head><title>Workshop</title><style>' + css

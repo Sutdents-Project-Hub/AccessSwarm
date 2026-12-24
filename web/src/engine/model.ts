@@ -4,15 +4,21 @@ import type { editsSchema } from './contracts'
 import type { z } from 'zod'
 import { elements, nodeText } from './page/html'
 
-function executableContent(html: string) {
-  return elements(parse(html)).flatMap((node) => {
-    const attrs = node.attrs.filter(({ name }) => name.startsWith('on') ||
-      ['href', 'src', 'srcset', 'srcdoc', 'action', 'formaction', 'data', 'http-equiv', 'nonce'].includes(name))
+const linking = ['href', 'src', 'srcset', 'imagesrcset', 'srcdoc', 'action', 'formaction', 'data', 'http-equiv', 'nonce', 'ping', 'background',
+  'poster', 'manifest', 'codebase', 'archive', 'cite', 'longdesc', 'profile', 'usemap', 'attributionsrc', 'target', 'download', 'xlink:href', 'is']
+// What visitors read or send stays the author's own. Repairs may add names for assistive technology.
+const content = ['id', 'hidden', 'disabled', 'inert', 'type', 'name', 'value', 'placeholder', 'title', 'maxlength', 'min', 'max', 'pattern', 'contenteditable', 'open', 'checked', 'selected']
+/** Styles that could load something or hide the author's words. CSS escapes and comments can disguise either. */
+const riskyStyle = /url|image|src\s*\(|@import|\\|\/\*|content\s*:|display\s*:\s*none|visibility|opacity|clip|font-size\s*:\s*0/i
+
+function protectedContent(html: string) {
+  const nodes = elements(parse(html))
+  return [nodeText(parse(html)), ...nodes.map((node) => {
+    const kept = node.attrs.filter(({ name, value }) => name.startsWith('on') || linking.includes(name) || content.includes(name)
+      || (name === 'style' && riskyStyle.test(value)))
     const active = ['script', 'iframe', 'embed', 'object', 'base', 'style', 'link', 'meta'].includes(node.tagName)
-    // Keep the DOM skeleton, identifiers and network/execution boundaries intact.
-    const stable = node.attrs.filter(({ name }) => ['id', 'hidden', 'disabled', 'inert', 'type', 'name'].includes(name))
-    return [JSON.stringify([node.tagName, stable, active ? node.attrs : attrs, active && nodeText(node)])]
-  })
+    return JSON.stringify([node.tagName, active ? node.attrs : kept, active && nodeText(node)])
+  })]
 }
 
 // All offsets refer to the unmodified input. Never interpret replacement tokens or
@@ -32,6 +38,6 @@ export function applyEdits(html: string, edits: z.infer<typeof editsSchema>['edi
     boundary = range.start
   }
   if (after === html || !inputHtml.safeParse(after).success) return
-  if (JSON.stringify(executableContent(html)) !== JSON.stringify(executableContent(after))) return
+  if (JSON.stringify(protectedContent(html)) !== JSON.stringify(protectedContent(after))) return
   return after
 }

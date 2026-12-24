@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { checkTabOrder, openHarness, replayWithKeys, runEngine } from '../cli/browser'
 import { scienceFair } from '../src/sites/science-fair'
 
-const url = 'http://127.0.0.1:5181/cli/harness.html'
+const url = '/cli/harness.html'
 
 test('the science fair needs a second repair and receives project.pdf from real keys', async ({ page }) => {
   const diagnostics: string[] = []

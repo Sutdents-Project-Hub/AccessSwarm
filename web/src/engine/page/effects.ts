@@ -1,35 +1,87 @@
 import { selectorFor } from './dom'
+import { beginAction } from './timing'
 
 const nativeListen = EventTarget.prototype.addEventListener
 const nativeDispatch = EventTarget.prototype.dispatchEvent
 const nativeClick = HTMLElement.prototype.click
 const microtask = queueMicrotask.bind(window)
-const now = performance.now.bind(performance)
-const timeout = setTimeout.bind(window)
 const query = document.querySelectorAll.bind(document)
 const parseUrl = URL
 const mouseTypes = new Set(['click', 'pointerdown', 'pointerup', 'mousedown', 'mouseup'])
 const hoverTypes = new Set(['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'])
+// The preview has no keyboard equivalent to compare these with, so a person has to look.
+const otherGestures = new Set(['dblclick', 'contextmenu', 'auxclick', 'touchstart', 'touchend'])
 const listeners = new WeakSet<EventTarget>()
 const hoverListeners = new WeakSet<EventTarget>()
+const gestureTargets = new Map<EventTarget, Set<string>>()
 const clickable = 'button,input,select,textarea,a[href],area[href],summary,[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link],[onclick],[onpointerdown],[onpointerup],[onmousedown],[onmouseup]'
 const delegateTargets = 'a,div,span,li,label,p,img,article,tr,td,th,option,[data-action],[data-href],[tabindex]'
 const textMarkup = 'br,wbr,strong,b,em,i,small,s,u,mark,sub,sup,abbr'
 
+/** Stands in for `:hover` in preview style sheets. Never part of the source or of an observed effect. */
+export const hoverMarker = 'data-accessswarm-hover'
+/*
+ * Results describe what visitors get, not how it is marked up for assistive technology. Otherwise a list that the
+ * page redraws would count as a different result as soon as its rows can take focus.
+ */
+const semantics = new RegExp(' (?:tabindex|role|aria-[\\w-]+|' + hoverMarker + ')="[^"]*"', 'g')
+const content = (html: string) => html.replace(semantics, '')
+
+/** Only what was added, or removed. The rest of a large container may differ for unrelated reasons. */
+function changedContent(element: Element, changes: MutationRecord[]): string {
+  const added = new Set(changes.flatMap((record) => [...record.addedNodes]).filter((node) => node.parentNode === element))
+  const text = changes.filter((record) => record.type === 'characterData' && record.target.parentNode === element).map((record) => record.target)
+  const nodes = [...element.childNodes].filter((node) => added.has(node) || text.includes(node))
+  if (nodes.length) return nodes.map((node) => node instanceof Element ? node.outerHTML : node.textContent ?? '').join('')
+  return 'without ' + changes.flatMap((record) => [...record.removedNodes]).map((node) => node.textContent?.trim()).filter(Boolean).join(' ')
+}
+
+/** Inline styles as the difference to before, so that declarations nobody touched do not count. */
+function changedStyle(before: Element | undefined, after: Element): string {
+  const read = (element: Element | undefined) => new Map(((element as HTMLElement | undefined)?.style ? [...(element as HTMLElement).style] : [])
+    .map((name) => [name, (element as HTMLElement).style.getPropertyValue(name)]))
+  const [old, now] = [read(before), read(after)]
+  return [...new Set([...old.keys(), ...now.keys()])].sort().filter((name) => old.get(name) !== now.get(name))
+    .map((name) => name + ':' + (now.get(name) ?? '')).join(';')
+}
+
 export const listen = nativeListen
 export const dispatchEvent = nativeDispatch
 export const click = nativeClick
-export const clock = now
 export const defer = microtask
-export const userEffectWindowMs = 65
-export const settle = (delay = 0) => new Promise<void>((resolve) => timeout(resolve, delay))
+
+/** A page-wide listener that never looks at its event does the same thing wherever the click lands. */
+function ignoresTarget(handler: EventListenerOrEventListenerObject): boolean {
+  if (typeof handler !== 'function' || handler.length > 0) return false
+  const code = Function.prototype.toString.call(handler)
+  return !/\b(?:event|arguments)\b|\.\.\.|\[native code\]/.test(code)
+}
 
 export function installListenerDiscovery() {
   EventTarget.prototype.addEventListener = function (type, handler, options) {
+    const pageWide = this === window || this === document || this === document.documentElement || this === document.body
     if (handler && hoverTypes.has(type)) hoverListeners.add(this)
-    if (handler && mouseTypes.has(type)) listeners.add(this)
+    if (handler && mouseTypes.has(type) && !(pageWide && ignoresTarget(handler))) listeners.add(this)
+    if (handler && otherGestures.has(type)) gestureTargets.set(this, (gestureTargets.get(this) ?? new Set()).add(type))
     return nativeListen.call(this, type, handler, options)
   }
+}
+
+/** Elements that react to a double click, right click or touch, with the names of those events. */
+export function otherGestureTargets(): { element: Element | null; types: string[] }[] {
+  const found = new Map(gestureTargets)
+  for (const element of query('*')) {
+    for (const type of otherGestures) {
+      if (typeof Reflect.get(element, 'on' + type) === 'function') found.set(element, (found.get(element) ?? new Set()).add(type))
+    }
+  }
+  return [...found].flatMap(([node, types]) => {
+    const element = node instanceof Element ? node : null
+    if (element && !element.isConnected) return []
+    // Touch handlers beside a click handler are the same action for another device.
+    const names = [...types].filter((type) => !type.startsWith('touch') || !(listeners.has(node) || (element && hasMouseHandler(element))))
+    return names.length ? [{ element, types: names }] : []
+  })
 }
 
 export function hasMouseHandler(element: Element): boolean {
@@ -64,6 +116,8 @@ let pendingObserver: MutationObserver | undefined
 let previousFocus: Element | null = null
 let previousValues = new Map<Element, string>()
 let previousScroll = ''
+let previousNodes = new WeakMap<Node, Node>()
+const inert = document.implementation.createHTMLDocument('')
 const intents = new Set<string>()
 
 function values() {
@@ -80,15 +134,30 @@ function scrollState(): string {
     .map((el) => [selectorFor(el), el.scrollLeft, el.scrollTop])])
 }
 
+/** Keeps a copy of the page as it was, so writing back the same value is not mistaken for a result. */
+function remember() {
+  previousNodes = new WeakMap()
+  const pair = (node: Node, copy: Node) => {
+    previousNodes.set(node, copy)
+    let child = node.firstChild
+    let twin = copy.firstChild
+    while (child && twin) { pair(child, twin); child = child.nextSibling; twin = twin.nextSibling }
+  }
+  // An inert document neither upgrades custom elements nor loads anything.
+  pair(document.documentElement, inert.importNode(document.documentElement, true))
+}
+
 export function beginEffect() {
   pendingObserver?.disconnect()
   records.length = 0
   intents.clear()
+  beginAction()
   previousFocus = document.activeElement
   previousValues = values()
   previousScroll = scrollState()
+  remember()
   pendingObserver = new Observer((changes) => records.push(...changes))
-  pendingObserver.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true })
+  pendingObserver.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true })
 }
 
 export function noteIntent(type: string, value: string) {
@@ -104,17 +173,29 @@ export function noteNavigation(destination: string) {
   }
 }
 
-export function observedEffects(): string[] {
+export function currentEffects(): string[] {
   const findings = new Set(intents)
   if (pendingObserver) records.push(...pendingObserver.takeRecords())
+  const checked = new Set<string>()
+  const numbers = new Map<Element, number>()
   for (const record of records) {
     const element = record.target instanceof Element ? record.target : record.target.parentElement
-    if (!element) continue
-    const selector = selectorFor(element)
+    if (!element?.isConnected || record.attributeName === hoverMarker) continue
+    const number = numbers.get(element) ?? numbers.size
+    numbers.set(element, number)
+    const key = number + ' ' + (record.type === 'attributes' ? record.attributeName : '')
+    if (checked.has(key)) continue
+    checked.add(key)
+    const before = previousNodes.get(element) as Element | undefined
     if (record.type === 'attributes' && record.attributeName) {
-      findings.add('attribute:' + selector + ':' + record.attributeName + '=' + element.getAttribute(record.attributeName))
+      const value = element.getAttribute(record.attributeName)
+      if (before && before.getAttribute(record.attributeName) === value) continue
+      findings.add('attribute:' + selectorFor(element) + ':' + record.attributeName + '='
+        + (record.attributeName === 'style' ? changedStyle(before, element) : value))
     } else {
-      findings.add('dom:' + selector + ':' + element.innerHTML.slice(0, 600))
+      if (before && content(before.innerHTML) === content(element.innerHTML)) continue
+      const changes = records.filter((entry) => entry.type !== 'attributes' && (entry.target === element || entry.target.parentNode === element))
+      findings.add('dom:' + selectorFor(element) + ':' + content(changedContent(element, changes)).slice(0, 600))
     }
   }
   const active = document.activeElement
@@ -124,8 +205,11 @@ export function observedEffects(): string[] {
   }
   const scroll = scrollState()
   if (scroll !== previousScroll) findings.add('scroll:' + scroll)
-  return [...findings].map((effect) => effect.slice(0, 2048)).sort().slice(0, 32)
+  return [...findings].map((effect) => effect.slice(0, 2048)).sort()
 }
+
+/** The recorded promise is capped. Checks compare it with everything that happened. */
+export const observedEffects = () => currentEffects().slice(0, 32)
 
 function pointer(element: HTMLElement, type: string, buttons = 0, bubbles = true) {
   const rect = element.getBoundingClientRect()

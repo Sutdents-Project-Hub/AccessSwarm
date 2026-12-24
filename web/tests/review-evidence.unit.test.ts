@@ -61,15 +61,16 @@ describe('independent regression comparison', () => {
 
 it('reconsiders a blocked proposal once after a later card repairs its prerequisite', async () => {
   const original: Source = {
-    mode: 'user', html: '<input id="email" placeholder="Email"><p id="notice">Notice</p>',
+    mode: 'user', html: '<input id="email" placeholder="Email"><p id="notice" style="color: #999">Notice</p>',
   }
   const port: PagePort = {
     async inspect(page) {
       const label = page.html.includes('aria-label="Email"')
-      const contrast = page.html.includes('background-color: #fff')
+      const contrast = !page.html.includes('color: #999')
       return inspect([
         ...(!label ? [{ kind: 'missing-label' as const, selector: '#email', evidence: 'No label.', wcag: [] }] : []),
-        ...(!contrast ? [{ kind: 'low-contrast' as const, selector: '#notice', evidence: 'Low contrast.', wcag: [] }] : []),
+        ...(!contrast ? [{ kind: 'low-contrast' as const, selector: '#notice', evidence: 'Low contrast.', wcag: [],
+          contrast: { foreground: '#999999', background: '#ffffff', required: 4.5 } }] : []),
         ...(label && !contrast ? [issue('#notice', 'color-contrast')] : []),
       ])
     },

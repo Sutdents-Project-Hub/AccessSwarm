@@ -39,7 +39,7 @@ it('refuses ambiguous, overlapping, missing, whole-page or executable replacemen
   expect(applyEdits(source, [{ find: 'absent', replace: 'y' }])).toBeUndefined()
   expect(applyEdits(source, [{ find: source, replace: 'y' }])).toBeUndefined()
   expect(applyEdits(source, [{ find: 'Offer', replace: '<img onerror="evil()">' }])).toBeUndefined()
-  expect(applyEdits(source, [{ find: 'Offer', replace: '$&' }])).toContain('>$&<')
+  expect(applyEdits(source, [{ find: 'tabindex="0"', replace: 'tabindex="0" aria-label="$&"' }])).toContain('aria-label="$&"')
 })
 
 it('reserves a conservative cost before concurrent requests and retains unknown usage', async () => {
@@ -62,7 +62,7 @@ it('tries rules before the model, sends only observed review feedback, and stops
     },
   }, { source: { mode: 'user', html: source }, tasks: [task], model: { consent: true, async propose(request) {
     calls.push(request)
-    return { model: 'test', edits: [{ find: 'Offer', replace: 'Still pending' }] }
+    return { model: 'test', edits: [{ find: 'tabindex="0"', replace: 'tabindex="0" aria-haspopup="true"' }] }
   } } })
   const authors = run.events.flatMap((event) => event.type === 'developer.proposed' ? [event.data.author] : [])
   expect(authors).toEqual(['rules', 'rules', 'model', 'model'])

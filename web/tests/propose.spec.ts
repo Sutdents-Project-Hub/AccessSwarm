@@ -22,7 +22,7 @@ test('fake Responses loop rejects one edit, reports usage and accepts the indepe
     })
   })
   const client = meteredModel('gpt-6.2-sol', 1, handler)
-  await openHarness(page, 'http://127.0.0.1:5181/cli/harness.html')
+  await openHarness(page, '/cli/harness.html')
   const html = '<!doctype html><html lang="en"><head><title>Alias</title></head><body><main><h1>Alias</h1><input id="alias"></main></body></html>'
   const run = await runEngine(page, { mode: 'fixture', html }, [], 'swarm', client)
   const decisions = run.events.flatMap((event) => event.type === 'reviewer.decided' ? [event.data] : [])

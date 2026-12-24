@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { checkTabOrder, openHarness, replayWithKeys, runEngine } from '../cli/browser'
 import { workflows } from '../src/sites/workflows'
 
-const url = 'http://127.0.0.1:5181/cli/harness.html'
+const url = '/cli/harness.html'
 
 test('Chinese type-ahead in a native select sends a trusted change and handles shared prefixes', async ({ page }) => {
   await openHarness(page, url)
@@ -71,7 +71,7 @@ test('a trusted-only Tab handler is discovered and reviewed with Playwright inpu
     <body><main><h1>Note</h1><label>Note<textarea id="note" onkeydown="if(event.isTrusted && event.key==='Tab')event.preventDefault()"></textarea></label>
     <button id="post" onclick="sent.value='Posted'">Post</button><output id="sent"></output></main></body></html>` } as const
   const before = await checkTabOrder(page, source)
-  expect(before.stall).toBe('#note')
+  expect(before.stall).toEqual({ selector: '#note' })
   const run = await runEngine(page, source, undefined, 'swarm', undefined, before)
   expect(run.beforeInspection.issues).toContainEqual(expect.objectContaining({ selector: '#note', kind: 'focus-trap' }))
   expect(run.remaining).toEqual([])

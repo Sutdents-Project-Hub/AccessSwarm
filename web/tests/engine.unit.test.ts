@@ -9,7 +9,7 @@ import { deriveTasks } from '../src/engine/explorer'
 import { attr, elements, preparePage } from '../src/engine/page/html'
 import type { ReviewInput } from '../src/engine/reviewer'
 
-const html = '<main><h1>Example test</h1><button id="choose">Choose file</button><input id="file" type="file" hidden></main>'
+const html = '<main><h1>Example test</h1><div id="choose">Choose file</div><input id="file" type="file" hidden></main>'
 const source = { mode: 'fixture', html } as const
 const task: Task = {
   id: 'upload-test', goal: 'Choose a file',
@@ -56,7 +56,7 @@ describe('engine contracts and coordination', () => {
 
   it('leaves unrelated source alone and refuses oversized imports', () => {
     const patch = proposeRule(source, uploadBarrier, 1, new Set())
-    expect(patch?.after).toContain('<button id="choose" tabindex="0">Choose file</button>')
+    expect(patch?.after).toContain('<div id="choose" tabindex="0" role="button">Choose file</div>')
     expect(patch?.after).toContain('<input id="file" type="file" hidden>')
     expect(sourceSchema.safeParse({ mode: 'user', html: '界'.repeat(350_000) }).success).toBe(false)
   })

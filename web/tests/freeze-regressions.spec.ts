@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test'
 import { openHarness, replayWithKeys, runEngine } from '../cli/browser'
 import type { Source, Task } from '../src/engine/contracts'
 
-const url = 'http://127.0.0.1:5181/cli/harness.html'
+const url = '/cli/harness.html'
 const imported = (html: string, landmark = true): Source => ({
   mode: 'user',
   html: '<!doctype html><html lang="en"><head><title>Local services</title></head><body>'

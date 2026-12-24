@@ -10,69 +10,92 @@ export interface ReviewInput {
   tasks: Task[]
 }
 
+export interface Review { verdict: Verdict; inspection: Inspection; results: TaskResult[] }
+
+/** Tells whether the step that stopped each affected task now works, and how far the task gets. */
+function targetProgress(input: ReviewInput, before: TaskResult[], after: TaskResult[]): string[] | undefined {
+  const progress: string[] = []
+  const advanced = input.target.taskIds.every((id) => {
+    const old = before.find((row) => row.taskId === id)
+    const next = after.find((row) => row.taskId === id)
+    const task = input.tasks.find((row) => row.id === id)
+    if (!old || !next || !task || next.steps.length !== task.steps.length) return false
+    const index = old.steps.findIndex((step) => !step.pass)
+    if (index < 0) return next.pass
+    const step = old.steps[index]
+    if (![step.trap?.selector, step.trigger, step.selector].includes(input.target.selector)) return false
+    if (!next.steps.slice(0, index + 1).every((entry) => entry.pass && !entry.interrupted)) return false
+    const stopped = next.steps.findIndex((entry) => !entry.pass)
+    if (!next.pass && (stopped <= index || next.steps[stopped].interrupted)) return false
+    progress.push(id + ' advanced from ' + index + ' to ' + (next.pass ? task.steps.length : stopped) + '/' + task.steps.length)
+    return true
+  })
+  return advanced ? progress : undefined
+}
+
+/*
+ * The Reviewer sees two versions of the page and the tasks, never the strategy or the Developer's reasons.
+ * The target runs first. A repair that misses it is scanned, but the other tasks are not replayed for it.
+ */
 export async function review(port: PagePort, input: ReviewInput, baseline?: {
   inspection: Inspection; results: TaskResult[]
-}): Promise<{ verdict: Verdict; inspection: Inspection; results: TaskResult[] }> {
+}): Promise<Review> {
   const original = baseline ?? {
     inspection: await port.inspect(input.original, true),
     results: await replay(port, input.original, input.tasks),
   }
-  const inspection = await port.inspect(input.candidate, true)
-  const results = await replay(port, input.candidate, input.tasks)
   const target = findingKey(input.target)
-  const unresolved = collectBarriers(inspection, input.tasks, results).some((barrier) => barrier.id === target)
+  const affected = input.tasks.filter((task) => input.target.taskIds.includes(task.id))
+  const targeted = await replay(port, input.candidate, affected)
+  const inspection = await port.inspect(input.candidate, true)
+  const unresolved = (tasks: Task[], results: TaskResult[]) => collectBarriers(inspection, tasks, results).some((barrier) => barrier.id === target)
     || (input.target.kind === 'removed-focus-ring' && results.some((result) => result.hiddenFocus.includes(input.target.selector)))
-  const progress: string[] = []
-  const hasTaskEvidence = input.target.taskIds.every((id) => {
-    const before = original.results.find((row) => row.taskId === id)
-    const after = results.find((row) => row.taskId === id)
-    const task = input.tasks.find((row) => row.id === id)
-    if (!before || !after || !task || after.steps.length !== task.steps.length) return false
-    const index = before.steps.findIndex((step) => !step.pass)
-    if (index < 0) return after.pass
-    const step = before.steps[index]
-    if ((step.trap?.selector ?? step.selector) !== input.target.selector) return false
-    if (!after.steps.slice(0, index + 1).every((entry) => entry.pass && !entry.interrupted)) return false
-    const next = after.steps.findIndex((entry) => !entry.pass)
-    if (!after.pass && (next <= index || after.steps[next].interrupted)) return false
-    progress.push(id + ' advanced from ' + index + ' to ' + (after.pass ? task.steps.length : next) + '/' + task.steps.length)
-    return true
-  })
+  const complete = !!targetProgress(input, original.results, targeted) && !unresolved(affected, targeted)
+  const results = complete ? [] : targeted
+  if (complete) {
+    for (const task of input.tasks) results.push(targeted.find((result) => result.taskId === task.id) ?? await port.runTask(input.candidate, task))
+  }
+  const progress = complete && !unresolved(input.tasks, results) ? targetProgress(input, original.results, results) : undefined
+
+  const after = (id: string) => results.find((row) => row.taskId === id)
   const newViolations = additionalAxeViolations(original.inspection.issues, inspection.issues, input.original.html, input.candidate.html)
-  const brokenSteps = original.results.flatMap((result, taskIndex) => {
-    const after = results[taskIndex]
-    if (result.pass && !after?.pass) return [result.taskId]
-    return result.steps.flatMap((step, index) => step.pass && !after?.steps[index]?.pass ? [step.selector] : [])
+  const brokenSteps = original.results.flatMap((result) => {
+    const next = after(result.taskId)
+    if (result.pass && !next?.pass) return [result.taskId]
+    return result.steps.flatMap((step, index) => step.pass && !next?.steps[index]?.pass ? [step.selector] : [])
   })
-  const oldHidden = new Set([
-    ...original.inspection.issues.filter((issue) => issue.kind === 'removed-focus-ring').map((issue) => issue.selector),
-    ...original.results.flatMap((result) => result.hiddenFocus),
-  ])
-  const hidden = [...new Set([
-    ...inspection.issues.filter((issue) => issue.kind === 'removed-focus-ring').map((issue) => issue.selector),
-    ...results.flatMap((result) => result.hiddenFocus),
-  ])].filter((selector) => !oldHidden.has(selector))
-  const checks: Verdict['checks'] = [
-    {
-      name: 'Target task or check',
-      pass: !unresolved && hasTaskEvidence,
-      detail: !unresolved && hasTaskEvidence ? progress.join(', ') || 'The previously failing check now passes.'
-        : 'The target check still fails at ' + input.target.selector + '.',
-    },
-    {
-      name: 'No new axe violations', pass: !newViolations.length,
-      detail: newViolations.length ? newViolations.map(issueKey).join(', ') : 'No new violations.',
-    },
-    {
-      name: 'Previously working steps', pass: !brokenSteps.length,
-      detail: brokenSteps.length ? brokenSteps.join(', ') : 'Every previously passing step still passes.',
-    },
-    {
-      name: 'Visible focus', pass: !hidden.length,
-      detail: hidden.length ? 'Focus indicator missing at ' + hidden.join(', ') : 'No focus indicator was lost.',
-    },
-  ]
-  const failure = checks.find((check) => !check.pass)
+  const hiddenIn = (entry: { inspection: Inspection; results: TaskResult[] }) => [...new Set([
+    ...entry.inspection.issues.filter((issue) => issue.kind === 'removed-focus-ring').map((issue) => issue.selector),
+    ...entry.results.flatMap((result) => result.hiddenFocus),
+  ])]
+  const oldHidden = hiddenIn(original)
+  const hidden = hiddenIn({ inspection, results }).filter((selector) => !oldHidden.includes(selector))
+  const untypable = (inspection.spaceBlocked ?? []).filter((selector) => !original.inspection.spaceBlocked?.includes(selector))
+  // A chosen option that used to change colour has to stay recognisable.
+  const flattened = original.results.flatMap((result) => result.steps.flatMap((step, index) => {
+    const next = after(result.taskId)?.steps[index]
+    return step.pass && step.restyled?.length && next?.pass && !next.restyled?.length ? [step.selector] : []
+  }))
+  const scriptErrors = (entry: { inspection: Inspection; results: TaskResult[] }) => [
+    ...entry.inspection.uncertain ?? [], ...entry.results.flatMap((result) => result.manual ?? []),
+  ].filter((check) => check.code === 'script-error').map((check) => check.description)
+  const knownErrors = scriptErrors(original)
+  const newErrors = scriptErrors({ inspection, results }).filter((message) => !knownErrors.includes(message))
+
+  const checks: Verdict['checks'] = [{
+    name: 'Target task or check', pass: !!progress,
+    detail: progress ? progress.join(', ') || 'The previously failing check now passes.'
+      : 'The target check still fails at ' + input.target.selector + '.',
+  }]
+  const check = (name: string, problems: string[], ok: string, failed = '') =>
+    checks.push({ name, pass: !problems.length, detail: problems.length ? failed + [...new Set(problems)].join(', ') : ok })
+  check('No new axe violations', newViolations.map(issueKey), 'No new violations.')
+  if (complete) check('Previously working steps', brokenSteps, 'Every previously passing step still passes.')
+  check('Visible focus', hidden, 'No focus indicator was lost.', 'Focus indicator missing at ')
+  check('Text entry', untypable, 'Every text field still accepts a space.', 'The space key no longer types in ')
+  if (complete) check('State styles', flattened, 'Chosen options still look different.', 'The visible state no longer changes at ')
+  check('Page scripts', newErrors, 'No new script errors.')
+  const failure = checks.find((entry) => !entry.pass)
   return {
     inspection, results,
     verdict: { patchId: input.patchId, checks, pass: !failure, ...(failure && { reason: failure.detail }) },

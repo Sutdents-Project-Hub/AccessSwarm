@@ -1,7 +1,8 @@
 import { parse, serialize, defaultTreeAdapter } from 'parse5'
 import type { DefaultTreeAdapterTypes as T } from 'parse5'
 import { sourceSchema } from '../contracts'
-import type { Source } from '../contracts'
+import type { ManualCheck, Source } from '../contracts'
+import { idSelector } from '../selector'
 import { instrumentPreview } from './loop-budget'
 
 export type ElementNode = T.Element
@@ -22,6 +23,11 @@ export function elements(parent: Parent): ElementNode[] {
   return parent.childNodes.flatMap((node) => adapter.isElementNode(node) ? [node, ...elements(node)] : [])
 }
 
+/** Includes the inert content of `<template>`, which page scripts copy into the page. */
+function everyElement(parent: Parent): ElementNode[] {
+  return elements(parent).flatMap((element) => 'content' in element ? [element, ...everyElement((element as T.Template).content)] : [element])
+}
+
 export function nodeSelector(element: ElementNode): string {
   if (!element.parentNode || !adapter.isElementNode(element.parentNode)) return element.tagName
   const parent = element.parentNode
@@ -32,8 +38,10 @@ export function nodeSelector(element: ElementNode): string {
 }
 
 export function findElement(document: Parent, selector: string): ElementNode | undefined {
-  return elements(document).find((element) =>
-    ('#' + attr(element, 'id') === selector && attr(element, 'id') !== undefined) || nodeSelector(element) === selector)
+  return elements(document).find((element) => {
+    const id = attr(element, 'id')
+    return (id !== undefined && idSelector(id) === selector) || nodeSelector(element) === selector
+  })
 }
 
 export function nodeText(parent: Parent): string {
@@ -67,7 +75,7 @@ export function attributeEdit(element: ElementNode, attributes: Record<string, s
 
 const blockedElements = new Set([
   'base', 'link', 'iframe', 'frame', 'frameset', 'object', 'embed', 'portal', 'fencedframe',
-  'noscript', 'template', 'animate', 'animatetransform', 'animatemotion', 'set', 'foreignobject',
+  'noscript', 'animate', 'animatetransform', 'animatemotion', 'set', 'foreignobject',
 ])
 const outbound = new Set([
   'src', 'srcset', 'href', 'ping', 'action', 'formaction', 'background', 'poster', 'srcdoc',
@@ -76,13 +84,54 @@ const outbound = new Set([
 const fragment = /^#[\p{L}\p{N}_.:%-]*$/u
 const imageData = /^data:image\/(?:png|gif|jpeg|webp|avif|svg\+xml)[;,]/i
 
+const embedded = ['iframe', 'frame', 'frameset', 'object', 'embed', 'portal', 'fencedframe']
+
+function restrictsInline(policy: string): boolean {
+  const directives = new Map(policy.toLowerCase().split(';').map((part) => {
+    const [name = '', ...values] = part.trim().split(/\s+/)
+    return [name, values] as const
+  }))
+  return ['script-src', 'style-src'].some((name) => {
+    const values = directives.get(name + '-elem') ?? directives.get(name) ?? directives.get('default-src')
+    return !!values && (!values.includes("'unsafe-inline'") || values.some((value) => /^'(?:nonce|sha\d+)-/.test(value)))
+  })
+}
+
+/** Parts of the source that the preview leaves out although they may change how the page behaves. */
+export function sourceChecks(source: Source): ManualCheck[] {
+  const checks = new Map<string, ManualCheck>()
+  const add = (code: NonNullable<ManualCheck['code']>, description: string) => {
+    if (!checks.has(code)) checks.set(code, { reason: 'uncertain', code, description })
+  }
+  for (const element of everyElement(parse(source.html))) {
+    const tag = element.tagName
+    if (tag === 'script' && attr(element, 'src') !== undefined) {
+      add('external-script', 'The page loads a separate script file, which was not run. Controls that depend on it were not tested.')
+    } else if (tag === 'link' && /(?:^|\s)stylesheet(?:\s|$)/i.test(attr(element, 'rel') ?? '') || (tag === 'style' && /@import\b/i.test(nodeText(element)))) {
+      add('external-style', 'The page loads a separate style sheet, which was not used. Hover menus, colours and focus outlines from it were not tested.')
+    } else if (embedded.includes(tag)) {
+      add('embedded-content', 'The page embeds other content, such as a map or a video, which was not tested.')
+    } else if (tag === 'meta' && /^content-security-policy$/i.test(attr(element, 'http-equiv')?.trim() ?? '') && restrictsInline(attr(element, 'content') ?? '')) {
+      add('page-csp', 'The page has its own Content Security Policy that restricts inline code. A repair that adds a script or style may be blocked. Open the exported file and try it.')
+    }
+  }
+  return [...checks.values()]
+}
+
+/** True when the page brings code of its own. Read from the source, because a page could hide it from the preview. */
+export function hasPageScript({ html }: Source): boolean {
+  return everyElement(parse(html)).some((element) => element.attrs.some(({ name }) => name.startsWith('on'))
+    || (element.tagName === 'script' && !!nodeText(element).trim()
+      && /^(?:|module|(?:text|application)\/(?:java|ecma)script)$/i.test(attr(element, 'type')?.trim() ?? '')))
+}
+
 export function preparePage(source: Source, options?: { nonce: string; parentOrigin: string; agent: string }): {
   html: string; exclusions: string[];
 } {
   sourceSchema.parse(source)
   const document = parse(source.html)
   const excluded = new Set<string>()
-  for (const element of elements(document)) {
+  for (const element of everyElement(document)) {
     const tag = element.tagName.toLowerCase()
     if (blockedElements.has(tag) || (tag === 'meta' && attr(element, 'http-equiv') !== undefined)) {
       excluded.add(tag === 'meta' && attr(element, 'http-equiv')?.trim().toLowerCase() === 'refresh'

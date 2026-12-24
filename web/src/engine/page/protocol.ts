@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { focusNodeSchema, inspectionSchema, navigationNoticeSchema, observationSchema, predicateSchema, stepSchema, taskResultSchema, taskSchema } from '../contracts'
+import { focusNodeSchema, inspectionSchema, navigationNoticeSchema, observationSchema, positionSchema, predicateSchema, stepSchema, taskResultSchema, taskSchema } from '../contracts'
 
 export const locationSetKey = '__accessswarmPreviewLocationSet'
 export const locationCallKey = '__accessswarmPreviewLocationCall'
@@ -18,7 +18,8 @@ export const requestSchema = z.discriminatedUnion('command', [
   z.strictObject({ ...envelope, command: z.literal('task'), task: taskSchema, mouse: z.boolean().optional() }),
   z.strictObject({ ...envelope, command: z.literal('focus'), selector: z.string() }),
   z.strictObject({ ...envelope, command: z.literal('activate'), step: stepSchema }),
-  z.strictObject({ ...envelope, command: z.literal('check'), predicate: predicateSchema }),
+  z.strictObject({ ...envelope, command: z.literal('check'), predicate: predicateSchema, immediate: z.boolean().optional() }),
+  z.strictObject({ ...envelope, command: z.literal('position'), selector: z.string().optional() }),
 ])
 export const responseSchema = z.discriminatedUnion('command', [
   z.strictObject({ ...envelope, command: z.literal('ready') }),
@@ -31,6 +32,7 @@ export const responseSchema = z.discriminatedUnion('command', [
   z.strictObject({ ...envelope, command: z.literal('focus'), result: z.boolean() }),
   z.strictObject({ ...envelope, command: z.literal('activate'), result: z.boolean() }),
   z.strictObject({ ...envelope, command: z.literal('check'), result: z.boolean() }),
+  z.strictObject({ ...envelope, command: z.literal('position'), result: positionSchema }),
   z.strictObject({ ...envelope, command: z.literal('escape') }),
   z.strictObject({ ...envelope, command: z.literal('interaction'), notice: navigationNoticeSchema }),
   z.strictObject({ ...envelope, command: z.literal('error'), message: z.string().max(512) }),

@@ -1,14 +1,16 @@
 import { z } from 'zod'
 import { modelAnswerSchema, modelMetaSchema, modelProposalSchema, methodSchema, sourceSchema, taskSchema } from './contracts'
 import type {
-  Barrier, BoardState, Event, EventPayload, Method, ModelProposal, Outcome, PagePort, Patch, Source, Task,
+  Barrier, BoardState, Event, EventPayload, ManualCheck, Method, ModelProposal, Outcome, PagePort, Patch, Source, Stopped, Task,
 } from './contracts'
-import { proposeRule, unifiedDiff } from './developer'
+import { defaultTimeBudgetMs, RunStopped, withBudget } from './budget'
+import { proposeBest, proposeRule, unifiedDiff } from './developer'
+import { effortNotes } from './effort'
 import { collectBarriers, explore, replay } from './explorer'
 import { applyEdits } from './model'
 import { preparePage } from './page/html'
 import { review } from './reviewer'
-import { manualChecksFor, verificationStatusFor } from './verification'
+import { hasEvidence, manualChecksFor, verificationStatusFor } from './verification'
 
 export { modelAnswerSchema, modelProposalSchema } from './contracts'
 export type { ModelProposal } from './contracts'
@@ -42,12 +44,20 @@ export interface RunOptions {
   seed?: number
   onEvent?: (event: Event) => void
   model?: { consent: true; propose: Proposer }
+  /** Cancels the run. Repairs accepted so far are returned. Rejects only when no first scan exists yet. */
+  signal?: AbortSignal
+  /** Total time for the run, five minutes by default. Cards that no longer fit are listed in `stopped`. */
+  timeBudgetMs?: number
 }
 
-export async function runSwarm(port: PagePort, options: RunOptions): Promise<Outcome> {
+export async function runSwarm(unlimitedPort: PagePort, options: RunOptions): Promise<Outcome> {
+  const budget = withBudget(unlimitedPort, z.number().positive().parse(options.timeBudgetMs ?? defaultTimeBudgetMs), options.signal)
+  const { port } = budget
+  let stopped: Stopped | undefined
   const source = sourceSchema.parse(options.source)
   const tasks = options.tasks && z.array(taskSchema).parse(options.tasks)
   const method = methodSchema.parse(options.method ?? 'swarm')
+  const singlePass = method === 'single-pass' || method === 'single-pass-best'
   const seed = z.int().parse(options.seed ?? 0)
   const events: Event[] = []
   const board = new Map<string, BoardState>()
@@ -73,7 +83,7 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
   }
 
   append('run', { type: 'run.started', agent: 'coordinator', data: { method, seed } })
-  const starting = await explore(port, source, tasks, method !== 'scanner')
+  const starting = await explore(port, source, tasks, method !== 'scanner', budget.used)
   const baseline = { inspection: starting.inspection, results: starting.results }
   let latest = baseline
   let accepted = source
@@ -81,6 +91,7 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
     type: 'explorer.completed', agent: 'explorer',
     data: { tasks: baseline.results, barriers: starting.barriers, inspection: baseline.inspection },
   })
+  const confirmations: ManualCheck[] = []
   if (method !== 'scanner') {
     const ordered = [...starting.barriers].sort((left, right) =>
       Number(right.severity === 'blocks') - Number(left.severity === 'blocks'),
@@ -103,6 +114,8 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
     const feedback = new Map<string, ModelProposal['feedback']>()
     const priorProposal = new Map<string, Patch>()
     const reconsidered = new Set<string>()
+    /** The last proposal for a card that worked but left focus invisible. */
+    const focusLost = new Map<string, string>()
 
     function pending(barrier: Barrier) {
       return collectBarriers(latest.inspection, starting.tasks, latest.results).some((entry) => entry.id === barrier.id)
@@ -111,7 +124,8 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
     async function attemptRepair(barrier: Barrier, attempt: number, tried: Set<string>, retry?: Patch): Promise<boolean> {
       transition(barrier, 'running')
       const taskId = barrier.taskIds[0] ?? barrier.id
-      let patch = attempt <= 3 || retry ? proposeRule(accepted, barrier, attempt, tried, retry?.strategy) : undefined
+      let patch = method === 'single-pass-best' ? proposeBest(accepted, barrier)
+        : attempt <= 3 || retry ? proposeRule(accepted, barrier, attempt, tried, { only: retry?.strategy, focusLost: focusLost.get(barrier.id) }) : undefined
       if (!patch) {
         const call = (calls.get(barrier.id) ?? 0) + 1
         const skip = (reason: string, model?: Patch['model']) => {
@@ -130,8 +144,9 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
         if (!request.success) return skip('Source or evidence exceeds the model input limit (12 KiB source).')
         calls.set(barrier.id, call)
         modelCalls++
+        const { propose } = options.model
         try {
-          const raw = await options.model.propose(request.data)
+          const raw = await budget.limited(() => propose(request.data))
           const metadata = modelMetaSchema.strip().safeParse(raw)
           const model = metadata.success ? { ...metadata.data, call } : undefined
           const answer = modelAnswerSchema.safeParse(raw)
@@ -143,13 +158,16 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
           if (!after) return skip('Edits were ambiguous, overlapping, unchanged or changed executable content.', model)
           patch = { id: barrier.id + '/' + attempt, barrierId: barrier.id, attempt, strategy: 'model-proposal',
             author: 'model', model, before: accepted.html, after, diff: unifiedDiff(accepted.html, after) }
-        } catch { return skip('Model provider unavailable.') }
+        } catch (error) {
+          if (error instanceof RunStopped) throw error
+          return skip('Model provider unavailable.')
+        }
       }
       tried.add(patch.strategy)
       if (patch.author === 'rules') priorProposal.set(barrier.id, patch)
       append(taskId, { type: 'developer.proposed', agent: 'developer', data: patch })
       const candidate = { ...accepted, html: patch.after }
-      if (method === 'single-pass') {
+      if (singlePass) {
         accepted = candidate
         transition(barrier, 'done', 'Applied the first proposal without review.')
         return true
@@ -163,12 +181,16 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
       append(taskId, { type: 'reviewer.decided', agent: 'reviewer', data: checked.verdict })
       if (checked.verdict.pass) {
         accepted = candidate
+        if (patch.confirm) confirmations.push({ reason: 'uncertain', code: 'direct-reorder', selector: barrier.selector, description: patch.confirm })
         latest = { inspection: checked.inspection, results: checked.results }
         revision++
         transition(barrier, 'done')
         discover()
         return true
       }
+      const passes = (name: string) => checked.verdict.checks.find((check) => check.name === name)?.pass
+      if (passes('Target task or check') && passes('Visible focus') === false) focusLost.set(barrier.id, patch.strategy)
+      else focusLost.delete(barrier.id)
       const failure = checked.results.find((row) => barrier.taskIds.includes(row.taskId) && !row.pass)
         ?? checked.results.find((row) => !row.pass)
       const step = failure?.steps.find((item) => !item.pass)
@@ -183,7 +205,16 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
     }
 
     let cursor = 0
-    while (true) {
+    async function work(card: Barrier, action: () => Promise<unknown>) {
+      try { await action() } catch (error) {
+        if (!(error instanceof RunStopped)) throw error
+        const state = board.get(card.id)
+        if (state === 'running' || state === 'review') transition(card, 'blocked', error.message + ' This repair was not reviewed.')
+        interrupted = card.id
+      }
+    }
+    let interrupted: string | undefined
+    while (!budget.reason() && !interrupted) {
       if (cursor >= ordered.length) {
         if (method !== 'swarm') break
         const retryCard = ordered.find((entry) => board.get(entry.id) === 'blocked'
@@ -197,7 +228,7 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
         const retry = priorProposal.get(retryCard.id)
         if (!retry) continue
         transition(retryCard, 'ready', 'Reconsideration 1/1 after a later repair changed the accepted page.')
-        await attemptRepair(retryCard, calls.has(retryCard.id) ? 6 : 4, new Set(), retry)
+        await work(retryCard, () => attemptRepair(retryCard, calls.has(retryCard.id) ? 6 : 4, new Set(), retry))
         continue
       }
       const card = ordered[cursor++]
@@ -208,16 +239,27 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
         continue
       }
       const tried = new Set<string>()
-      const attempts = method === 'single-pass' ? 1 : options.model?.consent ? 5 : 3
-      for (let attempt = 1; attempt <= attempts; attempt++) {
-        if (await attemptRepair(barrier, attempt, tried)) break
-      }
+      const attempts = singlePass ? 1 : options.model?.consent ? 5 : 3
+      await work(barrier, async () => {
+        for (let attempt = 1; attempt <= attempts; attempt++) {
+          if (await attemptRepair(barrier, attempt, tried)) break
+        }
+      })
       if (board.get(barrier.id) === 'blocked') blockedAt.set(barrier.id, revision)
     }
+    const reason = budget.reason()
+    const unprocessed = ordered.map((card) => card.id).filter((id) => id === interrupted || !['done', 'blocked'].includes(board.get(id) ?? 'ready'))
+    if (reason && unprocessed.length) stopped = { reason, unprocessed }
   }
-  if (method === 'single-pass' && accepted.html !== source.html) {
-    latest = { inspection: await port.inspect(accepted, true), results: await replay(port, accepted, starting.tasks) }
+  if (singlePass && accepted.html !== source.html) {
+    // Nothing was reviewed on the way, so without this last look there would be no result to report.
+    if (budget.reason() === 'aborted') accepted = source
+    else latest = { inspection: await unlimitedPort.inspect(accepted, true), results: await replay(unlimitedPort, accepted, starting.tasks) }
   }
+  const early = budget.reason()
+  if (!stopped && early && starting.inspection.uncertain?.some((check) => check.code === 'time-budget')) stopped = { reason: early, unprocessed: [] }
+  if (stopped) confirmations.push({ reason: 'uncertain', code: 'time-budget', description: (stopped.reason === 'aborted' ? 'The run was cancelled' : 'The time for this run ran out')
+    + ' with ' + stopped.unprocessed.length + ' findings not processed.' })
   const remaining = collectBarriers(latest.inspection, method === 'scanner' ? [] : starting.tasks, latest.results)
   const remainingIds = new Set(remaining.map((barrier) => barrier.id))
   for (const barrier of starting.barriers) {
@@ -228,17 +270,19 @@ export async function runSwarm(port: PagePort, options: RunOptions): Promise<Out
   append('run', { type: 'run.finished', agent: 'coordinator', data: {
     passedTasks: latest.results.filter((result) => result.pass).length,
     cardLimit, omitted: omitted.size, totalTasks: starting.tasks.length, handoffs: [...board.values()].filter((state) => state === 'blocked').length,
+    ...(stopped && { stopped }),
   } })
   const navigation = port.navigationNotices?.()
-  const manualChecks = manualChecksFor(starting.inspection, [...baseline.results, ...latest.results], navigation)
+  const manualChecks = [...manualChecksFor(starting.inspection, [...baseline.results, ...latest.results], navigation), ...confirmations]
   const verificationStatus = verificationStatusFor(manualChecks, remaining.length > 0
-    || latest.results.some((result) => !result.pass), method !== 'scanner')
+    || latest.results.some((result) => !result.pass), method !== 'scanner' && hasEvidence(starting.inspection, starting.tasks))
+  const effort = effortNotes(baseline.results, latest.results)
   return {
     method, seed, html: accepted.html, diff: unifiedDiff(source.html, accepted.html),
     events: Object.freeze(events), tasks: starting.tasks,
     exclusions: preparePage(source).exclusions,
     before: baseline.results, after: latest.results,
     beforeInspection: baseline.inspection, afterInspection: latest.inspection,
-    remaining, manualChecks, verificationStatus, ...(navigation && { navigation }),
+    remaining, manualChecks, verificationStatus, ...(navigation && { navigation }), ...(effort.length && { effort }), ...(stopped && { stopped }),
   }
 }

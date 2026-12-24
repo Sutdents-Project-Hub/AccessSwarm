@@ -1,141 +1,178 @@
 import { createTwoFilesPatch } from 'diff'
 import { parse } from 'parse5'
-import { revealDeclaration, simpleHoverSelector } from './hover'
+import { focusSelector, splitTopLevel } from './hover'
 import { inputHtml } from './contracts'
 import type { Barrier, BarrierKind, Patch, Source } from './contracts'
 import { attr, attributeEdit, elements, findElement, nodeSelector, nodeText } from './page/html'
 import type { ElementNode } from './page/html'
-
-interface Context {
-  source: Source
-  element: ElementNode
-  selector: string
-  related: ElementNode[]
-  barrier: Barrier
-}
+import { correctTextColour, resetsOutline } from './repair/contrast'
+import { addKeyboardTarget, closeWithEscape, releaseTab, reorderWithArrows } from './repair/keyboard'
+import { attributes, escapeHtml, freeId, insertAt, insertScript, insertStyle, parsed, visibleFocus, withHint, withStyle } from './repair/source'
+import type { Context } from './repair/source'
+import { idSelector } from './selector'
 
 interface Strategy {
   id: string
   kinds: readonly BarrierKind[]
   apply(context: Context): string
-}
-
-function attributes({ source, element }: Context, values: Record<string, string>): string {
-  return attributeEdit(element, values, source.html)
-}
-
-function withStyle(context: Context, rules: string): string {
-  const before = attr(context.element, 'style') ?? ''
-  return attributes(context, { style: before + (before.trimEnd().endsWith(';') || !before ? ' ' : '; ') + rules })
-}
-
-function scriptAfterEdit(context: Context, html: string, code: string): string {
-  return script({ ...context, source: { ...context.source, html },
-    related: elements(parse(html, { sourceCodeLocationInfo: true })) }, code)
-}
-
-function escapeHtml(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-}
-
-function script(context: Context, body: string): string {
-  const opening = '(() => {\nconst control = document.querySelector('
-    + JSON.stringify(context.selector).replace(/</g, '\\u003c') + ');\nif (!control) return;\n'
-  const block = '\n<script>\n' + opening + body + '\n})();\n</script>\n'
-  const bodyNode = context.related.find((node) => node.tagName === 'body')
-  const offset = bodyNode?.sourceCodeLocation?.endTag?.startOffset ?? context.source.html.length
-  return context.source.html.slice(0, offset) + block + context.source.html.slice(offset)
+  /** Controls that need an outline when the page removes the browser's own one. */
+  outline?(context: Context): string
+  /** Weaker on its own than a later rule for the same barrier. */
+  partial?: boolean
+  /** Asks a person to confirm, because a passing review cannot settle it. */
+  confirm?: string
 }
 
 const clickKinds = ['failed-submit', 'hover-menu', 'click-only-upload', 'custom-select', 'unreachable-menu', 'failed-activation', 'unreachable-control'] as const
 
-function revealHoverMenu(context: Context, restoreFocus = false): string {
+/** Elements that ARIA in HTML lets act as a button. Others keep their own meaning. */
+const anyRole = ['div', 'span', 'p', 'b', 'i', 'em', 'strong', 'small', 'a', 'img']
+const focusable = (node: ElementNode) => ['button', 'input', 'select', 'textarea', 'summary'].includes(node.tagName)
+  || (node.tagName === 'a' && attr(node, 'href') !== undefined)
+const heading = /^h[1-6]$/
+
+function buttonRole(element: ElementNode): Record<string, string> {
+  const nested = elements(element).some((child) => focusable(child) || attr(child, 'tabindex') !== undefined)
+  if (attr(element, 'role') || nested || focusable(element) || !anyRole.includes(element.tagName)) return {}
+  return element.tagName === 'img' && !attr(element, 'alt') ? {} : { role: 'button' }
+}
+
+function labelField({ element, related }: Context): ElementNode | undefined {
+  if (element.tagName !== 'label') return
+  const id = attr(element, 'for')
+  const field = id !== undefined ? related.find((node) => attr(node, 'id') === id)
+    : elements(element).find((node) => ['input', 'select', 'textarea'].includes(node.tagName))
+  return field?.tagName === 'input' && ['file', 'checkbox', 'radio'].includes(attr(field, 'type') ?? '') ? field : undefined
+}
+
+const pathOf = (element: ElementNode, nodes: ElementNode[]) => {
+  const id = attr(element, 'id')
+  return id && nodes.filter((node) => attr(node, 'id') === id).length === 1 ? idSelector(id) : nodeSelector(element)
+}
+
+function revealHoverMenu(context: Context, outlined = false): string {
   const repair = context.barrier.hoverRepair
-  const parts = repair && simpleHoverSelector.exec(repair.selector)
-  if (!repair || !parts || !revealDeclaration.test(repair.declarations)) return context.source.html
-  const html = attributes(context, { tabindex: '0' })
-  const document = parse(html, { sourceCodeLocationInfo: true })
-  const head = elements(document).find((node) => node.tagName === 'head')
-  const body = elements(document).find((node) => node.tagName === 'body')
-  const offset = head?.sourceCodeLocation?.endTag?.startOffset ?? body?.sourceCodeLocation?.startTag?.endOffset
-  if (offset === undefined) return context.source.html
-  const reveal = parts[1] + ':focus-within ' + parts[2]
-  const focus = restoreFocus
-    ? '\n' + parts[1] + ':focus-visible, ' + reveal + ' :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline: revert !important; outline-offset: 3px; }'
-    : ''
-  const css = reveal + ' { ' + repair.declarations + ' }' + focus
-  return html.slice(0, offset) + '\n<style>' + css + '</style>\n' + html.slice(offset)
+  if (!repair) return context.source.html
+  const rules = repair.rules ?? [{ selector: repair.selector, declarations: repair.declarations }]
+  const css = rules.flatMap(({ selector, declarations, media }) => {
+    const reveal = focusSelector(selector)
+    if (!reveal) return []
+    const rule = reveal + ' { ' + declarations.trim() + ' }'
+    return [media ? '@media ' + media + ' { ' + rule + ' }' : rule]
+  })
+  if (!css.length) return context.source.html
+  if (outlined) css.push(':is(' + context.selector + ', ' + context.selector + ' *):focus-visible { ' + visibleFocus + ' }')
+  const html = repair.focusable ? context.source.html : attributes(context, { tabindex: '0' })
+  return insertStyle(html, css.join('\n')) ?? context.source.html
 }
 
-function activation(hover: boolean) {
-  return `function activateControl() {
-  const event = { bubbles: true, cancelable: true, composed: true, button: 0, detail: 1 };${hover ? `
-  const chain = [];
-  for (let node = control; node; node = node.parentElement) chain.unshift(node);
-  control.dispatchEvent(new PointerEvent('pointerover', { ...event, pointerType: 'mouse' }));
-  for (const node of chain) node.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
-  control.dispatchEvent(new MouseEvent('mouseover', event));
-  for (const node of chain) node.dispatchEvent(new MouseEvent('mouseenter'));
-  control.dispatchEvent(new PointerEvent('pointermove', { ...event, pointerType: 'mouse' }));
-  control.dispatchEvent(new MouseEvent('mousemove', event));` : ''}
-  control.dispatchEvent(new PointerEvent('pointerdown', { ...event, pointerType: 'mouse', buttons: 1 }));
-  control.dispatchEvent(new MouseEvent('mousedown', { ...event, buttons: 1 }));
-  control.dispatchEvent(new PointerEvent('pointerup', { ...event, pointerType: 'mouse' }));
-  control.dispatchEvent(new MouseEvent('mouseup', event));
-  control.click();
-}
-control.addEventListener('keydown', (event) => {
-  if (event.target !== control || event.repeat || !['Enter', ' '].includes(event.key)) return;
-  event.preventDefault();
-  if (event.key === 'Enter') activateControl();
-});
-control.addEventListener('keyup', (event) => {
-  if (event.target !== control || event.key !== ' ') return;
-  event.preventDefault();
-  activateControl();
-});`
+/** Moves the clickable words of a heading into a real button, so the heading stays a heading. */
+function wrapHeading(context: Context): string {
+  const { element, source: { html } } = context
+  const start = element.sourceCodeLocation?.startTag?.endOffset
+  const end = element.sourceCodeLocation?.endTag?.startOffset
+  if (!heading.test(element.tagName) || start === undefined || end === undefined || !nodeText(element)
+    || elements(element).some((child) => focusable(child) || ['div', 'p', 'ul', 'ol', 'section'].includes(child.tagName))) return html
+  const state = ['aria-expanded', 'aria-controls', 'aria-pressed'].map((name) => attr(element, name) === undefined ? '' : name)
+  // The page updates its state on the heading, where it does not belong. Leave that to a person instead of guessing.
+  if (state.some(Boolean)) return html
+  return html.slice(0, start) + '<button type="button" style="font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer;">'
+    + html.slice(start, end) + '</button>' + html.slice(end)
 }
 
-// No start tag exists for a runtime insertion. Bind only the observed, stable id.
-function bindDynamic(source: Source, barrier: Barrier): string | undefined {
-  if (!barrier.dynamic || !/^#[A-Za-z_][\w-]*$/.test(barrier.selector)
-    || !clickKinds.some((kind) => barrier.kind === kind)) return
-  const block = `
-<script>
-(() => {
-  const bound = new WeakSet();
-  function bind() {
-    const control = document.querySelector(${JSON.stringify(barrier.selector)});
-    if (!control || bound.has(control)) return;
-    bound.add(control);
-    if (control.tabIndex < 0) control.tabIndex = 0;
-    ${activation(barrier.kind === 'hover-menu').replaceAll('\n', '\n    ')}
+/** Shows the browser's own field to the keyboard while the label keeps its looks. */
+function exposeField(context: Context): string {
+  const field = labelField(context)
+  if (!field) return context.source.html
+  const input = pathOf(field, context.related)
+  return insertStyle(context.source.html, [
+    input + ' { display: inline-block !important; visibility: visible !important; position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; }',
+    ':root:has(' + input + ':focus-visible) ' + context.selector + ' { outline: 3px solid currentColor !important; outline-offset: 2px; }',
+  ].join('\n')) ?? context.source.html
+}
+
+/** A placeholder such as "e.g. A123456789" shows a format. It does not say what the field is for. */
+function describesField(placeholder: string): boolean {
+  return /\p{L}{2}/u.test(placeholder) && !/[\d@]|:\/\//.test(placeholder) && !/^\s*(?:e\.?\s?g\b|ex\b|example|such as|例|如[:：]|範例|范例)/i.test(placeholder)
+}
+
+function labelFromText(context: Context): string {
+  const { barrier: { nearbyText }, element, related, source: { html } } = context
+  const owner = nearbyText && related.find((node) => pathOf(node, related) === nearbyText.selector)
+  if (!nearbyText || !owner) return html
+  if (nearbyText.bare) {
+    const node = owner.childNodes.find((child) => 'value' in child && child.value.replace(/\s+/g, ' ').trim() === nearbyText.text)
+    const place = node?.sourceCodeLocation
+    if (!place) return html
+    const id = freeId(related, 'field-name')
+    const raw = html.slice(place.startOffset, place.endOffset)
+    const [, before, text, after] = /^(\s*)([\s\S]*?)(\s*)$/.exec(raw)!
+    const siblings = owner.childNodes.flatMap((child) => 'tagName' in child ? [child.tagName] : [])
+    const tag = ['span', 'bdi', 'data'].find((name) => !siblings.includes(name)) ?? 'span'
+    const wrapped = before + '<' + tag + ' id="' + id + '">' + text + '</' + tag + '>' + after
+    return replaceRanges(html, [{ start: place.startOffset, end: place.endOffset, text: wrapped }], element, { 'aria-labelledby': id })
   }
-  bind();
-  new MutationObserver(bind).observe(document.body, { subtree: true, childList: true });
-})();
-</script>
-`
-  const body = elements(parse(source.html, { sourceCodeLocationInfo: true })).find((node) => node.tagName === 'body')
-  const offset = body?.sourceCodeLocation?.endTag?.startOffset ?? source.html.length
-  return source.html.slice(0, offset) + block + source.html.slice(offset)
+  const id = attr(owner, 'id') || freeId(related, 'field-name')
+  if (owner.tagName === 'label' && attr(owner, 'for') === undefined && !elements(owner).some(focusable)) {
+    const field = attr(element, 'id') || freeId(related, 'field')
+    return editBoth(html, owner, { for: field }, element, { id: field })
+  }
+  return editBoth(html, owner, { id }, element, { 'aria-labelledby': id })
+}
+
+function editBoth(html: string, first: ElementNode, one: Record<string, string>, second: ElementNode, two: Record<string, string>): string {
+  // Edit from the end, so that the offsets of the earlier element stay valid.
+  const [late, early] = [{ node: first, values: one }, { node: second, values: two }]
+    .sort((left, right) => (right.node.sourceCodeLocation?.startOffset ?? 0) - (left.node.sourceCodeLocation?.startOffset ?? 0))
+  return attributeEdit(early.node, early.values, attributeEdit(late.node, late.values, html))
+}
+
+function replaceRanges(html: string, [range]: { start: number; end: number; text: string }[], element: ElementNode, values: Record<string, string>): string {
+  const replace = (text: string) => text.slice(0, range.start) + range.text + text.slice(range.end)
+  return (element.sourceCodeLocation?.startOffset ?? 0) > range.start
+    ? replace(attributeEdit(element, values, html)) : attributeEdit(element, values, replace(html))
+}
+
+/** The finding can name the item itself or a handle inside it. */
+const listOf = ({ element, related }: Context) => {
+  const above = (node?: ElementNode) => related.find((entry) => entry === node?.parentNode)
+  let item: ElementNode | undefined = element
+  while (item && attr(item, 'draggable') !== 'true') item = above(item)
+  const parent = above(item)
+  return parent && { parent, selector: pathOf(parent, related) }
+}
+
+function reorder(context: Context, direct: boolean): string {
+  const list = listOf(context)
+  if (!list) return context.source.html
+  const html = withHint({ ...context, element: list.parent }, {
+    en: 'Press the up or down arrow key to move an item.', hant: '按上下方向鍵可移動項目。', hans: '按上下方向键可移动项目。',
+  })
+  return insertScript(html, reorderWithArrows(list.selector, direct))
 }
 
 export const strategies: readonly Strategy[] = Object.freeze([
   {
+    id: 'expose-native-input',
+    kinds: clickKinds,
+    apply: exposeField,
+  },
+  {
     id: 'add-focus-semantics',
     kinds: clickKinds,
+    partial: true,
     apply: (context) => {
-      if (context.barrier.hoverRepair) return context.source.html
-      const native = ['button', 'select', 'textarea', 'input', 'summary', 'tr', 'td', 'th', 'li']
-      const nestedControl = elements(context.element).some((child) => ['button', 'input', 'select', 'textarea', 'summary'].includes(child.tagName)
-        || (child.tagName === 'a' && attr(child, 'href') !== undefined)
-        || attr(child, 'tabindex') !== undefined)
-      if (native.includes(context.element.tagName) || nestedControl || (context.element.tagName === 'a' && attr(context.element, 'href') !== undefined)) {
-        return attributes(context, { tabindex: '0' })
-      }
-      return attributes(context, { tabindex: '0', role: attr(context.element, 'role') || 'button' })
+      const { barrier, element, source } = context
+      if (barrier.hoverRepair || focusable(element) || heading.test(element.tagName) || labelField(context)) return source.html
+      return attributes(context, { tabindex: '0', ...buttonRole(element) })
     },
+    outline: ({ selector }) => selector,
+  },
+  {
+    id: 'wrap-heading-button',
+    kinds: clickKinds,
+    apply: wrapHeading,
+    outline: ({ selector }) => selector + ' > button',
   },
   {
     id: 'describe-image-from-caption',
@@ -148,12 +185,18 @@ export const strategies: readonly Strategy[] = Object.freeze([
     },
   },
   {
+    id: 'label-from-visible-text',
+    kinds: ['missing-label'],
+    apply: labelFromText,
+  },
+  {
     id: 'label-from-field-hint',
     kinds: ['missing-label'],
     apply: (context) => {
-      const hint = attr(context.element, 'placeholder') || attr(context.element, 'name')
-      if (!hint) return context.source.html
-      return attributes(context, { 'aria-label': hint.replace(/[_-]+/g, ' ').trim() })
+      const hint = attr(context.element, 'placeholder')?.trim()
+      // A technical name or a sample value would only look like a label.
+      if (!hint || !describesField(hint)) return context.source.html
+      return attributes(context, { 'aria-label': hint.replace(/\s*(?:\.{3}|…)$/, '') })
     },
   },
   {
@@ -164,7 +207,8 @@ export const strategies: readonly Strategy[] = Object.freeze([
   {
     id: 'increase-text-size',
     kinds: ['very-small-text'],
-    apply: (context) => withStyle(context, 'font-size: 1rem !important;'),
+    // Pages often shrink the root size, so rem alone cannot promise a readable result.
+    apply: (context) => withStyle(context, 'font-size: max(14px, 0.875rem);'),
   },
   {
     id: 'restore-focus-indicator',
@@ -174,7 +218,12 @@ export const strategies: readonly Strategy[] = Object.freeze([
   {
     id: 'increase-contrast',
     kinds: ['low-contrast'],
-    apply: (context) => withStyle(context, 'color: #172033 !important; background-color: #fff !important;'),
+    apply: (context) => correctTextColour(context),
+  },
+  {
+    id: 'increase-contrast-here',
+    kinds: ['low-contrast'],
+    apply: (context) => correctTextColour(context, true),
   },
   {
     id: 'show-status-text',
@@ -183,21 +232,25 @@ export const strategies: readonly Strategy[] = Object.freeze([
       const title = attr(context.element, 'title') || attr(context.element, 'aria-label')
       const end = context.element.sourceCodeLocation?.endTag?.endOffset
       if (!title || !end) return context.source.html
-      return context.source.html.slice(0, end) + ' ' + escapeHtml(title) + context.source.html.slice(end)
+      return insertAt(context.source.html, end, ' ' + escapeHtml(title))
     },
   },
   {
     id: 'mirror-click-on-keyboard',
     kinds: clickKinds,
     apply: (context) => {
-      if (context.barrier.hoverRepair) return context.source.html
-      return scriptAfterEdit(context, strategies[0].apply(context), activation(context.barrier.kind === 'hover-menu'))
+      const { barrier, element, selector, source } = context
+      if (barrier.hoverRepair) return source.html
+      const text = barrier.textEntry
+      const html = text || focusable(element) ? source.html : attributes(context, { tabindex: '0', ...buttonRole(element) })
+      return addKeyboardTarget(html, { selector, ...(barrier.kind === 'hover-menu' && { hover: true }), ...(text && { text }) })
     },
+    outline: ({ selector }) => selector,
   },
   {
     id: 'reveal-menu-on-focus',
     kinds: ['hover-menu'],
-    apply: revealHoverMenu,
+    apply: (context) => revealHoverMenu(context),
   },
   {
     id: 'reveal-menu-with-visible-focus',
@@ -205,94 +258,107 @@ export const strategies: readonly Strategy[] = Object.freeze([
     apply: (context) => revealHoverMenu(context, true),
   },
   {
+    id: 'explain-tab-exit',
+    kinds: ['focus-trap'],
+    apply: (context) => context.barrier.trap?.undisclosed ? withHint(context, leaveHint) : context.source.html,
+  },
+  {
     id: 'allow-tab-exit',
     kinds: ['focus-trap'],
     apply: (context) => {
-      if (!context.barrier.trap) return context.source.html
-      const hint = 'Press Escape then Tab or Shift+Tab to leave this field.'
-      const html = attributes(context, { 'data-tab-exit': 'Escape',
-        'aria-description': [attr(context.element, 'aria-description'), hint].filter(Boolean).join(' ') })
-      return scriptAfterEdit(context, html, `let exit = false;
-control.addEventListener('keydown', (event) => {
-  if (event.target !== control) return;
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    exit = true;
-  } else if (event.key === 'Tab' && exit) {
-    exit = false;
-    event.stopImmediatePropagation();${context.barrier.trap.reason === 'refocused' ? `
-    const release = event => event.stopImmediatePropagation();
-    for (const type of ['blur', 'focusout']) {
-      control.addEventListener(type, release, { capture: true, once: true });
-      setTimeout(() => control.removeEventListener(type, release, true), 0);
-    }` : ''}
-  } else if (event.key !== 'Shift') exit = false;
-}, true);
-control.addEventListener('blur', () => { exit = false; }, true);`)
+      const { trap } = context.barrier
+      if (!trap || trap.undisclosed) return context.source.html
+      return insertScript(withHint(context, leaveHint), releaseTab(context.selector, trap.reason === 'refocused'))
     },
   },
   {
     id: 'add-dialog-escape',
     kinds: ['focus-trap'],
-    apply: (context) => context.barrier.trap ? context.source.html : script(context, `const dialog = control.closest('dialog,[role="dialog"]');
-if (!dialog) return;
-let trigger;
-document.addEventListener('click', (event) => {
-  if (!dialog.contains(event.target)) trigger = event.target.closest('button,[role="button"],a[href]');
-}, true);
-window.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !dialog.contains(event.target)) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if (dialog instanceof HTMLDialogElement) dialog.close();
-  else dialog.hidden = true;
-  trigger?.focus();
-}, true);`),
+    apply: (context) => context.barrier.trap ? context.source.html
+      : insertScript(context.source.html, closeWithEscape(context.selector)),
   },
   {
     id: 'add-keyboard-reorder',
     kinds: ['drag-only-ordering'],
-    apply: (context) => scriptAfterEdit(context, attributes(context, { tabindex: '0' }), `const item = control.closest('[draggable="true"]');
-if (!item) return;
-control.addEventListener('keydown', (event) => {
-  if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
-  const sibling = event.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling;
-  if (!sibling?.matches('[draggable="true"]')) return;
-  event.preventDefault();
-  if (event.key === 'ArrowUp') sibling.before(item);
-  else sibling.after(item);
-  control.focus();
-  const announcement = item.parentElement.parentElement.querySelector('[role="status"]');
-  if (announcement) announcement.textContent = 'Moved to position ' + (Array.from(item.parentElement.children).indexOf(item) + 1);
-});`),
+    apply: (context) => reorder(context, false),
+    outline: (context) => (listOf(context)?.selector ?? 'body') + ' > [draggable="true"]',
   },
-])
+  {
+    id: 'move-item-directly',
+    kinds: ['drag-only-ordering'],
+    confirm: 'The arrow keys move this item on screen, but the page did not react to a repeated drag. Check that the new order is also saved.',
+    apply: (context) => reorder(context, true),
+    outline: (context) => (listOf(context)?.selector ?? 'body') + ' > [draggable="true"]',
+  },
+] satisfies Strategy[])
+
+const leaveHint = {
+  en: 'Press Esc, then Tab to leave this field.', hant: '按 Esc 再按 Tab 即可離開此欄位。', hans: '按 Esc 再按 Tab 即可离开此字段。',
+}
+
+/** No start tag exists for content that the page draws itself, so the script has to find it. */
+const rendered: Pick<Strategy, 'id'> & { apply(source: Source, barrier: Barrier): string; outline(barrier: Barrier): string } = {
+  id: 'bind-rendered-control',
+  apply: (source, barrier) => clickKinds.some((kind) => barrier.kind === kind) ? addKeyboardTarget(source.html, {
+    ...(barrier.pattern ? { selector: barrier.pattern, all: true } : { selector: barrier.selector }),
+    ...(barrier.kind === 'hover-menu' && { hover: true }), ...(barrier.textEntry && { text: true }),
+  }) : source.html,
+  outline: (barrier) => barrier.pattern ?? barrier.selector,
+}
 
 export function unifiedDiff(before: string, after: string): string {
   return before === after ? '' : createTwoFilesPatch('before.html', 'after.html', before, after, undefined, undefined, { context: 3 })
 }
 
-export function proposeRule(source: Source, barrier: Barrier, attempt: number, tried: ReadonlySet<string>, onlyStrategy?: string): Patch | undefined {
+const withFocus = '-with-visible-focus'
+const outlinedName = (strategy: string) => strategy === 'reveal-menu-on-focus' ? 'reveal-menu-with-visible-focus' : strategy + withFocus
+interface Proposal { strategy: string; after: string; confirm?: string; partial?: boolean }
+
+/** Every rule that changes something for this barrier, in the order the developer tries them. */
+function proposals(source: Source, barrier: Barrier): Proposal[] {
+  const outlined = (proposal: Proposal, selector: string): Proposal[] => {
+    const after = insertStyle(proposal.after, splitTopLevel(selector, /,/).map(({ text }) => text.trim() + ':focus-visible').join(', ')
+      + ' { ' + visibleFocus + ' }')
+    return after ? [proposal, { ...proposal, strategy: proposal.strategy + withFocus, after }] : [proposal]
+  }
   const document = parse(source.html, { sourceCodeLocationInfo: true })
+  const related = elements(document)
   const element = findElement(document, barrier.selector)
+  const useful = ({ after }: Proposal) => after !== source.html && inputHtml.safeParse(after).success
   if (!element) {
-    const strategy = 'bind-rendered-control'
-    if (tried.has(strategy) || (onlyStrategy && onlyStrategy !== strategy)) return
-    const after = bindDynamic(source, barrier)
-    if (!after || !inputHtml.safeParse(after).success) return
-    return { id: barrier.id + '/' + attempt, barrierId: barrier.id, attempt, strategy,
-      author: 'rules', before: source.html, after, diff: unifiedDiff(source.html, after) }
+    const after = rendered.apply(source, barrier)
+    return after === source.html ? [] : outlined({ strategy: rendered.id, after }, rendered.outline(barrier)).filter(useful)
   }
   const selector = attr(element, 'id') && barrier.selector.startsWith('#') ? barrier.selector : nodeSelector(element)
-  const context = { source, element, selector, related: elements(document), barrier }
-  for (const strategy of strategies) {
-    if (!strategy.kinds.includes(barrier.kind) || tried.has(strategy.id) || (onlyStrategy && strategy.id !== onlyStrategy)) continue
+  const context = { source, element, selector, related, barrier }
+  return (strategies as readonly Strategy[]).filter((strategy) => strategy.kinds.includes(barrier.kind)).flatMap((strategy) => {
     const after = strategy.apply(context)
-    if (after === source.html || !inputHtml.safeParse(after).success) continue
-    return {
-      id: barrier.id + '/' + attempt, barrierId: barrier.id, attempt, strategy: strategy.id,
-      author: 'rules', before: source.html, after, diff: unifiedDiff(source.html, after),
-    }
-  }
+    if (after === source.html) return []
+    const proposal = { strategy: strategy.id, after, ...(strategy.confirm && { confirm: strategy.confirm }), ...(strategy.partial && { partial: true }) }
+    return strategy.outline ? outlined(proposal, strategy.outline(context)) : [proposal]
+  }).filter(useful)
+}
+
+function toPatch(source: Source, barrier: Barrier, attempt: number, { strategy, after, confirm }: Proposal): Patch {
+  return { id: barrier.id + '/' + attempt, barrierId: barrier.id, attempt, strategy, author: 'rules', ...(confirm && { confirm }),
+    before: source.html, after, diff: unifiedDiff(source.html, after) }
+}
+
+/** `focusLost` means the last proposal worked but left focus invisible, so its outlined version goes next. */
+export function proposeRule(source: Source, barrier: Barrier, attempt: number, tried: ReadonlySet<string>, options: {
+  only?: string; focusLost?: string
+} = {}): Patch | undefined {
+  const open = proposals(source, barrier).filter(({ strategy }) => !tried.has(strategy) && (!options.only || strategy === options.only))
+  const chosen = open.find(({ strategy }) => options.focusLost && strategy === outlinedName(options.focusLost))
+    ?? open.find(({ strategy }) => options.only || !strategy.endsWith(withFocus))
+  return chosen && toPatch(source, barrier, attempt, chosen)
+}
+
+/** The rule an experienced person would pick without testing it. Used by the stronger single-pass baseline. */
+export function proposeBest(source: Source, barrier: Barrier): Patch | undefined {
+  const all = proposals(source, barrier)
+  const outline = resetsOutline(source.html, parsed(source.html))
+  const best = all.find(({ partial, strategy }) => !partial && !strategy.endsWith(withFocus)) ?? all[0]
+  const chosen = outline ? all.find(({ strategy }) => best && strategy === outlinedName(best.strategy)) ?? best : best
+  return chosen && toPatch(source, barrier, 1, chosen)
 }

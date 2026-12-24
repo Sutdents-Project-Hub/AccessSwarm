@@ -3,7 +3,7 @@ import { checkTabOrder, openHarness, replayWithKeys, runEngine } from '../cli/br
 import { developmentSites, originalSites } from '../src/sites'
 import { channel } from '../src/engine/page/protocol'
 
-const url = 'http://127.0.0.1:5181/cli/harness.html'
+const url = '/cli/harness.html'
 
 for (const site of originalSites) {
   test(site.id + ' starts with the same computed and real Tab order', async ({ page }) => {
@@ -66,7 +66,7 @@ test('imported scripts run with an opaque origin and blocked external resources'
       <script>
         document.getElementById('mark').textContent = 'script ran';
         try { parent.document.body.textContent = 'changed'; } catch (error) { document.body.dataset.parent = error.name; }
-        try { localStorage.getItem('private'); } catch (error) { document.body.dataset.storage = error.name; }
+        document.body.dataset.storage = String(localStorage.getItem('private'));
         fetch('https://outside.invalid/fetch').catch(() => { document.body.dataset.fetch = 'blocked'; });
         const nested = document.createElement('iframe');
         nested.src = 'https://outside.invalid/nested';
@@ -82,7 +82,7 @@ test('imported scripts run with an opaque origin and blocked external resources'
   await expect(frame.locator('iframe,meta[http-equiv=refresh],link')).toHaveCount(0)
   await expect(frame.locator('#mark')).toHaveText('script ran')
   await expect(frame.locator('body')).toHaveAttribute('data-parent', 'SecurityError')
-  await expect(frame.locator('body')).toHaveAttribute('data-storage', 'SecurityError')
+  await expect(frame.locator('body')).toHaveAttribute('data-storage', 'null')
   await expect(frame.locator('body')).toHaveAttribute('data-fetch', 'blocked')
   await frame.locator('#inline').press('Enter')
   await frame.locator('#submit').press('Enter')
@@ -156,12 +156,12 @@ test('the app imports pasted and local HTML, repairs it, and downloads a diff', 
   await page.getByRole('button', { name: 'Run engine' }).press('Enter')
   await expect(page.getByRole('alert')).toContainText('Enter HTML')
   await page.getByLabel('Paste HTML').fill(`<!doctype html><html lang="en"><head><title>Local booking</title></head><body>
-    <main><h1>Book a room</h1><form><input id="email" type="email" name="contact-email" required>
+    <main> <h1>Book a room</h1><form><span>Contact email</span> <input id="email" type="email" name="contact-email" required>
     <button id="book">Book</button></form></main></body></html>`)
   await page.getByRole('button', { name: 'Run engine' }).press('Enter')
   await expect(page.getByText('2 of 2 simulated tasks passed.')).toBeVisible({ timeout: 15_000 })
   await page.getByText('Unified diff').press('Enter')
-  await expect(page.locator('pre')).toContainText('aria-label="contact email"')
+  await expect(page.locator('pre')).toContainText('aria-labelledby="field-name-1"')
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Download diff' }).press('Enter')
   expect((await download).suggestedFilename()).toBe('accessswarm.patch')

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { checkTabOrder, openHarness, replayWithKeys, runEngine } from '../cli/browser'
 
-const url = 'http://127.0.0.1:5181/cli/harness.html'
+const url = '/cli/harness.html'
 const pageHtml = (body: string) => '<!doctype html><html lang="en"><head><title>Import exercise</title></head><body><main><h1>Import exercise</h1>' + body + '</main></body></html>'
 const fixtures = [
   {
