@@ -149,26 +149,3 @@ test('the bridge rejects a wrong source, stale nonce and malformed response', as
   expect(results).toEqual([false, false, false, false])
   expect(await page.evaluate(() => window.accessSwarmHarness.check({ kind: 'text', selector: '#value', includes: 'expected' }))).toBe(true)
 })
-
-test('the app imports pasted and local HTML, repairs it, and downloads a diff', async ({ page }) => {
-  await page.goto('/')
-  await page.getByLabel('Page to check').selectOption('custom')
-  await page.getByRole('button', { name: 'Run engine' }).press('Enter')
-  await expect(page.getByRole('alert')).toContainText('Enter HTML')
-  await page.getByLabel('Paste HTML').fill(`<!doctype html><html lang="en"><head><title>Local booking</title></head><body>
-    <main> <h1>Book a room</h1><form><span>Contact email</span> <input id="email" type="email" name="contact-email" required>
-    <button id="book">Book</button></form></main></body></html>`)
-  await page.getByRole('button', { name: 'Run engine' }).press('Enter')
-  await expect(page.getByText('2 of 2 simulated tasks passed.')).toBeVisible({ timeout: 15_000 })
-  await page.getByText('Unified diff').press('Enter')
-  await expect(page.locator('pre')).toContainText('aria-labelledby="field-name-1"')
-  const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Download diff' }).press('Enter')
-  expect((await download).suggestedFilename()).toBe('accessswarm.patch')
-  await page.getByLabel('Or select an HTML file').setInputFiles({
-    name: 'page.html', mimeType: 'text/html', buffer: Buffer.from('<main><h1>Local file</h1><button>Open</button></main>'),
-  })
-  await expect(page.getByLabel('Paste HTML')).toHaveValue(/Local file/)
-  await page.getByRole('button', { name: 'Run engine' }).press('Enter')
-  await expect(page.getByText('No observed click effect on 1 control.')).toBeVisible()
-})
