@@ -27,6 +27,7 @@ const empty: Inspection = { order: [], issues: [], controls: [], forms: [] }
 const cases: [Source, Barrier][] = [
   [page('<div id="a">Open</div>'), barrier('unreachable-control', '#a')],
   [page('<h2 id="a">Open</h2>'), barrier('unreachable-control', '#a')],
+  [page('<div id="a" tabindex="0" role="button">Open</div>'), barrier('failed-activation', '#a', { handledKeys: ['enter'] })],
   [page('<label id="a" for="f">Photo</label><input id="f" type="file" hidden>'), barrier('click-only-upload', '#a')],
   [page('<ul id="list"></ul>'), barrier('unreachable-control', '#row', { pattern: '#list .row' })],
   [page('<input id="a">'), barrier('custom-select', '#a', { textEntry: true })],
@@ -64,7 +65,7 @@ function everyPatch([source, card]: [Source, Barrier]) {
 
 describe('the walk and the review do not depend on what a repair leaves behind', () => {
   const patches = cases.flatMap((entry) => everyPatch(entry).map((patch) => ({ patch, source: entry[0] })))
-  const files = ['src/engine/walker.ts', 'src/engine/explorer.ts', 'src/engine/reviewer.ts', 'src/engine/review-evidence.ts', 'src/engine/verification.ts',
+  const files = ['src/engine/walker.ts', 'src/engine/explorer.ts', 'src/engine/reviewer.ts', 'src/engine/presses.ts', 'src/engine/review-evidence.ts', 'src/engine/verification.ts',
     'src/engine/effect-match.ts', 'src/engine/effort.ts', 'cli/browser.ts', 'cli/browser-entry.ts',
     ...readdirSync('src/engine/page').map((name) => 'src/engine/page/' + name)]
   const readers = files.map((file) => ({ file, code: readFileSync(file, 'utf8') }))
@@ -109,6 +110,60 @@ describe('the walk and the review do not depend on what a repair leaves behind',
       for (const mark of marks) expect(code.includes(mark), file + ' mentions "' + mark + '"').toBe(false)
       expect(code, file).not.toMatch(/data-tab-exit|from '[^']*(?:developer|\/repair\/)/)
     }
+  })
+})
+
+describe('keys that a page already handles', () => {
+  const card = (handledKeys: Barrier['handledKeys'], more: Partial<Barrier> = {}) => barrier('failed-activation', '#a', { ...(handledKeys && { handledKeys }), ...more })
+  const button = page('<div id="a" tabindex="0" role="button">Open</div>')
+  const bound = (source: Source, card: Barrier) => everyPatch([source, card]).flatMap(({ after }) => /^ {4}(\{"selector".*\}),$/m.exec(after)?.[1] ?? [])
+    .map((entry) => (JSON.parse(entry) as { keys?: string[] }).keys)
+
+  it('adds only the key that is missing', () => {
+    for (const keys of bound(button, card(['enter']))) expect(keys).toEqual([' '])
+    for (const keys of bound(button, card(['space']))) expect(keys).toEqual(['Enter'])
+    for (const keys of bound(button, card(undefined))) expect(keys).toBeUndefined()
+    for (const keys of bound(page('<ul id="list"></ul>'), card(['enter'], { selector: '#row', pattern: '#list .row' }))) expect(keys).toEqual([' '])
+    expect(bound(button, card(['enter'])).length).toBeGreaterThan(0)
+    expect(bound(page('<ul id="list"></ul>'), card(['enter'], { selector: '#row', pattern: '#list .row' })).length).toBeGreaterThan(0)
+  })
+
+  it('adds no key handler when both keys work or when Enter is all a link needs', () => {
+    expect(bound(page('<div id="a">Open</div>'), card(['enter', 'space']))).toEqual([])
+    expect(bound(page('<span id="a" role="link">Open</span>'), card(['enter']))).toEqual([])
+  })
+
+  it('does not offer a tab stop alone for a control that ignores one of the keys', () => {
+    const strategies = (handledKeys: Barrier['handledKeys']) => everyPatch([page('<div id="a">Open</div>'), card(handledKeys)]).map(({ strategy }) => strategy)
+    expect(strategies(['enter'])).not.toContain('add-focus-semantics')
+    expect(strategies(['enter', 'space'])).toContain('add-focus-semantics')
+  })
+})
+
+describe('what the preview adds to a page', () => {
+  const options = { nonce: 'n', parentOrigin: 'https://host.invalid', agent: '/* agent */' }
+  const limit = 1024 * 1024
+  const filled = (bytes: number, letter = 'a') => {
+    const start = page('<h1>Test</h1>').html
+    const room = bytes - Buffer.byteLength(start) - 7
+    return start + '<!--' + letter.repeat(Math.floor(room / Buffer.byteLength(letter))) + '-->'
+  }
+
+  it('does not count towards the size limit of the page', () => {
+    const companion = '<script>/* ' + 'x'.repeat(5000) + ' */</script>'
+    for (const html of [filled(1_048_500), filled(limit), filled(limit, '字')]) {
+      const prepared = preparePage({ mode: 'user', html }, { ...options, companion }).html
+      expect(prepared).toContain(companion)
+      expect(Buffer.byteLength(prepared)).toBeGreaterThan(limit)
+    }
+    expect(() => preparePage({ mode: 'user', html: filled(limit) + 'a' }, options)).toThrow()
+  })
+
+  it('joins the host script behind the agent and before the scripts of the page', () => {
+    const { html } = preparePage(page('<p>Text</p><script>/* own */</script>', '<script>/* first */</script>'), { ...options, companion: '<script>/* companion */</script>' })
+    const places = ['/* agent */', '/* companion */', '/* first */', '/* own */'].map((mark) => html.indexOf(mark))
+    expect(places).toEqual([...places].sort((left, right) => left - right))
+    expect(places[0]).toBeGreaterThan(0)
   })
 })
 

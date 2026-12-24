@@ -85,6 +85,21 @@ describe('engine contracts and coordination', () => {
     expect(tasks.map((task) => task.steps.map((step) => step.action))).toEqual([['type'], ['type', 'enter']])
     expect(tasks[1].success).toEqual({ kind: 'submitted', selector: '#form' })
   })
+
+  it('types an answer that the field accepts', () => {
+    const field = (more: object) => deriveTasks({ ...empty, controls: [{ role: '', type: 'text', tag: 'input', label: 'Answer', selector: '#a', required: false, disabled: false,
+      form: null, href: null, behaviorExcluded: false, options: [], textEntry: true, ...more }] })[0].steps[0].value
+    for (const pattern of ['09\\d{8}', '[A-Z]{2}\\d{6}', '^\\d{3}-\\d{4}$', '[0-9]{5}', '\\w+@school\\.edu', 'A?[a-f]{1,3}']) {
+      expect(new RegExp('^(?:' + pattern + ')$').test(field({ accepts: pattern })!), pattern).toBe(true)
+    }
+    // Too complex to guess, so the ordinary sample stays.
+    expect(field({ accepts: '(?:yes|no) .+' })).toBe('Accessibility sample')
+    expect(field({ type: 'email' })).toBe('review@example.invalid')
+    expect(field({ label: 'Your e-mail' })).toBe('review@example.invalid')
+    expect(field({ label: '手機' })).toBe('5550100')
+    expect(field({ type: 'number', min: '2', max: '9', textEntry: undefined })).toBe('2')
+    expect(field({ type: 'date', min: '2031-01-02', textEntry: undefined })).toBe('2031-01-02')
+  })
 })
 
 const proposal = {
