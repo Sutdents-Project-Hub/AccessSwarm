@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
@@ -156,7 +157,7 @@ async function main() {
     throw new Error('Use --round with heldout and --group with development.')
   }
   const group = z.enum(['original', 'workflows', 'review', 'all']).parse(values.group ?? 'all')
-  const round = set === 'heldout' ? z.enum(['1', '2']).parse(values.round) : undefined
+  const round = set === 'heldout' ? z.enum(['1', '2', '3']).parse(values.round) : undefined
   if (set !== 'development' && values.freeze !== engineSha256) {
     throw new Error('This run requires --freeze matching the SHA-256 hash recorded at rule freeze.')
   }
@@ -164,9 +165,12 @@ async function main() {
     : set === 'others' ? await loadUnseen(others)
     : group === 'original' ? originalSites : group === 'workflows' ? workflows
       : group === 'review' ? await loadReview() : developmentSites
-  const name = round === '1' ? 'round-1-after-changes' : round === '2' ? 'heldout-round-2'
-    : set === 'others' ? 'others'
-    : group === 'all' ? 'development' : 'development-' + group
+  const results = 'bench/results/'
+  const firstRun = round ? 'heldout-round-' + round : set === 'others' ? 'others' : undefined
+  // Only the first run says something about new pages. Any later one goes to a file of its own and is marked as seen.
+  const seen = !!firstRun && existsSync(results + firstRun + '.json')
+  const name = seen ? (round ? 'round-' + round : set) + '-after-changes'
+    : firstRun ?? (group === 'all' ? 'development' : 'development-' + group)
   const client = configuredModel(!!values.model, costLimit.parse(values['max-cost-usd']))
   if (values.model && !client) {
     console.log('Model not run. No API key. No benchmark files changed.')
@@ -201,8 +205,8 @@ async function main() {
   })
   const result = {
     format: 1, set, ...(round ? { round: Number(round) } : set === 'development' && { group }),
-    ...((round === '1' || group === 'review' && !round) && { independent: false, notice: 'These pages have been seen and are not independent evidence. 這些頁已看過，不是獨立證據。' }),
-    ...(set === 'others' && { notice: 'People outside the project wrote these pages. They were public before this run. An AI model that was not shown the engine defined the tasks.' }),
+    ...((seen || group === 'review' && !firstRun) && { independent: false, notice: 'These pages have been seen and are not independent evidence. 這些頁已看過，不是獨立證據。' }),
+    ...(set === 'others' && !seen && { notice: 'People outside the project wrote these pages. They were public before this run. An AI model that was not shown the engine defined the tasks.' }),
     started, engineSha256, chromium, siteCount: sites.length,
     versions: {
       axeCore: installedVersion(require, 'axe-core'),
@@ -213,8 +217,8 @@ async function main() {
     durationMs: Math.round(performance.now() - wallStart), summary, pages,
     model: client?.report() ?? { status: 'not-run', reason: 'Only the local methods were evaluated.' },
   }
-  await mkdir('bench/results', { recursive: true })
-  await writeFile('bench/results/' + name + (client ? '-model' : '') + '.json', JSON.stringify(result, null, 2) + '\n', { flag: round === '2' || set === 'others' ? 'wx' : 'w' })
+  await mkdir(results, { recursive: true })
+  await writeFile(results + name + (client ? '-model' : '') + '.json', JSON.stringify(result, null, 2) + '\n', { flag: firstRun && !seen ? 'wx' : 'w' })
   console.log(JSON.stringify({ set, sites: sites.length, engineSha256, summary, model: result.model }, null, 2))
 }
 
