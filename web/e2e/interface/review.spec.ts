@@ -1,8 +1,12 @@
-import { expect, test, wrap } from './support'
+import { expect, expectNoOverflow, test, wrap } from './support'
 import type { Page } from '@playwright/test'
 
 /* Each test repeats a problem that an outside review found in the interface. */
 test.describe.configure({ timeout: 60_000 })
+
+const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='teal'/%3E%3C/svg%3E"
+const buy = `<div id="buy" onclick="document.getElementById('out').textContent='購買成功'">買票</div><p role="status" id="out"></p>`
+const image = (id: string) => `<img id="${id}" src="${photo}">`
 
 async function check(page: Page, html: string) {
   await page.goto('/your-page')
@@ -44,3 +48,27 @@ for (const [name, open, next] of [
   await page.keyboard.press('Escape')
   await expect(leave).toBeFocused()
 })
+
+const lines = (count: number) => '<p>分隔</p>'.repeat(count)
+for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 720, height: 450 }]) {
+  test('“Show it on the page” brings a far place into a window of ' + size.width + ' by ' + size.height, async ({ page }) => {
+    await page.setViewportSize(size)
+    await check(page, wrap(lines(120) + image('first') + lines(100) + image('second') + buy))
+    await result(page)
+    await expect(page.locator('.compare .dot').first()).toBeAttached({ timeout: 15_000 })
+    const show = page.locator('.words').getByRole('button', { name: 'Show it on the page' })
+    const place = page.locator('.compare-after iframe').contentFrame().locator('#second')
+    for (const [index, target] of [[1, place], [0, page.locator('.compare-after iframe').contentFrame().locator('#first')], [1, place]] as const) {
+      // The last time, the comparison has to open again first.
+      if (index === 1) await page.getByRole('button', { name: 'Try it yourself' }).click()
+      await show.nth(index).click()
+      await expect(page.locator('.result-stage')).toBeFocused()
+      // Inside the window, and not under a bar at its edge.
+      await expect.poll(async () => {
+        const box = await target.boundingBox()
+        return !!box && box.y > size.height * 0.2 && box.y + box.height < size.height * 0.8
+      }).toBe(true)
+    }
+    await expectNoOverflow(page)
+  })
+}

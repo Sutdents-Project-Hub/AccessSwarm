@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, X } from 'lucide-react'
 import { useText } from '../../i18n'
@@ -35,6 +35,9 @@ function reachedSteps(outcome: Outcome, results: TaskResult[]): ReplayStep[] {
   return replaySteps(stop < 0 ? task.steps : task.steps.slice(0, stop))
 }
 
+/** One request to show a place. Asking twice for the same place is two requests. */
+interface Place { selector: string }
+
 function Side({ source, order, marks, steps, watch, title, width, height, side, onLayout }: {
   side: 'start' | 'end'
   source: PageSource; order: string[]; marks: Omit<Mark, 'rect'>[]; steps: ReplayStep[]; watch: string[]; title: string; width: number; height: number
@@ -54,8 +57,9 @@ function Side({ source, order, marks, steps, watch, title, width, height, side, 
 }
 
 /** Both versions with a divider between them. When no code was changed there is one page to look at, and no divider. */
-function Compare({ session, outcome, shown }: { session: RunSession; outcome: Outcome; shown?: string }) {
+function Compare({ session, outcome, place: wanted }: { session: RunSession; outcome: Outcome; place?: Place }) {
   const t = useText()
+  const shown = wanted?.selector
   const changed = outcome.diff !== ''
   const [split, setSplit] = useState(changed ? 50 : 0)
   const box = useRef<HTMLDivElement>(null)
@@ -90,7 +94,8 @@ function Compare({ session, outcome, shown }: { session: RunSession; outcome: Ou
     ...outcome.manualChecks.flatMap((check) => check.selector ? [{ selector: check.selector, tone: 'ask' as const, label: check.selector === shown ? t.run.person : undefined }] : []),
   ]
   const focus = shown ?? outcome.remaining[0]?.selector ?? started[0]?.selector
-  useEffect(() => { if (shown) setSplit(0) }, [shown])
+  const [seen, setSeen] = useState<ViewLayout>()
+  useEffect(() => { if (wanted) setSplit(0) }, [wanted])
   // Many pages keep everything on the left. The divider starts there, so both sides show something.
   const [moved, setMoved] = useState(false)
   const settle = (layout: ViewLayout) => {
@@ -106,7 +111,21 @@ function Compare({ session, outcome, shown }: { session: RunSession; outcome: Ou
     if (changed) settle(layout)
     const rect = focus ? layout.watched[focus]?.rect : undefined
     if (rect) setHandleAt((rect.y + rect.height / 2) * available / (width + gutter * 2))
+    setSeen(layout)
   }
+  // A long page scrolls inside its window, and on a small screen that window is taller than the screen. Both move, once per request.
+  const done = useRef<Place>(undefined)
+  useLayoutEffect(() => {
+    const view = box.current
+    const spot = wanted && seen?.watched[wanted.selector]?.rect
+    if (!view || !spot || !wanted || done.current === wanted) return
+    const middle = (spot.y + spot.height / 2) * available / (width + gutter * 2)
+    // The page is still growing to its full height.
+    if (view.scrollHeight < middle) return
+    done.current = wanted
+    view.scrollTop = middle - Math.min(view.clientHeight, innerHeight) / 2
+    scrollBy({ top: view.getBoundingClientRect().top + middle - view.scrollTop - innerHeight / 2, behavior: 'instant' })
+  }, [wanted, seen, tallest, available, width])
   // A long page scrolls inside its window, so a keyboard needs a way in.
   const [scrolls, setScrolls] = useState(false)
   useEffect(() => { if (box.current) setScrolls(box.current.scrollHeight > box.current.clientHeight + 1) }, [tallest, available])
@@ -301,7 +320,7 @@ export default function Result({ id }: { id: string }) {
   const t = useText()
   const { session, missing, again } = useSession(id)
   const [trying, setTrying] = useState(false)
-  const [shown, setShown] = useState<string>()
+  const [shown, setShown] = useState<Place>()
   const stage = useRef<HTMLElement>(null)
   if (missing) return <NoPage own={id === ownPageId}/>
   if (session && (session.status === 'stopped' || session.status === 'failed')) return <RunProblem session={session} again={again}/>
@@ -331,7 +350,7 @@ export default function Result({ id }: { id: string }) {
   const clear = !open && !people && !words.length && verdict === 'passed' && passed === outcome.tasks.length
   const show = (selector: string) => {
     setTrying(false)
-    setShown(selector)
+    setShown({ selector })
     stage.current?.scrollIntoView({ block: 'start', behavior: 'auto' })
     stage.current?.focus({ preventScroll: true })
   }
@@ -360,7 +379,7 @@ export default function Result({ id }: { id: string }) {
     </header>
     <section className="result-stage" ref={stage} tabIndex={-1} aria-label={trying ? t.result.tryIt : changed ? t.result.compare : t.result.page}>
       <PageWindow title={<span lang={lang}>{session.title}</span>} tone={clear ? 'ok' : 'plain'}>
-        {trying ? <TryIt session={session} outcome={outcome} back={() => setTrying(false)}/> : <Compare session={session} outcome={outcome} shown={shown}/>}
+        {trying ? <TryIt session={session} outcome={outcome} back={() => setTrying(false)}/> : <Compare session={session} outcome={outcome} place={shown}/>}
       </PageWindow>
       {!trying && <div className="stage-note"><span>{changed && t.result.dividerHint}</span>
         <button type="button" className="button" onClick={() => setTrying(true)}>{t.result.tryIt}</button></div>}
