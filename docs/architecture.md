@@ -14,11 +14,12 @@ web/
     coordinator.ts board, events, time budget
     verification.ts when a run may be called passed
   src/sites/       built-in sites: HTML, task definition, seeded barriers
-  src/ui/          screens and components
+  src/ui/          screens, page preview, playback, drawings
   src/i18n/        en and zh-Hant
-  api/             optional model proxy
+  api/             optional model proxy, model status
   cli/             Playwright runner that presses real keys
   bench/           benchmark runner and committed results
+  e2e/interface/   Playwright tests of the built app
 ```
 
 ## Page sandbox
@@ -143,7 +144,64 @@ type Verdict = { patchId; pass; checks: { name; pass; detail }[]; reason? }
 type Event   = { seq; at; agent; type; taskId; data }                 // append only
 ```
 
-The UI renders only from the event list, so a saved run and a live run look the same. Saved runs are labelled.
+The UI renders only from the event list, so a saved run and a live run look the same. The app ships no recorded runs. The only saved run is the visitor's own result, kept for a reload in the same tab.
+
+## Interface
+
+A run has two sets of frames. The engine works in hidden frames. The visitor
+watches a separate sandboxed copy of the page, scaled to fit.
+
+```
+engine in hidden frames
+  events, page-port calls  ->  run/recorder.ts   log of events and checks
+                           ->  run/director.ts   scenes: who acts, on which control, which steps passed
+                           ->  run/RunStage.tsx  playback: pause, speed, scrub, skip to the end
+```
+
+The director is a pure function of the log. It adds no steps or results, and
+sets only how long each scene is shown. Playback can be slower than the engine,
+and **Skip to the end** follows the newest scene while a check is still running. Each step that
+the engine confirmed is repeated in the visible copy, so the page shows its own
+response.
+
+`preview/observer.ts` is a small script added to visible copies only. It reports
+the positions of controls, the focused control and the page height, and it
+performs the on-screen keys. It never reaches the engine's evidence, the
+repaired HTML or the diff. In copies that are only for looking, a page cannot
+take keyboard focus from the visitor. `preview/FocusPath.tsx` draws the
+numbered Tab stops from those positions.
+
+While a check runs, the engine moves focus between its hidden frames.
+`run/keys.ts` gives focus back to the visitor and lets Escape leave an imported
+page. The key relay it adds to the hidden copies is not part of the result.
+
+**Needs a person** is separate from **Fixed** on every screen. A run is shown as
+passed only if `verificationStatus` says so. `not-verified` has its own title,
+and cards the check never reached are listed as **Not tried**. A reason the
+interface does not know yet still appears, with a general sentence.
+
+Real pages are long, so three things keep them readable. On a visitor's own page,
+**Show the result now** ends the check and keeps every repair approved so far.
+Three or more findings of the same kind share one entry that opens to list the
+places. With more than 24 findings, the page drawing shows only those that stop a
+keyboard, while the lists still name everything. Words for several pictures are
+saved together and the page is checked again once, for up to a minute.
+
+`results.ts` arranges the Results screen from the JSON files in
+`bench/results`. It holds no scores or page counts:
+
+- Files that cover the same pages form one group. Versions are numbered by first use of an `engineSha256`. One pair of hashes counts as one version, because only the benchmark runner changed between them.
+- The top of the screen shows only first runs on pages from outside the development set, oldest first. A file with `"independent": false` never appears there.
+- Pages that were already known follow below, with the scores of earlier versions.
+- Pages that worked before the repair are drawn in grey, so they cannot be read as a success.
+- The chart compares the swarm with the strong single pass. The weak one appears only in the numbers, or where a file has no strong one.
+- Any other JSON file in the folder is offered as a download.
+
+Routes are real addresses, and `vercel.json` sends them to `index.html`. The
+engine, the built-in pages and the result files load when a screen needs them.
+The content security policy allows inline scripts because `srcdoc` frames
+inherit it from the app. It blocks every connection outside the site itself and
+all nested frames with an address.
 
 ## Agents
 

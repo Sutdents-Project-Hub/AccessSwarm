@@ -48,4 +48,4 @@ We offer a small, inspectable version of that loop. It runs in the browser witho
 
 Our assumption is someone who maintains a few pages for a school, club or nonprofit without an audit budget. They paste a page or run one command. Pages that load outside scripts must be combined into one file first.
 
-Checking 20 pages weekly would take about 42 minutes a month at our measured 31.5 seconds per page, or about $0.25 at [GitHub's rate of $0.006 a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing), before setup time. It does not replace an audit.
+A page with six broken controls took [17 and 21 seconds](../web/bench/results/six-controls.json) in two runs. At 21 seconds, checking 20 pages every week would take about 28 minutes in four weeks, or about $0.17 at [GitHub's rate of $0.006 a minute](https://docs.github.com/en/billing/reference/actions-runner-pricing), before setup time. It does not replace an audit.

@@ -50,3 +50,15 @@ Focus dots move 200 ms each. Cards travel 250 ms. A speed control and a Skip but
 ## Accessibility of this app
 
 Skip link, visible 3 px focus ring, landmarks, focus moved to the heading on route change, live region that announces only agent results, 44 px targets, no keyboard trap in the demo frame (Escape leaves it, and this is written next to it).
+
+## Choices made while building
+
+| Plan above | What the app does | Reason |
+| --- | --- | --- |
+| `/results` shows three rows, one per method | One card per page group, each with a row per method. Pages the swarm had never met come first, from the failed first round to now. A switch asks three questions: who can finish, how many barriers were fixed, did a repair break anything. | Only a first meeting says something about new pages. Known pages must not look the same. |
+| Unit of a results row | Pages. Grey means that the page worked before. A sentence under the rows counts only the pages that were stuck. | A page that already worked says nothing about the repair. |
+| On a phone the agents are in a sheet | They sit under the page and scroll with it | The page and the agent that is acting stay visible together, and nothing covers the page. |
+| Numbered dots on the controls | Dots sit beside the controls, in the margin when there is room | A dot on top of a small button hid its label. |
+| Result: diff and test log below | Also a table with each step before and after, and the number of keys pressed | It shows what changed for the person without reading code. |
+| Navigation shows four items | A small **Demo** or GPT label sits next to the language button | Visitors can see whether a language model takes part. |
+| No mention of a person's part | **Needs a person** lists what the swarm cannot judge, such as what a picture shows | The app does not make up a description and does not count such a page as passed. |

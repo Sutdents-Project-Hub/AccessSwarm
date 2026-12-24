@@ -1,7 +1,15 @@
 # Page data and privacy
 
-- HTML that a user pastes or opens stays in the browser tab. It is not uploaded, logged or kept after the tab closes.
+- HTML that a user pastes or opens stays in the browser tab. It is not logged, and it is not uploaded unless the user agrees to ask GPT about that page. Then parts of its code go to OpenAI.
 - It runs in a sandboxed frame with an opaque origin and no network access, as described in [architecture.md](architecture.md).
 - Files up to 1 MB are accepted. Larger ones are refused with a clear message.
-- Language and motion settings are the only values kept in local storage.
+- The app sets no cookies and uses no analytics.
 - Command line runs write reports to the folder the user names. Test only pages you own or may test.
+
+| Place | Key | Content | Removed |
+| --- | --- | --- | --- |
+| Local storage | `accessswarm.language` | `en` or `zh-Hant` | By clearing site data |
+| Session storage | `accessswarm.page` | The user's own page and its title | With the tab, or by **Remove** next to the page name |
+| Session storage | `accessswarm.run` | The finished check of that page, so a reload keeps the result | With the tab, or by **Remove** |
+
+A browser that reopens a closed tab can bring its session storage back. Reduced motion follows the system setting and is not stored.

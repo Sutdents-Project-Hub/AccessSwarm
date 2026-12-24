@@ -1,4 +1,4 @@
-# AccessSwarm web engine
+# AccessSwarm web app
 
 Run from this directory with Node.js 22.23 or newer and pnpm 10.
 
@@ -13,13 +13,27 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-Open [the local inspector](http://127.0.0.1:5181). Pick a built-in page or paste
-or open an HTML file, then run the engine. The inspector shows original and
-repaired frames, repair and review events, the HTML download, and the unified
-diff. It uses simulated key activation. Playwright independently verifies the flow using Chromium keyboard input.
-The browser project runs in parallel. Its successful completion starts the
-one-worker native file chooser project. Both run from `pnpm test:e2e` without
-test retries. Set `E2E_PORT` when port 5181 is taken.
+Open [the app](http://127.0.0.1:5181). Its screens are `/`, `/sites`,
+`/run/:site`, `/run/:site/result`, `/your-page` and `/results`. A run in the app
+uses simulated key activation. Playwright checks the engine separately with
+Chromium keyboard input.
+
+`pnpm build && pnpm preview` serves the built files on
+[port 5191](http://127.0.0.1:5191) with the headers from `vercel.json`, so the
+content security policy matches the public site.
+
+`pnpm test:e2e` runs three Playwright projects without retries. It needs ports
+5181 and 5191 free, or others set with `E2E_PORT` and `E2E_PREVIEW_PORT`. Both
+test servers start with an empty `OPENAI_API_KEY`, which wins over `.env.local`,
+so a test cannot reach the paid service.
+
+| Project | What it covers |
+| --- | --- |
+| `browser` | Engine flows against `pnpm dev`, in parallel |
+| `native-file-chooser` | The real file window, one worker, after `browser` passes |
+| `interface` | The built app in `e2e/interface`: the judge's five steps by mouse, by keyboard and on a phone, pasted pages, a run of each built-in page, axe on every screen in both languages at 390, 768 and 1440 px, 200% and 400% zoom, forced colours and reduced motion |
+
+Run one project with `pnpm exec playwright test --project=interface`.
 
 ```sh
 pnpm check-page --site science-fair --output run.json
@@ -63,7 +77,7 @@ axe-core, tabbable, Playwright and Chromium versions are recorded separately.
 See the [held-out fixture format](bench/heldout/README.md) and the
 [engine API](src/engine/README.md).
 
-Four groups of pages are reported separately. The full record is in
+These groups of pages are reported separately. The full record is in
 [evaluation.md](../docs/evaluation.md).
 
 - **Development**: 28 built-in pages used while writing the repairs.
@@ -73,7 +87,8 @@ Four groups of pages are reported separately. The full record is in
   pages have now been seen, so later runs on them are regression checks.
 - **Outside review**: 32 [pages from a reviewer](bench/review/README.md), most of
   them written to expose a weakness. They have been seen too.
-- **Held-out round 2**: 12 new pages by another author. Not run yet.
+- **Held-out round 2** and **pages by others**: 12 pages each, run once with the
+  frozen current version. The Results screen shows these first.
 
 ```sh
 pnpm --silent bench --hash
@@ -91,7 +106,7 @@ remaining checks continue. Evidence is local and the imported page can interfere
 with it because the page and agent share a JavaScript realm.
 
 During Chromium 161 Headless Shell tests on macOS, an infinite source loop
-produced a readable error, closed its frame and left the inspector usable.
+produced a readable error, closed its frame and left the host page usable.
 Preview-only checkpoints do not cover all ways to monopolize a renderer.
 In the same Chromium environment, an uninstrumented 400 ms child task delayed
 host message delivery by 419 ms. The imported-page sandbox offers cooperative
@@ -127,6 +142,7 @@ inspection. Only a fake Hermes executable was tested.
 
 Built-in content and SVG illustrations are original. Runtime dependencies
 include Acorn (MIT), axe-core (MPL-2.0), diff (BSD-3-Clause), parse5 (MIT), tabbable (MIT), Zod (MIT),
-React and React DOM (MIT). The toolchain uses Vite, Vitest, Tailwind, tsx,
+React and React DOM (MIT), Lucide icons (ISC) and the Atkinson Hyperlegible
+fonts (OFL-1.1). The toolchain uses Vite, Vitest, Tailwind, tsx,
 esbuild, ESLint and typescript-eslint (MIT), TypeScript and Playwright
 (Apache-2.0), plus TypeScript declarations (MIT).

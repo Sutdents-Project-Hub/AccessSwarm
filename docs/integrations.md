@@ -11,8 +11,9 @@ Keys stay on the server. The app never sends anything without saying so on the p
 
 ## Credits to keep
 
-- axe-core (MPL-2.0), Playwright (Apache-2.0), React and Vite (MIT), Lucide (ISC)
-- Atkinson Hyperlegible Next and Mono (SIL OFL 1.1)
-- All built-in pages and their pictures are made for this project
+- axe-core (MPL-2.0), Playwright (Apache-2.0), React and Vite (MIT)
+- Interface icons: Lucide through `lucide-react` 1.96.0 (ISC)
+- Fonts: Atkinson Hyperlegible Next and Mono through `@fontsource-variable` 5.3.1 (SIL OFL 1.1), served from the app itself
+- All built-in pages and their pictures, the three agents, the barrier pictograms, the logo and the share image are made for this project
 
 Add every new dependency, font, image and data source here with its licence before it is merged.

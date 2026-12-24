@@ -42,3 +42,17 @@ deployment remain unverified.
 
 Remove the key to disable the endpoint. To roll back, promote the previous
 deployment in Vercel. There is no application database to migrate.
+
+## Site settings
+
+`web/vercel.json` holds the settings that go with the interface.
+
+- Every address except `/api/` and `/assets/` answers with `index.html`, so a shared link to `/results` or `/run/science-fair` works.
+- Security headers, including the content security policy. `pnpm preview` sends the same ones, and the `interface` tests run against them.
+- Files in `/assets/` have a content hash in their name and are cached for a year.
+
+`GET /api/model` tells the interface whether the server has `OPENAI_API_KEY` and which model it uses. It never returns the key. Without a key the interface shows no GPT option.
+
+The share image is `web/public/share.png`. The build writes its full address from `VERCEL_PROJECT_PRODUCTION_URL`.
+
+These settings were tested with the local preview only, not on a live host.
