@@ -1,5 +1,6 @@
 import { tabbable } from 'tabbable'
 import { caption, selectorFor, target } from '../../engine/page/dom'
+import { isTextEntry } from '../../engine/page/evidence'
 import type { ReplayStep, ViewCommand, ViewKey } from './protocol'
 
 /*
@@ -34,7 +35,9 @@ function start(config: HTMLScriptElement) {
   let watched: string[] = []
   let last = ''
   let queued = false
-  let pressing = false
+  /** The file to hand over when a key opens the file window. */
+  let offering: string | undefined
+  let offered = false
   /** Phones drop the focused element when a key outside this frame is tapped. */
   let held: HTMLElement | undefined
 
@@ -104,26 +107,64 @@ function start(config: HTMLScriptElement) {
         else element.form.requestSubmit()
       }
     }
+    if (proceed && key === 'Escape') {
+      const dialog = element.closest('dialog:modal')
+      if (dialog instanceof HTMLDialogElement && dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close()
+    }
     element.dispatchEvent(new KeyboardEvent('keyup', { key: name, bubbles: true, cancelable: true, composed: true }))
   }
 
-  function replay(step: ReplayStep) {
+  /** Strikes a key. When that opens a file window, the page gets a sample file instead. */
+  function strikeWithFile(element: HTMLElement, key: ViewKey, name: string): boolean {
+    offering = name
+    offered = false
+    try { strike(element, key) } finally { offering = undefined }
+    return offered
+  }
+
+  /** A recorded step names what a mouse would press. Its key belongs to the field behind a label or the button inside. */
+  function keyHolder(element: HTMLElement): HTMLElement {
+    if (element instanceof HTMLLabelElement && element.control) return element.control
+    const inner = element.tabIndex < 0 ? element.querySelector<HTMLElement>('button,a[href],[role=button],[role=link]') : null
+    return inner && inner.textContent?.trim() === element.textContent?.trim() ? inner : element
+  }
+
+  const replayKeys: Partial<Record<ReplayStep['action'], ViewKey>> = { enter: 'Enter', space: ' ', escape: 'Escape', 'arrow-up': 'ArrowUp' }
+
+  async function until(ready: () => boolean, limit: number) {
+    for (let waited = 0; !ready() && waited < limit; waited += 50) await new Promise((resolve) => setTimeout(resolve, 50))
+  }
+
+  async function replay(step: ReplayStep) {
+    // The step before may still be drawing this control. The engine waits as long.
+    await until(() => !!target(step.selector), 1800)
     const element = target(step.selector)
     if (!element) return
+    const holder = keyHolder(element)
+    const key = replayKeys[step.action]
     if (step.action === 'type' || step.action === 'select') {
-      if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement) {
-        element.value = step.value ?? ''
-        element.dispatchEvent(new Event('input', { bubbles: true }))
-        element.dispatchEvent(new Event('change', { bubbles: true }))
+      if (holder instanceof HTMLInputElement || holder instanceof HTMLTextAreaElement || holder instanceof HTMLSelectElement) {
+        holder.value = step.value ?? ''
+        holder.dispatchEvent(new Event('input', { bubbles: true }))
+        holder.dispatchEvent(new Event('change', { bubbles: true }))
       }
     } else if (step.action === 'upload') {
+      const name = step.value ?? 'project.pdf'
       const input = step.fileInput ? target(step.fileInput) : element
       const files = input instanceof HTMLInputElement && input.type === 'file' ? input
         : document.querySelector<HTMLInputElement>('input[type=file]')
-      if (files) giveFile(files, step.value ?? 'project.pdf')
-    } else if (step.action === 'escape' || step.action === 'arrow-up') {
-      strike(element, step.action === 'escape' ? 'Escape' : 'ArrowUp')
-    } else if (step.action !== 'focus') element.click()
+      // Some pages ask for the file a moment later. Only a real key may open the window by then.
+      if (!strikeWithFile(holder, 'Enter', name) && files) giveFile(files, name)
+    } else if (key === 'Enter' && step.opens && isTextEntry(holder)) {
+      // Enter may already have a meaning in a text field, so the check tries the down arrow first.
+      let changed = false
+      const changes = new MutationObserver(() => { changed = true })
+      changes.observe(document, { subtree: true, childList: true, attributes: true, characterData: true })
+      strike(holder, 'ArrowDown')
+      await until(() => changed, 400)
+      changes.disconnect()
+      if (!changed) strike(holder, 'Enter')
+    } else if (key) strike(holder, key)
     schedule()
   }
 
@@ -135,12 +176,7 @@ function start(config: HTMLScriptElement) {
     }
     if (key === 'Enter') {
       send({ type: 'key', key: 'Enter', shift: false, down: true })
-      pressing = true
-      try {
-        if (active !== document.body) strike(active, 'Enter')
-      } finally {
-        pressing = false
-      }
+      if (active !== document.body) strikeWithFile(active, 'Enter', 'project.pdf')
       setTimeout(() => send({ type: 'key', key: 'Enter', shift: false, down: false }), 180)
       schedule()
       return
@@ -187,9 +223,10 @@ function start(config: HTMLScriptElement) {
     }
   })
   document.addEventListener('click', (event) => {
-    if (pressing && event.target instanceof HTMLInputElement && event.target.type === 'file') {
+    if (offering !== undefined && event.target instanceof HTMLInputElement && event.target.type === 'file') {
       event.preventDefault()
-      giveFile(event.target, 'project.pdf')
+      offered = true
+      giveFile(event.target, offering)
     }
   }, true)
   if (guarded) {
@@ -212,9 +249,12 @@ function start(config: HTMLScriptElement) {
     if (command.type === 'watch') {
       watched = command.selectors
       schedule()
-    } else if (command.type === 'replay') replay(command.step)
-    else press(command.key)
+    } else if (command.type === 'replay') {
+      const { step } = command
+      replays = replays.then(() => replay(step)).catch(() => {})
+    } else press(command.key)
   })
+  let replays = Promise.resolve()
   function begin() {
     new MutationObserver(schedule).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true })
     new ResizeObserver(schedule).observe(document.body)

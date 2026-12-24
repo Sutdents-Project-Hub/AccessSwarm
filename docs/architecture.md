@@ -161,8 +161,9 @@ engine in hidden frames
 The director is a pure function of the log. It adds no steps or results, and
 sets only how long each scene is shown. Playback can be slower than the engine,
 and **Skip to the end** follows the newest scene while a check is still running. Each step that
-the engine confirmed is repeated in the visible copy, so the page shows its own
-response.
+the engine confirmed is repeated in the visible copy with the same key, so the
+page and its repair show their own response. The last scene and the result end
+on the finished task.
 
 `preview/observer.ts` is a small script added to visible copies only. It reports
 the positions of controls, the focused control and the page height, and it

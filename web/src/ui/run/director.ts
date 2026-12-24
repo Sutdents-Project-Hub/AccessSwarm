@@ -55,6 +55,8 @@ export function createDirector(html: string) {
   let page = html
   let order: string[] = []
   let tasks = new Map<string, { task: Task; result: TaskResult }>()
+  /** The last replay of every task on the accepted page. */
+  let acceptedTasks = tasks
   let probedOrder: string[] | undefined
   const barriers = new Map<string, Barrier>()
 
@@ -94,6 +96,14 @@ export function createDirector(html: string) {
       })
       if (!result.pass) break
     }
+  }
+
+  /** What the page looks like at the end: its only task done as far as a keyboard gets. */
+  function ending(): Scene['replayed'] {
+    const [only, ...others] = acceptedTasks.values()
+    if (!only || others.length) return scenes.findLast((scene) => scene.kind === 'verdict' && scene.pass)?.replayed ?? { task: '', steps: [] }
+    const stop = only.result.steps.findIndex((step) => !step.pass)
+    return { task: only.task.id, steps: stop < 0 ? only.task.steps : only.task.steps.slice(0, stop) }
   }
 
   function push(entry: LogEntry) {
@@ -141,6 +151,7 @@ export function createDirector(html: string) {
         if (event.data.pass) {
           accepted = page
           acceptedOrder = order
+          acceptedTasks = tasks
         }
         break
       }
@@ -148,13 +159,14 @@ export function createDirector(html: string) {
         page = accepted
         order = acceptedOrder
         add('finish', { totals: { passed: event.data.passedTasks, total: event.data.totalTasks, people: event.data.handoffs },
-          replayed: scenes.findLast((scene) => scene.kind === 'verdict' && scene.pass)?.replayed ?? { task: '', steps: [] } })
+          replayed: ending() })
     }
   }
 
   function explored(event: Extract<Event, { type: 'explorer.completed' }>) {
     order = event.data.inspection.order.map((node) => node.selector)
     acceptedOrder = order
+    acceptedTasks = tasks
     for (const barrier of event.data.barriers) barriers.set(barrier.id, barrier)
     // Long pages light several stops per beat so the walk never takes more than about three seconds.
     const stride = Math.max(1, Math.ceil(order.length / 14))

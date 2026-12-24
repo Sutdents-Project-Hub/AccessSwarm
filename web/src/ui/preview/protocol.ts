@@ -29,6 +29,8 @@ export interface ReplayStep {
   action: 'focus' | 'enter' | 'space' | 'escape' | 'arrow-up' | 'type' | 'upload' | 'select'
   value?: string
   fileInput?: string
+  /** On a text field, Enter stands for opening its list, which the down arrow does first. */
+  opens?: boolean
 }
 
 export type ViewCommand =

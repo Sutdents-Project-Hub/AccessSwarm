@@ -14,6 +14,7 @@ import { useState } from 'react'
 export const replaySteps = (steps: Task['steps']): ReplayStep[] => steps.map((step) => ({
   selector: step.selector, action: step.action, value: step.value,
   ...(step.success.kind === 'file' && { fileInput: step.success.selector }),
+  ...(step.action === 'enter' && step.success.kind !== 'submitted' && { opens: true }),
 }))
 
 /** The page being repaired, with the recorded focus path and the current step drawn on it. */

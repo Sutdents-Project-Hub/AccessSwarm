@@ -73,6 +73,13 @@ describe('the played run', () => {
     await expect(record(abort.signal)).rejects.toBeInstanceOf(RunStopped)
   })
 
+  it('ends on the finished task, with every step of it', async () => {
+    const { log } = await record()
+    const director = createDirector(html)
+    for (const entry of log) director.push(entry)
+    expect(director.scenes.at(-1)).toMatchObject({ kind: 'finish', replayed: { task: 'upload', steps: task.steps } })
+  })
+
   it('turns the failing check into one plain reason', () => {
     const check = (name: string, detail: string) => [{ name, pass: false, detail }]
     expect(explain(check('Previously working steps', '#a, #b'), undefined)).toEqual({ type: 'broke', count: 2 })
