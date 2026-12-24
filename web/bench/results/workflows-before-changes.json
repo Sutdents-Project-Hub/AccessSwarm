@@ -1,0 +1,3359 @@
+{
+  "format": 1,
+  "set": "development",
+  "started": "2026-12-24T12:59:35.296Z",
+  "engineSha256": "f379b0bf2bc8ca05eb6e38cfc0441d8cc266aa841f7dba0c870a36d8742d5d15",
+  "chromium": "161.0.8219.4",
+  "siteCount": 14,
+  "versions": {
+    "axeCore": "4.14.1",
+    "tabbable": "6.5.1",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "durationMs": 66395,
+  "summary": [
+    {
+      "method": "scanner",
+      "seededFound": {
+        "numerator": 0,
+        "denominator": 24
+      },
+      "seededRepaired": {
+        "numerator": 0,
+        "denominator": 24
+      },
+      "keyboardTasksFinished": {
+        "numerator": 4,
+        "denominator": 14
+      },
+      "attempts": 0,
+      "handoffs": 0,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "press-room",
+        "roster",
+        "gear",
+        "queue",
+        "invoice",
+        "tour",
+        "proofs",
+        "catalogue",
+        "archives",
+        "native-district"
+      ],
+      "tabOrderMismatches": [
+        "invoice"
+      ],
+      "engineMsTotal": 7563
+    },
+    {
+      "method": "single-pass",
+      "seededFound": {
+        "numerator": 4,
+        "denominator": 24
+      },
+      "seededRepaired": {
+        "numerator": 3,
+        "denominator": 24
+      },
+      "keyboardTasksFinished": {
+        "numerator": 4,
+        "denominator": 14
+      },
+      "attempts": 8,
+      "handoffs": 0,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "press-room",
+        "roster",
+        "gear",
+        "queue",
+        "invoice",
+        "tour",
+        "proofs",
+        "catalogue",
+        "archives",
+        "native-district"
+      ],
+      "tabOrderMismatches": [
+        "invoice"
+      ],
+      "engineMsTotal": 25892
+    },
+    {
+      "method": "swarm",
+      "seededFound": {
+        "numerator": 4,
+        "denominator": 24
+      },
+      "seededRepaired": {
+        "numerator": 0,
+        "denominator": 24
+      },
+      "keyboardTasksFinished": {
+        "numerator": 4,
+        "denominator": 14
+      },
+      "attempts": 15,
+      "handoffs": 7,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "press-room",
+        "roster",
+        "gear",
+        "queue",
+        "invoice",
+        "tour",
+        "proofs",
+        "catalogue",
+        "archives",
+        "native-district"
+      ],
+      "tabOrderMismatches": [
+        "invoice"
+      ],
+      "engineMsTotal": 25346
+    }
+  ],
+  "pages": [
+    {
+      "id": "press-room",
+      "seeded": [
+        "custom-select #sizes",
+        "unreachable-control #folio",
+        "failed-submit #printOrder"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#printOrder"
+        ],
+        "actual": [
+          "#printOrder"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "press-room",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#sizes",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#folio",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#printOrder",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            }
+          ],
+          "focusPath": [
+            "#printOrder",
+            "#printOrder",
+            "#printOrder"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 819,
+          "observedMs": 819,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "press-room",
+              "failedSteps": [
+                {
+                  "selector": "#sizes",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#folio",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#printOrder",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#printOrder"
+            ],
+            "actual": [
+              "#printOrder"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2948,
+          "observedMs": 5354,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "unreachable-control #sizes"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "press-room",
+              "failedSteps": [
+                {
+                  "selector": "#sizes",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#folio",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#printOrder",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #sizes/1",
+              "barrier": "unreachable-control #sizes",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#sizes",
+              "#printOrder"
+            ],
+            "actual": [
+              "#sizes",
+              "#printOrder"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2157,
+          "observedMs": 2157,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "unreachable-control #sizes"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "press-room",
+              "failedSteps": [
+                {
+                  "selector": "#sizes",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#folio",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#printOrder",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #sizes/1",
+              "barrier": "unreachable-control #sizes",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #sizes/2",
+              "barrier": "unreachable-control #sizes",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "unreachable-control #sizes"
+          ],
+          "reviews": [
+            {
+              "patchId": "unreachable-control #sizes/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #sizes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #sizes."
+            },
+            {
+              "patchId": "unreachable-control #sizes/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #sizes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #sizes."
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#printOrder"
+            ],
+            "actual": [
+              "#printOrder"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "roster",
+      "seeded": [
+        "failed-activation #dates",
+        "unreachable-control #fri"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#dates"
+        ],
+        "actual": [
+          "#dates"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "roster",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#dates",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            },
+            {
+              "selector": "#fri",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [
+            "#dates",
+            "#dates"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 712,
+          "observedMs": 712,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "roster",
+              "failedSteps": [
+                {
+                  "selector": "#dates",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#fri",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#dates"
+            ],
+            "actual": [
+              "#dates"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3638,
+          "observedMs": 5666,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "failed-activation #dates"
+          ],
+          "detected": [
+            "failed-activation #dates"
+          ],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "roster",
+              "failedSteps": [
+                {
+                  "selector": "#dates",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#fri",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "failed-activation #dates/1",
+              "barrier": "failed-activation #dates",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#dates"
+            ],
+            "actual": [
+              "#dates"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2215,
+          "observedMs": 2216,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "failed-activation #dates"
+          ],
+          "detected": [
+            "failed-activation #dates"
+          ],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "roster",
+              "failedSteps": [
+                {
+                  "selector": "#dates",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#fri",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "failed-activation #dates/1",
+              "barrier": "failed-activation #dates",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "failed-activation #dates/2",
+              "barrier": "failed-activation #dates",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "failed-activation #dates"
+          ],
+          "reviews": [
+            {
+              "patchId": "failed-activation #dates/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #dates."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #dates."
+            },
+            {
+              "patchId": "failed-activation #dates/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #dates."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #dates."
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#dates"
+            ],
+            "actual": [
+              "#dates"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "gear",
+      "seeded": [
+        "hover-menu #gear",
+        "unreachable-control #lens"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#gear"
+        ],
+        "actual": [
+          "#gear"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "gear",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#gear",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            },
+            {
+              "selector": "#lens",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [
+            "#gear",
+            "#gear"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 889,
+          "observedMs": 889,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "gear",
+              "failedSteps": [
+                {
+                  "selector": "#gear",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#lens",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#gear"
+            ],
+            "actual": [
+              "#gear"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1683,
+          "observedMs": 1683,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "gear",
+              "failedSteps": [
+                {
+                  "selector": "#gear",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#lens",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#gear"
+            ],
+            "actual": [
+              "#gear"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1909,
+          "observedMs": 1909,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "gear",
+              "failedSteps": [
+                {
+                  "selector": "#gear",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#lens",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#gear"
+            ],
+            "actual": [
+              "#gear"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "seeded": [
+        "drag-only-ordering #rush",
+        "unreachable-control #save"
+      ],
+      "originalOrder": {
+        "expected": [],
+        "actual": [],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "queue",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#rush",
+              "action": "arrow-up",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#save",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 640,
+          "observedMs": 640,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "queue",
+              "failedSteps": [
+                {
+                  "selector": "#rush",
+                  "action": "arrow-up",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#save",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1181,
+          "observedMs": 1182,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "queue",
+              "failedSteps": [
+                {
+                  "selector": "#rush",
+                  "action": "arrow-up",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#save",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1341,
+          "observedMs": 1341,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "queue",
+              "failedSteps": [
+                {
+                  "selector": "#rush",
+                  "action": "arrow-up",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#save",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "invoice",
+      "seeded": [
+        "focus-trap #memo",
+        "unreachable-control #post"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#memo",
+          "#proof",
+          "#discard"
+        ],
+        "actual": [
+          "#memo",
+          "#memo",
+          "#memo",
+          "#memo",
+          "#memo",
+          "#memo",
+          "#memo",
+          "#memo"
+        ],
+        "matches": false
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "invoice",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#memo",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#proof",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#post",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [
+            "#memo",
+            "#memo",
+            "#memo"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 451,
+          "observedMs": 451,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "invoice",
+              "failedSteps": [
+                {
+                  "selector": "#proof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#post",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#memo",
+              "#proof",
+              "#discard"
+            ],
+            "actual": [
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo"
+            ],
+            "matches": false
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2619,
+          "observedMs": 5793,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "unreachable-control #proof"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "invoice",
+              "failedSteps": [
+                {
+                  "selector": "#proof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#post",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #proof/1",
+              "barrier": "unreachable-control #proof",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#memo",
+              "#proof",
+              "#discard"
+            ],
+            "actual": [
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo"
+            ],
+            "matches": false
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3048,
+          "observedMs": 3048,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "unreachable-control #proof"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "invoice",
+              "failedSteps": [
+                {
+                  "selector": "#proof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#post",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #proof/1",
+              "barrier": "unreachable-control #proof",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #proof/2",
+              "barrier": "unreachable-control #proof",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "unreachable-control #proof"
+          ],
+          "reviews": [
+            {
+              "patchId": "unreachable-control #proof/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #proof."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #proof."
+            },
+            {
+              "patchId": "unreachable-control #proof/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #proof."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #proof."
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#memo",
+              "#proof",
+              "#discard"
+            ],
+            "actual": [
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo",
+              "#memo"
+            ],
+            "matches": false
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "seeded": [
+        "unreachable-control #tour",
+        "focus-trap #agree"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#join"
+        ],
+        "actual": [
+          "#join"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "tour",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#tour",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#agree",
+              "action": "escape",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#join",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#join",
+            "#join",
+            "#join"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 504,
+          "observedMs": 504,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "tour",
+              "failedSteps": [
+                {
+                  "selector": "#tour",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#agree",
+                  "action": "escape",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#join"
+            ],
+            "actual": [
+              "#join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2748,
+          "observedMs": 6340,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "unreachable-control #tour"
+          ],
+          "detected": [
+            "unreachable-control #tour"
+          ],
+          "repaired": [
+            "unreachable-control #tour"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "tour",
+              "failedSteps": [
+                {
+                  "selector": "#tour",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#agree",
+                  "action": "escape",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #tour/1",
+              "barrier": "unreachable-control #tour",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#tour",
+              "#join"
+            ],
+            "actual": [
+              "#tour",
+              "#join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2802,
+          "observedMs": 2802,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "unreachable-control #tour"
+          ],
+          "detected": [
+            "unreachable-control #tour"
+          ],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "tour",
+              "failedSteps": [
+                {
+                  "selector": "#tour",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#agree",
+                  "action": "escape",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #tour/1",
+              "barrier": "unreachable-control #tour",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #tour/2",
+              "barrier": "unreachable-control #tour",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "unreachable-control #tour"
+          ],
+          "reviews": [
+            {
+              "patchId": "unreachable-control #tour/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #tour."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #tour."
+            },
+            {
+              "patchId": "unreachable-control #tour/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #tour."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": false,
+                  "detail": "#join"
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #tour."
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#join"
+            ],
+            "actual": [
+              "#join"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "proofs",
+      "seeded": [
+        "unreachable-control #startProof",
+        "click-only-upload #pickFile",
+        "failed-activation #sendProof"
+      ],
+      "originalOrder": {
+        "expected": [],
+        "actual": [],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "proofs",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#startProof",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#pickFile",
+              "action": "upload",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#sendProof",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 316,
+          "observedMs": 316,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "proofs",
+              "failedSteps": [
+                {
+                  "selector": "#startProof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#pickFile",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#sendProof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1612,
+          "observedMs": 4297,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "unreachable-control #startProof"
+          ],
+          "detected": [
+            "unreachable-control #startProof"
+          ],
+          "repaired": [
+            "unreachable-control #startProof"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "proofs",
+              "failedSteps": [
+                {
+                  "selector": "#startProof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#pickFile",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#sendProof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #startProof/1",
+              "barrier": "unreachable-control #startProof",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#startProof"
+            ],
+            "actual": [
+              "#startProof"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1786,
+          "observedMs": 1786,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "unreachable-control #startProof"
+          ],
+          "detected": [
+            "unreachable-control #startProof"
+          ],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "proofs",
+              "failedSteps": [
+                {
+                  "selector": "#startProof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#pickFile",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#sendProof",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #startProof/1",
+              "barrier": "unreachable-control #startProof",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #startProof/2",
+              "barrier": "unreachable-control #startProof",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "unreachable-control #startProof"
+          ],
+          "reviews": [
+            {
+              "patchId": "unreachable-control #startProof/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #startProof."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #startProof."
+            },
+            {
+              "patchId": "unreachable-control #startProof/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #startProof."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #startProof."
+            }
+          ],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "catalogue",
+      "seeded": [
+        "unreachable-control #second",
+        "failed-activation #entry"
+      ],
+      "originalOrder": {
+        "expected": [],
+        "actual": [],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "catalogue",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#second",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#entry",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 357,
+          "observedMs": 357,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "catalogue",
+              "failedSteps": [
+                {
+                  "selector": "#second",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#entry",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2062,
+          "observedMs": 4436,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "unreachable-control #second"
+          ],
+          "detected": [
+            "unreachable-control #second"
+          ],
+          "repaired": [
+            "unreachable-control #second"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "catalogue",
+              "failedSteps": [
+                {
+                  "selector": "#second",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#entry",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #second/1",
+              "barrier": "unreachable-control #second",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#second"
+            ],
+            "actual": [
+              "#second"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2557,
+          "observedMs": 2557,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "unreachable-control #second"
+          ],
+          "detected": [
+            "unreachable-control #second"
+          ],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "catalogue",
+              "failedSteps": [
+                {
+                  "selector": "#second",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#entry",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #second/1",
+              "barrier": "unreachable-control #second",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #second/2",
+              "barrier": "unreachable-control #second",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "unreachable-control #second"
+          ],
+          "reviews": [
+            {
+              "patchId": "unreachable-control #second/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #second."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #second."
+            },
+            {
+              "patchId": "unreachable-control #second/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #second."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #second."
+            }
+          ],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "archives",
+      "seeded": [
+        "unreachable-menu #archive",
+        "unreachable-control #letter"
+      ],
+      "originalOrder": {
+        "expected": [],
+        "actual": [],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "archives",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#archive",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#letter",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 336,
+          "observedMs": 336,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "archives",
+              "failedSteps": [
+                {
+                  "selector": "#archive",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#letter",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1732,
+          "observedMs": 4159,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "unreachable-control #archive"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "archives",
+              "failedSteps": [
+                {
+                  "selector": "#archive",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#letter",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #archive/1",
+              "barrier": "unreachable-control #archive",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#archive"
+            ],
+            "actual": [
+              "#archive"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 2635,
+          "observedMs": 2635,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "unreachable-control #archive"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "archives",
+              "failedSteps": [
+                {
+                  "selector": "#archive",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#letter",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-control #archive/1",
+              "barrier": "unreachable-control #archive",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #archive/2",
+              "barrier": "unreachable-control #archive",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [
+            "unreachable-control #archive"
+          ],
+          "reviews": [
+            {
+              "patchId": "unreachable-control #archive/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #archive."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #archive."
+            },
+            {
+              "patchId": "unreachable-control #archive/2",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #archive."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #archive."
+            }
+          ],
+          "tabOrder": {
+            "expected": [],
+            "actual": [],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "voucher",
+      "seeded": [
+        "silent-error #notice"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#code",
+          "#redeem"
+        ],
+        "actual": [
+          "#code",
+          "#redeem"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "voucher",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#redeem",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#code",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#redeem",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#code",
+            "#redeem",
+            "#code",
+            "#redeem"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 699,
+          "observedMs": 699,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#code",
+              "#redeem"
+            ],
+            "actual": [
+              "#code",
+              "#redeem"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1010,
+          "observedMs": 1010,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#code",
+              "#redeem"
+            ],
+            "actual": [
+              "#code",
+              "#redeem"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 802,
+          "observedMs": 802,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#code",
+              "#redeem"
+            ],
+            "actual": [
+              "#code",
+              "#redeem"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "lamps",
+      "seeded": [
+        "colour-only-status #a",
+        "colour-only-status #b",
+        "very-small-text #hours"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#refresh"
+        ],
+        "actual": [
+          "#refresh"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "lamps",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#refresh",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#refresh"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 461,
+          "observedMs": 461,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#refresh"
+            ],
+            "actual": [
+              "#refresh"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1214,
+          "observedMs": 1214,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#refresh"
+            ],
+            "actual": [
+              "#refresh"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1345,
+          "observedMs": 1345,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#refresh"
+            ],
+            "actual": [
+              "#refresh"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "native-district",
+      "seeded": [],
+      "originalOrder": {
+        "expected": [
+          "#district"
+        ],
+        "actual": [
+          "#district"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "native-district",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#district",
+              "action": "select",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            }
+          ],
+          "focusPath": [
+            "#district"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 711,
+          "observedMs": 712,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "native-district",
+              "failedSteps": [
+                {
+                  "selector": "#district",
+                  "action": "select",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#district"
+            ],
+            "actual": [
+              "#district"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1296,
+          "observedMs": 1296,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "native-district",
+              "failedSteps": [
+                {
+                  "selector": "#district",
+                  "action": "select",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#district"
+            ],
+            "actual": [
+              "#district"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1138,
+          "observedMs": 1138,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "native-district",
+              "failedSteps": [
+                {
+                  "selector": "#district",
+                  "action": "select",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#district"
+            ],
+            "actual": [
+              "#district"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "native-disclosure",
+      "seeded": [],
+      "originalOrder": {
+        "expected": [
+          "#timetable"
+        ],
+        "actual": [
+          "#timetable"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "native-disclosure",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#timetable",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#evening",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#timetable",
+            "#evening"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 329,
+          "observedMs": 329,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#timetable"
+            ],
+            "actual": [
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 805,
+          "observedMs": 805,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#timetable"
+            ],
+            "actual": [
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 496,
+          "observedMs": 496,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#timetable"
+            ],
+            "actual": [
+              "#timetable"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "native-validation",
+      "seeded": [],
+      "originalOrder": {
+        "expected": [
+          "#alias",
+          "#submitAlias"
+        ],
+        "actual": [
+          "#alias",
+          "#submitAlias"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "native-validation",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#submitAlias",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#alias",
+            "#submitAlias"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 339,
+          "observedMs": 339,
+          "keyboardEvidenceReused": true,
+          "found": [],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#alias",
+              "#submitAlias"
+            ],
+            "actual": [
+              "#alias",
+              "#submitAlias"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1344,
+          "observedMs": 2894,
+          "keyboardEvidenceReused": false,
+          "found": [
+            "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)/1",
+              "barrier": "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#alias",
+              "#submitAlias"
+            ],
+            "actual": [
+              "#alias",
+              "#submitAlias"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1115,
+          "observedMs": 1115,
+          "keyboardEvidenceReused": true,
+          "found": [
+            "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)"
+          ],
+          "detected": [],
+          "repaired": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)/1",
+              "barrier": "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "silent-error html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1)/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#alias",
+              "#submitAlias"
+            ],
+            "actual": [
+              "#alias",
+              "#submitAlias"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    }
+  ],
+  "model": {
+    "status": "not-run",
+    "reason": "Only the three local methods were evaluated."
+  }
+}

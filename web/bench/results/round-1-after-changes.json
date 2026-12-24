@@ -1,0 +1,4891 @@
+{
+  "format": 1,
+  "set": "heldout",
+  "round": 1,
+  "independent": false,
+  "notice": "These pages have been seen and are not independent evidence. 這些頁已看過，不是獨立證據。",
+  "started": "2026-12-24T13:25:52.597Z",
+  "engineSha256": "977bda4b277da6cc95c58a87425972bffea70b792f31c95c5a76dc6594a43948",
+  "chromium": "161.0.8219.4",
+  "siteCount": 12,
+  "versions": {
+    "axeCore": "4.14.1",
+    "tabbable": "6.5.1",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "durationMs": 153573,
+  "summary": [
+    {
+      "method": "scanner",
+      "seededLocated": {
+        "numerator": 8,
+        "denominator": 27
+      },
+      "seededFound": {
+        "numerator": 8,
+        "denominator": 27
+      },
+      "seededRepaired": {
+        "numerator": 0,
+        "denominator": 27
+      },
+      "confirmedRepaired": {
+        "numerator": 0,
+        "denominator": 27
+      },
+      "keyboardTasksFinished": {
+        "numerator": 5,
+        "denominator": 12
+      },
+      "attempts": 0,
+      "handoffs": 0,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "bus-monthly-pass",
+        "city-pool-lanes",
+        "council-ballot",
+        "parking-permit",
+        "tenant-repair",
+        "textbook-exchange",
+        "vaccine-booking"
+      ],
+      "tabOrderMismatches": [
+        "vaccine-booking"
+      ],
+      "engineMsTotal": 19077
+    },
+    {
+      "method": "single-pass",
+      "seededLocated": {
+        "numerator": 22,
+        "denominator": 27
+      },
+      "seededFound": {
+        "numerator": 22,
+        "denominator": 27
+      },
+      "seededRepaired": {
+        "numerator": 11,
+        "denominator": 27
+      },
+      "confirmedRepaired": {
+        "numerator": 10,
+        "denominator": 27
+      },
+      "keyboardTasksFinished": {
+        "numerator": 7,
+        "denominator": 12
+      },
+      "attempts": 15,
+      "handoffs": 7,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [
+        "bus-monthly-pass",
+        "city-pool-lanes",
+        "parking-permit",
+        "tenant-repair",
+        "textbook-exchange"
+      ],
+      "tabOrderMismatches": [],
+      "engineMsTotal": 46429
+    },
+    {
+      "method": "swarm",
+      "seededLocated": {
+        "numerator": 27,
+        "denominator": 27
+      },
+      "seededFound": {
+        "numerator": 27,
+        "denominator": 27
+      },
+      "seededRepaired": {
+        "numerator": 20,
+        "denominator": 27
+      },
+      "confirmedRepaired": {
+        "numerator": 20,
+        "denominator": 27
+      },
+      "keyboardTasksFinished": {
+        "numerator": 12,
+        "denominator": 12
+      },
+      "attempts": 33,
+      "handoffs": 7,
+      "newAxeViolations": 0,
+      "brokenSteps": 0,
+      "failedSites": [],
+      "tabOrderMismatches": [],
+      "engineMsTotal": 92839
+    }
+  ],
+  "pages": [
+    {
+      "id": "afterschool-clubs",
+      "seeded": [
+        "silent-error #form-error",
+        "low-contrast #fee-note"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#club-robot",
+          "#child",
+          "#grade",
+          "#guardian",
+          "#send"
+        ],
+        "actual": [
+          "#club-robot",
+          "#child",
+          "#grade",
+          "#guardian",
+          "#send"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "join-robot-club",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#club-robot",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#child",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#grade",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#guardian",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#send",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#club-robot",
+            "#child",
+            "#grade",
+            "#guardian",
+            "#send"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1992,
+          "observedMs": 1993,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "low-contrast #fee-note"
+          ],
+          "located": [
+            "#fee-note"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "low-contrast #fee-note"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#club-robot",
+              "#child",
+              "#grade",
+              "#guardian",
+              "#send"
+            ],
+            "actual": [
+              "#club-robot",
+              "#child",
+              "#grade",
+              "#guardian",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "color-contrast #fee-note"
+          ],
+          "axeViolationsAfter": [
+            "color-contrast #fee-note"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 4028,
+          "observedMs": 8852,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "silent-error #form-error",
+            "low-contrast #fee-note"
+          ],
+          "located": [
+            "#form-error",
+            "#fee-note"
+          ],
+          "repaired": [
+            "silent-error #form-error",
+            "low-contrast #fee-note"
+          ],
+          "confirmed": [
+            "silent-error #form-error",
+            "low-contrast #fee-note"
+          ],
+          "findings": [
+            "low-contrast #fee-note",
+            "silent-error #form-error"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #fee-note/1",
+              "barrier": "low-contrast #fee-note",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            },
+            {
+              "patchId": "silent-error #form-error/1",
+              "barrier": "silent-error #form-error",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#club-robot",
+              "#child",
+              "#grade",
+              "#guardian",
+              "#send"
+            ],
+            "actual": [
+              "#club-robot",
+              "#child",
+              "#grade",
+              "#guardian",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [
+            "color-contrast #fee-note"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 5876,
+          "observedMs": 5876,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "silent-error #form-error",
+            "low-contrast #fee-note"
+          ],
+          "located": [
+            "#form-error",
+            "#fee-note"
+          ],
+          "repaired": [
+            "silent-error #form-error",
+            "low-contrast #fee-note"
+          ],
+          "confirmed": [
+            "silent-error #form-error",
+            "low-contrast #fee-note"
+          ],
+          "findings": [
+            "low-contrast #fee-note",
+            "silent-error #form-error"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #fee-note/1",
+              "barrier": "low-contrast #fee-note",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            },
+            {
+              "patchId": "silent-error #form-error/1",
+              "barrier": "silent-error #form-error",
+              "strategy": "expose-error-announcement",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "low-contrast #fee-note/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "silent-error #form-error/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#club-robot",
+              "#child",
+              "#grade",
+              "#guardian",
+              "#send"
+            ],
+            "actual": [
+              "#club-robot",
+              "#child",
+              "#grade",
+              "#guardian",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [
+            "color-contrast #fee-note"
+          ],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "bus-monthly-pass",
+      "seeded": [
+        "custom-select #zone-trigger",
+        "failed-submit #buy"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#card-no",
+          "#type-adult",
+          "#zone-trigger",
+          "#start-month",
+          "#agree",
+          "#buy"
+        ],
+        "actual": [
+          "#card-no",
+          "#type-adult",
+          "#zone-trigger",
+          "#start-month",
+          "#agree",
+          "#buy"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "renew-pass",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#card-no",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#zone-trigger",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            },
+            {
+              "selector": "#zone-opt-2",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#start-month",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#agree",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#buy",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            }
+          ],
+          "focusPath": [
+            "#card-no",
+            "#type-adult",
+            "#zone-trigger",
+            "#start-month",
+            "#agree",
+            "#buy",
+            "#card-no",
+            "#type-adult",
+            "#zone-trigger",
+            "#start-month",
+            "#agree",
+            "#buy"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1945,
+          "observedMs": 1945,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "renew-pass",
+              "failedSteps": [
+                {
+                  "selector": "#zone-trigger",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#zone-opt-2",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#buy",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#card-no",
+              "#type-adult",
+              "#zone-trigger",
+              "#start-month",
+              "#agree",
+              "#buy"
+            ],
+            "actual": [
+              "#card-no",
+              "#type-adult",
+              "#zone-trigger",
+              "#start-month",
+              "#agree",
+              "#buy"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3564,
+          "observedMs": 10336,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "custom-select #zone-trigger"
+          ],
+          "located": [
+            "#zone-trigger"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "custom-select #zone-trigger"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "renew-pass",
+              "failedSteps": [
+                {
+                  "selector": "#zone-trigger",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#zone-opt-2",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#buy",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #zone-trigger/1",
+              "barrier": "custom-select #zone-trigger",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#card-no",
+              "#type-adult",
+              "#zone-trigger",
+              "#start-month",
+              "#agree",
+              "#buy"
+            ],
+            "actual": [
+              "#card-no",
+              "#type-adult",
+              "#zone-trigger",
+              "#start-month",
+              "#agree",
+              "#buy"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 11942,
+          "observedMs": 15898,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "custom-select #zone-trigger",
+            "failed-submit #buy"
+          ],
+          "located": [
+            "#zone-trigger",
+            "#buy"
+          ],
+          "repaired": [
+            "custom-select #zone-trigger",
+            "failed-submit #buy"
+          ],
+          "confirmed": [
+            "custom-select #zone-trigger",
+            "failed-submit #buy"
+          ],
+          "findings": [
+            "custom-select #zone-trigger",
+            "unreachable-control #zone-opt-2",
+            "failed-submit #buy"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #zone-trigger/1",
+              "barrier": "custom-select #zone-trigger",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "custom-select #zone-trigger/2",
+              "barrier": "custom-select #zone-trigger",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "unreachable-control #zone-opt-2/1",
+              "barrier": "unreachable-control #zone-opt-2",
+              "strategy": "bind-rendered-control",
+              "attempt": 1
+            },
+            {
+              "patchId": "failed-submit #buy/1",
+              "barrier": "failed-submit #buy",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "failed-submit #buy/2",
+              "barrier": "failed-submit #buy",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "custom-select #zone-trigger/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #zone-trigger."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #zone-trigger."
+            },
+            {
+              "patchId": "custom-select #zone-trigger/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "renew-pass advanced from 1 to 2/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "unreachable-control #zone-opt-2/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "renew-pass advanced from 2 to 5/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "failed-submit #buy/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #buy."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #buy."
+            },
+            {
+              "patchId": "failed-submit #buy/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "renew-pass advanced from 5 to 6/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#card-no",
+              "#type-adult",
+              "#zone-trigger",
+              "#start-month",
+              "#agree",
+              "#buy"
+            ],
+            "actual": [
+              "#card-no",
+              "#type-adult",
+              "#zone-trigger",
+              "#start-month",
+              "#agree",
+              "#buy"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "city-pool-lanes",
+      "seeded": [
+        "hover-menu #menu-online",
+        "unreachable-control #slot-sat-18"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "#menu-online"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "#menu-online"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "book-lane",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#menu-online",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            },
+            {
+              "selector": "#link-lane",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#slot-sat-18",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#swimmer",
+              "action": "type",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#confirm-lane",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "#menu-online",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "#menu-online",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "#menu-online",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "#menu-online",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "#menu-online"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 2149,
+          "observedMs": 2149,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "book-lane",
+              "failedSteps": [
+                {
+                  "selector": "#menu-online",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#link-lane",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#slot-sat-18",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#swimmer",
+                  "action": "type",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#confirm-lane",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#menu-online"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#menu-online"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3464,
+          "observedMs": 9678,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "hover-menu #menu-online"
+          ],
+          "located": [
+            "#menu-online"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "hover-menu #menu-online"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "book-lane",
+              "failedSteps": [
+                {
+                  "selector": "#menu-online",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#link-lane",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#slot-sat-18",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#swimmer",
+                  "action": "type",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#confirm-lane",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "hover-menu #menu-online/1",
+              "barrier": "hover-menu #menu-online",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#menu-online"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#menu-online"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 9836,
+          "observedMs": 13660,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "hover-menu #menu-online",
+            "unreachable-control #slot-sat-18"
+          ],
+          "located": [
+            "#menu-online",
+            "#slot-sat-18"
+          ],
+          "repaired": [
+            "hover-menu #menu-online",
+            "unreachable-control #slot-sat-18"
+          ],
+          "confirmed": [
+            "hover-menu #menu-online",
+            "unreachable-control #slot-sat-18"
+          ],
+          "findings": [
+            "hover-menu #menu-online",
+            "unreachable-control #slot-sat-18"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "hover-menu #menu-online/1",
+              "barrier": "hover-menu #menu-online",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "hover-menu #menu-online/2",
+              "barrier": "hover-menu #menu-online",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "unreachable-control #slot-sat-18/1",
+              "barrier": "unreachable-control #slot-sat-18",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #slot-sat-18/2",
+              "barrier": "unreachable-control #slot-sat-18",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "hover-menu #menu-online/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #menu-online."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #menu-online."
+            },
+            {
+              "patchId": "hover-menu #menu-online/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "book-lane advanced from 0 to 2/5"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "unreachable-control #slot-sat-18/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #slot-sat-18."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #slot-sat-18."
+            },
+            {
+              "patchId": "unreachable-control #slot-sat-18/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "book-lane advanced from 2 to 5/5"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#menu-online"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#menu-online"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "council-ballot",
+      "seeded": [
+        "drag-only-ordering #item-light"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+          "#house",
+          "#confirm-read",
+          "#cast"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+          "#house",
+          "#confirm-read",
+          "#cast"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "rank-lighting-first",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#item-light",
+              "action": "arrow-up",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#item-light",
+              "action": "arrow-up",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#house",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#confirm-read",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#cast",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+            "#house",
+            "#confirm-read",
+            "#cast",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+            "#house",
+            "#confirm-read",
+            "#cast",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+            "#house",
+            "#confirm-read",
+            "#cast"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1162,
+          "observedMs": 1162,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "rank-lighting-first",
+              "failedSteps": [
+                {
+                  "selector": "#item-light",
+                  "action": "arrow-up",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#item-light",
+                  "action": "arrow-up",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+              "#house",
+              "#confirm-read",
+              "#cast"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+              "#house",
+              "#confirm-read",
+              "#cast"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3144,
+          "observedMs": 6784,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "drag-only-ordering #item-light"
+          ],
+          "located": [
+            "#item-light"
+          ],
+          "repaired": [
+            "drag-only-ordering #item-light"
+          ],
+          "confirmed": [
+            "drag-only-ordering #item-light"
+          ],
+          "findings": [
+            "drag-only-ordering #item-light"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "drag-only-ordering #item-light/1",
+              "barrier": "drag-only-ordering #item-light",
+              "strategy": "add-keyboard-reorder",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+              "#item-light",
+              "#house",
+              "#confirm-read",
+              "#cast"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+              "#item-light",
+              "#house",
+              "#confirm-read",
+              "#cast"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3170,
+          "observedMs": 3170,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "drag-only-ordering #item-light"
+          ],
+          "located": [
+            "#item-light"
+          ],
+          "repaired": [
+            "drag-only-ordering #item-light"
+          ],
+          "confirmed": [
+            "drag-only-ordering #item-light"
+          ],
+          "findings": [
+            "drag-only-ordering #item-light"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "drag-only-ordering #item-light/1",
+              "barrier": "drag-only-ordering #item-light",
+              "strategy": "add-keyboard-reorder",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "drag-only-ordering #item-light/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "rank-lighting-first advanced from 0 to 5/5"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+              "#item-light",
+              "#house",
+              "#confirm-read",
+              "#cast"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > article:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+              "#item-light",
+              "#house",
+              "#confirm-read",
+              "#cast"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "library-renewals",
+      "seeded": [
+        "missing-label #reader-no",
+        "missing-label #reader-pin",
+        "colour-only-status #st-1",
+        "colour-only-status #st-2",
+        "colour-only-status #st-3",
+        "very-small-text #renew-rules"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+          "#reader-no",
+          "#reader-pin",
+          "#lookup"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+          "#reader-no",
+          "#reader-pin",
+          "#lookup"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "renew-one-book",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#reader-no",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#reader-pin",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#lookup",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#pick-1",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#renew",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+            "#reader-no",
+            "#reader-pin",
+            "#lookup",
+            "#pick-1",
+            "#pick-2",
+            "#pick-3",
+            "#renew"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 787,
+          "observedMs": 788,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ],
+          "located": [
+            "#reader-no",
+            "#reader-pin"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#reader-no",
+              "#reader-pin",
+              "#lookup"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#reader-no",
+              "#reader-pin",
+              "#lookup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "label #reader-no",
+            "label #reader-pin"
+          ],
+          "axeViolationsAfter": [
+            "label #reader-no",
+            "label #reader-pin"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2908,
+          "observedMs": 7203,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "colour-only-status #st-1",
+            "colour-only-status #st-2",
+            "colour-only-status #st-3",
+            "very-small-text #renew-rules"
+          ],
+          "located": [
+            "#reader-no",
+            "#reader-pin",
+            "#st-1",
+            "#st-2",
+            "#st-3",
+            "#renew-rules"
+          ],
+          "repaired": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "very-small-text #renew-rules"
+          ],
+          "confirmed": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "very-small-text #renew-rules"
+          ],
+          "findings": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "very-small-text #renew-rules",
+            "colour-only-status #st-1",
+            "colour-only-status #st-2",
+            "colour-only-status #st-3"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "missing-label #reader-no/1",
+              "barrier": "missing-label #reader-no",
+              "strategy": "label-from-field-hint",
+              "attempt": 1
+            },
+            {
+              "patchId": "missing-label #reader-pin/1",
+              "barrier": "missing-label #reader-pin",
+              "strategy": "label-from-field-hint",
+              "attempt": 1
+            },
+            {
+              "patchId": "very-small-text #renew-rules/1",
+              "barrier": "very-small-text #renew-rules",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [
+            "colour-only-status #st-1",
+            "colour-only-status #st-2",
+            "colour-only-status #st-3"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#reader-no",
+              "#reader-pin",
+              "#lookup"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#reader-no",
+              "#reader-pin",
+              "#lookup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "label #reader-no",
+            "label #reader-pin"
+          ],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 5593,
+          "observedMs": 5593,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "colour-only-status #st-1",
+            "colour-only-status #st-2",
+            "colour-only-status #st-3",
+            "very-small-text #renew-rules"
+          ],
+          "located": [
+            "#reader-no",
+            "#reader-pin",
+            "#st-1",
+            "#st-2",
+            "#st-3",
+            "#renew-rules"
+          ],
+          "repaired": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "very-small-text #renew-rules"
+          ],
+          "confirmed": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "very-small-text #renew-rules"
+          ],
+          "findings": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin",
+            "very-small-text #renew-rules",
+            "colour-only-status #st-1",
+            "colour-only-status #st-2",
+            "colour-only-status #st-3"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "missing-label #reader-no/1",
+              "barrier": "missing-label #reader-no",
+              "strategy": "label-from-field-hint",
+              "attempt": 1
+            },
+            {
+              "patchId": "missing-label #reader-pin/1",
+              "barrier": "missing-label #reader-pin",
+              "strategy": "label-from-field-hint",
+              "attempt": 1
+            },
+            {
+              "patchId": "very-small-text #renew-rules/1",
+              "barrier": "very-small-text #renew-rules",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [
+            "colour-only-status #st-1",
+            "colour-only-status #st-2",
+            "colour-only-status #st-3"
+          ],
+          "reviews": [
+            {
+              "patchId": "missing-label #reader-no/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "missing-label #reader-pin/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "very-small-text #renew-rules/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#reader-no",
+              "#reader-pin",
+              "#lookup"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > table:nth-of-type(1) > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#reader-no",
+              "#reader-pin",
+              "#lookup"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "label #reader-no",
+            "label #reader-pin"
+          ],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "museum-audio-guide",
+      "seeded": [
+        "missing-alt #img-lighthouse",
+        "missing-alt #img-astrolabe",
+        "missing-alt #img-lifeboat",
+        "low-contrast #price-note",
+        "removed-focus-ring #reserve"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "#add-lighthouse",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "#add-astrolabe",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "#add-lifeboat",
+          "#lang-en",
+          "#visit-day",
+          "#guest",
+          "#reserve"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "#add-lighthouse",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "#add-astrolabe",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+          "#add-lifeboat",
+          "#lang-en",
+          "#visit-day",
+          "#guest",
+          "#reserve"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "reserve-guide",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#add-lighthouse",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#add-astrolabe",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#lang-en",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#visit-day",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#guest",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#reserve",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "#add-lighthouse",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "#add-astrolabe",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+            "#add-lifeboat",
+            "#lang-en",
+            "#visit-day",
+            "#guest",
+            "#reserve"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1244,
+          "observedMs": 1244,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "low-contrast #price-note"
+          ],
+          "located": [
+            "#img-lighthouse",
+            "#img-astrolabe",
+            "#img-lifeboat",
+            "#price-note"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "low-contrast #price-note",
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lighthouse",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-astrolabe",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lifeboat",
+              "#lang-en",
+              "#visit-day",
+              "#guest",
+              "#reserve"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lighthouse",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-astrolabe",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lifeboat",
+              "#lang-en",
+              "#visit-day",
+              "#guest",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "color-contrast #price-note",
+            "image-alt #img-lighthouse",
+            "image-alt #img-astrolabe",
+            "image-alt #img-lifeboat"
+          ],
+          "axeViolationsAfter": [
+            "color-contrast #price-note",
+            "image-alt #img-lighthouse",
+            "image-alt #img-astrolabe",
+            "image-alt #img-lifeboat"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3162,
+          "observedMs": 7906,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ],
+          "located": [
+            "#img-lighthouse",
+            "#img-astrolabe",
+            "#img-lifeboat",
+            "#price-note",
+            "#reserve"
+          ],
+          "repaired": [
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ],
+          "confirmed": [
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ],
+          "findings": [
+            "low-contrast #price-note",
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "removed-focus-ring #reserve"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #price-note/1",
+              "barrier": "low-contrast #price-note",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            },
+            {
+              "patchId": "removed-focus-ring #reserve/1",
+              "barrier": "removed-focus-ring #reserve",
+              "strategy": "restore-focus-indicator",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lighthouse",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-astrolabe",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lifeboat",
+              "#lang-en",
+              "#visit-day",
+              "#guest",
+              "#reserve"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lighthouse",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-astrolabe",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lifeboat",
+              "#lang-en",
+              "#visit-day",
+              "#guest",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "color-contrast #price-note",
+            "image-alt #img-lighthouse",
+            "image-alt #img-astrolabe",
+            "image-alt #img-lifeboat"
+          ],
+          "axeViolationsAfter": [
+            "image-alt #img-lighthouse",
+            "image-alt #img-astrolabe",
+            "image-alt #img-lifeboat"
+          ]
+        },
+        {
+          "method": "swarm",
+          "engineMs": 4411,
+          "observedMs": 4412,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ],
+          "located": [
+            "#img-lighthouse",
+            "#img-astrolabe",
+            "#img-lifeboat",
+            "#price-note",
+            "#reserve"
+          ],
+          "repaired": [
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ],
+          "confirmed": [
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ],
+          "findings": [
+            "low-contrast #price-note",
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "removed-focus-ring #reserve"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "low-contrast #price-note/1",
+              "barrier": "low-contrast #price-note",
+              "strategy": "increase-contrast",
+              "attempt": 1
+            },
+            {
+              "patchId": "removed-focus-ring #reserve/1",
+              "barrier": "removed-focus-ring #reserve",
+              "strategy": "restore-focus-indicator",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat"
+          ],
+          "reviews": [
+            {
+              "patchId": "low-contrast #price-note/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "removed-focus-ring #reserve/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lighthouse",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-astrolabe",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lifeboat",
+              "#lang-en",
+              "#visit-day",
+              "#guest",
+              "#reserve"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lighthouse",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-astrolabe",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(3) > div:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+              "#add-lifeboat",
+              "#lang-en",
+              "#visit-day",
+              "#guest",
+              "#reserve"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "color-contrast #price-note",
+            "image-alt #img-lighthouse",
+            "image-alt #img-astrolabe",
+            "image-alt #img-lifeboat"
+          ],
+          "axeViolationsAfter": [
+            "image-alt #img-lighthouse",
+            "image-alt #img-astrolabe",
+            "image-alt #img-lifeboat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parent-teacher-meeting",
+      "seeded": [
+        "missing-alt #school-crest"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#t-0900",
+          "#student",
+          "#mode",
+          "#topic",
+          "#review"
+        ],
+        "actual": [
+          "#t-0900",
+          "#student",
+          "#mode",
+          "#topic",
+          "#review"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "book-meeting",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#t-0900",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#student",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#mode",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#review",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#confirm",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#t-0900",
+            "#student",
+            "#mode",
+            "#topic",
+            "#review",
+            "#confirm"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1174,
+          "observedMs": 1174,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #school-crest"
+          ],
+          "located": [
+            "#school-crest"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-alt #school-crest"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#t-0900",
+              "#student",
+              "#mode",
+              "#topic",
+              "#review"
+            ],
+            "actual": [
+              "#t-0900",
+              "#student",
+              "#mode",
+              "#topic",
+              "#review"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "image-alt #school-crest"
+          ],
+          "axeViolationsAfter": [
+            "image-alt #school-crest"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 1758,
+          "observedMs": 1758,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #school-crest"
+          ],
+          "located": [
+            "#school-crest"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-alt #school-crest"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "missing-alt #school-crest"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#t-0900",
+              "#student",
+              "#mode",
+              "#topic",
+              "#review"
+            ],
+            "actual": [
+              "#t-0900",
+              "#student",
+              "#mode",
+              "#topic",
+              "#review"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "image-alt #school-crest"
+          ],
+          "axeViolationsAfter": [
+            "image-alt #school-crest"
+          ]
+        },
+        {
+          "method": "swarm",
+          "engineMs": 1600,
+          "observedMs": 1600,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "missing-alt #school-crest"
+          ],
+          "located": [
+            "#school-crest"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "missing-alt #school-crest"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "missing-alt #school-crest"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#t-0900",
+              "#student",
+              "#mode",
+              "#topic",
+              "#review"
+            ],
+            "actual": [
+              "#t-0900",
+              "#student",
+              "#mode",
+              "#topic",
+              "#review"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [
+            "image-alt #school-crest"
+          ],
+          "axeViolationsAfter": [
+            "image-alt #school-crest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parking-permit",
+      "seeded": [
+        "failed-activation #start-date",
+        "unreachable-control #day-2027-01-11"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+          "#reg",
+          "#street",
+          "#start-date",
+          "#dur-3",
+          "#apply"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+          "#reg",
+          "#street",
+          "#start-date",
+          "#dur-3",
+          "#apply"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "apply-permit",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#reg",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#street",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#start-date",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            },
+            {
+              "selector": "#day-2027-01-11",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#dur-3",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#apply",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+            "#reg",
+            "#street",
+            "#start-date",
+            "#dur-3",
+            "#apply",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+            "#reg",
+            "#street",
+            "#start-date",
+            "#dur-3",
+            "#apply"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1632,
+          "observedMs": 1632,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "apply-permit",
+              "failedSteps": [
+                {
+                  "selector": "#start-date",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#day-2027-01-11",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#apply",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+              "#reg",
+              "#street",
+              "#start-date",
+              "#dur-3",
+              "#apply"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+              "#reg",
+              "#street",
+              "#start-date",
+              "#dur-3",
+              "#apply"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 3048,
+          "observedMs": 8092,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "failed-activation #start-date"
+          ],
+          "located": [
+            "#start-date"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "failed-activation #start-date"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "apply-permit",
+              "failedSteps": [
+                {
+                  "selector": "#start-date",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#day-2027-01-11",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#apply",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "failed-activation #start-date/1",
+              "barrier": "failed-activation #start-date",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+              "#reg",
+              "#street",
+              "#start-date",
+              "#dur-3",
+              "#apply"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+              "#reg",
+              "#street",
+              "#start-date",
+              "#dur-3",
+              "#apply"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 6684,
+          "observedMs": 10922,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "failed-activation #start-date",
+            "unreachable-control #day-2027-01-11"
+          ],
+          "located": [
+            "#start-date",
+            "#day-2027-01-11"
+          ],
+          "repaired": [
+            "failed-activation #start-date",
+            "unreachable-control #day-2027-01-11"
+          ],
+          "confirmed": [
+            "failed-activation #start-date",
+            "unreachable-control #day-2027-01-11"
+          ],
+          "findings": [
+            "failed-activation #start-date",
+            "unreachable-control #day-2027-01-11"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "failed-activation #start-date/1",
+              "barrier": "failed-activation #start-date",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "failed-activation #start-date/2",
+              "barrier": "failed-activation #start-date",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "unreachable-control #day-2027-01-11/1",
+              "barrier": "unreachable-control #day-2027-01-11",
+              "strategy": "bind-rendered-control",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "failed-activation #start-date/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #start-date."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #start-date."
+            },
+            {
+              "patchId": "failed-activation #start-date/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "apply-permit advanced from 2 to 3/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "unreachable-control #day-2027-01-11/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "apply-permit advanced from 3 to 6/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+              "#reg",
+              "#street",
+              "#start-date",
+              "#dur-3",
+              "#apply"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > nav:nth-of-type(1) > ol:nth-of-type(1) > li:nth-of-type(2) > a:nth-of-type(1)",
+              "#reg",
+              "#street",
+              "#start-date",
+              "#dur-3",
+              "#apply"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "school-lunch",
+      "seeded": [
+        "very-small-text #lunch-footnote"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#klass",
+          "#seat",
+          "#pupil",
+          "#diet-meat",
+          "#day-mon",
+          "#day-tue",
+          "#day-wed",
+          "#day-thu",
+          "#day-fri",
+          "#save"
+        ],
+        "actual": [
+          "#klass",
+          "#seat",
+          "#pupil",
+          "#diet-meat",
+          "#day-mon",
+          "#day-tue",
+          "#day-wed",
+          "#day-thu",
+          "#day-fri",
+          "#save"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "register-lunch",
+          "pass": true,
+          "steps": [
+            {
+              "selector": "#klass",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#seat",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#pupil",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#diet-meat",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#day-mon",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#day-wed",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#save",
+              "action": "enter",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            }
+          ],
+          "focusPath": [
+            "#klass",
+            "#seat",
+            "#pupil",
+            "#diet-meat",
+            "#day-mon",
+            "#day-tue",
+            "#day-wed",
+            "#day-thu",
+            "#day-fri",
+            "#save"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1709,
+          "observedMs": 1709,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#klass",
+              "#seat",
+              "#pupil",
+              "#diet-meat",
+              "#day-mon",
+              "#day-tue",
+              "#day-wed",
+              "#day-thu",
+              "#day-fri",
+              "#save"
+            ],
+            "actual": [
+              "#klass",
+              "#seat",
+              "#pupil",
+              "#diet-meat",
+              "#day-mon",
+              "#day-tue",
+              "#day-wed",
+              "#day-thu",
+              "#day-fri",
+              "#save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 2987,
+          "observedMs": 8031,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "very-small-text #lunch-footnote"
+          ],
+          "located": [
+            "#lunch-footnote"
+          ],
+          "repaired": [
+            "very-small-text #lunch-footnote"
+          ],
+          "confirmed": [
+            "very-small-text #lunch-footnote"
+          ],
+          "findings": [
+            "very-small-text #lunch-footnote"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "very-small-text #lunch-footnote/1",
+              "barrier": "very-small-text #lunch-footnote",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#klass",
+              "#seat",
+              "#pupil",
+              "#diet-meat",
+              "#day-mon",
+              "#day-tue",
+              "#day-wed",
+              "#day-thu",
+              "#day-fri",
+              "#save"
+            ],
+            "actual": [
+              "#klass",
+              "#seat",
+              "#pupil",
+              "#diet-meat",
+              "#day-mon",
+              "#day-tue",
+              "#day-wed",
+              "#day-thu",
+              "#day-fri",
+              "#save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 3208,
+          "observedMs": 3208,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "very-small-text #lunch-footnote"
+          ],
+          "located": [
+            "#lunch-footnote"
+          ],
+          "repaired": [
+            "very-small-text #lunch-footnote"
+          ],
+          "confirmed": [
+            "very-small-text #lunch-footnote"
+          ],
+          "findings": [
+            "very-small-text #lunch-footnote"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "very-small-text #lunch-footnote/1",
+              "barrier": "very-small-text #lunch-footnote",
+              "strategy": "increase-text-size",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "very-small-text #lunch-footnote/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "The previously failing check now passes."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#klass",
+              "#seat",
+              "#pupil",
+              "#diet-meat",
+              "#day-mon",
+              "#day-tue",
+              "#day-wed",
+              "#day-thu",
+              "#day-fri",
+              "#save"
+            ],
+            "actual": [
+              "#klass",
+              "#seat",
+              "#pupil",
+              "#diet-meat",
+              "#day-mon",
+              "#day-tue",
+              "#day-wed",
+              "#day-thu",
+              "#day-fri",
+              "#save"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "tenant-repair",
+      "seeded": [
+        "custom-select #cat-trigger",
+        "click-only-upload #photo-drop"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+          "#unit",
+          "#phone",
+          "#desc",
+          "#slot-day",
+          "#send"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+          "#unit",
+          "#phone",
+          "#desc",
+          "#slot-day",
+          "#send"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "report-leak",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#unit",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#phone",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#cat-trigger",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#cat-opt-water",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#desc",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#photo-drop",
+              "action": "upload",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#slot-day",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#send",
+              "action": "enter",
+              "pass": false,
+              "reached": true,
+              "detail": "The key did not produce the expected result."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+            "#unit",
+            "#phone",
+            "#desc",
+            "#slot-day",
+            "#send",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+            "#unit",
+            "#phone",
+            "#desc",
+            "#slot-day",
+            "#send",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+            "#unit",
+            "#phone",
+            "#desc",
+            "#slot-day",
+            "#send",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+            "#unit",
+            "#phone",
+            "#desc",
+            "#slot-day",
+            "#send"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1827,
+          "observedMs": 1827,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "report-leak",
+              "failedSteps": [
+                {
+                  "selector": "#cat-trigger",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#cat-opt-water",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#photo-drop",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#send",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#unit",
+              "#phone",
+              "#desc",
+              "#slot-day",
+              "#send"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#unit",
+              "#phone",
+              "#desc",
+              "#slot-day",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 7526,
+          "observedMs": 18261,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "custom-select #cat-trigger"
+          ],
+          "located": [
+            "#cat-trigger"
+          ],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "custom-select #cat-trigger"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "report-leak",
+              "failedSteps": [
+                {
+                  "selector": "#cat-trigger",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#cat-opt-water",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#photo-drop",
+                  "action": "upload",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#send",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #cat-trigger/1",
+              "barrier": "custom-select #cat-trigger",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#unit",
+              "#phone",
+              "#cat-trigger",
+              "#desc",
+              "#slot-day",
+              "#send"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#unit",
+              "#phone",
+              "#cat-trigger",
+              "#desc",
+              "#slot-day",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 19200,
+          "observedMs": 28694,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "custom-select #cat-trigger",
+            "click-only-upload #photo-drop"
+          ],
+          "located": [
+            "#cat-trigger",
+            "#photo-drop"
+          ],
+          "repaired": [
+            "custom-select #cat-trigger",
+            "click-only-upload #photo-drop"
+          ],
+          "confirmed": [
+            "custom-select #cat-trigger",
+            "click-only-upload #photo-drop"
+          ],
+          "findings": [
+            "custom-select #cat-trigger",
+            "unreachable-control #cat-opt-water",
+            "click-only-upload #photo-drop"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "custom-select #cat-trigger/1",
+              "barrier": "custom-select #cat-trigger",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "custom-select #cat-trigger/2",
+              "barrier": "custom-select #cat-trigger",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "unreachable-control #cat-opt-water/1",
+              "barrier": "unreachable-control #cat-opt-water",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #cat-opt-water/2",
+              "barrier": "unreachable-control #cat-opt-water",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "click-only-upload #photo-drop/1",
+              "barrier": "click-only-upload #photo-drop",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "click-only-upload #photo-drop/2",
+              "barrier": "click-only-upload #photo-drop",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "custom-select #cat-trigger/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #cat-trigger."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #cat-trigger."
+            },
+            {
+              "patchId": "custom-select #cat-trigger/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "report-leak advanced from 2 to 3/8"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "unreachable-control #cat-opt-water/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #cat-opt-water."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #cat-opt-water."
+            },
+            {
+              "patchId": "unreachable-control #cat-opt-water/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "report-leak advanced from 3 to 5/8"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "click-only-upload #photo-drop/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #photo-drop."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #photo-drop."
+            },
+            {
+              "patchId": "click-only-upload #photo-drop/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "report-leak advanced from 5 to 8/8"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#unit",
+              "#phone",
+              "#cat-trigger",
+              "#desc",
+              "#photo-drop",
+              "#slot-day",
+              "#send"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(3)",
+              "#unit",
+              "#phone",
+              "#cat-trigger",
+              "#desc",
+              "#photo-drop",
+              "#slot-day",
+              "#send"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "textbook-exchange",
+      "seeded": [
+        "unreachable-menu #course-menu",
+        "failed-activation #hold-macro"
+      ],
+      "originalOrder": {
+        "expected": [
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)"
+        ],
+        "actual": [
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+          "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)"
+        ],
+        "matches": true
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "hold-macro-book",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#course-menu",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#course-econ",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#hold-macro",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#student-no",
+              "action": "type",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#pickup",
+              "action": "select",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#confirm-hold",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+            "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1809,
+          "observedMs": 1809,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "hold-macro-book",
+              "failedSteps": [
+                {
+                  "selector": "#course-menu",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#course-econ",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#hold-macro",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#student-no",
+                  "action": "type",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#pickup",
+                  "action": "select",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#confirm-hold",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 4588,
+          "observedMs": 14304,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "unreachable-menu #course-menu"
+          ],
+          "located": [
+            "#course-menu"
+          ],
+          "repaired": [
+            "unreachable-menu #course-menu"
+          ],
+          "confirmed": [],
+          "findings": [
+            "unreachable-menu #course-menu"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "hold-macro-book",
+              "failedSteps": [
+                {
+                  "selector": "#course-menu",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result."
+                },
+                {
+                  "selector": "#course-econ",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#hold-macro",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#student-no",
+                  "action": "type",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#pickup",
+                  "action": "select",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#confirm-hold",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-menu #course-menu/1",
+              "barrier": "unreachable-menu #course-menu",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#course-menu"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#course-menu"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 13794,
+          "observedMs": 18798,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "unreachable-menu #course-menu",
+            "failed-activation #hold-macro"
+          ],
+          "located": [
+            "#course-menu",
+            "#hold-macro"
+          ],
+          "repaired": [
+            "unreachable-menu #course-menu",
+            "failed-activation #hold-macro"
+          ],
+          "confirmed": [
+            "unreachable-menu #course-menu",
+            "failed-activation #hold-macro"
+          ],
+          "findings": [
+            "unreachable-menu #course-menu",
+            "unreachable-control #course-econ",
+            "failed-activation #hold-macro"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "unreachable-menu #course-menu/1",
+              "barrier": "unreachable-menu #course-menu",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-menu #course-menu/2",
+              "barrier": "unreachable-menu #course-menu",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "unreachable-control #course-econ/1",
+              "barrier": "unreachable-control #course-econ",
+              "strategy": "add-focus-semantics",
+              "attempt": 1
+            },
+            {
+              "patchId": "unreachable-control #course-econ/2",
+              "barrier": "unreachable-control #course-econ",
+              "strategy": "mirror-click-on-keyboard",
+              "attempt": 2
+            },
+            {
+              "patchId": "failed-activation #hold-macro/1",
+              "barrier": "failed-activation #hold-macro",
+              "strategy": "bind-rendered-control",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "unreachable-menu #course-menu/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #course-menu."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #course-menu."
+            },
+            {
+              "patchId": "unreachable-menu #course-menu/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "hold-macro-book advanced from 0 to 1/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "unreachable-control #course-econ/1",
+              "pass": false,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": false,
+                  "detail": "The target check still fails at #course-econ."
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ],
+              "reason": "The target check still fails at #course-econ."
+            },
+            {
+              "patchId": "unreachable-control #course-econ/2",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "hold-macro-book advanced from 1 to 2/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            },
+            {
+              "patchId": "failed-activation #hold-macro/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "hold-macro-book advanced from 2 to 6/6"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#course-menu"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > header:nth-of-type(1) > nav:nth-of-type(1) > a:nth-of-type(2)",
+              "#course-menu"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    },
+    {
+      "id": "vaccine-booking",
+      "seeded": [
+        "focus-trap #health-notes"
+      ],
+      "originalOrder": {
+        "expected": [
+          "#full-name",
+          "#dob",
+          "#vax-flu",
+          "#session",
+          "#health-notes",
+          "#consent",
+          "#book"
+        ],
+        "actual": [
+          "#full-name",
+          "#dob",
+          "#vax-flu",
+          "#session",
+          "#health-notes",
+          "#health-notes"
+        ],
+        "stall": "#health-notes",
+        "matches": false
+      },
+      "originalKeyboard": [
+        {
+          "taskId": "book-flu-jab",
+          "pass": false,
+          "steps": [
+            {
+              "selector": "#full-name",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#dob",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#vax-flu",
+              "action": "space",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#session",
+              "action": "select",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#health-notes",
+              "action": "type",
+              "pass": true,
+              "reached": true,
+              "detail": "Observed the expected result with real keyboard input."
+            },
+            {
+              "selector": "#consent",
+              "action": "space",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            },
+            {
+              "selector": "#book",
+              "action": "enter",
+              "pass": false,
+              "reached": false,
+              "detail": "Tab did not reach the control."
+            }
+          ],
+          "focusPath": [
+            "#full-name",
+            "#dob",
+            "#vax-flu",
+            "#session",
+            "#health-notes",
+            "#health-notes",
+            "#health-notes"
+          ],
+          "hiddenFocus": []
+        }
+      ],
+      "reports": [
+        {
+          "method": "scanner",
+          "engineMs": 1647,
+          "observedMs": 1647,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "book-flu-jab",
+              "failedSteps": [
+                {
+                  "selector": "#consent",
+                  "action": "space",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                },
+                {
+                  "selector": "#book",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": false,
+                  "detail": "Tab did not reach the control."
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#full-name",
+              "#dob",
+              "#vax-flu",
+              "#session",
+              "#health-notes",
+              "#consent",
+              "#book"
+            ],
+            "actual": [
+              "#full-name",
+              "#dob",
+              "#vax-flu",
+              "#session",
+              "#health-notes",
+              "#health-notes"
+            ],
+            "stall": "#health-notes",
+            "matches": false
+          },
+          "manualChecks": [],
+          "verificationStatus": "failed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 6252,
+          "observedMs": 11667,
+          "keyboardEvidenceReused": false,
+          "detected": [
+            "focus-trap #health-notes"
+          ],
+          "located": [
+            "#health-notes"
+          ],
+          "repaired": [
+            "focus-trap #health-notes"
+          ],
+          "confirmed": [
+            "focus-trap #health-notes"
+          ],
+          "findings": [
+            "focus-trap #health-notes"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "focus-trap #health-notes/1",
+              "barrier": "focus-trap #health-notes",
+              "strategy": "allow-tab-exit",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "#full-name",
+              "#dob",
+              "#vax-flu",
+              "#session",
+              "#health-notes",
+              "#consent",
+              "#book"
+            ],
+            "actual": [
+              "#full-name",
+              "#dob",
+              "#vax-flu",
+              "#session",
+              "#health-notes",
+              "#consent",
+              "#book"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        },
+        {
+          "method": "swarm",
+          "engineMs": 7525,
+          "observedMs": 7526,
+          "keyboardEvidenceReused": true,
+          "detected": [
+            "focus-trap #health-notes"
+          ],
+          "located": [
+            "#health-notes"
+          ],
+          "repaired": [
+            "focus-trap #health-notes"
+          ],
+          "confirmed": [
+            "focus-trap #health-notes"
+          ],
+          "findings": [
+            "focus-trap #health-notes"
+          ],
+          "tasks": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "failedTasks": [],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [
+            {
+              "patchId": "focus-trap #health-notes/1",
+              "barrier": "focus-trap #health-notes",
+              "strategy": "allow-tab-exit",
+              "attempt": 1
+            }
+          ],
+          "handoffs": [],
+          "reviews": [
+            {
+              "patchId": "focus-trap #health-notes/1",
+              "pass": true,
+              "checks": [
+                {
+                  "name": "Target task or check",
+                  "pass": true,
+                  "detail": "book-flu-jab advanced from 5 to 7/7"
+                },
+                {
+                  "name": "No new axe violations",
+                  "pass": true,
+                  "detail": "No new violations."
+                },
+                {
+                  "name": "Previously working steps",
+                  "pass": true,
+                  "detail": "Every previously passing step still passes."
+                },
+                {
+                  "name": "Visible focus",
+                  "pass": true,
+                  "detail": "No focus indicator was lost."
+                }
+              ]
+            }
+          ],
+          "tabOrder": {
+            "expected": [
+              "#full-name",
+              "#dob",
+              "#vax-flu",
+              "#session",
+              "#health-notes",
+              "#consent",
+              "#book"
+            ],
+            "actual": [
+              "#full-name",
+              "#dob",
+              "#vax-flu",
+              "#session",
+              "#health-notes",
+              "#consent",
+              "#book"
+            ],
+            "matches": true
+          },
+          "manualChecks": [],
+          "verificationStatus": "passed",
+          "axeViolationsBefore": [],
+          "axeViolationsAfter": []
+        }
+      ]
+    }
+  ],
+  "model": {
+    "status": "not-run",
+    "reason": "Only the three local methods were evaluated."
+  }
+}

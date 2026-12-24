@@ -1,0 +1,374 @@
+{
+  "engineSha256": "f379b0bf2bc8ca05eb6e38cfc0441d8cc266aa841f7dba0c870a36d8742d5d15",
+  "started": "2026-12-24T13:00:44.798Z",
+  "versions": {
+    "axeCore": "4.14.1",
+    "tabbable": "6.5.1",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "independent": false,
+  "notice": "Regression-only rerun of the previous engine. Logs all finding keys for the location comparison. The archived first result is unchanged.",
+  "pages": [
+    {
+      "id": "afterschool-clubs",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [
+            "low-contrast #fee-note"
+          ],
+          "located": [
+            "low-contrast #fee-note"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "low-contrast #fee-note"
+          ],
+          "located": [
+            "low-contrast #fee-note"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "low-contrast #fee-note"
+          ],
+          "located": [
+            "low-contrast #fee-note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-monthly-pass",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "failed-activation #zone-trigger"
+          ],
+          "located": [
+            "custom-select #zone-trigger"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "failed-activation #zone-trigger"
+          ],
+          "located": [
+            "custom-select #zone-trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-pool-lanes",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "swarm",
+          "found": [],
+          "located": []
+        }
+      ]
+    },
+    {
+      "id": "council-ballot",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "swarm",
+          "found": [],
+          "located": []
+        }
+      ]
+    },
+    {
+      "id": "library-renewals",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ],
+          "located": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ],
+          "located": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ],
+          "located": [
+            "missing-label #reader-no",
+            "missing-label #reader-pin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "museum-audio-guide",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [
+            "low-contrast #price-note",
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat"
+          ],
+          "located": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "low-contrast #price-note"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "low-contrast #price-note",
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "removed-focus-ring #reserve"
+          ],
+          "located": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "low-contrast #price-note",
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "removed-focus-ring #reserve"
+          ],
+          "located": [
+            "missing-alt #img-lighthouse",
+            "missing-alt #img-astrolabe",
+            "missing-alt #img-lifeboat",
+            "low-contrast #price-note",
+            "removed-focus-ring #reserve"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parent-teacher-meeting",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [
+            "missing-alt #school-crest"
+          ],
+          "located": [
+            "missing-alt #school-crest"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "missing-alt #school-crest"
+          ],
+          "located": [
+            "missing-alt #school-crest"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "missing-alt #school-crest"
+          ],
+          "located": [
+            "missing-alt #school-crest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parking-permit",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "failed-activation #start-date"
+          ],
+          "located": [
+            "failed-activation #start-date"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "failed-activation #start-date"
+          ],
+          "located": [
+            "failed-activation #start-date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-lunch",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "very-small-text #lunch-footnote"
+          ],
+          "located": [
+            "very-small-text #lunch-footnote"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "very-small-text #lunch-footnote"
+          ],
+          "located": [
+            "very-small-text #lunch-footnote"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tenant-repair",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "unreachable-control #cat-trigger"
+          ],
+          "located": [
+            "custom-select #cat-trigger"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "unreachable-control #cat-trigger"
+          ],
+          "located": [
+            "custom-select #cat-trigger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "textbook-exchange",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "unreachable-control #course-menu"
+          ],
+          "located": [
+            "unreachable-menu #course-menu"
+          ]
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "unreachable-control #course-menu"
+          ],
+          "located": [
+            "unreachable-menu #course-menu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vaccine-booking",
+      "reports": [
+        {
+          "method": "scanner",
+          "found": [],
+          "located": []
+        },
+        {
+          "method": "single-pass",
+          "found": [
+            "unreachable-control #consent"
+          ],
+          "located": []
+        },
+        {
+          "method": "swarm",
+          "found": [
+            "unreachable-control #consent"
+          ],
+          "located": []
+        }
+      ]
+    }
+  ]
+}

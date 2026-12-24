@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-24",
+  "command": "pnpm check-page --file tests/six-controls.html",
+  "inputSha256": "0b817f4b70bb0dd2fb72cfbb3678e18b2ae8949d54e9b672b798a5fcfc5ff4f6",
+  "before": {
+    "name": "before",
+    "elapsedMs": 66828,
+    "tasks": 6,
+    "passed": 6,
+    "status": "passed"
+  },
+  "engineSha256": "977bda4b277da6cc95c58a87425972bffea70b792f31c95c5a76dc6594a43948",
+  "after": {
+    "name": "alone",
+    "elapsedMs": 31503,
+    "tasks": 6,
+    "passed": 6,
+    "status": "passed"
+  },
+  "whileBenchmarking": {
+    "name": "final-six",
+    "elapsedMs": 67315,
+    "tasks": 6,
+    "passed": 6,
+    "status": "passed"
+  }
+}
