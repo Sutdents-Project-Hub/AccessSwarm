@@ -1,0 +1,33 @@
+{
+  "id": "own-csp",
+  "title": "Water report",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"script-src 'nonce-r4nd0m'\"><title>Water report</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}.btn{display:inline-block;background:#333;color:#fff;padding:10px 18px;cursor:pointer}</style></head>\n<body><main><h1>Water report</h1><div class=\"btn\" id=\"load\">Show report</div><p id=\"rep\" role=\"status\"></p></main><script nonce=\"r4nd0m\">document.getElementById('load').addEventListener('click',()=>{document.getElementById('rep').textContent='Water quality is good'});</script></body></html>",
+  "tasks": [
+    {
+      "id": "show",
+      "goal": "Show the report",
+      "steps": [
+        {
+          "selector": "#load",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#rep",
+            "includes": "Water quality is good"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#rep",
+        "includes": "Water quality is good"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#load"
+    }
+  ]
+}

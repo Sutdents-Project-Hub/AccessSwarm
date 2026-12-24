@@ -1,0 +1,42 @@
+{
+  "id": "template-list",
+  "title": "Tool library",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Tool library</title>\n<style>body{font:16px/1.5 Verdana,sans-serif;margin:0;color:#20242a;background:#fff}main{padding:28px;max-width:680px}li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ccd}.borrow{background:#234e8c;color:#fff;padding:6px 14px;cursor:pointer}</style></head>\n<body><main><h1>Borrow a tool</h1><ul id=\"tools\"></ul>\n<template id=\"tool\"><li><span class=\"name\"></span><button type=\"button\" class=\"borrow\">Borrow</button></li></template>\n<div class=\"borrow\" id=\"finish\" style=\"display:inline-block;margin-top:16px\">Finish checkout</div><p id=\"state\" role=\"status\"></p></main>\n<script>\nconst list=document.getElementById('tools'),tpl=document.getElementById('tool');const chosen=[];\nfor(const [id,name] of [['drill','Hand drill'],['saw','Panel saw']]){const node=tpl.content.cloneNode(true);node.querySelector('.name').textContent=name;const b=node.querySelector('button');b.id='get-'+id;b.setAttribute('aria-label','Borrow '+name);b.onclick=()=>{chosen.push(name);document.getElementById('state').textContent='Added '+name};list.append(node)}\ndocument.getElementById('finish').onclick=()=>{document.getElementById('state').textContent=chosen.length?'Checked out '+chosen.join(', '):'Nothing chosen'};\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "borrow",
+      "goal": "Borrow the drill",
+      "steps": [
+        {
+          "selector": "#get-drill",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#state",
+            "includes": "Added Hand drill"
+          }
+        },
+        {
+          "selector": "#finish",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#state",
+            "includes": "Checked out Hand drill"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#state",
+        "includes": "Checked out Hand drill"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#finish"
+    }
+  ]
+}

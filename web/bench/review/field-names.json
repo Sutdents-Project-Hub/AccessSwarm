@@ -1,0 +1,48 @@
+{
+  "id": "field-names",
+  "title": "會員資料",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>會員資料</title><style>body{font:16px/1.8 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px;max-width:560px}.r{margin:12px 0}input{font:inherit}</style></head>\n<body><main><h1>會員資料</h1><div class=\"r\"><span>身分證字號</span> <input id=\"nid\" name=\"f_27\" placeholder=\"例：A123456789\"></div><div class=\"r\"><span>緊急聯絡人</span> <input id=\"ec\" name=\"txtFld03\"></div></main></body></html>",
+  "tasks": [
+    {
+      "id": "fill",
+      "goal": "Fill both fields",
+      "steps": [
+        {
+          "selector": "#nid",
+          "action": "type",
+          "value": "A123456789",
+          "success": {
+            "kind": "value",
+            "selector": "#nid",
+            "equals": "A123456789"
+          }
+        },
+        {
+          "selector": "#ec",
+          "action": "type",
+          "value": "Lin",
+          "success": {
+            "kind": "value",
+            "selector": "#ec",
+            "equals": "Lin"
+          }
+        }
+      ],
+      "success": {
+        "kind": "value",
+        "selector": "#ec",
+        "equals": "Lin"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-label",
+      "selector": "#nid"
+    },
+    {
+      "kind": "missing-label",
+      "selector": "#ec"
+    }
+  ]
+}

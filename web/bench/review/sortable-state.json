@@ -1,0 +1,33 @@
+{
+  "id": "sortable-state",
+  "title": "志願排序",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>社團志願排序</title>\n<style>body{font:16px/1.6 sans-serif;color:#222;background:#fff;margin:0}main{padding:24px;max-width:560px}li{list-style:none;border:1px solid #889;padding:12px;margin:6px 0;background:#f4f5fb;cursor:grab}</style></head>\n<body><main><h1>社團志願排序</h1><p>拖曳調整順序，最上面是第一志願。</p><ul id=\"wish\"><li draggable=\"true\" id=\"w-chess\">棋藝社</li><li draggable=\"true\" id=\"w-photo\">攝影社</li><li draggable=\"true\" id=\"w-choir\">合唱團</li></ul>\n<button id=\"save\" type=\"button\">儲存志願</button><p id=\"saved\" role=\"status\"></p></main>\n<script>\nlet order=['w-chess','w-photo','w-choir'],drag=null;const wish=document.getElementById('wish');\nfunction paint(){order.forEach(id=>wish.append(document.getElementById(id)))}\nwish.addEventListener('dragstart',e=>{drag=e.target.id;e.dataTransfer.setData('text/plain',drag)});\nwish.addEventListener('dragover',e=>e.preventDefault());\nwish.addEventListener('drop',e=>{e.preventDefault();const over=e.target.closest('li');if(!over||over.id===drag)return;order=order.filter(x=>x!==drag);order.splice(order.indexOf(over.id),0,drag);paint()});\ndocument.getElementById('save').onclick=()=>{document.getElementById('saved').textContent='已儲存：'+order.map(id=>document.getElementById(id).textContent).join('、')};\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "rank",
+      "goal": "把攝影社排到第一志願",
+      "steps": [
+        {
+          "selector": "#w-photo",
+          "action": "arrow-up",
+          "success": {
+            "kind": "before",
+            "selector": "#w-photo",
+            "other": "#w-chess"
+          }
+        }
+      ],
+      "success": {
+        "kind": "before",
+        "selector": "#w-photo",
+        "other": "#w-chess"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "drag-only-ordering",
+      "selector": "#w-photo"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "rerender-cart",
+  "title": "Seed shop",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Seed shop</title>\n<style>body{font:16px/1.6 system-ui;margin:0;color:#1d2b1f;background:#f7faf5}main{max-width:620px;margin:auto;padding:24px;background:#fff}.step{display:inline-block;width:36px;height:36px;line-height:36px;text-align:center;background:#2f5d3a;color:#fff;cursor:pointer}.qty{padding:0 14px}</style></head>\n<body><main><h1>Seed packets</h1><div id=\"cart\"><p>Sunflower <span class=\"step\" id=\"less\">-</span><span class=\"qty\" id=\"qty\">0</span><span class=\"step\" id=\"more\">+</span></p></div>\n<button id=\"buy\" type=\"button\">Buy</button><p id=\"note\" role=\"status\"></p></main>\n<script>\nlet n=0;function draw(){document.getElementById('cart').innerHTML='<p>Sunflower <span class=\"step\" id=\"less\">-</span><span class=\"qty\" id=\"qty\">'+n+'</span><span class=\"step\" id=\"more\">+</span></p>';\ndocument.getElementById('less').onclick=()=>{n=Math.max(0,n-1);draw()};document.getElementById('more').onclick=()=>{n++;draw()}}\ndraw();document.getElementById('buy').onclick=()=>{document.getElementById('note').textContent='Ordered '+n+' packets'};\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "two",
+      "goal": "Order two packets",
+      "steps": [
+        {
+          "selector": "#more",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#qty",
+            "includes": "1"
+          }
+        },
+        {
+          "selector": "#more",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#qty",
+            "includes": "2"
+          }
+        },
+        {
+          "selector": "#buy",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#note",
+            "includes": "Ordered 2 packets"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#note",
+        "includes": "Ordered 2 packets"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#more"
+    }
+  ]
+}

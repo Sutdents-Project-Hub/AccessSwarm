@@ -1,0 +1,28 @@
+{
+  "id": "zh-ids",
+  "title": "市場攤位",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>市場攤位</title><style>body{font:16px/1.7 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px}</style></head>\n<body><main><h1>市場攤位</h1><button id=\"送出\" type=\"button\">登記攤位</button><p id=\"結果\" role=\"status\"></p></main><script>document.getElementById('送出').onclick=()=>{document.getElementById('結果').textContent='登記完成'}</script></body></html>",
+  "tasks": [
+    {
+      "id": "go",
+      "goal": "登記",
+      "steps": [
+        {
+          "selector": "#送出",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#結果",
+            "includes": "登記完成"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#結果",
+        "includes": "登記完成"
+      }
+    }
+  ],
+  "seeded": []
+}

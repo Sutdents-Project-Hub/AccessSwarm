@@ -1,0 +1,33 @@
+{
+  "id": "confirm-cancel",
+  "title": "Cancel a visit",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Cancel a visit</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}.b{display:inline-block;padding:10px 18px;background:#7a1f1f;color:#fff;cursor:pointer}</style></head>\n<body><main><h1>Cancel a visit</h1><p>Friday 10:00</p><div class=\"b\" id=\"cancel\">Cancel visit</div><p id=\"r\" role=\"status\"></p></main><script>document.getElementById('cancel').onclick=()=>{if(confirm('Cancel this visit?'))document.getElementById('r').textContent='Visit cancelled'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "cancel",
+      "goal": "Cancel the visit",
+      "steps": [
+        {
+          "selector": "#cancel",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#r",
+            "includes": "Visit cancelled"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#r",
+        "includes": "Visit cancelled"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#cancel"
+    }
+  ]
+}

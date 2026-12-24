@@ -1,0 +1,47 @@
+{
+  "id": "combo-space",
+  "title": "Recipe search",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Recipe search</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}input{font:inherit;padding:8px;width:260px}ul{list-style:none;padding:0;width:276px;border:1px solid #777}li{padding:8px}</style></head>\n<body><main><h1>Recipe search</h1><label for=\"dish\">Dish</label><br><input id=\"dish\" type=\"text\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"ideas\" autocomplete=\"off\">\n<ul id=\"ideas\" role=\"listbox\" aria-label=\"Ideas\" hidden><li role=\"option\" id=\"soup\" aria-selected=\"false\">Red lentil soup</li><li role=\"option\" id=\"pie\" aria-selected=\"false\">Leek pie</li></ul><p id=\"picked\" role=\"status\"></p></main>\n<script>dish.addEventListener('mousedown',()=>{ideas.hidden=false;dish.setAttribute('aria-expanded','true')});document.querySelectorAll('[role=option]').forEach(o=>o.addEventListener('click',()=>{dish.value=o.textContent;ideas.hidden=true;dish.setAttribute('aria-expanded','false');picked.textContent='Showing '+o.textContent}));</script></body></html>",
+  "tasks": [
+    {
+      "id": "dish",
+      "goal": "Choose lentil soup",
+      "steps": [
+        {
+          "selector": "#dish",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#dish",
+            "name": "aria-expanded",
+            "equals": "true"
+          }
+        },
+        {
+          "selector": "#soup",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#picked",
+            "includes": "Showing Red lentil soup"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#picked",
+        "includes": "Showing Red lentil soup"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "custom-select",
+      "selector": "#dish"
+    },
+    {
+      "kind": "custom-select",
+      "selector": "#soup"
+    }
+  ]
+}

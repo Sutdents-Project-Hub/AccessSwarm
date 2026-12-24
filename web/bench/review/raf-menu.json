@@ -1,0 +1,47 @@
+{
+  "id": "raf-menu",
+  "title": "餐點選單",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>餐點選單</title><style>body{font:16px/1.7 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px}.dd{border:1px solid #555;padding:10px;width:220px;cursor:pointer}.list{display:none;border:1px solid #555;width:220px}.list.show{display:block}.list div{padding:8px}</style></head>\n<body><main><h1>餐點選單</h1><div class=\"dd\" id=\"dd\">請選擇主餐</div><div class=\"list\" id=\"list\"><div id=\"rice\" class=\"o\">雞肉飯</div><div id=\"noodle\" class=\"o\">牛肉麵</div></div><p id=\"sum\" role=\"status\"></p></main>\n<script>dd.addEventListener('click',()=>requestAnimationFrame(()=>{list.classList.add('show');dd.dataset.open='1'}));document.querySelectorAll('.o').forEach(o=>o.addEventListener('click',()=>{dd.textContent=o.textContent;list.classList.remove('show');sum.textContent='主餐：'+o.textContent}));</script></body></html>",
+  "tasks": [
+    {
+      "id": "meal",
+      "goal": "選牛肉麵",
+      "steps": [
+        {
+          "selector": "#dd",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#dd",
+            "name": "data-open",
+            "equals": "1"
+          }
+        },
+        {
+          "selector": "#noodle",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#sum",
+            "includes": "主餐：牛肉麵"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#sum",
+        "includes": "主餐：牛肉麵"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "custom-select",
+      "selector": "#dd"
+    },
+    {
+      "kind": "custom-select",
+      "selector": "#noodle"
+    }
+  ]
+}

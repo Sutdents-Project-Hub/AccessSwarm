@@ -23,5 +23,45 @@
     "tasks": 6,
     "passed": 6,
     "status": "passed"
+  },
+  "thirdVersion": {
+    "engineSha256": "09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48",
+    "alternating": [
+      {
+        "name": "second version",
+        "elapsedMs": 28409,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      },
+      {
+        "name": "third version",
+        "elapsedMs": 17258,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      },
+      {
+        "name": "second version",
+        "elapsedMs": 31652,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      },
+      {
+        "name": "third version",
+        "elapsedMs": 21151,
+        "tasks": 6,
+        "passed": 6,
+        "status": "passed"
+      }
+    ],
+    "underHeavyLoad": {
+      "name": "third version",
+      "elapsedMs": 102124,
+      "tasks": 6,
+      "passed": 6,
+      "status": "passed"
+    }
   }
 }

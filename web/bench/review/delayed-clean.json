@@ -1,0 +1,28 @@
+{
+  "id": "delayed-clean",
+  "title": "Permit lookup",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Permit lookup</title><style>body{font:16px/1.6 sans-serif;color:#111;background:#fff}main{padding:24px}</style></head>\n<body><main><h1>Permit lookup</h1><button id=\"lookup\" type=\"button\">Find my permit</button><p id=\"result\" role=\"status\"></p></main>\n<script>lookup.addEventListener('click',async()=>{result.textContent='Loading';await new Promise(r=>setTimeout(r,300));result.textContent='Permit 2207 is active'});</script></body></html>",
+  "tasks": [
+    {
+      "id": "find",
+      "goal": "Find a permit",
+      "steps": [
+        {
+          "selector": "#lookup",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#result",
+            "includes": "Permit 2207 is active"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#result",
+        "includes": "Permit 2207 is active"
+      }
+    }
+  ],
+  "seeded": []
+}

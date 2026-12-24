@@ -1,0 +1,31 @@
+{
+  "id": "fade-menu",
+  "title": "Harbour ferries",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Harbour ferries</title>\n<style>body{font:16px/1.6 system-ui;margin:0;color:#10212e;background:#fff}nav{background:#e6eef5;padding:14px 28px}.routes{position:relative;display:inline-block;padding:8px 14px}.panel{position:absolute;left:0;top:100%;background:#fff;border:1px solid #89a;padding:10px;min-width:180px;opacity:0;visibility:hidden;transition:opacity .15s}.routes:hover .panel{opacity:1;visibility:visible}.panel a{display:block;padding:6px;color:#0a4a86}main{padding:120px 28px}</style></head>\n<body><nav aria-label=\"Main\"><div class=\"routes\" id=\"routes\">Routes<div class=\"panel\" id=\"panel\"><a href=\"#north\" id=\"north-link\">North pier</a><a href=\"#south\" id=\"south-link\">South pier</a></div></div></nav>\n<main><h1>Harbour ferries</h1><section id=\"north\"><h2>North pier</h2><p>Every 20 minutes.</p></section><section id=\"south\"><h2>South pier</h2><p>Every 30 minutes.</p></section></main></body></html>",
+  "tasks": [
+    {
+      "id": "south",
+      "goal": "Go to the South pier link",
+      "steps": [
+        {
+          "selector": "#south-link",
+          "action": "focus",
+          "success": {
+            "kind": "focus",
+            "selector": "#south-link"
+          }
+        }
+      ],
+      "success": {
+        "kind": "focus",
+        "selector": "#south-link"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "hover-menu",
+      "selector": "#routes"
+    }
+  ]
+}

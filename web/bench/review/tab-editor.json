@@ -1,0 +1,43 @@
+{
+  "id": "tab-editor",
+  "title": "Snippet box",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Snippet box</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}textarea{font:14px monospace;width:420px;height:120px}</style></head>\n<body><main><h1>Snippet box</h1><label for=\"code\">Code</label><br><textarea id=\"code\"></textarea><br><button id=\"save\" type=\"button\">Save snippet</button><p id=\"s\" role=\"status\"></p></main>\n<script>code.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();code.setRangeText('  ',code.selectionStart,code.selectionEnd,'end')}});save.onclick=()=>{s.textContent='Saved'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "save",
+      "goal": "Save a snippet",
+      "steps": [
+        {
+          "selector": "#code",
+          "action": "type",
+          "value": "let a",
+          "success": {
+            "kind": "value",
+            "selector": "#code",
+            "equals": "let a"
+          }
+        },
+        {
+          "selector": "#save",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#s",
+            "includes": "Saved"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#s",
+        "includes": "Saved"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "focus-trap",
+      "selector": "#code"
+    }
+  ]
+}

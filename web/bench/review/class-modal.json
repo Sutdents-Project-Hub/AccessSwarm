@@ -1,0 +1,53 @@
+{
+  "id": "class-modal",
+  "title": "Allotment map",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Allotment map</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}.modal{display:none;position:fixed;inset:80px;background:#fff;border:3px solid #234;padding:24px}.modal.is-open{display:block}</style></head>\n<body><main><h1>Allotment map</h1><button id=\"rules-open\" type=\"button\">Read plot rules</button><button id=\"apply\" type=\"button\">Apply for a plot</button><p id=\"res\" role=\"status\"></p></main>\n<div class=\"modal\" id=\"rules\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"rules-h\" data-state=\"closed\"><h2 id=\"rules-h\">Plot rules</h2><p>Water before ten.</p><button id=\"rules-close\" type=\"button\">Close</button></div>\n<script>const m=document.getElementById('rules');function set(o){m.classList.toggle('is-open',o);m.dataset.state=o?'open':'closed';(o?document.getElementById('rules-close'):document.getElementById('rules-open')).focus()}\ndocument.getElementById('rules-open').onclick=()=>set(true);document.getElementById('rules-close').onclick=()=>set(false);m.addEventListener('keydown',e=>{if(e.key==='Tab')e.preventDefault()});document.getElementById('apply').onclick=()=>{document.getElementById('res').textContent='Application started'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "rules",
+      "goal": "Read the rules and apply",
+      "steps": [
+        {
+          "selector": "#rules-open",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#rules",
+            "name": "data-state",
+            "equals": "open"
+          }
+        },
+        {
+          "selector": "#rules-close",
+          "action": "escape",
+          "success": {
+            "kind": "attribute",
+            "selector": "#rules",
+            "name": "data-state",
+            "equals": "closed"
+          }
+        },
+        {
+          "selector": "#apply",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#res",
+            "includes": "Application started"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#res",
+        "includes": "Application started"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "focus-trap",
+      "selector": "#rules-close"
+    }
+  ]
+}

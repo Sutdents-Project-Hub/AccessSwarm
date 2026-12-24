@@ -1,0 +1,39 @@
+{
+  "id": "native-date",
+  "title": "親子館預約",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>親子館預約</title>\n<style>body{font:16px/1.7 system-ui;margin:0;background:#faf7f2;color:#222}main{max-width:640px;margin:auto;padding:24px}label{display:block;margin:14px 0 4px}input,select,button{font:inherit;padding:8px}</style></head>\n<body><main><h1>親子館入館預約</h1>\n<form id=\"visit\"><label for=\"day\">入館日期</label><input id=\"day\" name=\"day\" type=\"date\" required>\n<label for=\"session\">場次</label><select id=\"session\" name=\"session\" required><option value=\"\">請選擇</option><option value=\"am\">上午場</option><option value=\"pm\">下午場</option></select>\n<label for=\"kids\">兒童人數</label><input id=\"kids\" name=\"kids\" type=\"number\" min=\"1\" max=\"4\" required>\n<p><button id=\"send\">送出預約</button></p></form><p id=\"done\" role=\"status\"></p></main>\n<script>\ndocument.getElementById('visit').addEventListener('submit', function (e) { e.preventDefault();\n  document.getElementById('done').textContent = '已預約 ' + this.day.value + '，' + this.kids.value + ' 位兒童'; });\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "book",
+      "goal": "預約入館",
+      "steps": [
+        {
+          "selector": "#session",
+          "action": "select",
+          "value": "pm",
+          "success": {
+            "kind": "value",
+            "selector": "#session",
+            "equals": "pm"
+          }
+        },
+        {
+          "selector": "#kids",
+          "action": "type",
+          "value": "2",
+          "success": {
+            "kind": "value",
+            "selector": "#kids",
+            "equals": "2"
+          }
+        }
+      ],
+      "success": {
+        "kind": "value",
+        "selector": "#kids",
+        "equals": "2"
+      }
+    }
+  ],
+  "seeded": []
+}

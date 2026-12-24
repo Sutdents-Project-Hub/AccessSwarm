@@ -1,0 +1,42 @@
+{
+  "id": "delayed-ui",
+  "title": "水費查詢",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>水費查詢</title>\n<style>body{font:16px/1.7 sans-serif;margin:0;color:#13242f;background:#f2f8fb}main{max-width:600px;margin:auto;padding:24px;background:#fff}.link{color:#0b4f8a;text-decoration:underline;cursor:pointer}#bill[hidden]{display:none}</style></head>\n<body><main><h1>水費查詢</h1><p><span class=\"link\" id=\"lookup\">查詢本期水費</span></p><p id=\"busy\" role=\"status\"></p>\n<section id=\"bill\" hidden><h2>本期帳單</h2><p>應繳 428 元</p><button id=\"pay\" type=\"button\">繳費</button></section><p id=\"paid\" role=\"status\"></p></main>\n<script>\nlookup.onclick=function(){busy.textContent='查詢中…';setTimeout(function(){busy.textContent='查詢完成';bill.hidden=false},250)};\npay.onclick=function(){paid.textContent='處理中…';setTimeout(function(){paid.textContent='繳費完成'},400)};\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "pay",
+      "goal": "查詢並繳費",
+      "steps": [
+        {
+          "selector": "#lookup",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#busy",
+            "includes": "查詢完成"
+          }
+        },
+        {
+          "selector": "#pay",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#paid",
+            "includes": "繳費完成"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#paid",
+        "includes": "繳費完成"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#lookup"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "label-upload",
+  "title": "補件上傳",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>補件上傳</title>\n<style>body{font:16px/1.7 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px;max-width:600px}input[type=file],.agree input{display:none}.btn{display:inline-block;background:#224a7a;color:#fff;padding:10px 20px;cursor:pointer}.agree{display:block;margin:18px 0;cursor:pointer}.agree .box{display:inline-block;width:18px;height:18px;border:2px solid #333;vertical-align:-3px;margin-right:8px}.agree input:checked+.box{background:#224a7a}</style></head>\n<body><main><h1>補件上傳</h1><label class=\"btn\" id=\"pick\" for=\"doc\">選擇檔案</label><input type=\"file\" id=\"doc\"><p id=\"name\" role=\"status\"></p>\n<label class=\"agree\" id=\"agree\"><input type=\"checkbox\" id=\"ok\"><span class=\"box\"></span>我已確認文件內容正確</label><button id=\"send\" type=\"button\">送出</button><p id=\"end\" role=\"status\"></p></main>\n<script>doc.onchange=()=>{document.getElementById('name').textContent='已選擇 '+doc.files[0].name};send.onclick=()=>{end.textContent=doc.files.length&&ok.checked?'補件完成':'請選擇檔案並勾選確認'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "upload",
+      "goal": "上傳補件",
+      "steps": [
+        {
+          "selector": "#pick",
+          "action": "upload",
+          "value": "id.pdf",
+          "success": {
+            "kind": "file",
+            "selector": "#doc",
+            "equals": "id.pdf"
+          }
+        },
+        {
+          "selector": "#agree",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#ok",
+            "equals": true
+          }
+        },
+        {
+          "selector": "#send",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#end",
+            "includes": "補件完成"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#end",
+        "includes": "補件完成"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "click-only-upload",
+      "selector": "#pick"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#agree"
+    }
+  ]
+}

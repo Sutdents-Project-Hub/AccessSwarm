@@ -1,0 +1,46 @@
+{
+  "id": "outline-reset",
+  "title": "Bakery counter",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Bakery counter</title>\n<style>*{box-sizing:border-box;margin:0;padding:0}*:focus{outline:none}body{font:17px/1.6 Georgia,serif;color:#2b2118;background:#fff}main{padding:32px;max-width:760px}\n.row{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #ddd}.add{background:#7a3b12;color:#fff;padding:10px 18px;border-radius:20px;cursor:pointer}.pay{display:inline-block;background:#1d4d2b;color:#fff;padding:12px 24px;margin-top:20px;cursor:pointer}</style></head>\n<body><main><h1>Order for pickup</h1>\n<div class=\"row\"><p>Rye loaf</p><div class=\"add\" id=\"add-rye\">Add</div></div>\n<div class=\"row\"><p>Seeded roll</p><div class=\"add\" id=\"add-roll\">Add</div></div>\n<div class=\"pay\" id=\"pay\">Reserve order</div><p id=\"out\" role=\"status\"></p></main>\n<script>\nconst basket=[];document.querySelector('#add-rye').addEventListener('click',()=>{basket.push('Rye');document.querySelector('#out').textContent='In basket: '+basket.join(', ')});\ndocument.querySelector('#add-roll').addEventListener('click',()=>{basket.push('Roll');document.querySelector('#out').textContent='In basket: '+basket.join(', ')});\ndocument.querySelector('#pay').addEventListener('click',()=>{document.querySelector('#out').textContent=basket.length?'Reserved '+basket.join(' and '):'Basket is empty'});\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "reserve",
+      "goal": "Reserve a rye loaf",
+      "steps": [
+        {
+          "selector": "#add-rye",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#out",
+            "includes": "In basket: Rye"
+          }
+        },
+        {
+          "selector": "#pay",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#out",
+            "includes": "Reserved Rye"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#out",
+        "includes": "Reserved Rye"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#add-rye"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#pay"
+    }
+  ]
+}

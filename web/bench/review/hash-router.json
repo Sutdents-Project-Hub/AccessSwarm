@@ -1,0 +1,41 @@
+{
+  "id": "hash-router",
+  "title": "Parcel desk",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Parcel desk</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}.b{display:inline-block;padding:10px 18px;background:#234;color:#fff;cursor:pointer}</style></head>\n<body><main><h1>Parcel desk</h1><nav aria-label=\"Views\"><a href=\"#send\" id=\"to-send\">Send a parcel</a></nav><section id=\"home-view\"><p>Welcome.</p></section><section id=\"send-view\" hidden><h2>Send a parcel</h2><div class=\"b\" id=\"label\">Print label</div></section><p id=\"r\" role=\"status\"></p></main><script>addEventListener('hashchange',()=>{const s=location.hash==='#send';document.getElementById('send-view').hidden=!s;document.getElementById('home-view').hidden=s});document.getElementById('label').onclick=()=>{document.getElementById('r').textContent='Label printed'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "print",
+      "goal": "Print a label",
+      "steps": [
+        {
+          "selector": "#to-send",
+          "action": "enter",
+          "success": {
+            "kind": "activated",
+            "selector": "#to-send"
+          }
+        },
+        {
+          "selector": "#label",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#r",
+            "includes": "Label printed"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#r",
+        "includes": "Label printed"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#label"
+    }
+  ]
+}

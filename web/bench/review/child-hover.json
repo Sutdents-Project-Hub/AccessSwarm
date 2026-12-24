@@ -1,0 +1,31 @@
+{
+  "id": "child-hover",
+  "title": "圖書館選單",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>圖書館選單</title>\n<style>body{font:16px/1.6 sans-serif;margin:0;color:#222;background:#fff}ul{list-style:none;margin:0;padding:0}.top>li{display:inline-block;position:relative;padding:12px 20px;background:#eee}.top>li>ul{display:none;position:absolute;background:#fff;border:1px solid #777;min-width:160px}.top>li:hover>ul{display:block}main{padding:140px 24px}</style></head>\n<body><nav aria-label=\"主選單\"><ul class=\"top\"><li id=\"svc\">讀者服務<ul><li><a href=\"#card\">辦借書證</a></li><li><a href=\"#room\">借討論室</a></li></ul></li></ul></nav><main><h1>圖書館</h1><p id=\"card\">辦證請帶證件。</p><p id=\"room\">討論室可借兩小時。</p></main></body></html>",
+  "tasks": [
+    {
+      "id": "room",
+      "goal": "Go to the study room link",
+      "steps": [
+        {
+          "selector": "a[href=\"#room\"]",
+          "action": "focus",
+          "success": {
+            "kind": "focus",
+            "selector": "a[href=\"#room\"]"
+          }
+        }
+      ],
+      "success": {
+        "kind": "focus",
+        "selector": "a[href=\"#room\"]"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "hover-menu",
+      "selector": "#svc"
+    }
+  ]
+}

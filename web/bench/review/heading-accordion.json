@@ -1,0 +1,35 @@
+{
+  "id": "heading-accordion",
+  "title": "Swim school",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Swim school</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}h3{cursor:pointer;background:#e5eef6;padding:12px}</style></head>\n<body><main><h1>Swim school</h1><h2>Questions</h2><h3 id=\"fees\">What are the fees?</h3><div id=\"fees-a\" hidden>Nine euro a lesson.</div></main><script>document.getElementById('fees').onclick=()=>{const a=document.getElementById('fees-a');a.hidden=!a.hidden;a.dataset.open=String(!a.hidden)}</script></body></html>",
+  "tasks": [
+    {
+      "id": "fees",
+      "goal": "Read the fees",
+      "steps": [
+        {
+          "selector": "#fees",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#fees-a",
+            "name": "data-open",
+            "equals": "true"
+          }
+        }
+      ],
+      "success": {
+        "kind": "attribute",
+        "selector": "#fees-a",
+        "name": "data-open",
+        "equals": "true"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#fees"
+    }
+  ]
+}

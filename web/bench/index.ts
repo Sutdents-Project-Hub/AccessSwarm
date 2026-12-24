@@ -10,7 +10,8 @@ import type { ModelClient } from '../cli/model'
 import { checkTabOrder, openHarness, replayWithKeys, runEngine, withBrowser } from '../cli/browser'
 import { siteSchema } from '../src/engine/contracts'
 import type { Barrier, Method, Site, Source, TaskResult } from '../src/engine/contracts'
-import { verificationStatusFor } from '../src/engine/verification'
+import { effortNotes } from '../src/engine/effort'
+import { hasEvidence, verificationStatusFor } from '../src/engine/verification'
 import { additionalAxeViolations } from '../src/engine/review-evidence'
 import { findingKey, issueKey } from '../src/engine/explorer'
 import { developmentSites, originalSites } from '../src/sites'
@@ -33,10 +34,11 @@ async function sourceHash() {
   return hash.digest('hex')
 }
 
-async function loadHeldout(round: string): Promise<Site[]> {
-  const directory = join('bench/heldout', 'round-' + round)
+const others = 'bench/others'
+
+async function loadUnseen(directory: string): Promise<Site[]> {
   const paths = (await readdir(directory)).filter((path) => path.endsWith('.json')).sort()
-  if (paths.length !== 12) throw new Error('The held-out benchmark requires exactly 12 independent fixtures.')
+  if (paths.length !== 12) throw new Error('This benchmark requires exactly 12 independent fixtures.')
   const sites = await Promise.all(paths.map(async (path) =>
     siteSchema.parse(JSON.parse(await readFile(join(directory, path), 'utf8'))),
   ))
@@ -44,12 +46,20 @@ async function loadHeldout(round: string): Promise<Site[]> {
   for (const site of sites) {
     if (ids.has(site.id)) throw new Error('Duplicate or development fixture in held-out set: ' + site.id)
     ids.add(site.id)
-    if (!site.seeded.length) throw new Error('Held-out fixture has no ground truth: ' + site.id)
+    // Pages by others include an accessible one that should come back unchanged.
+    if (!site.seeded.length && directory !== others) throw new Error('Held-out fixture has no ground truth: ' + site.id)
   }
   return sites
 }
 
-const methodsFor = (client?: ModelClient): Method[] => client ? ['swarm'] : ['scanner', 'single-pass', 'swarm']
+/** Pages from the outside review. They were written against known weaknesses and have been seen, so they only guide development. */
+async function loadReview(): Promise<Site[]> {
+  const directory = 'bench/review'
+  const paths = (await readdir(directory)).filter((path) => path.endsWith('.json')).sort()
+  return Promise.all(paths.map(async (path) => siteSchema.parse(JSON.parse(await readFile(join(directory, path), 'utf8')))))
+}
+
+const methodsFor = (client?: ModelClient): Method[] => client ? ['swarm'] : ['scanner', 'single-pass-best', 'single-pass', 'swarm']
 const count = (numerator: number, denominator: number) => ({ numerator, denominator })
 
 async function runSite(browser: Browser, url: string, site: Site, client?: ModelClient) {
@@ -121,7 +131,8 @@ async function runSite(browser: Browser, url: string, site: Site, client?: Model
         ...(client && { skipped: outcome.events.flatMap((event) => event.type === 'developer.skipped' ? [event.data] : []) }),
         manualChecks: outcome.manualChecks,
         verificationStatus: verificationStatusFor(outcome.manualChecks, outcome.remaining.length > 0
-          || keyboard.some((task) => !task.pass) || !order.matches),
+          || keyboard.some((task) => !task.pass) || !order.matches, method !== 'scanner' && hasEvidence(outcome.beforeInspection, outcome.tasks)),
+        effort: effortNotes(originalKeyboard, keyboard), ...(outcome.stopped && { stopped: outcome.stopped }),
         axeViolationsBefore: outcome.beforeInspection.issues.filter((entry) => entry.rule).map(issueKey),
         axeViolationsAfter: outcome.afterInspection.issues.filter((entry) => entry.rule).map(issueKey),
       })
@@ -138,20 +149,23 @@ async function main() {
     model: { type: 'boolean' }, 'max-cost-usd': { type: 'string' },
     group: { type: 'string' }, hash: { type: 'boolean' },
   } })
-  const set = z.enum(['development', 'heldout']).parse(values.set)
+  const set = z.enum(['development', 'heldout', 'others']).parse(values.set)
   const engineSha256 = await sourceHash()
   if (values.hash) { console.log(engineSha256); return }
-  if (set === 'development' && values.round || set === 'heldout' && values.group) {
+  if (set !== 'heldout' && values.round || set !== 'development' && values.group) {
     throw new Error('Use --round with heldout and --group with development.')
   }
-  const group = z.enum(['original', 'workflows', 'all']).parse(values.group ?? 'all')
+  const group = z.enum(['original', 'workflows', 'review', 'all']).parse(values.group ?? 'all')
   const round = set === 'heldout' ? z.enum(['1', '2']).parse(values.round) : undefined
-  if (set === 'heldout' && values.freeze !== engineSha256) {
-    throw new Error('Held-out run requires --freeze matching the SHA-256 hash recorded at rule freeze.')
+  if (set !== 'development' && values.freeze !== engineSha256) {
+    throw new Error('This run requires --freeze matching the SHA-256 hash recorded at rule freeze.')
   }
-  const sites = round ? await loadHeldout(round)
-    : group === 'original' ? originalSites : group === 'workflows' ? workflows : developmentSites
+  const sites = round ? await loadUnseen(join('bench/heldout', 'round-' + round))
+    : set === 'others' ? await loadUnseen(others)
+    : group === 'original' ? originalSites : group === 'workflows' ? workflows
+      : group === 'review' ? await loadReview() : developmentSites
   const name = round === '1' ? 'round-1-after-changes' : round === '2' ? 'heldout-round-2'
+    : set === 'others' ? 'others'
     : group === 'all' ? 'development' : 'development-' + group
   const client = configuredModel(!!values.model, costLimit.parse(values['max-cost-usd']))
   if (values.model && !client) {
@@ -186,8 +200,9 @@ async function main() {
     }
   })
   const result = {
-    format: 1, set, ...(round ? { round: Number(round) } : { group }),
-    ...(round === '1' && { independent: false, notice: 'These pages have been seen and are not independent evidence. 這些頁已看過，不是獨立證據。' }),
+    format: 1, set, ...(round ? { round: Number(round) } : set === 'development' && { group }),
+    ...((round === '1' || group === 'review' && !round) && { independent: false, notice: 'These pages have been seen and are not independent evidence. 這些頁已看過，不是獨立證據。' }),
+    ...(set === 'others' && { notice: 'People outside the project wrote these pages. They were public before this run. An AI model that was not shown the engine defined the tasks.' }),
     started, engineSha256, chromium, siteCount: sites.length,
     versions: {
       axeCore: installedVersion(require, 'axe-core'),
@@ -196,10 +211,10 @@ async function main() {
       chromium,
     },
     durationMs: Math.round(performance.now() - wallStart), summary, pages,
-    model: client?.report() ?? { status: 'not-run', reason: 'Only the three local methods were evaluated.' },
+    model: client?.report() ?? { status: 'not-run', reason: 'Only the local methods were evaluated.' },
   }
   await mkdir('bench/results', { recursive: true })
-  await writeFile('bench/results/' + name + (client ? '-model' : '') + '.json', JSON.stringify(result, null, 2) + '\n', { flag: round === '2' ? 'wx' : 'w' })
+  await writeFile('bench/results/' + name + (client ? '-model' : '') + '.json', JSON.stringify(result, null, 2) + '\n', { flag: round === '2' || set === 'others' ? 'wx' : 'w' })
   console.log(JSON.stringify({ set, sites: sites.length, engineSha256, summary, model: result.model }, null, 2))
 }
 

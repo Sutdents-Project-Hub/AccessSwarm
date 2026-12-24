@@ -1,0 +1,37 @@
+{
+  "id": "radio-second",
+  "title": "取貨方式",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>取貨方式</title><style>body{font:16px/1.8 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px}</style></head>\n<body><main><h1>取貨方式</h1><form id=\"f\"><fieldset><legend>方式</legend><label><input type=\"radio\" name=\"w\" id=\"w-store\" value=\"store\"> 門市自取</label> <label><input type=\"radio\" name=\"w\" id=\"w-home\" value=\"home\"> 宅配到府</label></fieldset><button id=\"ok\">確認</button></form><p id=\"r\" role=\"status\"></p></main><script>f.addEventListener('submit',e=>{e.preventDefault();r.textContent='已選 '+f.w.value});</script></body></html>",
+  "tasks": [
+    {
+      "id": "home",
+      "goal": "選宅配",
+      "steps": [
+        {
+          "selector": "#w-home",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#w-home",
+            "equals": true
+          }
+        },
+        {
+          "selector": "#ok",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#r",
+            "includes": "已選 home"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#r",
+        "includes": "已選 home"
+      }
+    }
+  ],
+  "seeded": []
+}

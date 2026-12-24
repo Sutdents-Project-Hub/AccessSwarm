@@ -1,0 +1,30 @@
+{
+  "id": "self-focus",
+  "title": "Till receipt",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Till receipt</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}</style></head>\n<body><main><h1>Till receipt</h1><button id=\"show\" type=\"button\" aria-expanded=\"false\">Show items</button><div id=\"items\" hidden>Two loaves</div></main>\n<script>show.addEventListener('click',e=>{e.currentTarget.focus();items.hidden=!items.hidden;show.setAttribute('aria-expanded',String(!items.hidden))});</script></body></html>",
+  "tasks": [
+    {
+      "id": "items",
+      "goal": "Show the items",
+      "steps": [
+        {
+          "selector": "#show",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#show",
+            "name": "aria-expanded",
+            "equals": "true"
+          }
+        }
+      ],
+      "success": {
+        "kind": "attribute",
+        "selector": "#show",
+        "name": "aria-expanded",
+        "equals": "true"
+      }
+    }
+  ],
+  "seeded": []
+}

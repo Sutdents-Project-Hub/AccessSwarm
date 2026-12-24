@@ -1,0 +1,37 @@
+{
+  "id": "timestamp-clean",
+  "title": "Shift clock",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Shift clock</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px}</style></head>\n<body><main><h1>Shift clock</h1><button id=\"in\" type=\"button\">Clock in</button><button id=\"out\" type=\"button\">Clock out</button><p id=\"log\" role=\"status\"></p></main>\n<script>document.getElementById('in').onclick=()=>{log.textContent='In at '+new Date().toLocaleTimeString('en-GB')};document.getElementById('out').onclick=()=>{log.textContent='Out, receipt '+Math.random().toString(36).slice(2,8)};</script></body></html>",
+  "tasks": [
+    {
+      "id": "clock",
+      "goal": "Clock in and out",
+      "steps": [
+        {
+          "selector": "#in",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#log",
+            "includes": "In at"
+          }
+        },
+        {
+          "selector": "#out",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#log",
+            "includes": "Out, receipt"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#log",
+        "includes": "Out, receipt"
+      }
+    }
+  ],
+  "seeded": []
+}

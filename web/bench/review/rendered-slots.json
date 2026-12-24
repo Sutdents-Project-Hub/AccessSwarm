@@ -1,0 +1,42 @@
+{
+  "id": "rendered-slots",
+  "title": "球場時段",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>羽球場時段</title>\n<style>body{font:16px/1.6 \"PingFang TC\",sans-serif;color:#1b1b1b;background:#eef3f0;margin:0}main{max-width:720px;margin:auto;padding:24px;background:#fff}\n#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.slot{border:1px solid #5b7;padding:14px;text-align:center;cursor:pointer}.slot.on{background:#0b5d3b;color:#fff}</style></head>\n<body><main><h1>選擇羽球場時段</h1><div id=\"grid\"></div><p><button id=\"book\" type=\"button\">預約</button></p><p id=\"msg\" role=\"status\"></p></main>\n<script>\nconst hours=['09:00','10:00','11:00','14:00','15:00','16:00'];let picked='';\ndocument.getElementById('grid').innerHTML=hours.map((h,i)=>'<div class=\"slot\" id=\"slot-'+(i+1)+'\">'+h+'</div>').join('');\ndocument.querySelectorAll('.slot').forEach(s=>s.addEventListener('click',()=>{picked=s.textContent;document.querySelectorAll('.slot').forEach(x=>x.classList.toggle('on',x===s));document.getElementById('msg').textContent='已選 '+picked}));\ndocument.getElementById('book').addEventListener('click',()=>{document.getElementById('msg').textContent=picked?'預約完成 '+picked:'請先選擇時段'});\n</script></body></html>",
+  "tasks": [
+    {
+      "id": "slot",
+      "goal": "預約 10:00",
+      "steps": [
+        {
+          "selector": "#slot-2",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#msg",
+            "includes": "已選 10:00"
+          }
+        },
+        {
+          "selector": "#book",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#msg",
+            "includes": "預約完成 10:00"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#msg",
+        "includes": "預約完成 10:00"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#slot-2"
+    }
+  ]
+}

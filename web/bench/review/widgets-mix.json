@@ -1,0 +1,61 @@
+{
+  "id": "widgets-mix",
+  "title": "Hostel guide",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Hostel guide</title><style>body{font:16px/1.6 system-ui;margin:0;color:#1c1c1c;background:#fff}main{padding:24px;max-width:640px}.q{padding:12px;background:#eef;cursor:pointer}.a{max-height:0;overflow:hidden}.a.show{max-height:200px}.slide{display:none}.slide.on{display:block}.arrow{display:inline-block;padding:8px 14px;background:#333;color:#fff;cursor:pointer}.star{font-size:28px;cursor:pointer;color:#666}.star.lit{color:#8a5a00}</style></head>\n<body><main><h1>Hostel guide</h1><h2 class=\"q\" id=\"q1\">When is check-in?</h2><div class=\"a\" id=\"a1\"><p>From three. <a href=\"#rate\" id=\"late\">Late arrival</a></p></div>\n<div id=\"show\" role=\"group\" aria-label=\"Rooms\"><p class=\"slide on\" id=\"sl1\">Dormitory</p><p class=\"slide\" id=\"sl2\">Twin room</p><span class=\"arrow\" id=\"nextroom\">Next</span></div>\n<div id=\"rate\"><span class=\"star\" id=\"r1\">★</span><span class=\"star\" id=\"r2\">★</span><span class=\"star\" id=\"r3\">★</span></div><p id=\"score\" role=\"status\"></p></main>\n<script>q1.onclick=()=>a1.classList.toggle('show');let i=0;const s=document.querySelectorAll('.slide');nextroom.onclick=()=>{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')};\ndocument.querySelectorAll('.star').forEach((x,k,all)=>{x.onmouseenter=()=>all.forEach((y,j)=>y.classList.toggle('lit',j<=k));x.onclick=()=>{score.textContent='You rated '+(k+1)}});</script></body></html>",
+  "tasks": [
+    {
+      "id": "look",
+      "goal": "Open the answer, see the twin room, rate 3",
+      "steps": [
+        {
+          "selector": "#q1",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#a1",
+            "name": "class",
+            "equals": "a show"
+          }
+        },
+        {
+          "selector": "#nextroom",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#sl2",
+            "name": "class",
+            "equals": "slide on"
+          }
+        },
+        {
+          "selector": "#r3",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#score",
+            "includes": "You rated 3"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#score",
+        "includes": "You rated 3"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-control",
+      "selector": "#q1"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#nextroom"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#r3"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "scroll-terms",
+  "title": "租借條款",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>租借條款</title><style>body{font:16px/1.8 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px;max-width:560px}#terms{height:140px;overflow:auto;border:1px solid #777;padding:8px}</style></head>\n<body><main><h1>場地租借條款</h1><div id=\"terms\" tabindex=\"0\" role=\"region\" aria-label=\"條款內容\"><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p><p>使用後請恢復原狀並關閉電源，垃圾請自行帶走。</p></div><div id=\"notes\" style=\"height:80px;overflow:auto\"><p>附註：雨天請改用室內場地。</p><p>附註：雨天請改用室內場地。</p><p>附註：雨天請改用室內場地。</p><p>附註：雨天請改用室內場地。</p><p>附註：雨天請改用室內場地。</p><p>附註：雨天請改用室內場地。</p></div><button id=\"accept\" type=\"button\">同意</button><p id=\"okay\" role=\"status\"></p></main><script>accept.onclick=()=>{okay.textContent='已同意'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "accept",
+      "goal": "Accept the terms",
+      "steps": [
+        {
+          "selector": "#accept",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#okay",
+            "includes": "已同意"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#okay",
+        "includes": "已同意"
+      }
+    }
+  ],
+  "seeded": []
+}

@@ -1,0 +1,30 @@
+{
+  "id": "click-outside",
+  "title": "花圃日誌",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><title>花圃日誌</title><style>body{font:16px/1.8 sans-serif;margin:0;color:#222;background:#fff}main{padding:24px;max-width:640px}.menu{border:1px solid #777;padding:8px;display:none}.menu.open{display:block}</style></head>\n<body><main><h1>花圃日誌</h1><button id=\"more\" type=\"button\" aria-expanded=\"false\" aria-controls=\"menu\">更多</button><div class=\"menu\" id=\"menu\"><a href=\"#p\">列印</a></div>\n<article id=\"p\"><p>第 1 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 2 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 3 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 4 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 5 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 6 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 7 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 8 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 9 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 10 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 11 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 12 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 13 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p>\n<p>第 14 段。社區花圃每週日上午整理，歡迎住戶一起參與，工具由管委會提供。</p></article></main>\n<script>more.addEventListener('click',e=>{e.stopPropagation();const o=menu.classList.toggle('open');more.setAttribute('aria-expanded',o)});document.addEventListener('click',()=>{menu.classList.remove('open');more.setAttribute('aria-expanded','false')});</script></body></html>",
+  "tasks": [
+    {
+      "id": "open-menu",
+      "goal": "Open the menu",
+      "steps": [
+        {
+          "selector": "#more",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#more",
+            "name": "aria-expanded",
+            "equals": "true"
+          }
+        }
+      ],
+      "success": {
+        "kind": "attribute",
+        "selector": "#more",
+        "name": "aria-expanded",
+        "equals": "true"
+      }
+    }
+  ],
+  "seeded": []
+}

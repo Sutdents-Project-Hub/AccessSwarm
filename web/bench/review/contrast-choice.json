@@ -1,0 +1,47 @@
+{
+  "id": "contrast-choice",
+  "title": "Dental hygienist",
+  "html": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Dental hygienist</title>\n<style>body{font:16px/1.6 system-ui;margin:0;color:#fff;background:#14212b}main{padding:28px;max-width:620px}.time{font:inherit;border:1px solid #42586a;background:#1c2f3d;color:#5d7486;padding:12px 18px;margin:4px}.time.picked{background:#ffd166;color:#111}.fine{color:#4d6273}</style></head>\n<body><main><h1>Pick a time</h1><button class=\"time\" id=\"t9\" type=\"button\">9:00</button><button class=\"time\" id=\"t10\" type=\"button\">10:00</button><button class=\"time\" id=\"t11\" type=\"button\">11:00</button>\n<p class=\"fine\" id=\"fine\">Bring your insurance card.</p><button id=\"go\" type=\"button\" style=\"font:inherit;background:#fff;color:#111;padding:10px 20px\">Confirm</button><p id=\"r\" role=\"status\"></p></main>\n<script>let t='';document.querySelectorAll('.time').forEach(b=>b.onclick=()=>{t=b.textContent;document.querySelectorAll('.time').forEach(x=>x.classList.toggle('picked',x===b))});go.onclick=()=>{r.textContent=t?'Booked '+t:'Pick a time first'};</script></body></html>",
+  "tasks": [
+    {
+      "id": "book",
+      "goal": "Book 10:00",
+      "steps": [
+        {
+          "selector": "#t10",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#t10",
+            "name": "class",
+            "equals": "time picked"
+          }
+        },
+        {
+          "selector": "#go",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#r",
+            "includes": "Booked 10:00"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#r",
+        "includes": "Booked 10:00"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "low-contrast",
+      "selector": "#t10"
+    },
+    {
+      "kind": "low-contrast",
+      "selector": "#fine"
+    }
+  ]
+}
