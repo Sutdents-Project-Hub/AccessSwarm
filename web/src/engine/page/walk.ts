@@ -16,8 +16,20 @@ const getStyle = getComputedStyle.bind(window)
 
 export interface WalkLog extends Walk { hidden: Set<string> }
 
+const namedKeys: Record<string, [code: string, number: number]> = {
+  Enter: ['Enter', 13], ' ': ['Space', 32], Tab: ['Tab', 9], Escape: ['Escape', 27],
+  ArrowLeft: ['ArrowLeft', 37], ArrowUp: ['ArrowUp', 38], ArrowRight: ['ArrowRight', 39], ArrowDown: ['ArrowDown', 40],
+}
+
+/** Many pages still read `keyCode`, `which` or `code`, so a simulated key carries what a real one would. */
 export function keyEvent(element: Element, type: 'keydown' | 'keypress' | 'keyup', key: string): boolean {
-  return dispatchEvent.call(element, new Keyboard(type, { key, bubbles: true, cancelable: true, composed: true }))
+  const upper = key.toUpperCase()
+  const [code, number] = namedKeys[key] ?? (/^[A-Z]$/.test(upper) ? ['Key' + upper, upper.charCodeAt(0)] : /^\d$/.test(key) ? ['Digit' + key, key.charCodeAt(0)] : ['', 0])
+  const character = key === 'Enter' ? 13 : key.charCodeAt(0)
+  const value = type === 'keypress' ? character : number
+  return dispatchEvent.call(element, new Keyboard(type, {
+    key, code, keyCode: value, which: value, charCode: type === 'keypress' ? character : 0, bubbles: true, cancelable: true, composed: true,
+  }))
 }
 
 /** Chromium lets Tab stop on a scrolling box that holds nothing focusable. */
@@ -109,6 +121,9 @@ function reaches(focused: Element | null, wanted: Element): boolean {
   return wanted.contains(focused) && wanted instanceof HTMLElement && wanted.tabIndex < 0
     && focused.matches('button,a[href],[role=button],[role=link]') && !!words(focused) && words(focused) === words(wanted)
 }
+
+/** The tab stop that operates a control, which can be a native field behind its label or a button inside it. */
+export const stopFor = (wanted: Element): HTMLElement | undefined => tabElements().find((stop) => reaches(stop, wanted))
 
 const leaving = /\btab\b|\b(?:leave|exit|get out|move on)\b|離開|离开|跳出|移出|退出/i
 /** WCAG 2.1.2 asks that visitors are told how to leave. Only text they can see near the control counts. */

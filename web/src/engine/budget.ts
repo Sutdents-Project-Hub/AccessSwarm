@@ -50,6 +50,7 @@ export function withBudget(port: PagePort, totalMs: number, signal?: AbortSignal
       inspect: (source, extras) => limited(() => port.inspect(source, extras)),
       runTask: (source, task) => limited(() => port.runTask(source, task)),
       ...(port.observeClick && { observeClick: (source, selector, setup) => limited(() => port.observeClick!(source, selector, setup)) }),
+      ...(port.pressOnce && { pressOnce: (source, steps, by) => limited(() => port.pressOnce!(source, steps, by)) }),
       ...(port.navigationNotices && { navigationNotices: () => port.navigationNotices!() }),
     },
     used: () => reason() ? 1 : elapsed() / totalMs,

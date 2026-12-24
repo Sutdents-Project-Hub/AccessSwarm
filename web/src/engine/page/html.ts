@@ -1,4 +1,4 @@
-import { parse, serialize, defaultTreeAdapter } from 'parse5'
+import { parse, parseFragment, serialize, defaultTreeAdapter } from 'parse5'
 import type { DefaultTreeAdapterTypes as T } from 'parse5'
 import { sourceSchema } from '../contracts'
 import type { ManualCheck, Source } from '../contracts'
@@ -125,9 +125,14 @@ export function hasPageScript({ html }: Source): boolean {
       && /^(?:|module|(?:text|application)\/(?:java|ecma)script)$/i.test(attr(element, 'type')?.trim() ?? '')))
 }
 
-export function preparePage(source: Source, options?: { nonce: string; parentOrigin: string; agent: string }): {
-  html: string; exclusions: string[];
-} {
+export interface PreviewOptions {
+  nonce: string; parentOrigin: string; agent: string
+  /** Trusted markup of the host, such as a script that reports positions. It joins the agent after the page was checked and cleaned. */
+  companion?: string
+}
+
+export function preparePage(source: Source, options?: PreviewOptions): { html: string; exclusions: string[] } {
+  // Only the visitor's page counts towards the size limit, not what the preview adds to it.
   sourceSchema.parse(source)
   const document = parse(source.html)
   const excluded = new Set<string>()
@@ -201,6 +206,10 @@ export function preparePage(source: Source, options?: { nonce: string; parentOri
     const first = head.childNodes[1]
     if (first) adapter.insertBefore(head, script, first)
     else adapter.appendChild(head, script)
+    for (const node of options.companion ? [...parseFragment(options.companion).childNodes] : []) {
+      if (first) adapter.insertBefore(head, node, first)
+      else adapter.appendChild(head, node)
+    }
   }
   return { html: serialize(document), exclusions: [...excluded].sort() }
 }

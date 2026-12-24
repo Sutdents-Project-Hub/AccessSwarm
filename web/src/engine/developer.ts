@@ -7,6 +7,7 @@ import { attr, attributeEdit, elements, findElement, nodeSelector, nodeText } fr
 import type { ElementNode } from './page/html'
 import { correctTextColour, resetsOutline } from './repair/contrast'
 import { addKeyboardTarget, closeWithEscape, releaseTab, reorderWithArrows } from './repair/keyboard'
+import type { KeyboardTarget } from './repair/keyboard'
 import { attributes, escapeHtml, freeId, insertAt, insertScript, insertStyle, parsed, visibleFocus, withHint, withStyle } from './repair/source'
 import type { Context } from './repair/source'
 import { idSelector } from './selector'
@@ -43,6 +44,15 @@ function labelField({ element, related }: Context): ElementNode | undefined {
   const field = id !== undefined ? related.find((node) => attr(node, 'id') === id)
     : elements(element).find((node) => ['input', 'select', 'textarea'].includes(node.tagName))
   return field?.tagName === 'input' && ['file', 'checkbox', 'radio'].includes(attr(field, 'type') ?? '') ? field : undefined
+}
+
+/** What a key target needs to say about the keys. The page keeps the ones it already handles. */
+function missingKeys(barrier: Barrier, element?: ElementNode): Pick<KeyboardTarget, 'keys'> {
+  const { handledKeys = [] } = barrier
+  if (!handledKeys.length) return {}
+  // Enter is all that people expect of a link.
+  if (handledKeys.length > 1 || (handledKeys[0] === 'enter' && element && attr(element, 'role') === 'link')) return { keys: [] }
+  return { keys: handledKeys[0] === 'enter' ? [' '] : ['Enter'] }
 }
 
 const pathOf = (element: ElementNode, nodes: ElementNode[]) => {
@@ -164,6 +174,8 @@ export const strategies: readonly Strategy[] = Object.freeze([
     apply: (context) => {
       const { barrier, element, source } = context
       if (barrier.hoverRepair || focusable(element) || heading.test(element.tagName) || labelField(context)) return source.html
+      // The page answers one of the two keys. Focus alone would leave a button that ignores the other one.
+      if (missingKeys(barrier, element).keys?.length) return source.html
       return attributes(context, { tabindex: '0', ...buttonRole(element) })
     },
     outline: ({ selector }) => selector,
@@ -240,10 +252,11 @@ export const strategies: readonly Strategy[] = Object.freeze([
     kinds: clickKinds,
     apply: (context) => {
       const { barrier, element, selector, source } = context
-      if (barrier.hoverRepair) return source.html
+      const missing = missingKeys(barrier, element)
+      if (barrier.hoverRepair || missing.keys?.length === 0) return source.html
       const text = barrier.textEntry
       const html = text || focusable(element) ? source.html : attributes(context, { tabindex: '0', ...buttonRole(element) })
-      return addKeyboardTarget(html, { selector, ...(barrier.kind === 'hover-menu' && { hover: true }), ...(text && { text }) })
+      return addKeyboardTarget(html, { selector, ...(barrier.kind === 'hover-menu' && { hover: true }), ...(text ? { text } : missing) })
     },
     outline: ({ selector }) => selector,
   },
@@ -301,7 +314,7 @@ const rendered: Pick<Strategy, 'id'> & { apply(source: Source, barrier: Barrier)
   id: 'bind-rendered-control',
   apply: (source, barrier) => clickKinds.some((kind) => barrier.kind === kind) ? addKeyboardTarget(source.html, {
     ...(barrier.pattern ? { selector: barrier.pattern, all: true } : { selector: barrier.selector }),
-    ...(barrier.kind === 'hover-menu' && { hover: true }), ...(barrier.textEntry && { text: true }),
+    ...(barrier.kind === 'hover-menu' && { hover: true }), ...(barrier.textEntry ? { text: true } : missingKeys(barrier)),
   }) : source.html,
   outline: (barrier) => barrier.pattern ?? barrier.selector,
 }

@@ -1,13 +1,16 @@
 import type {
-  Barrier, BarrierKind, Control, Inspection, Issue, ManualCheck, PagePort, Source, Step, Task, TaskResult,
+  Barrier, BarrierKind, Control, Inspection, Issue, ManualCheck, PagePort, Source, Step, StepResult, Task, TaskResult,
 } from './contracts'
 import { RunStopped } from './budget'
 import { commonEffects } from './effect-match'
 import { hasPageScript, sourceChecks } from './page/html'
+import { rememberMouse, silent, withPresses } from './presses'
 
 interface Finding {
   issue: Issue
   taskId?: string
+  /** The task can be finished, so the finding does not block it. */
+  finished?: boolean
 }
 
 const keyboardKinds: BarrierKind[] = [
@@ -21,7 +24,15 @@ export function issueKey(issue: Issue): string {
   return (issue.rule ?? issue.kind) + ' ' + issue.selector
 }
 
+const pressed = ({ presses }: StepResult) => (['enter', 'space'] as const).filter((key) => presses?.[key]?.pass)
+
 function taskFindings(inspection: Inspection, task: Task, result: TaskResult): Finding[] {
+  const last = result.steps.at(-1)
+  if (result.pass && last?.announcedButton && silent(last.presses?.space)) {
+    return [{ taskId: task.id, finished: true, issue: { kind: 'failed-activation', selector: last.selector, handledKeys: ['enter'], wcag: ['2.1.1'],
+      evidence: 'It is announced as a button, but the space key does nothing.', ...(last.pattern && { pattern: last.pattern }), ...(last.dynamic && { dynamic: true }),
+      description: task.steps.at(-1)?.description } }]
+  }
   return result.steps.flatMap((step, index) => {
     if (step.pass || step.interrupted || step.mousePass === false) return []
     const spec = task.steps[index]
@@ -46,6 +57,7 @@ function taskFindings(inspection: Inspection, task: Task, result: TaskResult): F
     return [{ issue: { kind, selector: step.trap?.selector ?? (revealed || step.selector), evidence,
       ...(step.trap && { trap: step.trap }), ...(step.dynamic && { dynamic: true }),
       ...(step.pattern && !step.trap && !revealed && { pattern: step.pattern }), ...(step.textEntry && !step.trap && { textEntry: true }),
+      ...(step.presses && { handledKeys: pressed(step) }),
       description: step.trap ? inspection.controls.find((node) => node.selector === step.trap?.selector)?.description
         : spec.description ?? control?.description, wcag: [step.trap ? '2.1.2' : '2.1.1'] }, taskId: task.id }]
   })
@@ -58,7 +70,7 @@ export function collectBarriers(inspection: Inspection, tasks: Task[], results: 
     ...results.flatMap((result, index) => taskFindings(inspection, tasks[index], result)),
   ]
   const barriers = new Map<string, Barrier>()
-  for (const { issue, taskId } of findings) {
+  for (const { issue, taskId, finished } of findings) {
     const id = findingKey(issue)
     const previous = barriers.get(id)
     if (previous) {
@@ -66,23 +78,39 @@ export function collectBarriers(inspection: Inspection, tasks: Task[], results: 
       previous.hoverRepair ??= issue.hoverRepair
       previous.nearbyText ??= issue.nearbyText
       previous.contrast ??= issue.contrast
-      if (taskId) previous.severity = 'blocks'
+      previous.handledKeys ??= issue.handledKeys
+      if (taskId && !finished) previous.severity = 'blocks'
       if (taskId && !previous.taskIds.includes(taskId)) previous.taskIds.push(taskId)
       continue
     }
-    const { kind, evidence, selector, wcag, description, hoverRepair, trap, dynamic, nearbyText, contrast, pattern, textEntry } = issue
+    const { kind, evidence, selector, wcag, description, hoverRepair, trap, dynamic, nearbyText, contrast, pattern, textEntry, handledKeys } = issue
     const who: Barrier['who'] = keyboardKinds.includes(kind) ? ['keyboard']
       : kind === 'colour-only-status' ? ['colour-vision', 'low-vision']
       : ['very-small-text', 'low-contrast'].includes(kind) ? ['low-vision'] : ['screen-reader']
     barriers.set(id, {
       id, kind, selector, wcag, evidence, who, ...(trap && { trap }), ...(dynamic && { dynamic }), ...(description && { description }), ...(hoverRepair && { hoverRepair }),
-      ...(nearbyText && { nearbyText }), ...(contrast && { contrast }), ...(pattern && { pattern }), ...(textEntry && { textEntry }),
-      severity: taskId ? 'blocks' : kind === 'very-small-text' ? 'minor' : 'hinders',
+      ...(nearbyText && { nearbyText }), ...(contrast && { contrast }), ...(pattern && { pattern }), ...(textEntry && { textEntry }), ...(handledKeys && { handledKeys }),
+      severity: taskId && !finished ? 'blocks' : kind === 'very-small-text' ? 'minor' : 'hinders',
       taskIds: taskId ? [taskId] : [],
     })
   }
   return [...barriers.values()]
 }
+
+/** The simplest text for a plain `pattern`, such as `[A-Z]{2}\\d{6}`. Anything more complex is left alone. */
+function matching(pattern: string): string | undefined {
+  let result = ''
+  for (let rest = pattern.replace(/^\^|\$$/g, ''); rest;) {
+    const part = /^(\\[dw]|\\[^a-zA-Z]|\[[^\]^]+\]|[^\\[\](){}|*+?^$])(?:\{(\d+)(?:,\d*)?\}|([+*?]))?/.exec(rest)
+    if (!part) return
+    const [whole, token, times, sign] = part
+    const one = token === '\\d' ? '1' : token === '\\w' || token === '.' ? 'a' : token.startsWith('\\') || token.startsWith('[') ? token[1] : token
+    result += (token.startsWith('[\\') ? token[2] === 'd' ? '1' : 'a' : one).repeat(times === undefined ? Number(sign !== '*' && sign !== '?') : Number(times))
+    rest = rest.slice(whole.length)
+  }
+  try { return new RegExp('^(?:' + pattern + ')$', 'u').test(result) ? result : undefined } catch { return }
+}
+const namedText: [RegExp, string][] = [[/e-?mail|電子郵件|电子邮件|信箱|邮箱/i, 'review@example.invalid'], [/phone|mobile|\btel\b|電話|电话|手機|手机/i, '5550100']]
 
 /** An answer the field accepts. Longer text than `maxlength` could never be typed. */
 function sample(control: Control): string {
@@ -92,7 +120,8 @@ function sample(control: Control): string {
     number: '1', tel: '5550100', password: 'Example-123',
   }
   const { min, max } = control
-  let value = control.numeric ? '1234567890' : values[control.type] ?? 'Accessibility sample'
+  const named = control.type === 'text' ? namedText.find(([words]) => words.test(control.label))?.[1] : undefined
+  let value = (control.accepts && matching(control.accepts)) || (control.numeric ? '1234567890' : values[control.type] ?? named ?? 'Accessibility sample')
   if (control.type === 'number') {
     if (min && Number(value) < Number(min)) value = min
     if (max && Number(value) > Number(max)) value = max
@@ -181,6 +210,8 @@ const stateLimit = 8
 const stateDepth = 2
 const controlsPerState = 12
 const candidateLimit = 40
+/** Buttons that are pressed once more with the fields in front of them filled in. */
+const submissionLimit = 4
 /** Exploring may use this share of the time budget, so that repairs and their review still get a turn. */
 const observationShare = 0.4
 const replayShare = 0.6
@@ -210,8 +241,9 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
   const observe = port.observeClick.bind(port)
   const { kept: tasks, omitted } = selectCandidates(derived, inspection.controls)
   const observed: Task[] = []
-  const noEffect: { selector: string; state: string }[] = []
-  const evidencedDelegation = new Set<string>()
+  const noEffect: string[] = []
+  /** Containers that listen for clicks and hold a control that reacted. Clicking the space between those controls says nothing. */
+  const working = new Set<string>()
   const effectsByControl = new Map<string, string>()
   const explored: NonNullable<Inspection['exploredStates']> = []
   const signatures = new Set<string>()
@@ -221,8 +253,17 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
   const quietLookalikes = new Map<string, number>()
   let unexplored = 0
   let skippedControls = 0
-  type Work = { task: Task; setup: Step[]; controls: Control[] }
-  const work: Work[] = tasks.map((task) => ({ task, setup: [], controls: inspection.controls }))
+  /** `depth` counts the screens opened so far. Filling in a form takes several steps but opens only one. */
+  type Work = { task: Task; setup: Step[]; controls: Control[]; depth: number }
+  const work: Work[] = tasks.map((task) => ({ task, setup: [], controls: inspection.controls, depth: 0 }))
+  const submissions: (Work & { answered: boolean })[] = []
+  /** Comes back to a control later, if there are empty fields in front of it. `answered` means it already did something. */
+  function askAgain(item: Work, answered: boolean) {
+    const control = item.controls.find((entry) => entry.selector === item.task.steps.at(-1)!.selector)
+    if (control?.before && item.depth < stateDepth && submissions.length < submissionLimit) submissions.push({ ...item, answered })
+  }
+  /** What native controls do in an opened part of the page. A mouse-only × beside a Close button that does the same needs no repair. */
+  const nativeResults = new Set<string>()
   async function container(delegate: string, setup: Step[], state: string): Promise<string> {
     const key = state + '\u001f' + delegate
     const known = containers.get(key)
@@ -235,18 +276,21 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     }
     return fingerprint
   }
-  async function probe({ task, setup, controls }: Work): Promise<void> {
+  async function probe(item: Work): Promise<void> {
+    const { task, setup, controls, depth } = item
     const first = task.steps[0]
     if (task.steps.length > 1 || first.success.kind !== 'activated') {
       observed.push(setup.length ? { ...task, steps: [...setup, ...task.steps] } : task)
+      if (task.success.kind === 'submitted') askAgain(item, true)
       return
     }
     const control = controls.find((entry) => entry.selector === first.selector)
     const state = JSON.stringify(setup.map((step) => step.selector))
     const lookalike = control?.lookalike && state + '\u001f' + control.delegate + '\u001f' + control.lookalike
     if (lookalike && (quietLookalikes.get(lookalike) ?? 0) >= 2) return
-    const { effects, controls: after, interrupted, hover, manual: problems } = await observe(source, first.selector, setup)
+    const { effects, controls: after, interrupted, hover, manual: problems, press } = await observe(source, first.selector, setup)
     if (interrupted) return
+    if (press) rememberMouse(port, [...setup, first], press)
     if (!control?.delegate || effects.length) manual.push(...problems ?? [])
     const fingerprint = JSON.stringify(effects)
     const opening = task.id.endsWith('-open') && control?.opensOnClick
@@ -257,10 +301,17 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
         const success = control.type === 'radio' ? { kind: 'checked', selector: control.labelFor ?? control.selector, equals: true } as const
           : { kind: 'focus', selector: control.selector } as const
         observed.push({ ...task, steps: [...setup, { ...first, action: control.type === 'radio' ? first.action : 'focus', success }], success })
-      } else if (!control?.delegate && !opening) noEffect.push({ selector: first.selector, state })
+      } else if (!control?.delegate && !opening) {
+        noEffect.push(first.selector)
+        askAgain(item, false)
+      }
       return
     }
-    if (control?.delegate) evidencedDelegation.add(state + '\u001f' + control.delegate)
+    // Where focus lands differs between a button and an × even when both close the same window.
+    const result = state + '\u001f' + JSON.stringify(effects.filter((effect) => !effect.startsWith('focus:')))
+    for (const container of control?.containers ?? []) working.add(container)
+    if (control?.native) nativeResults.add(result)
+    else if (depth && nativeResults.has(result)) return
     // A text wrapper inside an already evidenced card does not create a separate action.
     if (control?.delegate && control.ancestors?.some((ancestor) => effectsByControl.get(state + '\u001f' + ancestor) === fingerprint)) return
     effectsByControl.set(state + '\u001f' + first.selector, fingerprint)
@@ -277,16 +328,21 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     const action = control?.role === 'checkbox' ? 'space' : first.action
     const steps = [...setup, { ...first, action, success, ...(hover && { hover }) }]
     observed.push({ ...task, steps, success })
+    if (!open(item, steps, after)) askAgain(item, true)
+  }
+  /** Queues the controls that appeared after these steps. False when nothing new appeared. */
+  function open({ task, controls, depth }: Work, steps: Step[], after: Control[]): boolean {
     const previouslyVisible = new Set(controls.map((entry) => entry.selector))
     const revealed = after.filter((entry) => !previouslyVisible.has(entry.selector) && !entry.disabled)
-    if (!revealed.length) return
+    if (!revealed.length) return false
     const signature = revealed.map((entry) => entry.selector).sort().join('\u001f')
-    if (signatures.has(signature)) return
-    if (setup.length >= stateDepth || explored.length >= stateLimit) {
+    if (signatures.has(signature)) return true
+    if (depth >= stateDepth || explored.length >= stateLimit) {
       signatures.add(signature)
       unexplored++
-      return
+      return true
     }
+    const control = controls.find((entry) => entry.selector === steps.at(-1)!.selector)
     signatures.add(signature)
     const stateId = 'state-' + (explored.length + 1)
     explored.push({ path: steps.map((step) => step.selector), description: control?.description ?? task.goal,
@@ -295,24 +351,66 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     skippedControls += revealed.length - limited.size
     const nested = deriveTasks({ ...inspection, controls: after, forms: [...new Set(after.flatMap((entry) => entry.form ? [entry.form] : []))] })
       .filter((candidate) => limited.has(candidate.steps.at(-1)!.selector))
-    for (const child of nested) {
-      work.push({ task: { ...child, id: stateId + '-' + child.id }, setup: steps, controls: after })
+      .map((child) => ({ child, native: after.find((entry) => entry.selector === child.steps.at(-1)!.selector)?.native }))
+      .sort((left, right) => Number(right.native ?? false) - Number(left.native ?? false))
+    for (const { child } of nested) {
+      work.push({ task: { ...child, id: stateId + '-' + child.id }, setup: steps, controls: after, depth: depth + 1 })
+    }
+    return true
+  }
+  /** One choice from every group in front of a button: an option of a custom list, or something that marks itself as chosen. */
+  function choices({ setup }: Work, others: { selector: string; group: string }[]): Step[] {
+    const groups = new Map<string, Step[]>()
+    for (const { steps } of observed) {
+      const [opener, last] = [steps.at(-2), steps.at(-1)!]
+      if (last.success.kind !== 'effect' || JSON.stringify(steps.slice(0, setup.length)) !== JSON.stringify(setup)) continue
+      const own = steps.slice(setup.length)
+      const place = others.find((other) => other.selector === own[0]?.selector)
+      if (!place || own.length > 2) continue
+      const changes = own.length === 2 ? 'dom:' + opener!.selector + ':' : 'attribute:' + last.selector + ':'
+      const group = own.length === 2 ? opener!.selector : place.group
+      if (!groups.has(group) && last.success.effects.some((effect) => effect.startsWith(changes))) groups.set(group, own)
+    }
+    return [...groups.values()].slice(0, 3).flat()
+  }
+  /** Many windows open only once a form is complete, so the button is pressed again with every field in front of it filled in. */
+  async function submit(item: (typeof submissions)[number]): Promise<void> {
+    const { task, setup, controls, answered } = item
+    const button = task.steps.at(-1)!
+    const before = controls.find((entry) => entry.selector === button.selector)!.before!
+    const fields = before.fields.flatMap((selector) => controls.filter((entry) => entry.selector === selector)).map(controlStep).filter((step) => step.success.kind !== 'focus')
+    const chosen = choices(item, before.others)
+    for (const steps of [fields, ...(chosen.length ? [[...chosen, ...fields]] : [])]) {
+      const path = [...setup, ...steps]
+      const { effects, controls: after, interrupted } = await observe(source, button.selector, path)
+      if (interrupted) return
+      if (!effects.length) continue
+      const success = { kind: 'effect', selector: button.selector, effects } as const
+      const full = [...path, { ...button, success }]
+      if (!answered) {
+        observed.push({ ...task, steps: full, success })
+        working.add(button.selector)
+      }
+      if (open(item, full, after) || !answered) return
     }
   }
-  let cursor = 0
+  let [cursor, asked] = [0, 0]
   try {
-    for (; cursor < work.length && used() <= observationShare; cursor++) await probe(work[cursor])
+    while (used() <= observationShare) {
+      if (cursor < work.length) await probe(work[cursor++])
+      else if (asked < submissions.length) await submit(submissions[asked++])
+      else break
+    }
   } catch (error) {
     if (!(error instanceof RunStopped)) throw error
   }
-  inspection.noEffect = [...new Set(noEffect
-    .filter(({ selector, state }) => !evidencedDelegation.has(state + '\u001f' + selector))
-    .map(({ selector }) => selector))]
+  inspection.noEffect = [...new Set(noEffect.filter((selector) => !working.has(selector)))]
   inspection.exploredStates = explored
   if (omitted) manual.push(uncertain('candidate-limit', count(omitted, 'more element') + ' that may react to a click were not tried.'))
   if (skippedControls) manual.push(uncertain('candidate-limit', count(skippedControls, 'more control') + ' in opened parts of the page were not tried.'))
   if (unexplored) manual.push(uncertain('candidate-limit', count(unexplored, 'further screen') + ' opened by a control were not explored.'))
-  if (cursor < work.length) manual.push(uncertain('time-budget', count(work.length - cursor, 'control') + ' were not tried before the time for exploring ran out.'))
+  const untried = work.length - cursor + submissions.length - asked
+  if (untried) manual.push(uncertain('time-budget', count(untried, 'control') + ' were not tried before the time for exploring ran out.'))
   if (manual.length) inspection.uncertain = manual
   return observed
 }
@@ -357,6 +455,7 @@ export async function explore(port: PagePort, source: Source, tasks: Task[] | un
         actualTasks = [...actualTasks]
         await settleVolatileResults(port, source, actualTasks, results)
       }
+      for (const [index, task] of actualTasks.entries()) results[index] = await withPresses(port, source, task, results[index])
     } catch (error) {
       if (!(error instanceof RunStopped)) throw error
       const missing = actualTasks.length - results.length

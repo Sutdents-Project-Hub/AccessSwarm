@@ -1,23 +1,24 @@
 import type Axe from 'axe-core'
 import { z } from 'zod'
-import type { Control, Inspection, Issue, Observation, Predicate, Step, StepResult, Task, TaskResult } from '../contracts'
+import type { Control, Inspection, Issue, Observation, Predicate, Press, PressBy, PressKey, Step, StepResult, Task, TaskResult } from '../contracts'
 import { includesEffect } from '../effect-match'
 import { blindSpots, installShadowDiscovery } from './coverage'
 import { ancestorSelectors, selectorFor, caption, describe, target } from './dom'
 import {
-  beginEffect, click, currentEffects, defer, delegationRoot, dispatchEvent, hasClickBehavior, hasHoverHandler, hasMouseHandler,
-  installListenerDiscovery, listen, mouseClick, mouseDrag, mouseEnter, noteIntent, noteNavigation, observedEffects,
+  activity, beginEffect, click, currentEffects, defer, delegationRoot, dispatchEvent, hasClickBehavior, hasHoverHandler, hasMouseHandler,
+  installListenerDiscovery, keyHandlersFor, listen, listeningContainers, mouseClick, mouseDrag, mouseEnter, noteClick, noteIntent, noteNavigation, observedEffects,
 } from './effects'
 import { installEnvironment, pageProblems } from './environment'
-import { colourRule, fieldLimits, isTextEntry, nearbyText, repeatablePattern, stateStyle } from './evidence'
+import { colourRule, fieldLimits, isTextEntry, nearbyText, repeatablePattern, stateStyle, stepsBefore } from './evidence'
 import { clearHover, hoverIssues, revealByHover } from './hover'
 import { presentationIssues, validationIssues } from './presentation'
 import { budgetKey, channel, locationCallKey, locationSetKey, requestSchema } from './protocol'
 import type { Request, Response } from './protocol'
 import { clock, installTimerTracking, settle, waitFor, waitForTransitions, waitUntilQuiet } from './timing'
 import { rendered, visible } from './visibility'
-import { closeModal, focusWithIndicator, keyEvent, positionFor, tabPath, walkTo } from './walk'
+import { closeModal, focusWithIndicator, keyEvent, positionFor, stopFor, tabPath, walkTo } from './walk'
 import type { WalkLog } from './walk'
+import { wheelChecks } from './wheel'
 
 z.config({ jitless: true })
 
@@ -118,6 +119,7 @@ if (userPage) {
 }
 listen.call(document, 'click', (event: Event) => {
   if (!(event.target instanceof Element)) return
+  noteClick()
   for (let element: Element | null = event.target; element; element = element.parentElement) activated.add(element)
   if (event.target instanceof HTMLInputElement && event.target.type === 'file') {
     clickedFile = event.target
@@ -206,7 +208,9 @@ const lookalike = (element: Element) => [element.parentElement, element].map((no
   ...[...node.attributes].filter(({ name }) => name.startsWith('data-') && !name.startsWith('data-accessswarm')).map(({ name }) => name)].join('.')).join('>').slice(0, 512)
 
 function inventory(among: Iterable<Element> = selectAll('body *'), hidden = false): Control[] {
-  return [...among].flatMap((element) => {
+  const clickable: HTMLElement[] = []
+  const fields = userPage ? [...selectAll('input,select,textarea')] : []
+  return [...among].flatMap((element): Control[] => {
     if (!(element instanceof HTMLElement)) return []
     const hover = hasHoverHandler(element)
     const field = hiddenField(element)
@@ -222,6 +226,9 @@ function inventory(among: Iterable<Element> = selectAll('body *'), hidden = fals
     const form = (source instanceof HTMLInputElement || source instanceof HTMLButtonElement
       || source instanceof HTMLSelectElement || source instanceof HTMLTextAreaElement) ? source.form : null
     const type = 'type' in source && typeof source.type === 'string' ? source.type : ''
+    const containers = listeningContainers(element)
+    const before = userPage && !element.matches('input:not([type=button],[type=submit],[type=image]),select,textarea,a[href]') ? stepsBefore(element, clickable, fields) : undefined
+    clickable.push(element)
     return [{
       selector: selectorFor(element), tag: element.localName, role: element.getAttribute('role') ?? '',
       label: caption(element), description: describe(element), disabled: element.matches(':disabled,[aria-disabled=true]'),
@@ -232,11 +239,11 @@ function inventory(among: Iterable<Element> = selectAll('body *'), hidden = fals
         : [],
       ...(draggableBefore && { draggableBefore }), ...(field && { labelFor: selectorFor(field) }),
       ...(element.matches('input[readonly],textarea[readonly]') && { readOnly: true }), ...fieldLimits(element),
-      ...(getStyle(element).cursor === 'pointer' && { pointer: true }),
+      ...(getStyle(element).cursor === 'pointer' && { pointer: true }), ...(element.tabIndex >= 0 && element.matches('button,summary,input,select,textarea,a[href]') && { native: true }),
       ...((element.matches('[aria-selected=true],[aria-checked=true],[aria-current]:not([aria-current=false])')
         || (source instanceof HTMLInputElement && source.type === 'radio' && source.checked)) && { chosen: true }),
       ...(isTextEntry(element) && hasMouseHandler(element) && { opensOnClick: true }),
-      behaviorExcluded: false, scripted, ...(delegate && { delegate, ancestors: ancestorSelectors(element), lookalike: lookalike(element) }),
+      ...(containers.length && { containers }), ...(before && { before }), behaviorExcluded: false, scripted, ...(delegate && { delegate, ancestors: ancestorSelectors(element), lookalike: lookalike(element) }),
     }]
   })
 }
@@ -304,22 +311,25 @@ function editValue(element: HTMLElement, value: string, log: WalkLog) {
   announce(element, 'change')
 }
 
-function activate(element: HTMLElement, step: Step, log: WalkLog) {
+function activate(element: HTMLElement, step: Step, log: WalkLog, by?: PressKey) {
   if (step.action === 'focus') return
   if (step.action === 'type' || step.action === 'select') { editValue(element, step.value ?? '', log); return }
   const key = ({
     enter: 'Enter', upload: 'Enter', space: ' ', escape: 'Escape', 'arrow-up': 'ArrowUp',
-  } as const)[step.action]
+  } as const)[by ?? step.action]
   clickedFile = undefined
   log.keys++
   const release = key === ' '
   const triggerDefault = keyEvent(element, 'keydown', key)
-  if (triggerDefault && !release && nativeClick(element, key)) click.call(element)
-  if (triggerDefault && key === 'Enter' && element instanceof HTMLInputElement
-    && implicitSubmitTypes.includes(element.type) && element.form) {
-    const submitter = [...element.form.elements].find((item) => item.matches('button[type=submit],button:not([type]),input[type=submit]'))
-    if (submitter instanceof HTMLElement && !submitter.matches(':disabled')) click.call(submitter)
-    else if (!submitter) element.form.requestSubmit()
+  // A key that types a character sends a second event, to whatever holds focus by then. Enter operates native controls there.
+  const typed = document.activeElement instanceof HTMLElement ? document.activeElement : element
+  if (triggerDefault && (release || key === 'Enter') && keyEvent(typed, 'keypress', key) && !release) {
+    if (nativeClick(typed, key)) click.call(typed)
+    if (typed instanceof HTMLInputElement && implicitSubmitTypes.includes(typed.type) && typed.form) {
+      const submitter = [...typed.form.elements].find((item) => item.matches('button[type=submit],button:not([type]),input[type=submit]'))
+      if (submitter instanceof HTMLElement && !submitter.matches(':disabled')) click.call(submitter)
+      else if (!submitter) typed.form.requestSubmit()
+    }
   }
   if (triggerDefault && key === 'Escape') closeModal(element)
   // The release lands wherever focus is by then. A button only reacts when it saw both halves.
@@ -449,25 +459,69 @@ async function inspect(extras: boolean): Promise<Inspection> {
       if (blocked.length) result.spaceBlocked = blocked
     } finally { simulating = false }
     uncertain.push(...pageProblems())
+    uncertain.push(...await wheelChecks())
     if (uncertain.length) result.uncertain = uncertain
   }
   return result
 }
 
+/** Repeats earlier steps with the mouse. False when one of them no longer gives its result. */
+async function prepare(setup: Step[]): Promise<boolean> {
+  for (const step of setup) {
+    await appears(step.selector)
+    const control = target(step.selector)
+    if (!control) return false
+    reportInteraction(control)
+    beginEffect()
+    mouseStep(control, step)
+    if (!await waitFor(() => check(step.success))) return false
+    await waitUntilQuiet()
+  }
+  return true
+}
+
+/** Operates one control exactly once and counts what the page does with it. The next way only follows one that did nothing. */
+async function pressOnce(steps: Step[], ways: PressBy[]): Promise<Press[]> {
+  const presses: Press[] = []
+  simulating = true
+  internalTask = true
+  try {
+    const step = steps[steps.length - 1]
+    const control = await prepare(steps.slice(0, -1)) ? target(step.selector) : null
+    if (!control) return presses
+    reportInteraction(control)
+    if (!visible(control)) revealByHover(control)
+    for (const by of ways) {
+      if (by === 'mouse') {
+        beginEffect()
+        mouseEnter(control)
+        mouseStep(control, step)
+      } else {
+        const stop = stopFor(control) ?? control
+        nativeFocus.call(stop, { preventScroll: true })
+        // Asks what the page's own key handlers would do if the control could take focus.
+        if (document.activeElement !== stop) { stop.tabIndex = 0; nativeFocus.call(stop, { preventScroll: true }) }
+        if (document.activeElement !== stop) return presses
+        await settle(0)
+        beginEffect()
+        activate(stop, step, { path: [], hidden: new Set(), keys: 0 }, by)
+      }
+      await waitUntilQuiet()
+      const press = { pass: check(step.success), ...activity() }
+      presses.push(press)
+      if (press.pass || press.clicks || press.changes) break
+    }
+    return presses
+  } finally {
+    internalTask = false
+    simulating = false
+  }
+}
+
 async function observe(selector: string, setup: Step[] = []): Promise<Observation> {
   simulating = true
   try {
-    for (const step of setup) {
-      await appears(step.selector)
-      const control = target(step.selector)
-      if (!control) return { effects: [], controls: [] }
-      reportInteraction(control)
-      beginEffect()
-      mouseStep(control, step)
-      if (!await waitFor(() => check(step.success))) return { effects: [], controls: [] }
-      await waitUntilQuiet()
-    }
-    const control = target(selector)
+    const control = await prepare(setup) ? target(selector) : null
     if (!control) return { effects: [], controls: [] }
     reportInteraction(control)
     if (!visible(control)) revealByHover(control)
@@ -477,6 +531,7 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     mouseEnter(control)
     await settle(0)
     const pointing = observedEffects()
+    const hovered = activity().changes
     const revealed = pointing.length > 0 && words() !== before
     beginEffect()
     mouseClick(control, true)
@@ -491,7 +546,8 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     const problems = pageProblems()
     if (revealed && !hover) problems.push({ reason: 'uncertain', code: 'hover-rule', selector,
       description: 'Pointing at "' + describe(control).slice(0, 80) + '" also shows something. Check that keyboard focus shows it too.' })
-    return { effects: hover ? pointing : clicked, controls: inventory(), hover, ...(problems.length && { manual: problems }) }
+    const { clicks, changes } = activity()
+    return { effects: hover ? pointing : clicked, press: { pass: true, clicks, changes: hovered + changes }, controls: inventory(), hover, ...(problems.length && { manual: problems }) }
   } finally {
     simulating = false
   }
@@ -519,7 +575,7 @@ function mouseStep(element: HTMLElement, step: Step) {
   if (clickedFile && step.action === 'upload') sampleFile(clickedFile, step.value ?? 'sample.txt')
 }
 
-type Evidence = Pick<StepResult, 'trap' | 'interaction' | 'dynamic' | 'trigger' | 'pattern' | 'textEntry' | 'restyled'>
+type Evidence = Pick<StepResult, 'trap' | 'interaction' | 'dynamic' | 'trigger' | 'pattern' | 'textEntry' | 'restyled' | 'keyHandlers' | 'announcedButton'>
 
 /** What a mouse user has to do for this step, which tells the kind of barrier apart. */
 async function mouseReplay(task: Task, index: number, element: HTMLElement, evidence: Evidence) {
@@ -570,6 +626,7 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
       const keysBefore = log.keys
       if (element && !initial.has(element)) evidence.dynamic = true
       if (element && isTextEntry(element)) evidence.textEntry = true
+      if (element && !mouse) evidence.keyHandlers = keyHandlersFor(element)
       delete log.trap
       if (mouse) {
         clearHover()
@@ -589,6 +646,7 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
           const style = stateStyle(focused)
           // Text fields open their list with the arrow key, because Enter may already have another meaning.
           const list = step.action === 'enter' && step.success.kind !== 'submitted' && isTextEntry(focused)
+          if (focused.matches('[role=button]:not(button,input,summary,a[href])')) evidence.announcedButton = true
           if (list) pressArrowDown(focused, log)
           if (!list || !await waitFor(() => check(step.success))) {
             activate(focused, step, log)
@@ -607,7 +665,7 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
         clearHover()
       }
       const pass = reached && check(step.success)
-      if (!pass && element) {
+      if ((!pass || evidence.announcedButton) && element) {
         const pattern = repeatablePattern(element, reactsToMouse)
         if (pattern) evidence.pattern = pattern
       }
@@ -642,6 +700,7 @@ async function dispatch(request: Request): Promise<Reply> {
       beginEffect()
       return { id, command, result: true }
     }
+    case 'press': return { id, command, result: await pressOnce(request.steps, request.by) }
     case 'observe': return { id, command, result: await observe(request.selector, request.setup) }
     case 'position': {
       await waitForTransitions()

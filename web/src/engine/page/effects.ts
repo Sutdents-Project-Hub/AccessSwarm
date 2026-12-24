@@ -11,9 +11,13 @@ const mouseTypes = new Set(['click', 'pointerdown', 'pointerup', 'mousedown', 'm
 const hoverTypes = new Set(['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'])
 // The preview has no keyboard equivalent to compare these with, so a person has to look.
 const otherGestures = new Set(['dblclick', 'contextmenu', 'auxclick', 'touchstart', 'touchend'])
+const keyTypes = ['keydown', 'keypress', 'keyup']
 const listeners = new WeakSet<EventTarget>()
+const keyListeners = new WeakMap<EventTarget, number>()
 const hoverListeners = new WeakSet<EventTarget>()
 const gestureTargets = new Map<EventTarget, Set<string>>()
+const wheelTypes = ['wheel', 'mousewheel']
+const wheelListeners = new Map<EventTarget, { types: Set<string>; passive: boolean }>()
 const clickable = 'button,input,select,textarea,a[href],area[href],summary,[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link],[onclick],[onpointerdown],[onpointerup],[onmousedown],[onmouseup]'
 const delegateTargets = 'a,div,span,li,label,p,img,article,tr,td,th,option,[data-action],[data-href],[tabindex]'
 const textMarkup = 'br,wbr,strong,b,em,i,small,s,u,mark,sub,sup,abbr'
@@ -59,12 +63,29 @@ function ignoresTarget(handler: EventListenerOrEventListenerObject): boolean {
 
 export function installListenerDiscovery() {
   EventTarget.prototype.addEventListener = function (type, handler, options) {
-    const pageWide = this === window || this === document || this === document.documentElement || this === document.body
-    if (handler && hoverTypes.has(type)) hoverListeners.add(this)
-    if (handler && mouseTypes.has(type) && !(pageWide && ignoresTarget(handler))) listeners.add(this)
-    if (handler && otherGestures.has(type)) gestureTargets.set(this, (gestureTargets.get(this) ?? new Set()).add(type))
+    // A bare `addEventListener(...)` listens on the window and has no `this`.
+    const node = (this as EventTarget | undefined) ?? window
+    const pageWide = node === window || node === document || node === document.documentElement || node === document.body
+    if (handler && hoverTypes.has(type)) hoverListeners.add(node)
+    if (handler && keyTypes.includes(type)) keyListeners.set(node, (keyListeners.get(node) ?? 0) + 1)
+    if (handler && mouseTypes.has(type) && !(pageWide && ignoresTarget(handler))) listeners.add(node)
+    if (handler && otherGestures.has(type)) gestureTargets.set(node, (gestureTargets.get(node) ?? new Set()).add(type))
+    if (handler && wheelTypes.includes(type)) {
+      const known = wheelListeners.get(node)
+      const passive = typeof options === 'object' && options?.passive === true
+      wheelListeners.set(node, { types: new Set([...known?.types ?? [], type]), passive: passive && (known?.passive ?? true) })
+    }
     return nativeListen.call(this, type, handler, options)
   }
+}
+
+/** Everything that listens to the mouse wheel. `passive` listeners have promised not to stop the page from scrolling. */
+export function wheelTargets(): { node: EventTarget; types: string[]; passive: boolean }[] {
+  const found = new Map(wheelListeners)
+  for (const element of query('*')) for (const type of wheelTypes) {
+    if (typeof Reflect.get(element, 'on' + type) === 'function') found.set(element, { types: new Set([...found.get(element)?.types ?? [], type]), passive: false })
+  }
+  return [...found].map(([node, { types, passive }]) => ({ node, types: [...types], passive }))
 }
 
 /** Elements that react to a double click, right click or touch, with the names of those events. */
@@ -84,6 +105,14 @@ export function otherGestureTargets(): { element: Element | null; types: string[
   })
 }
 
+/** Handlers that hear a key pressed on this element, on the way from the element up to the window. */
+export function keyHandlersFor(element: Element): number {
+  const path: EventTarget[] = [document, window]
+  for (let node: Element | null = element; node; node = node.parentElement) path.push(node)
+  return path.reduce((total, node) => total + (keyListeners.get(node) ?? 0)
+    + keyTypes.filter((type) => typeof Reflect.get(node, 'on' + type) === 'function').length, 0)
+}
+
 export function hasMouseHandler(element: Element): boolean {
   return listeners.has(element) || Array.from(mouseTypes, (type) => Reflect.get(element, 'on' + type))
     .some((value) => typeof value === 'function')
@@ -95,6 +124,13 @@ export function hasHoverHandler(element: Element): boolean {
 
 export function hasClickBehavior(element: Element): boolean {
   return hasMouseHandler(element) || element.matches(clickable + ',[data-href],[data-action]')
+}
+
+/** Elements around this one that listen for clicks, often on behalf of what is inside them. */
+export function listeningContainers(element: Element): string[] {
+  const found: string[] = []
+  for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) if (hasMouseHandler(node)) found.push(selectorFor(node))
+  return found
 }
 
 export function delegationRoot(element: Element): string | undefined {
@@ -119,6 +155,8 @@ let previousScroll = ''
 let previousNodes = new WeakMap<Node, Node>()
 const inert = document.implementation.createHTMLDocument('')
 const intents = new Set<string>()
+let intentCount = 0
+let clickCount = 0
 
 function values() {
   return new Map(Array.from(query('input,select,textarea'), (node) => {
@@ -151,6 +189,8 @@ export function beginEffect() {
   pendingObserver?.disconnect()
   records.length = 0
   intents.clear()
+  intentCount = 0
+  clickCount = 0
   beginAction()
   previousFocus = document.activeElement
   previousValues = values()
@@ -162,6 +202,17 @@ export function beginEffect() {
 
 export function noteIntent(type: string, value: string) {
   intents.add(type + ':' + value)
+  intentCount++
+}
+
+export function noteClick() { clickCount++ }
+
+const announced = /^(?:tabindex|role|aria-.*)$/
+/** How much the page did since `beginEffect`. Doing the same thing twice can leave the same page behind, but not the same count. */
+export function activity(): { clicks: number; changes: number } {
+  if (pendingObserver) records.push(...pendingObserver.takeRecords())
+  const changes = records.filter((record) => record.attributeName !== hoverMarker && !announced.test(record.attributeName ?? '')).length
+  return { clicks: clickCount, changes: changes + intentCount }
 }
 
 export function noteNavigation(destination: string) {
@@ -189,7 +240,8 @@ export function currentEffects(): string[] {
     const before = previousNodes.get(element) as Element | undefined
     if (record.type === 'attributes' && record.attributeName) {
       const value = element.getAttribute(record.attributeName)
-      if (before && before.getAttribute(record.attributeName) === value) continue
+      // A new element that gets its role and tab stop right after it was drawn is still the same drawing.
+      if (before ? before.getAttribute(record.attributeName) === value : /^(?:tabindex|role)$/.test(record.attributeName)) continue
       findings.add('attribute:' + selectorFor(element) + ':' + record.attributeName + '='
         + (record.attributeName === 'style' ? changedStyle(before, element) : value))
     } else {

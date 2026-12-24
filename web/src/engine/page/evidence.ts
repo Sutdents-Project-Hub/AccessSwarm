@@ -116,14 +116,43 @@ export function isTextEntry(element: Element): boolean {
 }
 
 /** What a field accepts, so that a sample answer fits it. */
-export function fieldLimits(element: Element): Pick<Control, 'maxLength' | 'min' | 'max' | 'numeric' | 'textEntry'> {
+export function fieldLimits(element: Element): Pick<Control, 'maxLength' | 'min' | 'max' | 'numeric' | 'textEntry' | 'accepts'> {
   if (!isTextEntry(element)) return element instanceof HTMLInputElement ? { ...(element.min && { min: element.min }), ...(element.max && { max: element.max }) } : {}
   const pattern = element.getAttribute('pattern') ?? ''
   const numeric = /numeric|decimal|tel/.test(element.getAttribute('inputmode') ?? '') || /^\^?(?:\\d|\[0-9\])/.test(pattern)
   const maxLength = 'maxLength' in element && typeof element.maxLength === 'number' && element.maxLength >= 0 ? element.maxLength : undefined
   return {
-    textEntry: true, ...(numeric && { numeric }), ...(maxLength !== undefined && { maxLength }),
+    textEntry: true, ...(numeric && { numeric }), ...(pattern && pattern.length <= 200 && { accepts: pattern }), ...(maxLength !== undefined && { maxLength }),
     ...(element instanceof HTMLInputElement && element.min && { min: element.min }), ...(element instanceof HTMLInputElement && element.max && { max: element.max }),
+  }
+}
+
+const ownArea = 'form,fieldset,header,nav,footer,aside,section,article,dialog,[role=dialog],[role=search]'
+const waiting = (element: Element) => {
+  if (element.matches(':disabled') || !rendered(element)) return false
+  if (element instanceof HTMLInputElement && element.type === 'radio') {
+    const group = element.name ? [...document.querySelectorAll<HTMLInputElement>('input[type=radio]')].filter((other) => other.name === element.name && other.form === element.form) : [element]
+    return group[0] === element && !group.some((other) => other.checked)
+  }
+  if (element instanceof HTMLInputElement && element.type === 'checkbox') return element.required && !element.checked
+  return (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement)
+    && !element.value && !element.matches('[readonly],[type=file],[type=hidden]')
+}
+
+/** What a person would do before pressing this control, looking in its form or else in the closest block that holds a field. */
+export function stepsBefore(control: Element, clickable: Element[], fields: Element[]): Control['before'] {
+  if (!fields.length) return
+  const form = control.closest('form')
+  const isBefore = (element: Element) => !element.contains(control) && !control.contains(element)
+    && !!(element.compareDocumentPosition(control) & Node.DOCUMENT_POSITION_FOLLOWING)
+  for (let area: Element | null = form ?? control.parentElement; area && area !== document.documentElement; area = form ? null : area.parentElement) {
+    // A search box in the page header has nothing to do with a button in the text.
+    const near = fields.filter((field) => { const own = area.contains(field) && field.closest(ownArea); return own === null || own && own.contains(control) })
+    if (!near.length) continue
+    const empty = near.filter((field) => isBefore(field) && waiting(field)).slice(0, 8)
+    if (!empty.length) return
+    return { fields: empty.map(selectorFor), others: clickable.filter((other) => area.contains(other) && isBefore(other) && other.parentElement).slice(0, 24)
+      .map((other) => ({ selector: selectorFor(other), group: selectorFor(other.parentElement!) })) }
   }
 }
 

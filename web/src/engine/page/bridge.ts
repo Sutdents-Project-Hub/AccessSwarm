@@ -18,6 +18,7 @@ const perStepMs = 2_500
 function timeoutFor(body: RequestBody): number {
   if (body.command === 'inspect') return timeoutMs * 4
   if (body.command === 'task') return timeoutMs + body.task.steps.length * perStepMs
+  if (body.command === 'press') return timeoutMs + body.steps.length * 2 * perStepMs
   if (body.command === 'observe') return timeoutMs + ((body.setup?.length ?? 0) * 2 + 1) * perStepMs
   return timeoutMs
 }
@@ -38,13 +39,18 @@ export interface Sandbox {
   close(): void
 }
 
+const companions = new WeakMap<HTMLElement, string>()
+/** Adds markup of the host to every page that a page port checks in this container. See `PreviewOptions.companion`. */
+export function accompany(container: HTMLElement, markup: string): void { companions.set(container, markup) }
+
 export function mountSandbox(container: HTMLElement, source: Source, options?: {
-  title?: string; onEscape?: () => void; onError?: (error: Error) => void; automatedFocus?: boolean; playbackOnly?: boolean
+  title?: string; onEscape?: () => void; onError?: (error: Error) => void; automatedFocus?: boolean; playbackOnly?: boolean; companion?: string
 }): Sandbox {
   let nonce = crypto.randomUUID()
   // Keep each script realm fresh, but load the scanner only in frames that can inspect.
   const setup = options?.playbackOnly ? agent : axeSource + '\n;' + agent
-  const page = preparePage(source, { nonce, agent: setup, parentOrigin: location.origin })
+  const prepare = () => preparePage(source, { nonce, agent: setup, parentOrigin: location.origin, companion: options?.companion })
+  const page = prepare()
   const frame = document.createElement('iframe')
   frame.title = options?.title ?? 'Page under test'
   frame.setAttribute('sandbox', source.mode === 'user' ? 'allow-scripts' : 'allow-scripts allow-forms')
@@ -114,7 +120,7 @@ export function mountSandbox(container: HTMLElement, source: Source, options?: {
     initialLoad = false
     ready = waitForAgent()
     nonce = crypto.randomUUID()
-    frame.srcdoc = preparePage(source, { nonce, agent: setup, parentOrigin: location.origin }).html
+    frame.srcdoc = prepare().html
   }
 
   function receive(event: MessageEvent): void {
@@ -180,7 +186,7 @@ export function createBrowserPagePort(container: HTMLElement): PagePort {
     const previousFocus = document.activeElement
     container.append(viewport)
     try {
-      const sandbox = mountSandbox(viewport, source, { title: 'Temporary accessibility check', automatedFocus: true, playbackOnly: !scan })
+      const sandbox = mountSandbox(viewport, source, { title: 'Temporary accessibility check', automatedFocus: true, playbackOnly: !scan, companion: companions.get(container) })
       try {
         await sandbox.ready
         sandbox.frame.focus({ preventScroll: true })
@@ -211,6 +217,14 @@ export function createBrowserPagePort(container: HTMLElement): PagePort {
       } catch (error) {
         if (!(error instanceof PreviewNavigation)) throw error
         return { effects: [], controls: [], interrupted: true }
+      }
+    },
+    async pressOnce(source, steps, by) {
+      try {
+        return await probe(source, (sandbox) => sandbox.request({ command: 'press', steps, by }))
+      } catch (error) {
+        if (!(error instanceof PreviewNavigation)) throw error
+        return []
       }
     },
     async runTask(source, task) {

@@ -7,6 +7,8 @@ export interface KeyboardTarget {
   hover?: boolean
   /** Typing stays untouched, so only the down arrow opens the list. */
   text?: boolean
+  /** Only these keys are missing. Without this, both Enter and Space are. */
+  keys?: ('Enter' | ' ')[]
 }
 
 const note = '// Keyboard access for controls that only reacted to the mouse.'
@@ -51,7 +53,7 @@ const helper = `  const plain = 'div,span,p,b,i,em,strong,small,a:not([href]),im
     bound.add(control);
     if (control.tabIndex < 0) control.tabIndex = 0;
     if (!control.hasAttribute('role') && control.matches(plain) && !control.querySelector(inner)) control.setAttribute('role', 'button');
-    const keys = target.text ? ['ArrowDown'] : ['Enter', ' '];
+    const keys = target.text ? ['ArrowDown'] : target.keys ?? ['Enter', ' '];
     const activate = () => {
       last = { control, target, index };
       press(control, target.hover);
@@ -64,7 +66,7 @@ const helper = `  const plain = 'div,span,p,b,i,em,strong,small,a:not([href]),im
       if (!event.repeat && event.key !== ' ') activate();
     });
     control.addEventListener('keyup', (event) => {
-      if (event.target !== control || event.key !== ' ' || target.text) return;
+      if (event.target !== control || event.key !== ' ' || !keys.includes(' ')) return;
       event.preventDefault();
       activate();
     });
@@ -131,9 +133,7 @@ export const closeWithEscape = (selector: string) => `// Escape closes this dial
   const closes = /^(?:close|cancel|dismiss|no thanks|not now|[x\\u00d7\\u2715\\u2716]|\\u95dc\\u9589|\\u5173\\u95ed|\\u53d6\\u6d88)/i;
   const words = (button) => (button.getAttribute('aria-label') || button.textContent || button.title || '').trim();
   let opener;
-  document.addEventListener('click', (event) => {
-    if (event.target instanceof Element && !dialog.contains(event.target)) opener = event.target.closest('button,a[href],[role="button"],[tabindex]');
-  }, true);
+  document.addEventListener('focusin', (event) => { if (!shown() && !dialog.contains(event.target)) opener = event.target; });
   window.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !shown() || !dialog.contains(event.target)) return;
     event.preventDefault();

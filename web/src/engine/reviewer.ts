@@ -1,6 +1,7 @@
 import type { BarrierKind, Inspection, PagePort, Source, Task, TaskResult, Verdict } from './contracts'
 import { additionalAxeViolations } from './review-evidence'
 import { collectBarriers, findingKey, issueKey, replay } from './explorer'
+import { comparePresses, withPresses } from './presses'
 
 export interface ReviewInput {
   patchId: string
@@ -47,6 +48,9 @@ export async function review(port: PagePort, input: ReviewInput, baseline?: {
   const target = findingKey(input.target)
   const affected = input.tasks.filter((task) => input.target.taskIds.includes(task.id))
   const targeted = await replay(port, input.candidate, affected)
+  const known = (id: string) => original.results.find((result) => result.taskId === id)
+  // A finished task can still have a finding about a key it did not need.
+  for (const [index, task] of affected.entries()) if (targeted[index].pass) targeted[index] = await withPresses(port, input.candidate, task, targeted[index], known(task.id))
   const inspection = await port.inspect(input.candidate, true)
   const unresolved = (tasks: Task[], results: TaskResult[]) => collectBarriers(inspection, tasks, results).some((barrier) => barrier.id === target)
     || (input.target.kind === 'removed-focus-ring' && results.some((result) => result.hiddenFocus.includes(input.target.selector)))
@@ -59,6 +63,8 @@ export async function review(port: PagePort, input: ReviewInput, baseline?: {
 
   const after = (id: string) => results.find((row) => row.taskId === id)
   const newViolations = additionalAxeViolations(original.inspection.issues, inspection.issues, input.original.html, input.candidate.html)
+  const pressed = complete ? await comparePresses(port, input.tasks, input.target.taskIds,
+    { source: input.original, results: original.results }, { source: input.candidate, results }) : { changed: [], repeated: [] }
   const brokenSteps = original.results.flatMap((result) => {
     const next = after(result.taskId)
     if (result.pass && !next?.pass) return [result.taskId]
@@ -83,19 +89,22 @@ export async function review(port: PagePort, input: ReviewInput, baseline?: {
   const newErrors = scriptErrors({ inspection, results }).filter((message) => !knownErrors.includes(message))
 
   const checks: Verdict['checks'] = [{
-    name: 'Target task or check', pass: !!progress,
-    detail: progress ? progress.join(', ') || 'The previously failing check now passes.'
+    name: 'Target task or check', pass: !!progress && !pressed.repeated.length,
+    detail: pressed.repeated.length ? 'One key press does more than one click would at ' + pressed.repeated.join(', ') + '.'
+      : progress ? progress.join(', ') || 'The previously failing check now passes.'
       : 'The target check still fails at ' + input.target.selector + '.',
   }]
   const check = (name: string, problems: string[], ok: string, failed = '') =>
     checks.push({ name, pass: !problems.length, detail: problems.length ? failed + [...new Set(problems)].join(', ') : ok })
   check('No new axe violations', newViolations.map(issueKey), 'No new violations.')
-  if (complete) check('Previously working steps', brokenSteps, 'Every previously passing step still passes.')
+  if (complete) check('Previously working steps', [...brokenSteps, ...pressed.changed], 'Every previously passing step still passes.')
   check('Visible focus', hidden, 'No focus indicator was lost.', 'Focus indicator missing at ')
   check('Text entry', untypable, 'Every text field still accepts a space.', 'The space key no longer types in ')
   if (complete) check('State styles', flattened, 'Chosen options still look different.', 'The visible state no longer changes at ')
   check('Page scripts', newErrors, 'No new script errors.')
   const failure = checks.find((entry) => !entry.pass)
+  // These results become the starting point of the next repair, which has to know the keys that already work.
+  if (!failure) for (const [index, task] of input.tasks.entries()) results[index] = await withPresses(port, input.candidate, task, results[index], known(task.id))
   return {
     inspection, results,
     verdict: { patchId: input.patchId, checks, pass: !failure, ...(failure && { reason: failure.detail }) },

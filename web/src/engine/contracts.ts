@@ -40,11 +40,14 @@ const contrastSchema = z.strictObject({
   /** The style rule that sets the text colour, counted in source order inside its style element. */
   rule: z.strictObject({ sheet: z.int().nonnegative(), index: z.int().nonnegative(), selector: z.string() }).optional(),
 })
+export const pressKeySchema = z.enum(['enter', 'space'])
 const evidenceFields = {
   description: z.string().optional(), hoverRepair: hoverRepairSchema.optional(), trap: trapSchema.optional(),
   dynamic: z.boolean().optional(), nearbyText: nearbyTextSchema.optional(), contrast: contrastSchema.optional(),
   /** A repeatable selector whose current matches all react to the mouse. Used for content drawn by script. */
   pattern: z.string().max(512).optional(), textEntry: z.boolean().optional(),
+  /** Keys that the page already handles on this control. A repair must leave them alone. */
+  handledKeys: z.array(pressKeySchema).optional(),
 }
 export const barrierSchema = z.strictObject({
   id: z.string(), kind, selector, severity: z.enum(['blocks', 'hinders', 'minor']),
@@ -92,14 +95,24 @@ export const controlSchema = z.strictObject({
   required: z.boolean(), options: z.array(z.string()), behaviorExcluded: z.boolean(), hover: z.boolean().optional(), draggableBefore: selector.optional(), readOnly: z.boolean().optional(), scripted: z.boolean().optional(), delegate: selector.optional(), ancestors: z.array(selector).optional(),
   /** The hidden native field that this visible label operates. */
   labelFor: selector.optional(), pointer: z.boolean().optional(), pattern: z.string().max(512).optional(), textEntry: z.boolean().optional(),
+  /** A real button, link or field that Tab can reach. */
+  native: z.boolean().optional(),
   /** Already the selected tab, option or radio, so choosing it again changes nothing. */
   chosen: z.boolean().optional(),
   /** The page listens for clicks on this text field, for example to open a list. */
   opensOnClick: z.boolean().optional(), lookalike: z.string().max(512).optional(),
+  /** Elements around this one that listen for clicks, often on behalf of what is inside them. */
+  containers: z.array(selector).optional(),
   maxLength: z.int().optional(), min: z.string().optional(), max: z.string().optional(), numeric: z.boolean().optional(),
+  /** The `pattern` attribute of a field. */
+  accepts: z.string().max(200).optional(),
+  /** What a person would do before pressing this: empty fields in front of it, and other things to click there. */
+  before: z.strictObject({ fields: z.array(selector), others: z.array(z.strictObject({ selector, group: selector })) }).optional(),
 })
+/** What one press did. `clicks` and `changes` tell a control that acts once from one that acts twice. */
+export const pressSchema = z.strictObject({ pass: z.boolean(), clicks: z.int().nonnegative(), changes: z.int().nonnegative() })
 export const observationSchema = z.strictObject({
-  effects: z.array(z.string()), hover: z.boolean().optional(), manual: z.array(manualCheckSchema).optional(), controls: z.array(controlSchema), interrupted: z.boolean().optional(),
+  effects: z.array(z.string()), press: pressSchema.optional(), hover: z.boolean().optional(), manual: z.array(manualCheckSchema).optional(), controls: z.array(controlSchema), interrupted: z.boolean().optional(),
 })
 /** Where keyboard focus is, in relation to the control a step wants. Shared by the simulated and the real walk. */
 export const positionSchema = z.strictObject({
@@ -135,6 +148,12 @@ export const stepResultSchema = z.strictObject({
   keys: z.int().nonnegative().optional(),
   /** Style properties that changed on the operated control, for example the colour of a chosen option. */
   restyled: z.array(z.string()).optional(),
+  /** Enter and Space tried on their own, each on a fresh copy of the page. */
+  presses: z.strictObject({ enter: pressSchema.optional(), space: pressSchema.optional() }).optional(),
+  /** How many key handlers hear a key pressed on this control. */
+  keyHandlers: z.int().nonnegative().optional(),
+  /** Not a native button, but announced as one, so people expect Enter and Space. */
+  announcedButton: z.boolean().optional(),
 })
 export const effortSchema = z.strictObject({ keys: z.int().nonnegative(), stops: z.int().nonnegative() })
 export const effortNoteSchema = z.strictObject({
@@ -254,10 +273,18 @@ export type Stopped = z.infer<typeof stoppedSchema>
 export type Effort = z.infer<typeof effortSchema>
 export type Position = z.infer<typeof positionSchema>
 export type NavigationNotice = z.infer<typeof navigationNoticeSchema>
+export type PressKey = z.infer<typeof pressKeySchema>
+export type PressBy = PressKey | 'mouse'
+export type Press = z.infer<typeof pressSchema>
 
 export interface PagePort {
   inspect(source: Source, extras: boolean): Promise<Inspection>
   runTask(source: Source, task: Task): Promise<TaskResult>
   observeClick?(source: Source, selector: string, setup?: Step[]): Promise<Observation>
+  /**
+   * Does every step but the last with the mouse, then operates the last control once. It tries the ways in `by` in turn
+   * and stops after the first one that did anything, because the page is no longer fresh then. Empty when it could not get there.
+   */
+  pressOnce?(source: Source, steps: Step[], by: PressBy[]): Promise<Press[]>
   navigationNotices?(): NavigationNotice[]
 }
