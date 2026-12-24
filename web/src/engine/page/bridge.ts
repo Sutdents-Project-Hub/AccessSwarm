@@ -1,3 +1,4 @@
+import axeSource from 'axe-core/axe.min.js?raw'
 import agent from 'virtual:page-agent'
 import type { NavigationNotice, PagePort, Source, TaskResult } from '../contracts'
 import { preparePage } from './html'
@@ -30,10 +31,12 @@ export interface Sandbox {
 }
 
 export function mountSandbox(container: HTMLElement, source: Source, options?: {
-  title?: string; onEscape?: () => void; onError?: (error: Error) => void; automatedFocus?: boolean
+  title?: string; onEscape?: () => void; onError?: (error: Error) => void; automatedFocus?: boolean; playbackOnly?: boolean
 }): Sandbox {
   let nonce = crypto.randomUUID()
-  const page = preparePage(source, { nonce, agent, parentOrigin: location.origin })
+  // Keep each script realm fresh, but load the scanner only in frames that can inspect.
+  const setup = options?.playbackOnly ? agent : axeSource + '\n;' + agent
+  const page = preparePage(source, { nonce, agent: setup, parentOrigin: location.origin })
   const frame = document.createElement('iframe')
   frame.title = options?.title ?? 'Page under test'
   frame.setAttribute('sandbox', source.mode === 'user' ? 'allow-scripts' : 'allow-scripts allow-forms')
@@ -103,7 +106,7 @@ export function mountSandbox(container: HTMLElement, source: Source, options?: {
     initialLoad = false
     ready = waitForAgent()
     nonce = crypto.randomUUID()
-    frame.srcdoc = preparePage(source, { nonce, agent, parentOrigin: location.origin }).html
+    frame.srcdoc = preparePage(source, { nonce, agent: setup, parentOrigin: location.origin }).html
   }
 
   function receive(event: MessageEvent): void {
@@ -162,14 +165,14 @@ export function mountSandbox(container: HTMLElement, source: Source, options?: {
 
 export function createBrowserPagePort(container: HTMLElement): PagePort {
   const notices = new Map<string, NavigationNotice>()
-  const viewportStyle = 'position:fixed;left:-10000px;top:0;width:880px;height:720px;pointer-events:none'
-  async function probe<T>(source: Source, check: (sandbox: Sandbox) => Promise<T>): Promise<T> {
+  const viewportStyle = 'position:fixed;left:0;top:0;opacity:0;width:880px;height:720px;pointer-events:none'
+  async function probe<T>(source: Source, check: (sandbox: Sandbox) => Promise<T>, scan = false): Promise<T> {
     const viewport = document.createElement('div')
     viewport.style.cssText = viewportStyle
     const previousFocus = document.activeElement
     container.append(viewport)
     try {
-      const sandbox = mountSandbox(viewport, source, { title: 'Temporary accessibility check', automatedFocus: true })
+      const sandbox = mountSandbox(viewport, source, { title: 'Temporary accessibility check', automatedFocus: true, playbackOnly: !scan })
       try {
         await sandbox.ready
         sandbox.frame.focus({ preventScroll: true })
@@ -188,7 +191,7 @@ export function createBrowserPagePort(container: HTMLElement): PagePort {
   }
 
   return {
-    inspect: (source, extras) => probe(source, (sandbox) => sandbox.request({ command: 'inspect', extras })),
+    inspect: (source, extras) => probe(source, (sandbox) => sandbox.request({ command: 'inspect', extras }), true),
     navigationNotices: () => {
       const result = [...notices.values()]
       notices.clear()
@@ -207,7 +210,11 @@ export function createBrowserPagePort(container: HTMLElement): PagePort {
         const keys = await probe(source, (sandbox) => sandbox.request({ command: 'task', task }))
         if (keys.pass || task.steps.some((step) => step.success.kind === 'effect')) return keys
         const mouse = await probe(source, (sandbox) => sandbox.request({ command: 'task', task, mouse: true }))
-        return { ...keys, steps: keys.steps.map((step, index) => ({ ...step, mousePass: mouse.steps[index]?.pass === true })) }
+        return { ...keys, steps: keys.steps.map((step, index) => ({
+          ...step, mousePass: mouse.steps[index]?.pass === true,
+          ...(mouse.steps[index]?.interaction && { interaction: mouse.steps[index].interaction }),
+          ...(mouse.steps[index]?.dynamic && { dynamic: true }),
+        })) }
       } catch (error) {
         if (!(error instanceof PreviewNavigation)) throw error
         const result: TaskResult = {

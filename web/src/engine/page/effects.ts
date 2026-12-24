@@ -9,9 +9,11 @@ const timeout = setTimeout.bind(window)
 const query = document.querySelectorAll.bind(document)
 const parseUrl = URL
 const mouseTypes = new Set(['click', 'pointerdown', 'pointerup', 'mousedown', 'mouseup'])
+const hoverTypes = new Set(['pointerover', 'pointerenter', 'mouseover', 'mouseenter', 'pointermove', 'mousemove'])
 const listeners = new WeakSet<EventTarget>()
+const hoverListeners = new WeakSet<EventTarget>()
 const clickable = 'button,input,select,textarea,a[href],area[href],summary,[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link],[onclick],[onpointerdown],[onpointerup],[onmousedown],[onmouseup]'
-const delegateTargets = 'a,div,span,li,label,p,img,article,tr,[data-action],[data-href],[tabindex]'
+const delegateTargets = 'a,div,span,li,label,p,img,article,tr,td,th,option,[data-action],[data-href],[tabindex]'
 const textMarkup = 'br,wbr,strong,b,em,i,small,s,u,mark,sub,sup,abbr'
 
 export const listen = nativeListen
@@ -24,6 +26,7 @@ export const settle = (delay = 0) => new Promise<void>((resolve) => timeout(reso
 
 export function installListenerDiscovery() {
   EventTarget.prototype.addEventListener = function (type, handler, options) {
+    if (handler && hoverTypes.has(type)) hoverListeners.add(this)
     if (handler && mouseTypes.has(type)) listeners.add(this)
     return nativeListen.call(this, type, handler, options)
   }
@@ -32,6 +35,10 @@ export function installListenerDiscovery() {
 export function hasMouseHandler(element: Element): boolean {
   return listeners.has(element) || Array.from(mouseTypes, (type) => Reflect.get(element, 'on' + type))
     .some((value) => typeof value === 'function')
+}
+
+export function hasHoverHandler(element: Element): boolean {
+  return hoverListeners.has(element) || [...hoverTypes].some((key) => typeof Reflect.get(element, 'on' + key) === 'function')
 }
 
 export function hasClickBehavior(element: Element): boolean {
@@ -120,12 +127,63 @@ export function observedEffects(): string[] {
   return [...findings].map((effect) => effect.slice(0, 2048)).sort().slice(0, 32)
 }
 
-export function mouseClick(element: HTMLElement) {
-  const event = { bubbles: true, cancelable: true, composed: true, detail: 1, button: 0 }
-  if (nativeDispatch.call(element, new PointerEvent('pointerdown', { ...event, pointerType: 'mouse', buttons: 1 }))) {
-    nativeDispatch.call(element, new MouseEvent('mousedown', { ...event, buttons: 1 }))
+function pointer(element: HTMLElement, type: string, buttons = 0, bubbles = true) {
+  const rect = element.getBoundingClientRect()
+  const init = { bubbles, composed: bubbles, cancelable: bubbles, button: 0, buttons, detail: 1,
+    clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2 }
+  return nativeDispatch.call(element, type.startsWith('pointer') || type === 'click'
+    ? new PointerEvent(type, { ...init, pointerType: 'mouse', pointerId: 1, isPrimary: true })
+    : new MouseEvent(type, init))
+}
+
+let previousPointer: HTMLElement | undefined
+export function mouseEnter(element: HTMLElement) {
+  if (previousPointer === element) return
+  const ancestors: HTMLElement[] = []
+  for (let node: HTMLElement | null = element; node && !node.contains(previousPointer ?? null); node = node.parentElement) {
+    ancestors.unshift(node)
   }
-  nativeDispatch.call(element, new PointerEvent('pointerup', { ...event, pointerType: 'mouse' }))
-  nativeDispatch.call(element, new MouseEvent('mouseup', event))
-  nativeDispatch.call(element, new MouseEvent('click', event))
+  for (let node = previousPointer; node && !node.contains(element); node = node.parentElement ?? undefined) {
+    pointer(node, 'pointerleave', 0, false)
+    pointer(node, 'mouseleave', 0, false)
+  }
+  previousPointer = element
+  pointer(element, 'pointerover')
+  for (const node of ancestors) pointer(node, 'pointerenter', 0, false)
+  pointer(element, 'mouseover')
+  for (const node of ancestors) pointer(node, 'mouseenter', 0, false)
+  pointer(element, 'pointermove')
+  pointer(element, 'mousemove')
+}
+
+function down(element: HTMLElement) {
+  mouseEnter(element)
+  return pointer(element, 'pointerdown', 1) && pointer(element, 'mousedown', 1)
+}
+
+export function mouseClick(element: HTMLElement, focus = false) {
+  if (down(element) && focus && element.tabIndex >= 0) element.focus()
+  pointer(element, 'pointerup')
+  pointer(element, 'mouseup')
+  pointer(element, 'click')
+}
+
+export function mouseDrag(item: HTMLElement, destination: HTMLElement) {
+  const dataTransfer = new DataTransfer()
+  function drag(node: HTMLElement, type: string) {
+    const { left, top, width, height } = node.getBoundingClientRect()
+    return nativeDispatch.call(node, new DragEvent(type, {
+      dataTransfer, bubbles: true, cancelable: true, clientX: left + width / 2, clientY: top + height / 3,
+    }))
+  }
+  down(item)
+  if (drag(item, 'dragstart')) {
+    pointer(destination, 'pointermove', 1)
+    pointer(destination, 'mousemove', 1)
+    drag(destination, 'dragenter')
+    if (!drag(destination, 'dragover')) drag(destination, 'drop')
+    drag(item, 'dragend')
+  }
+  pointer(destination, 'pointerup')
+  pointer(destination, 'mouseup')
 }

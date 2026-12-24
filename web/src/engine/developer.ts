@@ -29,11 +29,9 @@ function withStyle(context: Context, rules: string): string {
   return attributes(context, { style: before + (before.trimEnd().endsWith(';') || !before ? ' ' : '; ') + rules })
 }
 
-function insertInside({ source, element }: Context, markup: string, atStart = false): string {
-  const location = element.sourceCodeLocation
-  const offset = atStart ? location?.startTag?.endOffset : location?.endTag?.startOffset
-  if (offset === undefined) return source.html
-  return source.html.slice(0, offset) + markup + source.html.slice(offset)
+function scriptAfterEdit(context: Context, html: string, code: string): string {
+  return script({ ...context, source: { ...context.source, html },
+    related: elements(parse(html, { sourceCodeLocationInfo: true })) }, code)
 }
 
 function escapeHtml(value: string): string {
@@ -49,7 +47,7 @@ function script(context: Context, body: string): string {
   return context.source.html.slice(0, offset) + block + context.source.html.slice(offset)
 }
 
-const clickKinds = ['click-only-upload', 'custom-select', 'unreachable-menu', 'failed-activation', 'unreachable-control'] as const
+const clickKinds = ['failed-submit', 'hover-menu', 'click-only-upload', 'custom-select', 'unreachable-menu', 'failed-activation', 'unreachable-control'] as const
 
 function revealHoverMenu(context: Context, restoreFocus = false): string {
   const repair = context.barrier.hoverRepair
@@ -69,11 +67,66 @@ function revealHoverMenu(context: Context, restoreFocus = false): string {
   return html.slice(0, offset) + '\n<style>' + css + '</style>\n' + html.slice(offset)
 }
 
+function activation(hover: boolean) {
+  return `function activateControl() {
+  const event = { bubbles: true, cancelable: true, composed: true, button: 0, detail: 1 };${hover ? `
+  const chain = [];
+  for (let node = control; node; node = node.parentElement) chain.unshift(node);
+  control.dispatchEvent(new PointerEvent('pointerover', { ...event, pointerType: 'mouse' }));
+  for (const node of chain) node.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+  control.dispatchEvent(new MouseEvent('mouseover', event));
+  for (const node of chain) node.dispatchEvent(new MouseEvent('mouseenter'));
+  control.dispatchEvent(new PointerEvent('pointermove', { ...event, pointerType: 'mouse' }));
+  control.dispatchEvent(new MouseEvent('mousemove', event));` : ''}
+  control.dispatchEvent(new PointerEvent('pointerdown', { ...event, pointerType: 'mouse', buttons: 1 }));
+  control.dispatchEvent(new MouseEvent('mousedown', { ...event, buttons: 1 }));
+  control.dispatchEvent(new PointerEvent('pointerup', { ...event, pointerType: 'mouse' }));
+  control.dispatchEvent(new MouseEvent('mouseup', event));
+  control.click();
+}
+control.addEventListener('keydown', (event) => {
+  if (event.target !== control || event.repeat || !['Enter', ' '].includes(event.key)) return;
+  event.preventDefault();
+  if (event.key === 'Enter') activateControl();
+});
+control.addEventListener('keyup', (event) => {
+  if (event.target !== control || event.key !== ' ') return;
+  event.preventDefault();
+  activateControl();
+});`
+}
+
+// No start tag exists for a runtime insertion. Bind only the observed, stable id.
+function bindDynamic(source: Source, barrier: Barrier): string | undefined {
+  if (!barrier.dynamic || !/^#[A-Za-z_][\w-]*$/.test(barrier.selector)
+    || !clickKinds.some((kind) => barrier.kind === kind)) return
+  const block = `
+<script>
+(() => {
+  const bound = new WeakSet();
+  function bind() {
+    const control = document.querySelector(${JSON.stringify(barrier.selector)});
+    if (!control || bound.has(control)) return;
+    bound.add(control);
+    if (control.tabIndex < 0) control.tabIndex = 0;
+    ${activation(barrier.kind === 'hover-menu').replaceAll('\n', '\n    ')}
+  }
+  bind();
+  new MutationObserver(bind).observe(document.body, { subtree: true, childList: true });
+})();
+</script>
+`
+  const body = elements(parse(source.html, { sourceCodeLocationInfo: true })).find((node) => node.tagName === 'body')
+  const offset = body?.sourceCodeLocation?.endTag?.startOffset ?? source.html.length
+  return source.html.slice(0, offset) + block + source.html.slice(offset)
+}
+
 export const strategies: readonly Strategy[] = Object.freeze([
   {
     id: 'add-focus-semantics',
     kinds: clickKinds,
     apply: (context) => {
+      if (context.barrier.hoverRepair) return context.source.html
       const native = ['button', 'select', 'textarea', 'input', 'summary', 'tr', 'td', 'th', 'li']
       const nestedControl = elements(context.element).some((child) => ['button', 'input', 'select', 'textarea', 'summary'].includes(child.tagName)
         || (child.tagName === 'a' && attr(child, 'href') !== undefined)
@@ -106,7 +159,7 @@ export const strategies: readonly Strategy[] = Object.freeze([
   {
     id: 'expose-error-announcement',
     kinds: ['silent-error'],
-    apply: (context) => attributes(context, { role: 'alert', 'aria-atomic': 'true' }),
+    apply: (context) => attributes(context, { 'aria-live': 'assertive', 'aria-atomic': 'true' }),
   },
   {
     id: 'increase-text-size',
@@ -127,34 +180,18 @@ export const strategies: readonly Strategy[] = Object.freeze([
     id: 'show-status-text',
     kinds: ['colour-only-status'],
     apply: (context) => {
-      const title = attr(context.element, 'title')
-      return title ? insertInside(context, escapeHtml(title)) : context.source.html
+      const title = attr(context.element, 'title') || attr(context.element, 'aria-label')
+      const end = context.element.sourceCodeLocation?.endTag?.endOffset
+      if (!title || !end) return context.source.html
+      return context.source.html.slice(0, end) + ' ' + escapeHtml(title) + context.source.html.slice(end)
     },
   },
   {
     id: 'mirror-click-on-keyboard',
     kinds: clickKinds,
     apply: (context) => {
-      const html = strategies[0].apply(context)
-      return script({ ...context, source: { ...context.source, html }, related: elements(parse(html, { sourceCodeLocationInfo: true })) },
-        `function activateControl() {
-  const event = { bubbles: true, cancelable: true, composed: true, button: 0 };
-  control.dispatchEvent(new PointerEvent('pointerdown', { ...event, pointerType: 'mouse', buttons: 1 }));
-  control.dispatchEvent(new MouseEvent('mousedown', { ...event, buttons: 1 }));
-  control.dispatchEvent(new PointerEvent('pointerup', { ...event, pointerType: 'mouse' }));
-  control.dispatchEvent(new MouseEvent('mouseup', event));
-  control.click();
-}
-control.addEventListener('keydown', (event) => {
-  if (event.target !== control || event.repeat || !['Enter', ' '].includes(event.key)) return;
-  event.preventDefault();
-  if (event.key === 'Enter') activateControl();
-});
-control.addEventListener('keyup', (event) => {
-  if (event.target !== control || event.key !== ' ') return;
-  event.preventDefault();
-  activateControl();
-});`)
+      if (context.barrier.hoverRepair) return context.source.html
+      return scriptAfterEdit(context, strategies[0].apply(context), activation(context.barrier.kind === 'hover-menu'))
     },
   },
   {
@@ -168,9 +205,37 @@ control.addEventListener('keyup', (event) => {
     apply: (context) => revealHoverMenu(context, true),
   },
   {
+    id: 'allow-tab-exit',
+    kinds: ['focus-trap'],
+    apply: (context) => {
+      if (!context.barrier.trap) return context.source.html
+      const hint = 'Press Escape then Tab or Shift+Tab to leave this field.'
+      const html = attributes(context, { 'data-tab-exit': 'Escape',
+        'aria-description': [attr(context.element, 'aria-description'), hint].filter(Boolean).join(' ') })
+      return scriptAfterEdit(context, html, `let exit = false;
+control.addEventListener('keydown', (event) => {
+  if (event.target !== control) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    exit = true;
+  } else if (event.key === 'Tab' && exit) {
+    exit = false;
+    event.stopImmediatePropagation();${context.barrier.trap.reason === 'refocused' ? `
+    const release = event => event.stopImmediatePropagation();
+    for (const type of ['blur', 'focusout']) {
+      control.addEventListener(type, release, { capture: true, once: true });
+      setTimeout(() => control.removeEventListener(type, release, true), 0);
+    }` : ''}
+  } else if (event.key !== 'Shift') exit = false;
+}, true);
+control.addEventListener('blur', () => { exit = false; }, true);`)
+    },
+  },
+  {
     id: 'add-dialog-escape',
     kinds: ['focus-trap'],
-    apply: (context) => script(context, `const dialog = control.closest('dialog,[role="dialog"]');
+    apply: (context) => context.barrier.trap ? context.source.html : script(context, `const dialog = control.closest('dialog,[role="dialog"]');
 if (!dialog) return;
 let trigger;
 document.addEventListener('click', (event) => {
@@ -188,7 +253,7 @@ window.addEventListener('keydown', (event) => {
   {
     id: 'add-keyboard-reorder',
     kinds: ['drag-only-ordering'],
-    apply: (context) => script(context, `const item = control.closest('[draggable="true"]');
+    apply: (context) => scriptAfterEdit(context, attributes(context, { tabindex: '0' }), `const item = control.closest('[draggable="true"]');
 if (!item) return;
 control.addEventListener('keydown', (event) => {
   if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
@@ -211,7 +276,14 @@ export function unifiedDiff(before: string, after: string): string {
 export function proposeRule(source: Source, barrier: Barrier, attempt: number, tried: ReadonlySet<string>, onlyStrategy?: string): Patch | undefined {
   const document = parse(source.html, { sourceCodeLocationInfo: true })
   const element = findElement(document, barrier.selector)
-  if (!element) return
+  if (!element) {
+    const strategy = 'bind-rendered-control'
+    if (tried.has(strategy) || (onlyStrategy && onlyStrategy !== strategy)) return
+    const after = bindDynamic(source, barrier)
+    if (!after || !inputHtml.safeParse(after).success) return
+    return { id: barrier.id + '/' + attempt, barrierId: barrier.id, attempt, strategy,
+      author: 'rules', before: source.html, after, diff: unifiedDiff(source.html, after) }
+  }
   const selector = attr(element, 'id') && barrier.selector.startsWith('#') ? barrier.selector : nodeSelector(element)
   const context = { source, element, selector, related: elements(document), barrier }
   for (const strategy of strategies) {

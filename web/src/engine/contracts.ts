@@ -15,14 +15,15 @@ export const kind = z.enum([
 export const verificationStatusSchema = z.enum(['passed', 'failed', 'needs-manual-confirmation', 'not-verified'])
 export const manualCheckSchema = z.strictObject({
   selector: selector.optional(), description: z.string(),
-  reason: z.enum(['no-observed-effect', 'interrupted']),
+  reason: z.enum(['no-observed-effect', 'interrupted', 'uncertain']),
 })
 export const navigationNoticeSchema = z.strictObject({ selector: selector.optional(), description: z.string() })
+const trapSchema = z.strictObject({ selector, reason: z.enum(['cancelled', 'refocused']) })
 const hoverRepairSchema = z.strictObject({ selector: z.string(), declarations: z.string() })
 export const barrierSchema = z.strictObject({
   id: z.string(), kind, selector, severity: z.enum(['blocks', 'hinders', 'minor']),
   wcag: z.array(z.string()), who: z.array(z.enum(['keyboard', 'low-vision', 'screen-reader', 'colour-vision'])),
-  evidence: z.string(), description: z.string().optional(), hoverRepair: hoverRepairSchema.optional(), taskIds: z.array(z.string()),
+  evidence: z.string(), description: z.string().optional(), hoverRepair: hoverRepairSchema.optional(), trap: trapSchema.optional(), dynamic: z.boolean().optional(), taskIds: z.array(z.string()),
 })
 export const predicateSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('focus'), selector }),
@@ -51,7 +52,7 @@ export const siteSchema = z.strictObject({
   seeded: z.array(z.strictObject({ kind, selector })),
 })
 export const issueSchema = z.strictObject({
-  kind, selector, evidence: z.string(), wcag: z.array(z.string()), rule: z.string().optional(), ancestors: z.array(selector).optional(), description: z.string().optional(), hoverRepair: hoverRepairSchema.optional(),
+  kind, selector, evidence: z.string(), wcag: z.array(z.string()), rule: z.string().optional(), ancestors: z.array(selector).optional(), description: z.string().optional(), hoverRepair: hoverRepairSchema.optional(), trap: trapSchema.optional(), dynamic: z.boolean().optional(),
 })
 export const focusNodeSchema = z.strictObject({
   selector, label: z.string(), tabIndex: z.number(),
@@ -60,31 +61,56 @@ export const focusNodeSchema = z.strictObject({
 export const controlSchema = z.strictObject({
   selector, tag: z.string(), type: z.string(), role: z.string(), label: z.string(), description: z.string().optional(),
   form: selector.nullable(), href: z.string().nullable(), disabled: z.boolean(),
-  required: z.boolean(), options: z.array(z.string()), behaviorExcluded: z.boolean(), scripted: z.boolean().optional(), delegate: selector.optional(), ancestors: z.array(selector).optional(),
+  required: z.boolean(), options: z.array(z.string()), behaviorExcluded: z.boolean(), hover: z.boolean().optional(), draggableBefore: selector.optional(), readOnly: z.boolean().optional(), scripted: z.boolean().optional(), delegate: selector.optional(), ancestors: z.array(selector).optional(),
 })
 export const observationSchema = z.strictObject({
-  effects: z.array(z.string()), controls: z.array(controlSchema), interrupted: z.boolean().optional(),
+  effects: z.array(z.string()), hover: z.boolean().optional(), controls: z.array(controlSchema), interrupted: z.boolean().optional(),
 })
 export const inspectionSchema = z.strictObject({
   order: z.array(focusNodeSchema),
   controls: z.array(controlSchema),
   forms: z.array(selector),
-  issues: z.array(issueSchema), noEffect: z.array(selector).optional(),
+  issues: z.array(issueSchema), uncertain: z.array(manualCheckSchema).optional(), noEffect: z.array(selector).optional(),
   exploredStates: z.array(z.strictObject({ path: z.array(selector), description: z.string(), revealed: z.array(selector) })).optional(),
 })
 export const stepResultSchema = z.strictObject({
-  selector, action, pass: z.boolean(), reached: z.boolean(), detail: z.string(), mousePass: z.boolean().optional(), interrupted: navigationNoticeSchema.optional(),
+  selector, action, pass: z.boolean(), reached: z.boolean(), detail: z.string(), mousePass: z.boolean().optional(),
+  trap: trapSchema.optional(), dynamic: z.boolean().optional(), interaction: kind.optional(), interrupted: navigationNoticeSchema.optional(),
 })
 export const taskResultSchema = z.strictObject({
   taskId: z.string(), pass: z.boolean(), steps: z.array(stepResultSchema),
-  focusPath: z.array(selector), hiddenFocus: z.array(selector),
+  issues: z.array(issueSchema).optional(), focusPath: z.array(selector), hiddenFocus: z.array(selector),
 })
 export const checkSchema = z.strictObject({ name: z.string(), pass: z.boolean(), detail: z.string() })
 export const verdictSchema = z.strictObject({
   patchId: z.string(), pass: z.boolean(), checks: z.array(checkSchema), reason: z.string().optional(),
 })
+export const maxProposalBytes = 12 * 1024
+export const modelProposalSchema = z.strictObject({
+  barrier: z.strictObject({ kind, selector, evidence: z.string().max(2048) }),
+  source: z.string().min(1).refine((value) => new TextEncoder().encode(value).length <= maxProposalBytes),
+  consent: z.literal(true),
+  feedback: z.strictObject({
+    reason: z.string().max(1024),
+    step: z.strictObject({ selector, action, detail: z.string().max(512) }).optional(),
+  }).optional(),
+})
+export const editsSchema = z.strictObject({
+  edits: z.array(z.strictObject({ find: z.string().min(1).max(4096), replace: z.string().max(4096) })).min(1).max(8),
+})
+export const usageSchema = z.strictObject({
+  inputTokens: z.int().nonnegative(), cachedTokens: z.int().nonnegative(),
+  outputTokens: z.int().nonnegative(), reasoningTokens: z.int().nonnegative(),
+})
+export const modelMetaSchema = z.strictObject({
+  model: z.string().regex(/^[a-zA-Z0-9._-]{1,96}$/), usage: usageSchema.optional(),
+})
+export const modelAnswerSchema = editsSchema.extend(modelMetaSchema.shape)
+export const modelEventSchema = modelMetaSchema.extend({ call: z.int().min(1).max(2) })
+export type ModelProposal = z.infer<typeof modelProposalSchema>
+export type ModelUsage = z.infer<typeof usageSchema>
 export const patchSchema = z.strictObject({
-  id: z.string(), barrierId: z.string(), attempt: z.number().int().min(1).max(4),
+  id: z.string(), barrierId: z.string(), attempt: z.number().int().min(1).max(6), model: modelEventSchema.optional(),
   strategy: z.string(), author: z.enum(['rules', 'model']),
   before: z.string(), after: z.string(), diff: z.string(),
 })
@@ -95,15 +121,15 @@ const eventPayload = z.discriminatedUnion('type', [
     inspection: inspectionSchema, tasks: z.array(taskResultSchema), barriers: z.array(barrierSchema),
   }) }),
   z.object({ type: z.literal('board.changed'), agent: z.literal('coordinator'), data: z.strictObject({
-    barrierId: z.string(), state: stateSchema, reason: z.string().optional(),
+    barrierId: z.string(), state: stateSchema, discovered: barrierSchema.optional(), revision: z.number().int().optional(), reason: z.string().optional(),
   }) }),
   z.object({ type: z.literal('developer.proposed'), agent: z.literal('developer'), data: patchSchema }),
   z.object({ type: z.literal('developer.skipped'), agent: z.literal('developer'), data: z.strictObject({
-    barrierId: z.string(), reason: z.string(),
+    barrierId: z.string(), reason: z.string(), model: modelEventSchema.optional(),
   }) }),
   z.object({ type: z.literal('reviewer.decided'), agent: z.literal('reviewer'), data: verdictSchema }),
   z.object({ type: z.literal('run.finished'), agent: z.literal('coordinator'), data: z.strictObject({
-    passedTasks: z.number().int(), totalTasks: z.number().int(), handoffs: z.number().int(),
+    passedTasks: z.number().int(), totalTasks: z.number().int(), handoffs: z.number().int(), cardLimit: z.number().int().optional(), omitted: z.number().int().optional(),
   }) }),
 ])
 export const eventSchema = z.intersection(

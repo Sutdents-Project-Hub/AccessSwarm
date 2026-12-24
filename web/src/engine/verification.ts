@@ -6,9 +6,12 @@ export function manualChecksFor(inspection: Inspection, results: TaskResult[], n
     description: inspection.controls.find((control) => control.selector === selector)?.description ?? selector,
     reason: 'no-observed-effect',
   }))
+  checks.push(...inspection.uncertain ?? [])
   for (const notice of navigation) checks.push({ ...notice, reason: 'interrupted' })
   for (const result of results) {
     for (const step of result.steps) {
+      if (step.pass) continue
+      if (step.mousePass === false && step === result.steps.find((entry) => !entry.pass)) checks.push({ selector: step.selector, description: 'The mouse action also failed. Confirm the workflow.', reason: 'uncertain' })
       if (step.interrupted) checks.push({ ...step.interrupted, reason: 'interrupted' })
     }
   }

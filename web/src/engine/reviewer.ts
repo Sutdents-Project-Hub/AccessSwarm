@@ -22,12 +22,28 @@ export async function review(port: PagePort, input: ReviewInput, baseline?: {
   const target = findingKey(input.target)
   const unresolved = collectBarriers(inspection, input.tasks, results).some((barrier) => barrier.id === target)
     || (input.target.kind === 'removed-focus-ring' && results.some((result) => result.hiddenFocus.includes(input.target.selector)))
-  const affected = results.filter((result) => input.target.taskIds.includes(result.taskId))
-  const hasTaskEvidence = affected.length === input.target.taskIds.length && affected.every((result) => result.pass)
+  const progress: string[] = []
+  const hasTaskEvidence = input.target.taskIds.every((id) => {
+    const before = original.results.find((row) => row.taskId === id)
+    const after = results.find((row) => row.taskId === id)
+    const task = input.tasks.find((row) => row.id === id)
+    if (!before || !after || !task || after.steps.length !== task.steps.length) return false
+    const index = before.steps.findIndex((step) => !step.pass)
+    if (index < 0) return after.pass
+    const step = before.steps[index]
+    if ((step.trap?.selector ?? step.selector) !== input.target.selector) return false
+    if (!after.steps.slice(0, index + 1).every((entry) => entry.pass && !entry.interrupted)) return false
+    const next = after.steps.findIndex((entry) => !entry.pass)
+    if (!after.pass && (next <= index || after.steps[next].interrupted)) return false
+    progress.push(id + ' advanced from ' + index + ' to ' + (after.pass ? task.steps.length : next) + '/' + task.steps.length)
+    return true
+  })
   const newViolations = additionalAxeViolations(original.inspection.issues, inspection.issues, input.original.html, input.candidate.html)
-  const brokenSteps = original.results.flatMap((result, taskIndex) => result.steps.flatMap((step, index) =>
-    step.pass && !results[taskIndex]?.steps[index]?.pass ? [step.selector] : [],
-  ))
+  const brokenSteps = original.results.flatMap((result, taskIndex) => {
+    const after = results[taskIndex]
+    if (result.pass && !after?.pass) return [result.taskId]
+    return result.steps.flatMap((step, index) => step.pass && !after?.steps[index]?.pass ? [step.selector] : [])
+  })
   const oldHidden = new Set([
     ...original.inspection.issues.filter((issue) => issue.kind === 'removed-focus-ring').map((issue) => issue.selector),
     ...original.results.flatMap((result) => result.hiddenFocus),
@@ -40,7 +56,7 @@ export async function review(port: PagePort, input: ReviewInput, baseline?: {
     {
       name: 'Target task or check',
       pass: !unresolved && hasTaskEvidence,
-      detail: !unresolved && hasTaskEvidence ? 'The previously failing check now passes.'
+      detail: !unresolved && hasTaskEvidence ? progress.join(', ') || 'The previously failing check now passes.'
         : 'The target check still fails at ' + input.target.selector + '.',
     },
     {

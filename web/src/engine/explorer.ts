@@ -25,22 +25,30 @@ function taskFindings(inspection: Inspection, task: Task, result: TaskResult): F
     const control = inspection.controls.find((entry) => entry.selector === step.selector)
     // A failed step can make later controls in the same workflow legitimately unavailable.
     if (result.steps.slice(0, index).some((previous) => !previous.pass)) return []
-    const kind = control?.behaviorExcluded ? 'failed-activation'
+    const next = task.steps[index + 1]?.success
+    const choice = next?.kind === 'text' && next.selector === step.selector
+    const kind = step.trap ? 'focus-trap'
+      : control?.behaviorExcluded ? 'failed-activation'
       : step.action === 'upload' && control?.type !== 'file' ? 'click-only-upload'
       : step.action === 'escape' ? 'focus-trap'
       : step.action === 'arrow-up' && spec.success.kind === 'before' ? 'drag-only-ordering'
-      : control?.role === 'combobox' ? 'custom-select'
+      : control?.role === 'combobox' || choice ? 'custom-select'
+      : step.interaction ?? (control?.hover ? 'hover-menu'
       : spec.success.kind === 'attribute' && spec.success.name === 'aria-expanded' ? 'unreachable-menu'
       : spec.success.kind === 'submitted' ? 'failed-submit'
-      : !step.reached ? 'unreachable-control' : 'failed-activation'
+      : !step.reached ? 'unreachable-control' : 'failed-activation')
     const evidence = control?.behaviorExcluded ? 'The sandbox excluded a script or navigation used by this control.' : step.detail
-    return [{ issue: { kind, selector: step.selector, evidence, description: spec.description ?? control?.description, wcag: ['2.1.1'] }, taskId: task.id }]
+    return [{ issue: { kind, selector: step.trap?.selector ?? step.selector, evidence,
+      ...(step.trap && { trap: step.trap }), ...(step.dynamic && { dynamic: true }),
+      description: step.trap ? inspection.controls.find((node) => node.selector === step.trap?.selector)?.description
+        : spec.description ?? control?.description, wcag: [step.trap ? '2.1.2' : '2.1.1'] }, taskId: task.id }]
   })
 }
 
 export function collectBarriers(inspection: Inspection, tasks: Task[], results: TaskResult[]): Barrier[] {
   const findings: Finding[] = [
     ...inspection.issues.map((issue) => ({ issue })),
+    ...results.flatMap((result) => (result.issues ?? []).map((issue) => ({ issue }))),
     ...results.flatMap((result, index) => taskFindings(inspection, tasks[index], result)),
   ]
   const barriers = new Map<string, Barrier>()
@@ -48,15 +56,17 @@ export function collectBarriers(inspection: Inspection, tasks: Task[], results: 
     const id = findingKey(issue)
     const previous = barriers.get(id)
     if (previous) {
+      if (issue.trap) previous.trap = issue.trap
+      if (taskId) previous.severity = 'blocks'
       if (taskId && !previous.taskIds.includes(taskId)) previous.taskIds.push(taskId)
       continue
     }
-    const { kind, evidence, selector, wcag, description, hoverRepair } = issue
+    const { kind, evidence, selector, wcag, description, hoverRepair, trap, dynamic } = issue
     const who: Barrier['who'] = keyboardKinds.includes(kind) ? ['keyboard']
       : kind === 'colour-only-status' ? ['colour-vision', 'low-vision']
       : ['very-small-text', 'low-contrast'].includes(kind) ? ['low-vision'] : ['screen-reader']
     barriers.set(id, {
-      id, kind, selector, wcag, evidence, who, ...(description && { description }), ...(hoverRepair && { hoverRepair }),
+      id, kind, selector, wcag, evidence, who, ...(trap && { trap }), ...(dynamic && { dynamic }), ...(description && { description }), ...(hoverRepair && { hoverRepair }),
       severity: taskId ? 'blocks' : kind === 'very-small-text' ? 'minor' : 'hinders',
       taskIds: taskId ? [taskId] : [],
     })
@@ -75,6 +85,9 @@ function sample(type: string): string {
 
 function controlStep(control: Control): Step {
   const selector = control.selector
+  if (control.draggableBefore) {
+    return { selector, action: 'arrow-up', success: { kind: 'before', selector, other: control.draggableBefore } }
+  }
   if (control.type === 'file') {
     const value = 'sample.txt'
     return { selector, action: 'upload', value, success: { kind: 'file', selector, equals: value } }
@@ -86,6 +99,9 @@ function controlStep(control: Control): Step {
     const value = control.options.find((option) => option !== '') ?? control.options[0] ?? ''
     return { selector, action: 'select', value, success: { kind: 'value', selector, equals: value } }
   }
+  if (control.readOnly) return control.scripted
+    ? { selector, action: 'enter', success: { kind: 'activated', selector } }
+    : { selector, action: 'focus', success: { kind: 'focus', selector } }
   if (control.tag === 'textarea' || (control.tag === 'input' && !['button', 'submit', 'reset', 'image', 'color', 'range'].includes(control.type))) {
     const value = sample(control.type)
     return { selector, action: 'type', value, success: { kind: 'value', selector, equals: value } }
@@ -144,11 +160,11 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
   const work: Work[] = tasks.map((task) => ({ task, setup: [], controls: inspection.controls }))
   for (const { task, setup, controls } of work) {
     const first = task.steps[0]
-    if (first.success.kind !== 'activated') {
+    if (task.steps.length > 1 || first.success.kind !== 'activated') {
       observed.push(setup.length ? { ...task, steps: [...setup, ...task.steps] } : task)
       continue
     }
-    const { effects, controls: after, interrupted } = await port.observeClick(source, first.selector, setup)
+    const { effects, controls: after, interrupted, hover } = await port.observeClick(source, first.selector, setup)
     if (interrupted) continue
     const control = controls.find((entry) => entry.selector === first.selector)
     const state = JSON.stringify(setup.map((step) => step.selector))
@@ -156,6 +172,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
       if (!control?.delegate) noEffect.push({ selector: first.selector, state })
       continue
     }
+    if (hover && control) control.hover = true
     if (control?.delegate) evidencedDelegation.add(state + '\u001f' + control.delegate)
     const fingerprint = JSON.stringify(effects)
     // A text wrapper inside an already evidenced card does not create a separate action.

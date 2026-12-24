@@ -1,18 +1,20 @@
-import axe from 'axe-core'
+import type Axe from 'axe-core'
 import { z } from 'zod'
 import { tabbable } from 'tabbable'
 import type { Control, FocusNode, Inspection, Issue, Observation, Predicate, Step, Task, TaskResult } from '../contracts'
+import { presentationIssues, validationIssues } from './presentation'
 import { hoverIssues } from './hover'
 import { ancestorSelectors, selectorFor, caption, describe, target } from './dom'
 import { budgetKey, channel, locationCallKey, locationSetKey, requestSchema } from './protocol'
 import type { Request, Response } from './protocol'
 import {
   beginEffect, click, clock, defer, delegationRoot, dispatchEvent, hasClickBehavior,
-  installListenerDiscovery, listen, mouseClick, noteIntent, noteNavigation, observedEffects, settle, userEffectWindowMs,
+  installListenerDiscovery, listen, hasHoverHandler, mouseClick, mouseDrag, mouseEnter, noteIntent, noteNavigation, observedEffects, settle, userEffectWindowMs,
 } from './effects'
 
 z.config({ jitless: true })
 
+const axe = (window as Window & { axe?: typeof Axe }).axe
 const config = document.currentScript
 if (!(config instanceof HTMLScriptElement)) throw new Error('Missing page agent configuration.')
 const nonce = config.nonce
@@ -24,7 +26,6 @@ const stopPropagation = Event.prototype.stopImmediatePropagation
 const preventDefault = Event.prototype.preventDefault
 const nativeFocus = HTMLElement.prototype.focus
 const Keyboard = KeyboardEvent
-const Drag = DragEvent
 const selectAll = document.querySelectorAll.bind(document)
 const selectOne = document.querySelector.bind(document)
 const getStyle = getComputedStyle.bind(window)
@@ -205,7 +206,10 @@ const implicitSubmitTypes = 'text,search,url,tel,email,password,date,time,number
 function inventory(): Control[] {
   const native = 'input:not([type=hidden]),button,select,textarea,a[href],area[href],summary,[contenteditable]:not([contenteditable=false]),[tabindex],[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link]'
   return [...selectAll('body *')].flatMap((element) => {
-    const direct = hasClickBehavior(element)
+    const hover = hasHoverHandler(element)
+    const prior = element.previousElementSibling
+    const draggableBefore = element.matches('[draggable=true]') && prior?.matches('[draggable=true]') ? selectorFor(prior) : undefined
+    const direct = hasClickBehavior(element) || !!draggableBefore || (hover && !element.querySelector('button,a[href],[tabindex]'))
     const delegate = !direct ? delegationRoot(element) : undefined
     const scripted = element !== document.body && (direct || !!delegate)
     if (!element.matches(native) && !scripted) return []
@@ -222,6 +226,8 @@ function inventory(): Control[] {
       options: element instanceof HTMLSelectElement
         ? [...element.options].filter((option) => !option.disabled && !option.closest('optgroup[disabled]')).map((option) => option.value)
         : [],
+      ...(draggableBefore && { draggableBefore }), ...(hover && { hover: true }),
+      ...(element.matches('input[readonly],textarea[readonly]') && { readOnly: true }),
       behaviorExcluded: false, scripted, ...(delegate && { delegate, ancestors: ancestorSelectors(element) }),
     }]
   })
@@ -231,7 +237,8 @@ function keyEvent(element: HTMLElement, type: 'keydown' | 'keyup', key: string):
   return dispatchEvent.call(element, new Keyboard(type, { key, bubbles: true, cancelable: true, composed: true }))
 }
 
-function walkTo(element: HTMLElement, path: string[], hidden: Set<string>): boolean {
+type Trap = NonNullable<TaskResult['steps'][number]['trap']>
+function walkTo(element: HTMLElement, path: string[], hidden: Set<string>, trapped: (trap: Trap) => void): boolean {
   const visited = new Set<Element>()
   const limit = tabElements().length + 2
   for (let count = 0; count < limit; count++) {
@@ -244,7 +251,12 @@ function walkTo(element: HTMLElement, path: string[], hidden: Set<string>): bool
     const destination = nodes[(index + 1) % nodes.length]
     if (!destination) return false
     const origin = current instanceof HTMLElement ? current : document.body
-    if (keyEvent(origin, 'keydown', 'Tab')) {
+    if (origin.hasAttribute('data-tab-exit')) {
+      keyEvent(origin, 'keydown', 'Escape')
+      keyEvent(origin, 'keyup', 'Escape')
+    }
+    const allowed = keyEvent(origin, 'keydown', 'Tab')
+    if (allowed && document.activeElement === current) {
       const before = focusStyle(destination)
       nativeFocus.call(destination)
       if (document.activeElement === destination) {
@@ -254,6 +266,10 @@ function walkTo(element: HTMLElement, path: string[], hidden: Set<string>): bool
       keyEvent(destination, 'keyup', 'Tab')
     } else if (document.activeElement instanceof HTMLElement && document.activeElement !== current) {
       path.push(selectorFor(document.activeElement))
+    }
+    if (document.activeElement === origin && origin !== destination && origin !== document.body && nodes.includes(element)) {
+      trapped({ selector: selectorFor(origin), reason: allowed ? 'refocused' : 'cancelled' })
+      return false
     }
   }
   return document.activeElement === element
@@ -370,24 +386,7 @@ function extraIssues(order: FocusNode[]): Issue[] {
       || node.getAttribute('aria-labelledby')?.split(/\s+/).some((id) => document.getElementById(id)?.textContent?.trim())) continue
     add('missing-label', node, 'Placeholder text is the only field label.', ['3.3.2'])
   }
-  for (const node of selectAll('p,small,span,label,li,td')) {
-    if (!node.textContent?.trim() || node.children.length || !node.getClientRects().length) continue
-    if (getStyle(node).visibility === 'visible' && Number.parseFloat(getStyle(node).fontSize) < 12) {
-      add('very-small-text', node, 'Visible text is smaller than 12 CSS pixels.', [])
-    }
-  }
-  for (const node of selectAll('.status, [data-status], [role=status]')) {
-    const text = node.textContent?.trim() ?? ''
-    if (!/[\p{L}\p{N}]/u.test(text) && node.getAttribute('title')?.trim()
-      && node.getClientRects().length && !node.getAttribute('aria-label')) {
-      add('colour-only-status', node, 'Status has a tooltip but no visible text.', ['1.4.1'])
-    }
-  }
-  for (const node of selectAll('.error-message, [data-error]')) {
-    if (node.matches('[role=alert],[role=status],[aria-live=polite],[aria-live=assertive]')
-      || node.closest('[role=alert],[role=status],[aria-live=polite],[aria-live=assertive]')) continue
-    add('silent-error', node, 'The error region is not exposed as a live announcement.', ['4.1.3'])
-  }
+  issues.push(...presentationIssues())
   const initial = document.activeElement
   for (const { selector } of order) {
     const node = target(selector)
@@ -405,6 +404,7 @@ function extraIssues(order: FocusNode[]): Issue[] {
 
 async function inspect(extras: boolean): Promise<Inspection> {
   const order = tabPath()
+  if (!axe) throw new Error('Scanning is disabled in playback-only frames.')
   const scan = await axe.run(document, { iframes: false, resultTypes: ['violations'] })
   const issues: Issue[] = scan.violations.flatMap((violation) =>
     violation.nodes.flatMap((node) => {
@@ -419,10 +419,17 @@ async function inspect(extras: boolean): Promise<Inspection> {
       }]
     }),
   )
-  return {
-    order, issues: extras ? [...issues, ...extraIssues(order), ...(userPage ? hoverIssues() : [])] : issues,
-    controls: inventory(), forms: [...document.forms].map(selectorFor),
+  const result: Inspection = { order, issues, controls: inventory(), forms: [...document.forms].map(selectorFor) }
+  if (extras) {
+    issues.push(...extraIssues(order), ...hoverIssues())
+    const uncertain: NonNullable<Inspection['uncertain']> = []
+    simulating = true
+    try {
+      issues.push(...await validationIssues(uncertain, userPage))
+    } finally { simulating = false }
+    if (uncertain.length) result.uncertain = uncertain
   }
+  return result
 }
 
 async function observe(selector: string, setup: Step[] = []): Promise<Observation> {
@@ -439,10 +446,12 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     if (!control) return { effects: [], controls: [] }
     reportInteraction(control)
     beginEffect()
+    mouseEnter(control)
+    const hover = observedEffects().length > 0
     mouseClick(control)
     // Allow browser-side navigation policy and the frame's load event to settle as well as DOM callbacks.
     await settle(userPage ? userEffectWindowMs : 0)
-    return { effects: observedEffects(), controls: inventory() }
+    return { effects: observedEffects(), controls: inventory(), hover }
   } finally {
     simulating = false
   }
@@ -455,21 +464,21 @@ function mouseStep(element: HTMLElement, step: Step) {
     const item = target(step.success.selector)
     const destination = target(step.success.other)
     if (item && destination) {
-      dispatchEvent.call(item, new Drag('dragstart', { bubbles: true }))
-      dispatchEvent.call(destination, new Drag('drop', { bubbles: true, cancelable: true }))
+      mouseDrag(item, destination)
     }
     return
   }
   // A real click focuses native controls before their handlers run. Dialogs use that focus to restore the opener.
-  if (element.tabIndex >= 0) nativeFocus.call(element)
   clickedFile = undefined
-  mouseClick(element)
+  mouseClick(element, true)
   if (clickedFile && step.action === 'upload') sampleFile(clickedFile, step.value ?? 'sample.txt')
 }
 
 async function runTask(task: Task, mouse = false): Promise<TaskResult> {
+  const initial = new Set(selectAll('body *'))
   const focusPath: string[] = []
   const hidden = new Set<string>()
+  const issues = new Map<string, Issue>()
   const steps: TaskResult['steps'] = []
   activated = new WeakSet()
   submitted = new WeakSet()
@@ -478,23 +487,47 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
   try {
     for (const step of task.steps) {
       const element = target(step.selector)
-      const reached = element !== null && (mouse ? !!element.getClientRects().length : walkTo(element, focusPath, hidden))
+      const evidence: Pick<TaskResult['steps'][number], 'trap' | 'interaction' | 'dynamic'> = {}
+      if (element && !initial.has(element)) evidence.dynamic = true
+      const reached = element !== null && (mouse ? !!element.getClientRects().length && getStyle(element).visibility === 'visible'
+        : walkTo(element, focusPath, hidden, (trap) => { evidence.trap = trap }))
       if (step.success.kind === 'effect') beginEffect()
       if (reached) {
         if (userPage) reportInteraction(element)
-        if (mouse) mouseStep(element, step)
+        if (mouse) {
+          const nextStep = task.steps[steps.length + 1]
+          const next = nextStep && target(nextStep.selector)
+          const hiddenBefore = next && !next.getClientRects().length
+          const before = check(step.success)
+          mouseEnter(element)
+          const hover = !before && check(step.success)
+          mouseStep(element, step)
+          const choice = nextStep?.success
+          if (hover) evidence.interaction = 'hover-menu'
+          else if (choice && (choice.kind === 'text' || choice.kind === 'value') &&
+            !element.matches('input[readonly]') && element.contains(target(choice.selector)) && hiddenBefore) evidence.interaction = 'custom-select'
+          else if (hiddenBefore && next?.getClientRects().length && step.success.kind === 'attribute'
+            && !element.matches('input,[role=button]') && !next.closest('table,dialog,[role=dialog],[role=grid]')
+            && nextStep.action !== 'upload') evidence.interaction = 'unreachable-menu'
+          else if (!nextStep && element.closest('form') && element.matches('button,input[type=submit],[role=button]')
+            && ['text', 'submitted'].includes(step.success.kind)) evidence.interaction = 'failed-submit'
+        }
         else activate(element, step)
       }
-      await settle(userPage && step.success.kind === 'effect' ? userEffectWindowMs : 0)
+      if (reached) await settle(userPage && step.success.kind === 'effect' ? userEffectWindowMs : 0)
       const pass = reached && check(step.success)
+      if (!mouse && pass && ['enter', 'space', 'select'].includes(step.action)) {
+        for (const issue of presentationIssues()) issues.set(issue.kind + ' ' + issue.selector, issue)
+      }
       steps.push({
-        selector: step.selector, action: step.action, reached, pass,
-        detail: pass ? 'Observed the expected result.' : reached
+        selector: step.selector, action: step.action, reached, pass, ...evidence,
+        detail: evidence.trap ? 'Tab ' + evidence.trap.reason + ' at ' + evidence.trap.selector + ' before ' + step.selector
+          : pass ? 'Observed the expected result.' : reached
           ? 'The key did not produce the expected result.' : 'Tab did not reach the control.',
       })
     }
     return {
-      taskId: task.id, steps, focusPath, hiddenFocus: [...hidden],
+      taskId: task.id, steps, ...(issues.size && { issues: [...issues.values()] }), focusPath, hiddenFocus: [...hidden],
       pass: steps.every((step) => step.pass) && check(task.success),
     }
   } finally {
