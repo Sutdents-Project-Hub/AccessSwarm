@@ -198,7 +198,11 @@ Real pages are long, so three things keep them readable. On a visitor's own page
 Three or more findings of the same kind share one entry that opens to list the
 places. With more than 24 findings, the page drawing shows only those that stop a
 keyboard, while the lists still name everything. Words for several pictures are
-saved together and the page is checked again once, for up to a minute.
+saved together and the page is checked again once, for up to a minute. That second
+look continues the same log. Every card of the first run stays, and a described
+picture shows that the words are the visitor's. The words are stored before the
+check starts. If it ends early, or its result is too large to keep, the next
+check uses them.
 
 `results.ts` arranges the Results screen from the JSON files in
 `bench/results`. It holds no scores or page counts:

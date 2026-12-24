@@ -1,4 +1,4 @@
-import { expect, expectNoOverflow, manyControls, test, wrap } from './support'
+import { bookingPage, expect, expectNoOverflow, manyControls, pictures, test, wrap } from './support'
 import type { Page } from '@playwright/test'
 
 /* Each test repeats a problem that an outside review found in the interface. */
@@ -18,7 +18,59 @@ async function result(page: Page) {
   await expect(page.locator('.finish')).toBeVisible({ timeout: 40_000 })
   await page.locator('.finish .button-large').click()
 }
+async function describe(page: Page, words: string[]) {
+  await expect(page.locator('.words')).toBeVisible()
+  const more = page.locator('.words summary')
+  if (await more.count()) await more.click()
+  for (const [index, text] of words.entries()) await page.locator('.words input').nth(index).fill(text)
+  await page.getByRole('button', { name: 'Save and check again' }).click()
+}
+const working = (page: Page) => page.locator('.engine-frames')
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
+/** Leaves this many characters free in the tab's storage. */
+const fillStorage = (page: Page, room: number) => page.evaluate((free) => {
+  let filler = ''
+  for (let step = 4_000_000; step >= 1; step = Math.floor(step / 2)) {
+    try {
+      sessionStorage.setItem('filler', filler + 'x'.repeat(step))
+      filler += 'x'.repeat(step)
+    } catch { /* That much does not fit any more. */ }
+  }
+  sessionStorage.setItem('filler', filler.slice(free))
+}, room)
+
+test('words for a picture survive a reload on a page of almost 1 MB', async ({ page }) => {
+  const html = wrap(image('photo') + buy)
+  const comment = 'x'.repeat(990_000 - Buffer.byteLength(html) - 7)
+  await check(page, html + '<!--' + comment + '-->')
+  await result(page)
+  await describe(page, ['分類照片'])
+  await expect(page.locator('.group-fixed')).toContainText('You wrote: “分類照片”', { timeout: 40_000 })
+  await expect(page.locator('.effort-note', { hasText: 'too large' })).toHaveCount(0)
+  await page.reload()
+  await expect(page.locator('.group-fixed')).toContainText('You wrote: “分類照片”')
+  await expect(working(page)).toHaveCount(0)
+  await page.getByText('Code change').click()
+  await expect(page.locator('.diff')).toContainText('alt="分類照片"')
+})
+
+test('a tab without any room says so before a reload loses the page', async ({ page }) => {
+  await page.goto('/your-page')
+  await fillStorage(page, 0)
+  await check(page, bookingPage)
+  await result(page)
+  await expect(page.getByText('This tab has no room to keep your page. Download it before you reload.')).toBeVisible()
+})
+
+test('watching the run while the words are checked does not count as leaving', async ({ page }) => {
+  await check(page, wrap(image('photo') + buy))
+  await result(page)
+  await describe(page, ['A teal square'])
+  await page.getByRole('link', { name: 'Watch the run' }).click()
+  await expect(page).toHaveURL('/run/your-page')
+  await page.getByRole('button', { name: 'Skip to the end' }).click()
+  await expect(page.locator('.tray-done')).toContainText('You wrote: “A teal square”', { timeout: 40_000 })
+})
 
 const trap = wrap(`<label>留言<textarea onkeydown="if(event.key==='Tab')event.preventDefault()"></textarea></label><button onclick="this.textContent='收到'">送出</button>`)
 for (const [name, open, next] of [
@@ -48,6 +100,30 @@ for (const [name, open, next] of [
   await expect(frame.locator('textarea')).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(leave).toBeFocused()
+})
+
+test('described pictures stay fixed when the visitor goes back, forward and reloads', async ({ page }) => {
+  await check(page, pictures)
+  await result(page)
+  await describe(page, ['One', 'Two', 'Three', 'Four', 'Five'])
+  await expect(page.locator('.group-words')).toHaveCount(0, { timeout: 40_000 })
+  // Nothing on this page can be operated, so the words promise no keyboard test.
+  await expect(heading(page)).toHaveText('You described 5 pictures.')
+  await expect(page.locator('.lead')).toHaveText('5 barriers fixed. We scanned the page. It gave us nothing to operate, so no keyboard test ran.')
+
+  await page.goBack()
+  await expect(page).toHaveURL('/run/your-page')
+  await expect(page.locator('.tray-done h2')).toHaveText('Fixed5')
+  await expect(page.locator('.tray-done')).toContainText('You wrote: “Three”')
+  await expect(page.locator('.tray-person h2')).toHaveText('Needs a person0')
+  await page.getByText('Everything that happened').click()
+  await expect(page.locator('.log')).toContainText('You described 5 pictures.')
+
+  await page.goForward()
+  await page.reload()
+  await expect(heading(page)).toHaveText('You described 5 pictures.')
+  await page.locator('.group-fixed summary').click()
+  for (const words of ['One', 'Two', 'Three', 'Four', 'Five']) await expect(page.locator('.group-fixed')).toContainText('You wrote: “' + words + '”')
 })
 
 test('a result asked for early says what was not tried, once each', async ({ page }) => {

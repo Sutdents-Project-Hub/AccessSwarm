@@ -8,7 +8,12 @@ export type Probe =
   | { call: 'task'; task: Task; result: TaskResult }
   | { call: 'observe'; label: string; effects: number }
 
+/** What a picture shows, in the visitor's own words. */
+export interface PersonEdit { selector: string; text: string }
+
 export type LogEntry = { type: 'event'; event: Event } | { type: 'probe'; probe: Probe }
+  /** The visitor described pictures. `html` is the page with their words. Everything after it belongs to the second look. */
+  | { type: 'words'; edits: readonly PersonEdit[]; html: string }
 
 /** The check in progress right now, shown whenever playback has caught up with a longer run. */
 export interface LiveCheck {
@@ -53,10 +58,12 @@ export interface Card {
   /** Back in play because a later repair changed the page. */
   retried?: boolean
   reason?: Reason
+  /** The visitor's own description. No agent repaired this one. */
+  words?: string
 }
 
 export type SceneKind = 'start' | 'stop' | 'found' | 'take' | 'propose' | 'hand' | 'step' | 'verdict'
-  | 'return' | 'accept' | 'person' | 'late' | 'finish'
+  | 'return' | 'accept' | 'person' | 'late' | 'words' | 'finish'
 
 export interface Scene {
   kind: SceneKind
@@ -76,6 +83,8 @@ export interface Scene {
   reason?: Reason
   attempt?: Attempt
   totals?: { passed: number; total: number; people: number }
+  /** How many pictures the visitor described. */
+  described?: number
 }
 
 export type { Event, ManualCheck, Outcome }

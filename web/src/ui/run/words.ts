@@ -95,6 +95,7 @@ export function sceneText(t: Dictionary, scene: Scene): string {
     case 'return': return t.lines.again((card?.attempts.length ?? 0) + 1)
     case 'accept': return card?.attempts.some((attempt) => attempt.passed) ? t.lines.accepted : t.lines.solved
     case 'person': return t.lines.person
+    case 'words': return t.lines.words(scene.described ?? 0)
     case 'finish': return t.lines.finish(scene.totals?.passed ?? 0, scene.totals?.total ?? 0)
   }
 }

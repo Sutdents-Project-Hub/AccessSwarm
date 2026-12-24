@@ -5,8 +5,8 @@ import { attributeEdit, findElement } from '../../engine/page/html'
 import { proposeRepair } from '../model/client'
 import { keepKeyboard, withKeyReturn } from './keys'
 import { recordPort } from './recorder'
-import type { PersonEdit, RunRequest } from './store'
-import type { LiveCheck, LogEntry } from './types'
+import type { RunRequest } from './store'
+import type { LiveCheck, LogEntry, PersonEdit } from './types'
 
 /** Runs the engine once in hidden frames and reports everything it does. */
 export async function execute(request: RunRequest, hooks: {

@@ -80,6 +80,39 @@ describe('the played run', () => {
     expect(director.scenes.at(-1)).toMatchObject({ kind: 'finish', replayed: { task: 'upload', steps: task.steps } })
   })
 
+  it('keeps the cards and the visitor’s words after a second look, and after replaying the same log', async () => {
+    const pictured = html.replace('<h1>', '<img id="one" src="a.png"><img id="two" src="b.png"><h1>')
+    const missing = (id: string): Inspection['issues'][number] => ({ kind: 'missing-alt', selector: '#' + id, evidence: 'No words', wcag: [], rule: 'image-alt' })
+    const pictures: PagePort = {
+      runTask: port.runTask,
+      inspect: async (page) => ({ ...structuredClone(seen), issues: ['one', 'two'].filter((id) => page.html.includes(`id="${id}" src`)).map(missing) }),
+    }
+    const run = async (source: string) => {
+      const log: LogEntry[] = []
+      const outcome = await runSwarm(recordPort(pictures, { note: (entry) => log.push(entry), live: () => {} }), {
+        source: { mode: 'fixture', html: source }, tasks: [task], onEvent: (event) => log.push({ type: 'event', event }),
+      })
+      return { log, outcome }
+    }
+    const first = await run(pictured)
+    const described = first.outcome.html.replace('id="one"', 'id="one" alt="A boat"')
+    const second = await run(described)
+    const director = createDirector(pictured)
+    for (const entry of [...first.log, { type: 'words' as const, edits: [{ selector: '#one', text: 'A boat' }], html: described }, ...second.log]) director.push(entry)
+    director.settle(second.outcome.remaining)
+    const { scenes } = director
+    expect(scenes.filter((scene) => scene.kind === 'start')).toHaveLength(1)
+    expect(scenes.filter((scene) => scene.kind === 'finish')).toHaveLength(1)
+    expect(sceneText(en, scenes.find((scene) => scene.kind === 'words')!)).toBe('You described one picture.')
+    const { cards, html: ending } = scenes.at(-1)!
+    expect(ending).toBe(second.outcome.html)
+    expect(cards.map(({ selector, place, words }) => ({ selector, place, words }))).toEqual(expect.arrayContaining([
+      { selector: '#one', place: 'done', words: 'A boat' }, { selector: '#two', place: 'person', words: undefined }, { selector: '#choose', place: 'done', words: undefined },
+    ]))
+    // The repair from the first run keeps its record.
+    expect(cards.find((card) => card.selector === '#choose')?.attempts.at(-1)?.passed).toBe(true)
+  })
+
   it('turns the failing check into one plain reason', () => {
     const check = (name: string, detail: string) => [{ name, pass: false, detail }]
     expect(explain(check('Previously working steps', '#a, #b'), undefined)).toEqual({ type: 'broke', count: 2 })
@@ -99,6 +132,16 @@ describe('storage and status', () => {
     const packed = pack(run)
     expect(unpack(packed)).toEqual(run)
     expect(packed.length).toBeLessThan(page.length * 1.5)
+  })
+
+  it('stores a very long line once, even where a code change repeats it with other text on both sides', () => {
+    const comment = '<!--' + Array.from({ length: 30_000 }, (_, n) => n.toString(36)).join(' ') + '-->'
+    const page = (n: number) => '<h1>Page</h1>\n<p>' + n + '</p>\n' + comment + '\n<footer>' + n + '</footer>\n'
+    const diff = (n: number) => '--- page\n+++ page\n-<p>0</p>\n+<p>' + n + '</p>\n ' + comment + '\n-<footer>0</footer>\n+<footer>' + n + '</footer>\n'
+    const run = { pages: [0, 1, 2, 3].map(page), diffs: [1, 2, 3].map(diff) }
+    const packed = pack(run)
+    expect(unpack(packed)).toEqual(run)
+    expect(packed.length).toBeLessThan(comment.length * 1.1)
   })
 
   it('reports GPT as available only with a key, and never returns the key', async () => {

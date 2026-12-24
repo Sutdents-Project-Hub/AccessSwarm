@@ -1,4 +1,4 @@
-import type { Barrier, BarrierKind, Event, Task, TaskResult } from '../../engine/contracts'
+import type { Barrier, BarrierKind, Event, Inspection, Task, TaskResult } from '../../engine/contracts'
 import { drawnLater } from './words'
 import type { Attempt, Card, LogEntry, Reason, Scene, SceneKind } from './types'
 
@@ -10,9 +10,12 @@ export const isKeyboardKind = (kind: BarrierKind) => keyboardKinds.includes(kind
 /** With more findings than this, only what stops a keyboard is drawn on the page. The lists still name everything. */
 export const crowdedAt = 24
 
+/** True when the time ran out before every control was tried, so a missing finding proves nothing. */
+export const cutShort = (inspection: Inspection) => !!inspection.uncertain?.some((check) => check.code === 'time-budget')
+
 const durations: Record<SceneKind, number> = {
   start: 700, stop: 200, found: 1500, take: 650, propose: 1700, hand: 650, step: 520,
-  verdict: 1900, return: 900, accept: 800, person: 1300, late: 1200, finish: 600,
+  verdict: 1900, return: 900, accept: 800, person: 1300, late: 1200, words: 1500, finish: 600,
 }
 
 const countLines = (diff: string, sign: '+' | '-') => diff.split('\n')
@@ -57,6 +60,8 @@ export function createDirector(html: string) {
   let tasks = new Map<string, { task: Task; result: TaskResult }>()
   /** The last replay of every task on the accepted page. */
   let acceptedTasks = tasks
+  /** The visitor added words, so this is a second look at a page whose cards are already on the board. */
+  let again = false
   let probedOrder: string[] | undefined
   const barriers = new Map<string, Barrier>()
 
@@ -107,6 +112,7 @@ export function createDirector(html: string) {
   }
 
   function push(entry: LogEntry) {
+    if (entry.type === 'words') { described(entry); return }
     if (entry.type === 'probe') {
       if (entry.probe.call === 'inspect') probedOrder = entry.probe.order.map((node) => node.selector)
       if (entry.probe.call === 'task') tasks.set(entry.probe.task.id, entry.probe)
@@ -115,16 +121,16 @@ export function createDirector(html: string) {
     const { event } = entry
     const last = scenes.at(-1)
     switch (event.type) {
-      case 'run.started': add('start', { agent: 'explorer', lit: 0 }); break
+      case 'run.started': if (!again) add('start', { agent: 'explorer', lit: 0 }); break
       case 'explorer.completed': explored(event); break
       case 'board.changed': moved(event, last); break
       case 'developer.proposed': {
         const { data } = event
+        const card = cards.find((entry) => entry.id === data.barrierId)
         const attempt: Attempt = {
-          number: data.attempt, strategy: data.strategy, author: data.author, model: data.model, diff: data.diff,
+          number: again && card ? card.attempts.length + 1 : data.attempt, strategy: data.strategy, author: data.author, model: data.model, diff: data.diff,
           added: countLines(data.diff, '+'), removed: countLines(data.diff, '-'),
         }
-        const card = cards.find((entry) => entry.id === data.barrierId)
         update(data.barrierId, { attempts: [...card?.attempts ?? [], attempt] })
         page = data.after
         tasks = new Map()
@@ -168,6 +174,7 @@ export function createDirector(html: string) {
     acceptedOrder = order
     acceptedTasks = tasks
     for (const barrier of event.data.barriers) barriers.set(barrier.id, barrier)
+    if (again) { rescanned(event.data.barriers, cutShort(event.data.inspection)); return }
     // Long pages light several stops per beat so the walk never takes more than about three seconds.
     const stride = Math.max(1, Math.ceil(order.length / 14))
     for (let lit = stride; lit < order.length + stride; lit += stride) {
@@ -175,6 +182,33 @@ export function createDirector(html: string) {
     }
     cards = event.data.barriers.map((barrier) => cardFor(barrier))
     add('found', { agent: 'explorer', active: cards[0]?.id })
+  }
+
+  /** The visitor's words close their cards. The first run's ending gives way to the second look. */
+  function described({ edits, html }: Extract<LogEntry, { type: 'words' }>) {
+    const replayed = ending()
+    if (scenes.at(-1)?.kind === 'finish') scenes.pop()
+    again = true
+    page = accepted = html
+    order = acceptedOrder
+    tasks = new Map()
+    const words = new Map(edits.map(({ selector, text }) => [selector, text]))
+    cards = cards.map((card) => card.kind === 'missing-alt' && words.has(card.selector)
+      ? { ...card, place: 'done', reason: undefined, words: words.get(card.selector) } : card)
+    add('words', { described: edits.length, replayed })
+  }
+
+  /** The second look keeps every card. It only notes what is gone, what came back and what is new. */
+  function rescanned(found: Barrier[], partly: boolean) {
+    const open = new Set(found.map((barrier) => barrier.id))
+    const known = new Set(cards.map((card) => card.id))
+    cards = cards.map((card) => open.has(card.id)
+      ? card.place === 'done' ? { ...card, place: 'waiting' } : card
+      : card.place === 'done' || partly ? card : { ...card, place: 'done', reason: undefined })
+    const fresh = found.filter((barrier) => !known.has(barrier.id))
+    if (!fresh.length) return
+    cards = [...cards, ...fresh.map((barrier) => cardFor(barrier, true))]
+    add('late', { agent: 'explorer', active: fresh[0].id })
   }
 
   function moved(event: Extract<Event, { type: 'board.changed' }>, last: Scene | undefined) {
@@ -215,5 +249,15 @@ export function createDirector(html: string) {
     }
   }
 
-  return { push, scenes: scenes as readonly Scene[] }
+  /** The closing scene follows the engine's last word on every card, whatever ended the check. */
+  function settle(remaining: readonly Barrier[]) {
+    const last = scenes.at(-1)
+    if (last?.kind !== 'finish') return
+    const open = new Set(remaining.map((barrier) => barrier.id))
+    cards = cards.map((card) => open.has(card.id) === (card.place !== 'done') ? card
+      : open.has(card.id) ? { ...card, place: card.attempts.length ? 'person' : 'waiting' } : { ...card, place: 'done', reason: undefined })
+    scenes[scenes.length - 1] = { ...last, cards }
+  }
+
+  return { push, settle, scenes: scenes as readonly Scene[] }
 }

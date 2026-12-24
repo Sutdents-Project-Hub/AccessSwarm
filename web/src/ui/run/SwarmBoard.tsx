@@ -55,7 +55,7 @@ function Tray({ title, cards, checks = [], parts = [], tone, t, lang }: {
     <h2>{title}{(total > 0 || !parts.length) && <b>{t.number(total)}</b>}</h2>
     {total + parts.length > 0 && <ul>{cards.slice(0, shownCards).map((card) => <li key={card.id}>
       <BarrierPicture kind={card.kind}/>
-      <span><b>{problemTitle(t, card)}</b><span lang={lang}>{labelText(t, card.label)}</span></span>
+      <span><b>{problemTitle(t, card)}</b>{card.words ? <span>{t.result.described(card.words)}</span> : <span lang={lang}>{labelText(t, card.label)}</span>}</span>
       {(card.late || card.retried) && <em>{card.late ? t.run.late : t.run.retried}</em>}
     </li>)}
       {checks.map((check, index) => {

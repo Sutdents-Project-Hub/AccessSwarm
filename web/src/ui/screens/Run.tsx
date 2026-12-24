@@ -141,7 +141,7 @@ function Finish({ session, again }: { session: RunSession; again: () => void }) 
       : <button type="button" className="button button-primary button-large" onClick={() => {
           if (changed && passed) { updateRun(session.id, { approved: true }); saveRun(session.id) }
           go('/run/' + session.id + '/result')
-        }}>{!passed ? t.run.seeOpen : t.run.approve}<ArrowRight aria-hidden="true"/></button>}
+        }}>{!passed ? t.run.seeOpen : changed && session.approved ? t.run.seeResult : t.run.approve}<ArrowRight aria-hidden="true"/></button>}
     {outcome.stopped && <button type="button" className="button" onClick={again}><RotateCcw aria-hidden="true"/>{t.run.again}</button>}
     {changed && <details className="fold"><summary>{t.run.code}</summary><CodeChange session={session} outcome={outcome}/></details>}
   </div>
@@ -188,7 +188,7 @@ export default function Run({ id }: { id: string }) {
     <header className="run-head">
       <ScreenTitle page={title}><span lang={own ? undefined : 'en'}>{title}</span></ScreenTitle>
       {running && own && <div className="actions">
-        {session.scenes.length > 0 && <button type="button" className="button" disabled={session.hurried || !scanned} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
+        {!session.rechecking && session.scenes.length > 0 && <button type="button" className="button" disabled={session.hurried || !scanned} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
         <button type="button" className="button button-quiet" onClick={() => stopRun(id)}><Square aria-hidden="true"/>{t.run.cancel}<small>{t.run.cancelHint}</small></button></div>}
     </header>
     <section className="run-stage" aria-label={t.run.page}>

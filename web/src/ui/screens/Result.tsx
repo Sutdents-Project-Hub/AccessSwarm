@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, RotateCcw, X } from 'lucide-react'
+import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import { useText } from '../../i18n'
 import type { Barrier, BarrierKind, ManualCheck, Outcome, Step, TaskResult } from '../../engine/contracts'
 import { lookupSite } from '../../sites'
@@ -225,10 +225,12 @@ const shownPictures = 3
 /** One form for every picture, so a page with many of them is checked again only once. */
 function Words({ session, outcome, barriers, show }: { session: RunSession; outcome: Outcome; barriers: Barrier[]; show: (selector: string) => void }) {
   const t = useText()
-  const [texts, setTexts] = useState<Record<string, string>>({})
+  // Words from a check that ended early are filled in again.
+  const [texts, setTexts] = useState<Record<string, string>>(() => Object.fromEntries(session.edits.map(({ selector, text }) => [selector, text])))
   const [error, setError] = useState('')
   const first = useRef<HTMLInputElement>(null)
   const busy = session.status === 'running'
+  const unchecked = !busy && barriers.some((barrier) => session.edits.some((edit) => edit.selector === barrier.selector))
   const pictures = useMemo(() => picturesFrom(outcome.html, barriers.map((barrier) => barrier.selector)), [outcome.html, barriers])
   async function save(event: FormEvent) {
     event.preventDefault()
@@ -259,7 +261,7 @@ function Words({ session, outcome, barriers, show }: { session: RunSession; outc
       <ul>{barriers.slice(0, shownPictures).map(row)}</ul>
       {barriers.length > shownPictures && <details className="fold"><summary>{t.result.wordsMore(barriers.length - shownPictures)}</summary>
         <ul>{barriers.slice(shownPictures).map((barrier, index) => row(barrier, index + shownPictures))}</ul></details>}
-      {error && <p className="error" id="words-error" role="alert">{error}</p>}
+      {error ? <p className="error" id="words-error" role="alert">{error}</p> : unchecked && <p role="status">{t.result.wordsUnchecked}</p>}
       <button className="button" type="submit" disabled={busy}>{busy ? t.result.wordsSaving : t.result.wordsSave}</button>
     </form></section>
 }
@@ -292,7 +294,7 @@ function Entries({ entries, show, className = '' }: { entries: Entry[]; show?: (
 function TestLog({ session }: { session: RunSession }) {
   const t = useText()
   const cards = session.scenes.at(-1)?.cards ?? []
-  return <ol className="tests">{cards.flatMap((card) => card.attempts.map((attempt) => <li key={card.id + attempt.number + attempt.strategy}>
+  return <ol className="tests">{cards.flatMap((card) => card.attempts.map((attempt, index) => <li key={card.id + index}>
     <header><BarrierPicture kind={card.kind}/><div><strong>{strategyText(t, attempt.strategy)}</strong>
       <span>{problemTitle(t, card)} · {t.run.repair(attempt.number)}</span></div>
       <Author attempt={attempt} t={t}/></header>
@@ -348,9 +350,10 @@ export default function Result({ id }: { id: string }) {
   const own = id === ownPageId
   const unfinished = !!outcome.stopped || untried.length > 0
   const tested = outcome.tasks.length
+  const described = fixed.filter((card) => card.words).length
   const title = untested ? t.result.titleUntested : unfinished ? t.result.titleUnfinished(open) : open ? t.result.titleLeft(open) : people ? t.result.titlePeople(people + words.length) : words.length ? t.result.titleWords(words.length)
     : verdict === 'failed' || passed < tested ? t.result.titleOpen : verdict !== 'passed' ? t.result.titleUnsure
-      : !tested ? t.result.titleScan(fixed.length) : own ? t.result.titleOwn : changed ? t.result.titlePassed : t.result.titleClean
+      : !tested ? described && described === fixed.length ? t.lines.words(described) : t.result.titleScan(fixed.length) : own ? t.result.titleOwn : changed ? t.result.titlePassed : t.result.titleClean
   const clear = !open && !people && !words.length && verdict === 'passed' && passed === tested
   const show = (selector: string) => {
     setTrying(false)
@@ -369,9 +372,8 @@ export default function Result({ id }: { id: string }) {
   }
   const fixedEntry = (card: Card): Entry => {
     const title = problemTitle(t, card)
-    const words = card.kind === 'missing-alt' && session.edits.find((edit) => edit.selector === card.selector)?.text
-    const line = words ? t.result.described(words) : card.attempts.length ? strategyText(t, card.attempts.findLast((attempt) => attempt.passed)?.strategy ?? '') : t.lines.solved
-    return { key: card.id, kind: card.kind, title, line, group: title, name: labelText(t, card.label), ...(card.attempts.length && { note: t.result.tries(card.attempts.length) }) }
+    const line = card.words ? t.result.described(card.words) : card.attempts.length ? strategyText(t, card.attempts.findLast((attempt) => attempt.passed)?.strategy ?? '') : t.lines.solved
+    return { key: card.id, kind: card.kind, title, line, group: title, name: card.words ? line : labelText(t, card.label), ...(card.attempts.length && { note: t.result.tries(card.attempts.length) }) }
   }
   const lang = own ? undefined : 'en'
   const approve = () => { if (clear && !session.approved) { updateRun(id, { approved: true }); saveRun(id) } }
@@ -392,6 +394,7 @@ export default function Result({ id }: { id: string }) {
       <div className="result-actions">
         {session.approved && clear && <p className="approved"><BadgeCheck aria-hidden="true"/>{t.result.approved}</p>}
         {changed ? <Downloads session={session} outcome={outcome} approve={approve}/> : <p>{t.result.noChange}</p>}
+        {session.unsaved && <p className="effort-note"><TriangleAlert aria-hidden="true"/>{session.unsaved === 'result' ? t.result.unsavedResult : t.result.unsavedAll}</p>}
         <Link to={'/run/' + id} className="button button-quiet" onClick={() => updateRun(id, { index: 0, playing: true, skipping: false })}><Play aria-hidden="true"/>{t.result.watch}</Link>
       </div>
       {unfinished && <section className="group group-left"><h2>{t.result.notTriedTitle}</h2><p>{t.result.notTriedLine}</p>

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { bookingPage, expect, expectNoOverflow, expectNoViolations, firstRejection, longPage, manyControls, setLanguage, tabTo, test, waitForPath } from './support'
+import { bookingPage, expect, expectNoOverflow, expectNoViolations, firstRejection, longPage, manyControls, pictures, setLanguage, tabTo, test, waitForPath } from './support'
 import type { Page } from '@playwright/test'
 
 const sizes = [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]
@@ -77,6 +77,18 @@ const states: Record<string, (page: Page) => Promise<void>> = {
     await expectNoOverflow(page)
     await page.locator('.finish .button-large').click()
     await expect(page.locator('.group-left .button')).toBeVisible()
+  },
+  'your page, described pictures': async (page) => {
+    await add(page, pictures)
+    await finish(page)
+    await page.locator('.finish .button-large').click()
+    await page.locator('.words summary').click()
+    await expect(page.locator('.words input').last()).toBeVisible()
+    for (const field of await page.locator('.words input').all()) await field.fill('Words for this picture')
+    await page.locator('.words > .button').click()
+    await expect(page.locator('.group-words')).toHaveCount(0, { timeout: 25_000 })
+    await page.goBack()
+    await expect(page.locator('.tray-done li')).toHaveCount(5)
   },
   results: async (page) => { await page.goto('/results'); await expect(page.locator('.version').first()).toBeVisible(); for (const summary of await page.locator('.results summary').all()) await summary.click() },
   'results, barriers': async (page) => { await page.goto('/results?show=repair'); await expect(page.locator('.unit').first()).toBeVisible() },
