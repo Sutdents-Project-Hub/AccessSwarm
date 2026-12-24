@@ -12,6 +12,7 @@ import { PagePreview } from '../preview/PagePreview'
 import type { PagePreviewHandle } from '../preview/PagePreview'
 import type { Rect, ViewKey, ViewLayout, ViewMessage } from '../preview/protocol'
 import { Link, ScreenTitle } from '../router'
+import { clearUnfinished } from '../run/store'
 
 const source = { html: scienceFair.html, mode: 'fixture' } as const
 const target = scienceFair.seeded[0].selector
@@ -114,7 +115,7 @@ export function Home() {
         </p>
       </div>
     </section>
-    <Link ref={next} to="/run/science-fair" className="button button-primary button-large home-action">
+    <Link ref={next} to="/run/science-fair" className="button button-primary button-large home-action" onClick={() => clearUnfinished(scienceFair.id)}>
       {t.home.action}<ArrowRight aria-hidden="true"/>
     </Link>
     <UnpluggedMouse className="home-mouse"/>

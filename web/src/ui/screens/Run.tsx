@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Flag, Pause, Play, RotateCcw, SkipForward, Square } from 'lucide-react'
+import { ArrowRight, Flag, Pause, Play, RotateCcw, SkipForward, Square, Trash2 } from 'lucide-react'
 import { useText } from '../../i18n'
 import type { Outcome } from '../../engine/contracts'
 import { lookupSite } from '../../sites'
@@ -10,7 +10,7 @@ import { PageWindow } from '../parts'
 import { Link, ScreenTitle, useRouter } from '../router'
 import { RunStage } from '../run/RunStage'
 import { SwarmBoard } from '../run/SwarmBoard'
-import { finishRun, getOwnPage, ownPageId, restoreRun, saveRun, startRun, stopRun, updateRun, useRun } from '../run/store'
+import { finishRun, forgetPage, getOwnPage, holdRun, ownPageId, restoreRun, saveRun, startRun, stopRun, updateRun, useRun } from '../run/store'
 import { useExport } from '../run/own-files'
 import type { RunSession, Speed } from '../run/store'
 import { sceneText } from '../run/words'
@@ -36,25 +36,34 @@ export function NoPage({ own }: { own: boolean }) {
 
 export function RunProblem({ session, again }: { session: RunSession; again: () => void }) {
   const t = useText()
+  const { go } = useRouter()
+  const own = session.id === ownPageId
+  const { halted, edits } = session
   const stopped = session.status === 'stopped'
-  const title = stopped ? t.run.stoppedTitle : session.failure === 'stalled' ? t.run.failedTitle : t.run.failedOther
+  const title = stopped ? halted === 'left' ? t.run.leftTitle : halted === 'reloaded' ? t.run.reloadedTitle : t.run.stoppedTitle
+    : session.failure === 'stalled' ? t.run.failedTitle : t.run.failedOther
+  const line = stopped ? !own ? t.run.demoText : halted === 'reloaded' ? t.run.reloadedText : t.run.keptText
+    : session.failure === 'stalled' ? t.run.failedText : t.run.failedOtherText
   return <section className="message">
     <LostPath className="message-art"/>
     <ScreenTitle page={title} first>{title}</ScreenTitle>
-    <p>{stopped ? t.run.stoppedText : session.failure === 'stalled' ? t.run.failedText : t.run.failedOtherText}</p>
+    <p>{line}{edits.length > 0 && t.space + t.run.keptWords(edits.length)}</p>
     <div className="actions"><button type="button" className="button button-primary" onClick={again}><RotateCcw aria-hidden="true"/>{t.run.again}</button>
-      <Link to={session.id === ownPageId ? '/your-page' : '/sites'} className="button">{t.run.other}</Link></div>
+      {own && <button type="button" className="button" onClick={() => { go('/your-page'); forgetPage() }}><Trash2 aria-hidden="true"/>{t.run.removePage}</button>}
+      <Link to={own ? '/your-page' : '/sites'} className="button button-quiet">{t.run.other}</Link></div>
   </section>
 }
 
-/** Starts the run, or picks up the finished one after a reload. */
+/** Picks up the check of this page. A built-in page starts by itself, the visitor's own page only when they ask. */
 export function useSession(id: string) {
   const { go } = useRouter()
   const session = useRun(id)
   const [missing, setMissing] = useState(false)
+  const [restarted, setRestarted] = useState(false)
   const again = () => {
     const request = requestFor(id)
     if (!request) { setMissing(true); return }
+    setRestarted(true)
     void startRun(request)
     // The check is shown while it runs, not only its result.
     go('/run/' + id)
@@ -62,10 +71,11 @@ export function useSession(id: string) {
   useEffect(() => {
     if (restoreRun(id)) return
     const request = requestFor(id)
-    if (request) void startRun(request)
-    else setMissing(true)
+    if (!request) setMissing(true)
+    else if (id === ownPageId) holdRun(request)
+    else void startRun(request)
   }, [id])
-  return { session: useRun(id) ?? session, missing, again }
+  return { session, missing, again, restarted }
 }
 
 function usePlayback(session: RunSession | undefined) {
@@ -163,7 +173,7 @@ function DiffView({ diff }: { diff: string }) {
 
 export default function Run({ id }: { id: string }) {
   const t = useText()
-  const { session, missing, again } = useSession(id)
+  const { session, missing, again, restarted } = useSession(id)
   const { scene, caughtUp } = usePlayback(session)
   const phone = useMedia('(max-width: 719px)')
   const own = id === ownPageId
@@ -186,7 +196,7 @@ export default function Run({ id }: { id: string }) {
   const title = session?.title ?? requestFor(id)?.title ?? t.loading
   return <div className="run">
     <header className="run-head">
-      <ScreenTitle page={title}><span lang={own ? undefined : 'en'}>{title}</span></ScreenTitle>
+      <ScreenTitle page={title} first={restarted}><span lang={own ? undefined : 'en'}>{title}</span></ScreenTitle>
       {running && own && <div className="actions">
         {!session.rechecking && session.scenes.length > 0 && <button type="button" className="button" disabled={session.hurried || !scanned} onClick={() => finishRun(id)}><Flag aria-hidden="true"/>{t.run.enough}</button>}
         <button type="button" className="button button-quiet" onClick={() => stopRun(id)}><Square aria-hidden="true"/>{t.run.cancel}<small>{t.run.cancelHint}</small></button></div>}
@@ -201,7 +211,7 @@ export default function Run({ id }: { id: string }) {
       {session && session.scenes.length > 0 && <Controls session={session} ended={ended}/>}
     </section>
     <section className="run-swarm" aria-label={t.run.kicker}>
-      <SwarmBoard scene={scene} live={live} running={running} lang={own ? undefined : 'en'} checks={session?.outcome?.manualChecks} cheer={cheer} untested={session?.outcome?.verificationStatus === 'not-verified'}>{ended && <Finish session={session} again={again}/>}</SwarmBoard>
+      <SwarmBoard scene={scene} live={live} running={running} lang={own ? undefined : 'en'} checks={session?.outcome?.manualChecks} cheer={cheer} untested={session?.outcome?.verificationStatus === 'not-verified'} left={session?.halted === 'left'}>{ended && <Finish session={session} again={again}/>}</SwarmBoard>
       {ended && <AskModel session={session}/>}
       {session && session.scenes.length > 3 && <details className="fold"><summary>{t.run.log}</summary>
         <div className="log" tabIndex={0} role="group" aria-label={t.run.log}><ol>{session.scenes.slice(0, session.index + 1).filter((entry) => entry.kind !== 'stop').map((entry, index) => <li key={index}>

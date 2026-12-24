@@ -31,8 +31,10 @@ export interface RunSession {
   edits: readonly PersonEdit[]
   /** True once the visitor agreed that this run may ask GPT. */
   askedModel: boolean
-  /** The visitor asked for the result before the check was done. */
+  /** The check ends early and keeps what it has, because the visitor asked for the result or left the screen. */
   hurried?: boolean
+  /** Nothing runs behind the visitor's back: they went to another screen, or loaded the tab again. */
+  halted?: 'left' | 'reloaded'
   /** A second look at a finished page. Its earlier result stays until the new one is there. */
   rechecking?: boolean
   /** What a reload loses because the browser has no room left: only the result, or the page and words too. */
@@ -159,6 +161,17 @@ export function restoreRun(id: string): boolean {
   return true
 }
 
+const blank = ({ id, title, source, model }: RunRequest): RunSession => ({
+  id, title, source, status: 'running', scenes: [], log: [], index: 0, playing: true, skipping: false, speed: 1,
+  approved: false, edits: wordsFor(id), startedAt: Date.now(), askedModel: !!model,
+})
+
+/** The visitor's page is still here, but its check is not. It runs again only when they ask for it. */
+export function holdRun(request: RunRequest) {
+  sessions.set(request.id, { ...blank(request), status: 'stopped', halted: 'reloaded' })
+  publish(request.id, {})
+}
+
 export function stopRun(id: string) {
   controllers.get(id)?.abort()
 }
@@ -169,10 +182,23 @@ export function finishRun(id: string) {
   controllers.get(id)?.abort()
 }
 
-const blank = ({ id, title, source, model }: RunRequest): RunSession => ({
-  id, title, source, status: 'running', scenes: [], log: [], index: 0, playing: true, skipping: false, speed: 1,
-  approved: false, edits: wordsFor(id), startedAt: Date.now(), askedModel: !!model,
-})
+/** The visitor went to another screen. A check moves the browser's focus, so it must not go on without them. */
+export function leaveRun(id: string) {
+  const session = sessions.get(id)
+  if (session?.status !== 'running') return
+  // A second look has nothing of its own to show yet. The first result and the words are still there.
+  if (session.rechecking) { stopRun(id); return }
+  publish(id, { halted: 'left' })
+  finishRun(id)
+}
+
+/** For links that promise a new run. Only a complete check is worth showing again instead. */
+export function clearUnfinished(id: string) {
+  const session = sessions.get(id)
+  if (!session || session.status === 'finished' && !session.outcome?.stopped) return
+  stopRun(id)
+  sessions.delete(id)
+}
 
 export async function startRun(request: RunRequest): Promise<void> {
   const { id } = request
@@ -200,7 +226,7 @@ async function check(request: RunRequest, second?: { previous: RunSession; words
   const note = (entry: LogEntry) => { log.push(entry); director.push(entry) }
   if (second) for (const entry of [...second.previous.log, second.words]) note(entry)
   else sessions.set(id, blank(request))
-  publish(id, second ? { status: 'running', rechecking: true, hurried: false, live: undefined } : {})
+  publish(id, second ? { status: 'running', rechecking: true, hurried: false, halted: undefined, live: undefined } : {})
   const mine = () => controllers.get(id) === controller
   try {
     const { execute } = await import('./execute')

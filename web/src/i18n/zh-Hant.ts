@@ -179,8 +179,10 @@ export const zhHant: Dictionary = {
     askNote: (model) => '會把頁面程式碼與問題送到 OpenAI（' + model + '），每個答案都由審查員檢查。',
     askConsent: '我同意把這個頁面的程式碼送到 OpenAI。',
     log: '完整過程',
-    stoppedTitle: '你停止了檢查。', stoppedText: '沒有任何修改，也沒有留下紀錄。',
-    again: '再檢查一次', other: '換一個頁面',
+    stoppedTitle: '你停止了檢查。', leftTitle: '你離開時，檢查就停了。', reloadedTitle: '你的網頁還在這個分頁。',
+    keptText: '網頁沒有被修改，還留在這個分頁裡。', reloadedText: '這裡沒有做完的檢查結果。', demoText: '想看的時候，再重新開始就好。',
+    keptWords: (n) => '你寫的 ' + count(n) + ' 段圖片描述也還在，會一起放回去。',
+    again: '再檢查一次', other: '換一個頁面', removePage: '移除我的網頁',
     untried: {
       control: (n) => '還有 ' + count(n) + ' 個控制項沒試', task: (n) => '還有 ' + count(n) + ' 個操作沒用鍵盤重做',
       barrier: (n) => '還有 ' + count(n) + ' 個障礙沒處理', element: (n) => '另有 ' + count(n) + ' 處可能點了會有反應',

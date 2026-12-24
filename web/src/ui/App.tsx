@@ -1,10 +1,11 @@
-import { Component, Suspense, lazy } from 'react'
+import { Component, Suspense, lazy, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { ChartColumn, FileCode, Keyboard as KeyboardIcon, Languages, LayoutGrid } from 'lucide-react'
 import { LanguageProvider, useLanguage, useText } from '../i18n'
 import { BrandMark, LostPath } from './art/Scenes'
 import { useMedia } from './hooks'
 import { Link, RouterProvider, ScreenTitle, useRouter } from './router'
+import { leaveRun } from './run/store'
 import { Home } from './screens/Home'
 
 const Sites = lazy(() => import('./screens/Sites'))
@@ -13,13 +14,15 @@ const Result = lazy(() => import('./screens/Result'))
 const OwnPage = lazy(() => import('./screens/OwnPage'))
 const Results = lazy(() => import('./screens/Results'))
 
+const runPath = /^\/run\/([a-z0-9-]+)(\/result)?\/?$/
+
 function Screen() {
   const { path } = useRouter()
   if (path === '/') return <Home/>
   if (path === '/sites') return <Sites/>
   if (path === '/your-page') return <OwnPage/>
   if (path === '/results') return <Results/>
-  const run = /^\/run\/([a-z0-9-]+)(\/result)?\/?$/.exec(path)
+  const run = runPath.exec(path)
   if (run) return run[2] ? <Result key={run[1]} id={run[1]}/> : <Run key={run[1]} id={run[1]}/>
   return <Missing/>
 }
@@ -69,6 +72,9 @@ function DemoNote() {
 function Shell() {
   const { t, toggle, language } = useLanguage()
   const { path } = useRouter()
+  const watching = runPath.exec(path)?.[1]
+  // Going from the check to its result is no goodbye. Any other screen is.
+  useEffect(() => watching ? () => leaveRun(watching) : undefined, [watching])
   const items = [
     { to: '/', label: t.nav.try, icon: KeyboardIcon, active: path === '/' },
     { to: '/sites', label: t.nav.sites, icon: LayoutGrid, active: path === '/sites' || (path.startsWith('/run/') && !path.startsWith('/run/your-page')) },

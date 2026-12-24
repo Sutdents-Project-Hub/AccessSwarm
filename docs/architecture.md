@@ -177,6 +177,10 @@ numbered Tab stops from those positions.
 While a check runs, the engine moves focus between its hidden frames.
 `run/keys.ts` gives focus back to the visitor and lets Escape leave an imported
 page. The key relay it adds to the hidden copies is not part of the result.
+Going to another screen ends the check, so nothing takes the keyboard there.
+What was approved until then is shown as **not finished**, with a button to
+check again. An imported page never starts a check by itself, not even after a
+reload.
 
 **Needs a person** is separate from **Fixed** on every screen. A run is shown as
 passed only if `verificationStatus` says so. `not-verified` has its own title,

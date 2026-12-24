@@ -183,8 +183,10 @@ export const en = {
     askNote: (model: string) => 'Sends the part of the page and its problem to OpenAI (' + model + '). Reviewer checks every answer.',
     askConsent: 'I agree to send this page’s code to OpenAI.',
     log: 'Everything that happened',
-    stoppedTitle: 'You stopped the check.', stoppedText: 'Nothing was changed and nothing was saved.',
-    again: 'Check again', other: 'Pick another page',
+    stoppedTitle: 'You stopped the check.', leftTitle: 'The check stopped when you left.', reloadedTitle: 'Your page is still in this tab.',
+    keptText: 'Your page was not changed. It is still in this tab.', reloadedText: 'There is no finished check of it here.', demoText: 'Start it again whenever you like.',
+    keptWords: (n: number) => (n === 1 ? 'Your picture description is' : 'Your ' + count(n) + ' picture descriptions are') + ' kept and will be used again.',
+    again: 'Check again', other: 'Pick another page', removePage: 'Remove my page',
     /** What a check left out, each with the engine's own count. */
     untried: {
       control: (n: number) => plural(n, 'control') + ' not tried', task: (n: number) => plural(n, 'action') + ' not repeated with the keyboard',

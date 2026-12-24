@@ -70,6 +70,11 @@ const states: Record<string, (page: Page) => Promise<void>> = {
     await page.locator('.finish .button-large').click()
     for (const summary of await page.locator('.places summary').all()) await summary.click()
   },
+  'your page, stopped': async (page) => {
+    await add(page, manyControls)
+    await page.locator('.run-head .button-quiet').click()
+    await expect(page.locator('.message .button')).toHaveCount(3)
+  },
   'your page, not finished': async (page) => {
     await add(page, manyControls)
     await page.locator('.run-head .button').first().click({ timeout: 40_000 })

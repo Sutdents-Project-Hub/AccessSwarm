@@ -67,7 +67,7 @@ function Tray({ title, cards, checks = [], parts = [], tone, t, lang }: {
   </section>
 }
 
-export function SwarmBoard({ scene, live, running, lang, checks = [], cheer = false, untested = false, children }: {
+export function SwarmBoard({ scene, live, running, lang, checks = [], cheer = false, untested = false, left = false, children }: {
   scene: Scene | undefined; live?: LiveCheck; running: boolean; children?: ReactNode
   /** Controls the finished check could not judge. */
   checks?: readonly ManualCheck[]
@@ -75,6 +75,8 @@ export function SwarmBoard({ scene, live, running, lang, checks = [], cheer = fa
   cheer?: boolean
   /** The page ran scripts, yet gave the engine nothing to try. */
   untested?: boolean
+  /** The check ended because the visitor went to another screen. */
+  left?: boolean
   /** Language of the tested page's own words, when it is known. */
   lang?: string
 }) {
@@ -86,7 +88,7 @@ export function SwarmBoard({ scene, live, running, lang, checks = [], cheer = fa
   const open = scene?.kind === 'finish' && !cheer ? people.length + scene.cards.filter((card) => card.place === 'person').length : 0
   const late = scene?.kind === 'finish' && (untried.length > 0 || scene.cards.some((card) => card.place === 'waiting'))
   // Zero tasks after an early end says nothing about the page.
-  const early = t.lines.timeUp
+  const early = left ? t.run.leftTitle : t.lines.timeUp
   const text = live ? liveText(t, live, reviewing) : !scene ? t.live.loading : scene.kind === 'finish' && untested ? t.lines.untested
     : late && !scene.totals?.total ? early
     : sceneText(t, scene) + (late ? t.space + early : open ? t.space + t.lines.open(open) : '')

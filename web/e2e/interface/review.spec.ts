@@ -1,4 +1,4 @@
-import { bookingPage, expect, expectNoOverflow, manyControls, pictures, test, wrap } from './support'
+import { bookingPage, expect, expectNoOverflow, manyControls, pictures, tabTo, test, wrap } from './support'
 import type { Page } from '@playwright/test'
 
 /* Each test repeats a problem that an outside review found in the interface. */
@@ -54,12 +54,67 @@ test('words for a picture survive a reload on a page of almost 1 MB', async ({ p
   await expect(page.locator('.diff')).toContainText('alt="分類照片"')
 })
 
+test('when the result cannot be kept, the words are, and the next check uses them', async ({ page }) => {
+  await page.goto('/your-page')
+  await fillStorage(page, 4000)
+  await check(page, wrap(image('photo') + buy))
+  await result(page)
+  await expect(page.getByText('This result is too large to keep.')).toBeVisible()
+  await describe(page, ['A teal square'])
+  await expect(page.locator('.group-fixed')).toContainText('You wrote: “A teal square”', { timeout: 40_000 })
+  await page.reload()
+  await expect(heading(page)).toHaveText('Your page is still in this tab.')
+  await expect(page.locator('.message')).toContainText('Your picture description is kept and will be used again.')
+  await expect(working(page)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Check again' }).click()
+  await expect(page).toHaveURL('/run/your-page')
+  await expect(page.locator('.tray-done')).toContainText('You wrote: “A teal square”', { timeout: 40_000 })
+  await page.locator('.finish .button-large').click()
+  await page.getByText('Code change').click()
+  await expect(page.locator('.diff')).toContainText('alt="A teal square"')
+})
+
 test('a tab without any room says so before a reload loses the page', async ({ page }) => {
   await page.goto('/your-page')
   await fillStorage(page, 0)
   await check(page, bookingPage)
   await result(page)
   await expect(page.getByText('This tab has no room to keep your page. Download it before you reload.')).toBeVisible()
+})
+
+test('leaving a check stops it and gives the keyboard back', async ({ page }) => {
+  await check(page, manyControls)
+  await expect(page.locator('.speech')).toContainText('to see what it does', { timeout: 20_000 })
+  await page.getByRole('link', { name: 'Sites' }).click()
+  await page.getByRole('searchbox').click()
+  for (const key of 'gallery') { await page.keyboard.press(key); await page.waitForTimeout(100) }
+  await expect(page.getByRole('searchbox')).toHaveValue('gallery')
+  await expect(working(page)).toHaveCount(0)
+
+  await page.goBack()
+  await expect(page.locator('.speech')).toHaveText('The check stopped when you left.')
+  await expect(page.locator('.tray-waiting')).toContainText(/\d+ controls? not tried/)
+  await page.waitForTimeout(500)
+  await expect(working(page)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Check again' }).click()
+  await expect(page.locator('.speech')).toContainText('to see what it does', { timeout: 20_000 })
+  await expect(heading(page)).toBeFocused()
+})
+
+test('a built-in page that was left starts again from its card, and does not start by itself', async ({ page }) => {
+  await page.goto('/run/library')
+  await expect(page.locator('.speech')).toBeVisible()
+  await page.getByRole('link', { name: 'Results' }).click()
+  await expect(page).toHaveURL('/results')
+  await expect(working(page)).toHaveCount(0)
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Check again' })).toBeVisible()
+  await expect(working(page)).toHaveCount(0)
+  await page.getByRole('link', { name: 'Sites' }).click()
+  await page.getByRole('searchbox').fill('library')
+  await page.locator('.site').click()
+  await result(page)
+  await expect(heading(page)).toHaveText('The keyboard gets through.')
 })
 
 test('watching the run while the words are checked does not count as leaving', async ({ page }) => {
@@ -70,6 +125,19 @@ test('watching the run while the words are checked does not count as leaving', a
   await expect(page).toHaveURL('/run/your-page')
   await page.getByRole('button', { name: 'Skip to the end' }).click()
   await expect(page.locator('.tray-done')).toContainText('You wrote: “A teal square”', { timeout: 40_000 })
+})
+
+test('leaving while the words are checked keeps them for the next try', async ({ page }) => {
+  await check(page, wrap(image('photo') + buy))
+  await result(page)
+  await describe(page, ['A teal square'])
+  await page.getByRole('link', { name: 'Sites' }).click()
+  await page.goBack()
+  await expect(working(page)).toHaveCount(0)
+  await expect(page.getByLabel('What does this picture show?')).toHaveValue('A teal square')
+  await expect(page.locator('.words')).toContainText('Your words are kept')
+  await page.getByRole('button', { name: 'Save and check again' }).click()
+  await expect(page.locator('.group-fixed')).toContainText('You wrote: “A teal square”', { timeout: 40_000 })
 })
 
 const trap = wrap(`<label>留言<textarea onkeydown="if(event.key==='Tab')event.preventDefault()"></textarea></label><button onclick="this.textContent='收到'">送出</button>`)
@@ -124,6 +192,28 @@ test('described pictures stay fixed when the visitor goes back, forward and relo
   await expect(heading(page)).toHaveText('You described 5 pictures.')
   await page.locator('.group-fixed summary').click()
   for (const words of ['One', 'Two', 'Three', 'Four', 'Five']) await expect(page.locator('.group-fixed')).toContainText('You wrote: “' + words + '”')
+})
+
+test('a stopped check says what stays, removes it on request and never restarts by itself', async ({ page }) => {
+  await check(page, manyControls)
+  await expect(page.locator('.speech')).toBeVisible()
+  await page.getByRole('button', { name: /Stop the check/ }).click()
+  await expect(heading(page)).toHaveText('You stopped the check.')
+  await expect(page.locator('.message')).toContainText('It is still in this tab.')
+  await page.reload()
+  await expect(heading(page)).toHaveText('Your page is still in this tab.')
+  await page.waitForTimeout(700)
+  await expect(working(page)).toHaveCount(0)
+  await tabTo(page, page.getByRole('button', { name: 'Check again' }))
+  await page.keyboard.press('Enter')
+  await expect(heading(page)).toHaveText('page.html')
+  await expect(heading(page)).toBeFocused()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Remove my page' }).click()
+  await expect(page).toHaveURL('/your-page')
+  await expect(heading(page)).toBeFocused()
+  await expect(page.getByText('page.html')).toHaveCount(0)
+  expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([])
 })
 
 test('a result asked for early says what was not tried, once each', async ({ page }) => {

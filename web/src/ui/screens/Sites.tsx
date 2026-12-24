@@ -9,6 +9,7 @@ import { FocusPath } from '../preview/FocusPath'
 import { PagePreview } from '../preview/PagePreview'
 import { Link, ScreenTitle } from '../router'
 import { isKeyboardKind } from '../run/director'
+import { clearUnfinished } from '../run/store'
 import { groups, groupsFor } from '../sitesInfo'
 import type { Group } from '../sitesInfo'
 
@@ -59,7 +60,7 @@ export default function Sites() {
     </fieldset>
     <p className="visually-hidden" role="status">{t.sites.found(shown.length)}</p>
     {shown.length ? <ul className="site-grid">{shown.map(({ site }, index) => <li key={site.id} className={index === 0 && site.id === 'science-fair' ? 'site-main' : undefined}>
-      <Link to={'/run/' + site.id} className="site">
+      <Link to={'/run/' + site.id} className="site" onClick={() => clearUnfinished(site.id)}>
         <Thumbnail site={site}/>
         <span className="site-text">
           <BarrierPicture kind={site.seeded[0]?.kind ?? 'none'}/>
