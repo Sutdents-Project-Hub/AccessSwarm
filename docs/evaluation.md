@@ -1,37 +1,169 @@
 # Evaluation
 
-**Question.** Does an independent reviewer that repeats the task produce more pages people can actually use?
+Can independent review and retry improve keyboard task completion on unseen pages?
 
-## Pages
+## What happened
 
-- **Development set**, 12 or more built-in pages, each with a task and one or more seeded barriers.
-- **Held-out set**, 12 pages written by someone who has not seen the repair code, after that code is frozen. Record the freeze commit or file hash. Fix nothing between the freeze and the held-out run. If a bug forces a change, report both runs.
+The original 14 development pages had one task each. Swarm completed all
+14. On the [first independent round](../web/bench/results/heldout-round-1.json)
+it completed **3 of 12**, the same as axe alone, found **11 of 27** seeded
+barriers and removed **6 of 27**. The original result file has SHA-256
+`874a8f26e00f479493bf8138ff58e34deb8d913dfc05fd1c136a50c52ea35337`.
+Its [authoring notes](../web/bench/heldout/round-1/AUTHORING.md) and fixtures
+are archived unchanged. The previous engine hash was
+`f379b0bf2bc8ca05eb6e38cfc0441d8cc266aa841f7dba0c870a36d8742d5d15`.
 
-Barrier kinds: click-only upload, custom select, focus trap in a dialog, unreachable menu, missing alternative text, missing label, low contrast, colour-only status, very small text, silent error, drag-only ordering, removed focus ring.
+The old Reviewer discarded a working first step if the next step was still
+blocked. The board never saw the next obstacle. The mouse baseline missed
+entry events and drag-over handlers that require DataTransfer. Classification
+relied on ARIA and class names. Tab interception was attributed to the control
+after the trap. Two accessible native selects also failed the macOS headless
+Chromium runner because typed Unicode text did not trigger type-ahead.
 
-## Methods
+Before changing the engine, we added [14 development workflows](../web/src/sites/workflows.ts).
+Nine have two or three blockers on one path. Three are accessible controls,
+including a native select with two Chinese choices sharing their first character.
+The [old engine run](../web/bench/results/workflows-before-changes.json)
+finished 4 of 14 and modified a working page just because a static example
+had an error-related class name. A diagnostic runner restricted the fixture list
+and logged raw finding keys. The independently authored first round was also
+rerun before changes to [recover selector-only counts](../web/bench/results/round-1-baseline-locations.json).
+Its strict matches agreed with the archive.
 
-| Method | What runs |
-| --- | --- |
-| Scanner | axe-core only. Finds, does not repair. |
-| Single pass | Explorer and Developer. First patch per barrier, no review. |
-| Swarm | Explorer, Developer and Reviewer with up to three initial attempts and one reconsideration if a later repair changes the accepted page |
-| Swarm with a model | Same, with model proposals. Only if a key is available. Otherwise shown as not run. |
+We now review the affected step and progress while preserving all previously
+working steps and task outcomes. Every accepted revision can expose another card.
+The engine observes hover, pointer and drag behavior, submission messages,
+rendered text, repeated coloured indicators, dynamic controls and focus stalls.
+Chromium type-ahead uses key events including Unicode text. The two additional
+scanner successes in round one are a runner correction.
 
-The freeze SHA-256 covers the engine TypeScript sources, the benchmark runner
-and the CLI runtime files. Vite configuration and the dependency lockfile
-are outside this hash. Each result records the installed axe-core, tabbable
-and Playwright versions alongside the running Chromium version. Retain that
-version record with the freeze when comparing results.
+**Round one is now public regression material. These pages have been seen and
+are not independent evidence.** 這些頁已看過，不是獨立證據。
+A second author must supply 12 unseen pages after the new freeze. Round two
+has not been run. Neither the new development group nor the public rerun
+measures transfer to unseen pages.
 
-All use the same repair strategies, so the difference comes from review and retry.
+## Methods and scoring
 
-## Measures
+Scanner runs axe only. Single pass applies one rule per initial card without
+review. Swarm tries up to three rule proposals per card, reviews each candidate,
+discovers further cards and can reconsider a rule once after a later approval.
+The board is limited to 64 cards. Disclosed findings beyond the limit stay visible.
+The optional model arm runs separately after rule exhaustion. It has no access to
+seeded answers, expected predicates or task goals. Only mock-provider tests
+were run. Live OpenAI effectiveness and costs are unverified.
 
-Seeded barriers found, tasks finished by keyboard (confirmed by Playwright with real keys), barriers repaired, new violations or broken steps, attempts, handoffs to a person, time. Tokens and cost only for runs that use a model.
+Each group below reports before → after. Each page has one task. The task
+column counts successful Chromium keyboard replays. Positions count seeded
+entries with a matching selector. Found requires both kind and selector.
+Removed retains the historical scoring rule of a detected exact key absent
+from the final findings. A changed classification can remove that key while
+leaving a keyboard failure. Confirmed adds a real-key check for task-linked
+findings and keeps the rescan result for presentation findings. It is a new
+measure, available only after changes. A finding with an unknown label or
+description stays for a person. Original scanner positions come from
+the archived axe violation selectors.
 
-Report counts with denominators, both sets separately, and every page that failed. Never tune on the held-out set. Results are written to `web/bench/results/*.json` by the runner, and the Results screen reads those files. No number is typed by hand.
+| Group | Method | Tasks | Positions | Found | Removed | Confirmed after |
+| --- | --- | --- | --- | --- | --- | --- |
+| Original | Scanner | 9 → 9 / 14 | 4 → 4 / 12 | 3 → 3 / 12 | 0 → 0 / 12 | 0 / 12 |
+| Original | Single pass | 11 → 11 / 14 | 12 → 12 / 12 | 12 → 12 / 12 | 9 → 9 / 12 | 9 / 12 |
+| Original | Swarm | 14 → 14 / 14 | 12 → 12 / 12 | 12 → 12 / 12 | 12 → 12 / 12 | 12 / 12 |
+| Added | Scanner | 4 → 5 / 14 | 0 → 0 / 24 | 0 → 0 / 24 | 0 → 0 / 24 | 0 / 24 |
+| Added | Single pass | 4 → 5 / 14 | 6 → 13 / 24 | 4 → 13 / 24 | 3 → 10 / 24 | 6 / 24 |
+| Added | Swarm | 4 → 13 / 14 | 6 → 23 / 24 | 4 → 23 / 24 | 0 → 22 / 24 | 22 / 24 |
+| Public round 1 | Scanner | 3 → 5 / 12 | 8 → 8 / 27 | 8 → 8 / 27 | 0 → 0 / 27 | 0 / 27 |
+| Public round 1 | Single pass | 3 → 7 / 12 | 14 → 22 / 27 | 11 → 22 / 27 | 6 → 11 / 27 | 10 / 27 |
+| Public round 1 | Swarm | 3 → 12 / 12 | 14 → 27 / 27 | 11 → 27 / 27 | 6 → 20 / 27 | 20 / 27 |
 
-## What this cannot show
+The [original baseline](../web/bench/results/original-before-changes.json),
+[combined development results](../web/bench/results/development.json)
+and [public rerun](../web/bench/results/round-1-after-changes.json)
+contain the individual pages and failed steps. The combined file lists the
+original 14 pages first. Swarm used 15, 39 and 33 proposals in the original,
+added and public groups respectively. All three methods recorded zero new
+axe violations and zero lost real-key steps in the final reports.
 
-The pages are small and written for this project. Success does not transfer to large production sites, and no disabled user has tested the repairs.
+### Remaining failures
+
+- On the original pages Scanner misses the keyboard tasks on science-fair,
+  library, clinic, club-store and schedule. Single pass still misses science-fair,
+  library and club-store because focus alone cannot activate those controls.
+- On the added pages Scanner and Single pass fail press-room, roster, gear,
+  queue, invoice, tour, proofs, catalogue and archives. Each requires several
+  repairs. Swarm still fails **tour**. The first working opener exposes a modal
+  whose Escape handler blocks closing it. The previously reachable Join button
+  then becomes inaccessible. Reviewer rejects that candidate to protect an
+  existing step. Both opening and dismissal need coordinated human attention.
+  The three clean pages stayed byte-for-byte unchanged under Swarm.
+- On the public pages Scanner misses bus-monthly-pass, city-pool-lanes,
+  council-ballot, parking-permit, tenant-repair, textbook-exchange and
+  vaccine-booking. Single pass completes the drag and trapped-editor tasks
+  but still fails the other five multi-step paths. Swarm finishes all tasks
+  and leaves **seven findings for people**. The three library-renewals lights
+  have no reliable state labels. The three museum-audio-guide images and the
+  parent-teacher-meeting crest have no verified image descriptions or evidence
+  that they are decorative. The engine does not invent alt text or infer
+  semantic state from paint.
+
+## Reproduction
+
+Run from `web/`. The new SHA-256 is
+`977bda4b277da6cc95c58a87425972bffea70b792f31c95c5a76dc6594a43948`.
+It covers the engine TypeScript sources, benchmark runner, CLI harness and
+runtime files, model check and proposal handler. The original hash predates
+the new model files. Vite configuration, fixtures, tests and the lockfile
+are outside this hash. Keep the versions in the result alongside the hash.
+Freeze before independent authorship and retain any earlier run if changes
+become necessary.
+
+```sh
+pnpm --silent bench --hash
+pnpm bench --set development
+pnpm bench --set development --group original
+pnpm bench --set development --group workflows
+pnpm bench --set heldout --round 1 --freeze <sha>
+pnpm bench --set heldout --round 2 --freeze <sha>
+```
+
+Only run round two after independent fixtures arrive and have been reviewed.
+Its output uses exclusive creation. With explicit permission for a paid run,
+append `--model --max-cost-usd 1` to select only the model-assisted Swarm arm.
+It writes a separate `-model.json` file with calls, tokens and estimated USD.
+The default limit is one US dollar. The local gate reserves a conservative
+amount before each request and retains that amount when usage is missing.
+It estimates standard input and output rates without discounts, in USD per
+million tokens on 2026-12-24, at 2 and 10 for
+[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+and 0.10 and 0.50 for
+[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna).
+See [deployment](deployment.md) for provider-side limits and retention.
+
+## Timing and limits
+
+On 2026-12-24, macOS Chromium 161.0.8219.4, the same [six delegated
+controls](../web/tests/six-controls.html) took 66,828 ms before and 31,503 ms
+after when run separately with `pnpm check-page --file tests/six-controls.html`.
+Both runs passed 6/6 real-key tasks. These [single-run measurements](../web/bench/results/six-controls.json)
+use CLI elapsedMs from the start of inspection and verification, excluding
+server startup. The frozen CLI took 67,315 ms with a simultaneous benchmark.
+The initial 83-second estimate used a different input and is excluded.
+
+Playback frames omit axe. Every scan still loads it. Each task starts from a
+fresh document. The runner avoids waiting for effects after unreachable
+steps, avoids duplicate final-predicate waits and reuses real-key evidence
+when HTML is unchanged. A failed Tab search stops when it cycles. The 65 ms
+observation window for imported effects remains in place.
+
+The archived Swarm engine median across the original 14 pages was 1,364.5 ms.
+It was 1,783.5 ms in the new combined run and 1,878.5 ms in the
+[separate original-group repeat](../web/bench/results/development-original.json).
+Built-in page timing therefore regressed in these measurements. These runs
+included additional validation and presentation checks. Machine load varied.
+The three-page parallel runner finished the combined 28 pages in 101,927 ms
+and the public rerun in 153,573 ms. Engine timing excludes independent
+keyboard playback unless a trusted Tab stall requires another verification.
+
+The fixtures are small. No screen-reader session, disabled participant study,
+production deployment or live model benchmark was performed. Passing a task
+cannot establish general WCAG conformance or coverage of all interaction paths.

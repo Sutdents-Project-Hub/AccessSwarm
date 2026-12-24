@@ -28,7 +28,10 @@ from the DOM and validates message source, origin, nonce and payload shape.
 The page and agent share a JavaScript realm, so hostile code can still
 interfere with measurements. Treat imported evidence as a local diagnostic.
 
-The child CSP starts at `default-src 'none'`. It allows inline scripts and
+Only scan-capable frames receive the bundled axe source. Each observation
+and task still starts in a fresh realm. The host reuses evidence on identical
+HTML and avoids a duplicate check when the final predicate is identical to
+the last step. The child CSP starts at `default-src 'none'`. It allows inline scripts and
 styles and permits `data:` and `blob:` for images and fonts. Connections,
 external scripts and assets, form destinations and nested network frames
 are blocked. The app and keyboard harness additionally set `frame-src 'none'`
@@ -67,6 +70,21 @@ nonempty, even when the repair list has no remaining barriers. The same
 comparison gates click-related findings in built-in workflows. For fixture-specific tasks
 such as Escape or reorder, the mouse replay uses the corresponding close or
 drag action and the task's existing success predicate.
+
+Pointer replay enters ancestors, moves, presses and releases the target.
+A reorder uses a shared DataTransfer across drag start, enter, over, drop and
+end. The agent observes disclosure and selection through the next step's
+visibility and the target updated by the choice. It also checks visible text
+runs and repeated colour markers after actions. A disposable frame attempts
+incomplete submissions on up to eight forms to detect newly visible messages
+outside live regions. Uncertain observations require manual confirmation.
+
+A cancelled Tab or immediate return of focus identifies the originating
+control. CLI and benchmark runs also supply trusted Tab evidence and repeat
+a stalled Tab walk on candidate pages. A scoped Escape-then-Tab exit preserves
+Tab indentation. Native select type-ahead uses Chromium key-down and key-up
+events including Unicode text. The task runner never sets the native select
+value directly during real-key verification.
 
 Directly registered listeners and inline handlers identify candidate controls.
 For delegated listeners, Explorer probes plausible descendants, including
@@ -112,14 +130,17 @@ The UI renders only from the event list, so a saved run and a live run look the 
 | Reviewer | Task, original page, patched page | Task replay, full rescan, checks on parts that worked before | Verdict with reason | Sees the strategy name or Developer's notes |
 | Coordinator | Events | Board rules | Next assignment | Invents results |
 
-Reviewer passes a patch only if the target now succeeds, no new axe violation
+Reviewer passes a patch only if the target step now succeeds and each affected
+workflow advances or finishes, no new axe violation
 appears, every previously working step still works, and the patch does not
 remove an existing focus indicator. When an axe report disappears, a report
 for the same rule can take its place up or down the same existing branch.
 A different rule, an unrelated branch, a new node, or an additional report
 while the original remains is treated as a new violation.
 
-A card can try up to three initial proposals. After a later repair advances
+The coordinator queues newly exposed findings from the approved inspection
+and replay, with at most 64 cards in total. Excess findings remain visible.
+A card can try up to three rule proposals and two optional model proposals. After a later repair advances
 the accepted page, the Coordinator may reconsider a blocked card once and
 sends the new proposal through independent review. The board event records
 the reconsideration, and any remaining blocker stays in **Needs a person**.
@@ -132,7 +153,14 @@ The in-app board uses the same states as the [Hermes Agent](https://github.com/N
 
 ## Optional language model
 
-`api/propose.ts` is off unless `LLM_API_KEY` is set on the server. It accepts one barrier and its source, up to 12 KB, and returns a patch that must match the schema. Model patches go through the same Reviewer. It has a request limit and a timeout. The app falls back to rules and says so. Never send user HTML to a model without an explicit choice on that page.
+The optional Developer adapter uses the Responses API with strict JSON,
+a 12 KiB source limit and at most six calls per run. It requires explicit
+consent, tries built-in rules first and sends only the active source, one
+finding and any review feedback. Unique exact edits undergo schema and
+structural checks followed by the same independent review. Provider errors,
+limits and invalid edits hand the card to a person. See [deployment](deployment.md)
+for server-only settings, costs and retention, and the
+[engine API](../web/src/engine/README.md) for event and CLI contracts.
 
 ## Limits
 

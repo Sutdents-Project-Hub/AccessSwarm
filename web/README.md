@@ -58,11 +58,20 @@ axe-core, tabbable, Playwright and Chromium versions are recorded separately.
 See the [held-out fixture format](bench/heldout/README.md) and the
 [engine API](src/engine/README.md).
 
-[heldout.json](bench/results/heldout.json) is the first run on 12 pages written
-by an author who had not seen the repair code. Only 3 of 12 keyboard tasks could
-be finished, with any method. The swarm found 11 of 27 listed barriers and
-repaired 6. This result is kept unchanged. It shows that the first engine was
-fitted to its own development pages.
+Three groups of pages are reported separately. The full record is in
+[evaluation.md](../docs/evaluation.md).
+
+- **Development**: 28 built-in pages used while writing the repairs.
+- **Held-out round 1**: 12 pages by an author who had not seen the repair code.
+  The [first run](bench/results/heldout-round-1.json) finished only 3 of 12
+  keyboard tasks. It is kept unchanged and led to the current engine. These
+  pages have now been seen, so later runs on them are regression checks.
+- **Held-out round 2**: 12 new pages by another author. Not run yet.
+
+```sh
+pnpm --silent bench --hash
+pnpm bench --set heldout --round 2 --freeze <sha>
+```
 
 ## Isolation and limits
 
@@ -93,13 +102,15 @@ around the verified edits. Review executable HTML before distributing it.
 
 ## Optional integrations
 
-The browser workflow needs no server credentials. `api/propose.ts` requires
-server-side `LLM_API_KEY` and `LLM_MODEL` and explicit per-request consent.
-`LLM_BASE_URL` can point to an OpenAI-compatible endpoint. The in-process limit
-is eight proposals per minute and each upstream request times out after 6.5
-seconds. Multi-instance installations need a shared provider or gateway budget.
-The endpoint was tested with a fake HTTP server. Vite serves the rule workflow.
-The optional endpoint is implemented for a serverless host.
+The app works without any key. With `OPENAI_API_KEY` on the server, Developer can
+ask an OpenAI model for a small edit after the built-in repairs run out. Reviewer
+tests that edit in the same way. The default model is `gpt-6.2-sol`, set with
+`OPENAI_MODEL`. For local use, put the key in the untracked `web/.env.local`.
+Read [deployment.md](../docs/deployment.md) about costs, limits and what is sent.
+
+The CLI and benchmark use the model only with `--model`. A local file also needs
+`--consent`. `--max-cost-usd` caps the estimated spend. `pnpm model:check` runs
+three fixed repairs against the live API. Only fake providers have been tested.
 
 `pnpm hermes:sync run.json` uses the local
 [Hermes Kanban CLI](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/kanban.md)
