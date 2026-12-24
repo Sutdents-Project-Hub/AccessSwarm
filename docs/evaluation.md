@@ -43,6 +43,7 @@ rendered text, repeated coloured indicators, dynamic controls and focus stalls.
 Chromium type-ahead uses key events including Unicode text. That runner
 correction raised the untouched count in round one from 3 to 5, so the later
 12 of 12 means Swarm finished seven more tasks, on pages we had already seen.
+One of the seven is [withdrawn below](#corrections-from-an-outside-review).
 
 **Round one is now public regression material. These pages have been seen and
 are not independent evidence.** 這些頁已看過，不是獨立證據。
@@ -90,6 +91,27 @@ contain the individual pages and failed steps. The combined file lists the
 original 14 pages first. Swarm used 15, 39 and 33 proposals in the original,
 added and public groups respectively. All three methods recorded zero new
 axe violations and zero lost real-key steps in the final reports.
+
+### Corrections from an outside review
+
+A separate review on 24 December 2026 read this engine and tried it on 35 new
+pages. It found problems with how we measured. They apply to every number in
+the table above, and the next engine version has to fix them.
+
+- **The Reviewer read a mark left by the Developer.** For an editor that traps
+  Tab, the repair adds `data-tab-exit`, and the runner presses Escape when it
+  sees that mark. Someone using the page would not know to do so. One success
+  in round one (`vaccine-booking`) and one in the added group (`invoice`)
+  depend on it. Without the mark they fail, which leaves 11 of 12 and 12 of 14.
+- **Single pass was a weak baseline.** It always applies our weakest rule. With
+  a stronger rule from the same set, and still no review, it completes all 14
+  original pages, the same as Swarm. It stays at 5 of 14 and 7 of 12 on the
+  other two groups. What Swarm adds is finding the next barrier on pages with
+  several, and rejecting a repair that breaks a working step (`tour`).
+- **Imported pages could pass without being tested.** On 8 of the 35 pages the
+  tool reported a pass while something still needed a mouse. Causes include
+  external scripts, page scripts that failed in the sandbox, double clicks and
+  shadow DOM.
 
 ### Remaining failures
 
