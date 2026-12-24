@@ -83,17 +83,23 @@ These groups of pages are reported separately. The full record is in
 - **Development**: 28 built-in pages used while writing the repairs.
 - **Held-out round 1**: 12 pages written by another AI model that was not shown the repair code.
   The [first run](bench/results/heldout-round-1.json) finished only 3 of 12
-  keyboard tasks. It is kept unchanged and led to the current engine. These
+  keyboard tasks. It is kept unchanged and led to the later engines. These
   pages have now been seen, so later runs on them are regression checks.
 - **Outside review**: 32 [pages from a reviewer](bench/review/README.md), most of
   them written to expose a weakness. They have been seen too.
 - **Held-out round 2** and **pages by others**: 12 pages each, run once with the
-  frozen current version. The Results screen shows these first.
+  frozen third version. The Results screen shows these first runs at the top.
+- **Held-out round 3**: for pages by an author who has not seen the engine, to be
+  run once with the current, fourth version.
 
 ```sh
 pnpm --silent bench --hash
-pnpm bench --set heldout --round 2 --freeze <sha>
+pnpm bench --set heldout --round 3 --freeze <sha>
 ```
+
+The first run of a group writes `heldout-round-<n>.json` or `others.json` and can
+never replace it. If that file exists, the run writes `round-<n>-after-changes.json`
+or `others-after-changes.json` instead and marks it as seen.
 
 ## Isolation and limits
 
@@ -117,9 +123,12 @@ Controls without an observable mouse effect are reported separately.
 Results may take up to 1.8 seconds to appear. Imported runs probe at most 40
 candidates for delegated clicks and explore at most eight new
 control sets with up to two opening actions and twelve candidates per set.
+Up to four buttons are pressed again after the empty fields in front of them were
+filled in with sample answers, because some windows open only then.
 The JSON records the explored paths, navigation interruptions and everything
-that was skipped. Shadow trees, double clicks, right clicks, external scripts
-and hover rules that cannot be read are listed for a person. Downloads retain original scripts
+that was skipped. Shadow trees, double clicks, right clicks, things that only the
+mouse wheel changes, external scripts and hover rules that cannot be read are
+listed for a person. Downloads retain original scripts
 around the verified edits. Review executable HTML before distributing it.
 
 ## Optional integrations

@@ -2,7 +2,9 @@
 
 Import from `src/engine/index.ts` in the Vite application. The coordinator,
 strategies, contracts and evidence rules have no React dependency. A custom
-runtime can implement `PagePort` with `inspect` and `runTask`.
+runtime can implement `PagePort` with `inspect` and `runTask`. `observeClick` and
+`pressOnce` are optional. Without `pressOnce` a repair adds both keys and the
+Reviewer cannot notice a key that acts twice.
 
 ```ts
 const port = createBrowserPagePort(probeHost)
@@ -32,6 +34,10 @@ fields. Imported code shares the agent's realm and can interfere with this
 evidence.
 `mountSandbox(host, source, { title, onEscape })` provides a separate preview,
 with `ready`, `request`, and `close`. Close it when leaving the screen.
+Its option `companion` takes trusted markup of the host, such as a script that
+reports positions. It joins the preview after the page was checked and cleaned, so
+it does not count towards the 1 MiB limit. `accompany(host, markup)` does the same
+for every frame that a page port opens in that host.
 `path` returns stable selectors, tab indices and frame-document coordinates.
 `inspect` also returns controls and evidence. `focus`, `activate`, and `check`
 support a controlled walkthrough. The app can display `outcome.html` in another
@@ -80,6 +86,8 @@ All of these are optional additions. Older saved runs do not have them.
 | `Outcome.stopped` | `{ reason: 'aborted' or 'time-budget', unprocessed }`. `unprocessed` holds the ids of cards nobody finished |
 | `manualChecks[].code` | The cause behind `reason`, see below |
 | `StepResult.trap.undisclosed` | Escape then Tab does leave the field, but nothing visible says so |
+| `StepResult.presses` | What one press of `enter` and `space` did at this step: `pass`, `clicks` and `changes` |
+| `Barrier.handledKeys` | Keys the page already answers on this control. The repair leaves them alone. An empty list means neither |
 
 | `code` | Shown when |
 | --- | --- |
@@ -88,7 +96,7 @@ All of these are optional additions. Older saved runs do not have them.
 | `script-error` | A page script failed in the preview |
 | `custom-element` | A component or shadow tree was not looked into |
 | `hover-rule` | A `:hover` rule could not be read |
-| `unsupported-event` | Double click, right click, touch or a single draggable item |
+| `unsupported-event` | Double click, right click, touch, a single draggable item, or a result that only the mouse wheel gives |
 | `page-csp` | The policy of the page would block scripts that a repair adds |
 | `candidate-limit` | More controls or states than one run explores |
 | `time-budget` | The run ended before everything was checked |
@@ -101,6 +109,9 @@ Reviewer checks are named `Target task or check`, `No new axe violations`,
 `Previously working steps`, `Visible focus`, `Text entry`, `State styles` and
 `Page scripts`. When the target fails, the other tasks are not replayed, and
 `Previously working steps` and `State styles` are absent.
+`Previously working steps` also names a control and key, such as `#save (space)`,
+when that key now does something else than before. `Target task or check` fails when
+one press of a new key does more than one click would.
 
 ## Incremental verification
 

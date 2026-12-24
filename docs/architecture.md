@@ -8,6 +8,7 @@ web/
     page/          sandbox bridge and injected page agent
     walker.ts      one walking rule for simulated and real keys
     explorer.ts    mouse and keyboard comparison, axe scan, extra checks
+    presses.ts     what one press of Enter or Space does, before and after a repair
     developer.ts   repair strategies and their order, with helpers in repair/
     model.ts       checks on optional model edits
     reviewer.ts    task replay, regression checks, verdict
@@ -31,6 +32,8 @@ pointer and mouse listener registration. The agent removes its setup script
 from the DOM and validates message source, origin, nonce and payload shape.
 The page and agent share a JavaScript realm, so hostile code can still
 interfere with measurements. Treat imported evidence as a local diagnostic.
+The size limit of 1 MiB counts the visitor's file only. The agent and the small
+scripts of our own screens join the copy after that check.
 
 Only scan-capable frames receive the bundled axe source. Each observation
 and task still starts in a fresh realm. `localStorage`, `sessionStorage` and
@@ -91,6 +94,17 @@ does so before typing a Tab into the field. The walk and the Reviewer never
 look for anything a repair writes. A unit test collects every attribute, id
 and comment that the repairs can produce and checks this.
 
+**One press, one action.** A simulated key sends the events a browser would send,
+with `key`, `code` and `keyCode`. When a step fails, Explorer presses Enter and
+Space on that control and notes which of them the page already answers. The
+repair adds only the missing one, so a key that worked keeps its own behaviour.
+On a visitor's own page, something announced as a button that ignores Space
+counts as a barrier too. The Reviewer then presses both keys once on both
+versions and counts clicks and changes on the page. It rejects a repair if a key
+that worked now does more or nothing, or if a new key does more than one click
+would. Controls near the repair that hear new key handlers are compared as well,
+up to eight per review.
+
 **Finding controls.** Directly registered listeners and inline handlers
 identify candidate controls. Roles follow ARIA in HTML, and a label counts
 as the control of its hidden native field. For delegated listeners, Explorer
@@ -101,6 +115,24 @@ distinct revealed-control sets are explored per page, with at most twelve
 candidate controls per set and two opening actions. Everything skipped is
 listed for a person. Repair review and real-key verification replay the same
 opening steps before operating a revealed control.
+A container that listens for clicks on behalf of the controls inside it is not
+listed as a control without effect once one of them has reacted.
+
+**Windows behind a form.** Some windows open only when a form is complete. After
+the first round, Explorer goes back to at most four buttons with empty fields in
+front of them, in the same form or else in the closest block that has fields. It
+fills in valid answers by type, limits and simple patterns, picks one option of a
+custom list if that is still not enough, and presses the button again. What
+appears is then explored like any other opened part. The recorded steps are used
+again for the check, the playback and the review. Built-in pages with a task of
+their own skip this. A mouse-only × in an opened window is left alone when a real
+button there does the same.
+
+**Mouse wheel.** A listener alone says nothing, because many pages follow or stop
+scrolling. The scan therefore turns the wheel and looks at the result. Something
+is listed for a person only if the wheel changes content and neither a key nor a
+button beside it does the same. Number fields, scrolling, decoration that follows
+scrolling and page-wide listeners that let the page scroll are left out.
 
 **Hover.** Style rules with `:hover` are tested by applying them for a moment
 and checking for newly visible links and buttons. Display, visibility, size,
@@ -127,12 +159,12 @@ verification.
 | `failed` | Everything could be tested and a barrier or a failed task remains |
 | `not-verified` | The page has scripts, but no task could be derived from it |
 
-These always go to a person: external scripts, styles and embedded pages that
-the preview leaves out, blocked network requests, page scripts that throw,
-custom elements and shadow trees, hover rules we cannot read, double click,
-right click, touch and single draggable items, a content security policy of
-the page that would block added scripts, skipped candidates, and work cut off
-by the time budget.
+These always go to a person: external scripts, styles and embedded pages that the
+preview leaves out, blocked network requests, page scripts that throw, custom
+elements and shadow trees, hover rules we cannot read, double click, right click,
+touch, things that only the mouse wheel changes and single draggable items, a
+content security policy of the page that would block added scripts, skipped
+candidates, and work cut off by the time budget.
 
 ## Data contracts
 
@@ -233,15 +265,15 @@ all nested frames with an address.
 | Reviewer | Task, original page, patched page | Task replay, full rescan, checks on parts that worked before | Verdict with reason | Sees the strategy name or Developer's notes |
 | Coordinator | Events | Board rules | Next assignment | Invents results |
 
-Reviewer replays the affected tasks first. Only if the target step now
-succeeds does it replay all other tasks. It passes a patch only if each
-affected workflow advances or finishes, no new axe violation appears, every
-previously working step still works, no focus indicator is lost, text fields
-still accept a space, a chosen option still looks different, and the page
-scripts raise no new error. When an axe report disappears, a report
-for the same rule can take its place up or down the same existing branch.
-A different rule, an unrelated branch, a new node, or an additional report
-while the original remains is treated as a new violation.
+Reviewer replays the affected tasks first. Only if the target step now succeeds
+does it replay all other tasks. It passes a patch only if each affected workflow
+advances or finishes, no new axe violation appears, every previously working step
+and key still works as before, no focus indicator is lost, text fields still
+accept a space, a chosen option still looks different, and the page scripts raise
+no new error. When an axe report disappears, a report for the same rule can take
+its place up or down the same existing branch. A different rule, an unrelated
+branch, a new node, or an additional report while the original remains is treated
+as a new violation.
 
 The coordinator queues newly exposed findings from the approved inspection
 and replay, with at most 64 cards in total. Excess findings remain visible.
@@ -255,8 +287,8 @@ caller sets another one. A run that ends early keeps the repairs already
 approved, lists the cards nobody finished and is never reported as passed.
 
 Developer orders strategies from least to most intrusive. The order is fixed before the benchmark and is never set per site to stage a failure.
-Repairs use the page's own behaviour first: they press its close button, repeat
-its drag events, and change only the text colour as far as needed. One script
+Repairs use the page's own behaviour first: they add only the keys the page does
+not answer yet, press its close button, repeat its drag events, and change only the text colour as far as needed. One script
 serves all repaired controls and binds again when the page redraws them. A
 repair that cannot be confirmed automatically, such as moving a list item
 directly, is listed for a person. Names come from visible text next to a field.

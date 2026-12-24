@@ -11,8 +11,14 @@ shows that order. Nothing was changed afterwards.
 | Real-key tasks finished | Untouched | Strong single pass | Swarm |
 | --- | --- | --- | --- |
 | [Round one](../web/bench/results/heldout-round-1.json), first version, 12 unseen pages | 3 | not run | 3 |
-| [Round two](../web/bench/results/heldout-round-2.json), current version, 12 unseen pages | 5 | 6 | **9** |
-| [Pages by others](../web/bench/results/others.json), current version, 12 public pages | 1 | 7 | **8** |
+| [Round two](../web/bench/results/heldout-round-2.json), third version, 12 unseen pages | 5 | 6 | **9** |
+| [Pages by others](../web/bench/results/others.json), third version, 12 public pages | 1 | 7 | **8** |
+| Round three, fourth and current version | not run yet | not run yet | not run yet |
+
+The current version corrects [faults found after these
+runs](#corrections-in-the-fourth-version). It has only been tried on pages that
+were already seen, and those runs are [listed
+separately](#reruns-on-pages-already-seen).
 
 - **Round two:** Swarm unlocked 4 of the 7 blocked tasks. It found 19 of 34
   seeded barriers and removed 18. The strong single pass removed 16.
@@ -34,7 +40,7 @@ Who wrote the pages:
   tasks. [Sources, changes and licences](../web/bench/others/README.md).
 - No disabled person has tested the tool yet.
 
-What it still cannot do:
+What the third version could not do, and the fourth still cannot:
 
 | Page | What stopped it |
 | --- | --- |
@@ -42,7 +48,8 @@ What it still cannot do:
 | `qingyun-scholarship-order` | Items dragged with pointer events, redrawn by the page |
 | `quarry-lane-bulky-waste` | A clickable area in an SVG map. The engine could not confirm the first step with a mouse either, so it asked a person and never reached the two later barriers. |
 | `school-trip-payment` | A slider that only reacts to dragging |
-| `two-links`, `link-button-link`, `three-buttons` | Links and buttons that grab focus back. Our trap repair only fits text fields and dialogs. |
+| `link-button-link`, `three-buttons` | A timer pulls focus back a moment after it has left. The trap repair works on links and buttons that keep the Tab key or pull focus back at once, but our simulated walk does not reliably see a delayed trap. |
+| `two-links` | The trap is repaired and Tab reaches the second link. Pressing it did not give the expected text in the runner. We have not found out why. |
 
 It also missed colour-only status on six items in round two and a form error that is shown
 only by colour. All seven unfinished pages are reported as failed or as needing a person, never as passed.
@@ -88,9 +95,14 @@ correction raised the untouched count in round one from 3 to 5, so the later
 12 of 12 means Swarm finished seven more tasks, on pages we had already seen.
 
 An outside review then found that some of our numbers rested on a flaw in how
-we measured, and that imported pages could pass untested. The third and current
-version [corrects this](#corrections-from-an-outside-review). Every number in the
-next section was measured again with it.
+we measured, and that imported pages could pass untested. The third
+version [corrected this](#corrections-from-an-outside-review), and every number was
+measured again.
+
+A second review tried the third version on ordinary pages and pressed real keys
+on the downloaded files. Some repairs made one key press act twice. The fourth
+and current version [corrects that](#corrections-in-the-fourth-version), and
+every number in the next section was measured with it.
 
 **Round one is now public regression material. These pages have been seen and
 are not independent evidence.** 這些頁已看過，不是獨立證據。
@@ -149,14 +161,18 @@ What this shows:
   Join button unreachable, which worked before. Swarm rejects that change. It does
   not finish the page either.
 - The review pages were mostly written to break the second version, and the
-  current version was changed while looking at them. The result says that those
+  third version was changed while looking at them. The result says that those
   defects are fixed. It is not a success rate for other pages.
+- **The fourth version scores the same as the third.** It was written to stop
+  harm that these groups do not measure, not to finish more tasks.
 
 The [combined development results](../web/bench/results/development.json), the
 [review group](../web/bench/results/development-review.json)
 and the [public rerun](../web/bench/results/round-1-after-changes.json)
 contain the individual pages and failed steps. The combined file lists the
-original 14 pages first. Swarm used 14, 37, 51 and 30 proposals in the four groups.
+original 14 pages first. The [original](../web/bench/results/development-original.json)
+and [added](../web/bench/results/development-workflows.json) pages also ran on their
+own, with the same scores. Swarm used 14, 37, 51 and 30 proposals in the four groups.
 Its final reports contain no new axe violation and no lost real-key step. The
 strong single pass lost one step, on `tour`.
 
@@ -164,22 +180,26 @@ strong single pass lost one step, on `tour`.
 
 Tasks finished and barriers removed. The first version ran before the added
 and review pages existed, so its engine was run on the added pages later and never on
-the review pages. The strong single pass is new.
+the review pages. The strong single pass came with the third version.
 
-| Group | Method | First version | Second version | Current |
-| --- | --- | --- | --- | --- |
-| Original | Scanner | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 |
-| Original | Weak single pass | 11 / 14, 9 / 12 | 11 / 14, 9 / 12 | 11 / 14, 8 / 12 |
-| Original | Swarm | 14 / 14, 12 / 12 | 14 / 14, 12 / 12 | 14 / 14, 11 / 12 |
-| Added | Scanner | 4 / 14, 0 / 24 | 5 / 14, 0 / 24 | 5 / 14, 0 / 24 |
-| Added | Weak single pass | 4 / 14, 3 / 24 | 5 / 14, 10 / 24 | 5 / 14, 11 / 24 |
-| Added | Swarm | 4 / 14, 0 / 24 | 13 / 14, 22 / 24 | 13 / 14, 22 / 24 |
-| Outside review, seen | Scanner | not run | 6 / 32, 0 / 32 | 12 / 32, 0 / 32 |
-| Outside review, seen | Weak single pass | not run | 10 / 32, 12 / 32 | 19 / 32, 22 / 32 |
-| Outside review, seen | Swarm | not run | 13 / 32, 10 / 32 | 32 / 32, 28 / 32 |
-| Public round 1 | Scanner | 3 / 12, 0 / 27 | 5 / 12, 0 / 27 | 5 / 12, 0 / 27 |
-| Public round 1 | Weak single pass | 3 / 12, 6 / 27 | 7 / 12, 11 / 27 | 7 / 12, 13 / 27 |
-| Public round 1 | Swarm | 3 / 12, 6 / 27 | 12 / 12, 20 / 27 | 12 / 12, 20 / 27 |
+| Group | Method | First version | Second version | Third version | Fourth, current |
+| --- | --- | --- | --- | --- | --- |
+| Original | Scanner | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 |
+| Original | Strong single pass | | | 14 / 14, 11 / 12 | 14 / 14, 11 / 12 |
+| Original | Weak single pass | 11 / 14, 9 / 12 | 11 / 14, 9 / 12 | 11 / 14, 8 / 12 | 11 / 14, 8 / 12 |
+| Original | Swarm | 14 / 14, 12 / 12 | 14 / 14, 12 / 12 | 14 / 14, 11 / 12 | 14 / 14, 11 / 12 |
+| Added | Scanner | 4 / 14, 0 / 24 | 5 / 14, 0 / 24 | 5 / 14, 0 / 24 | 5 / 14, 0 / 24 |
+| Added | Strong single pass | | | 5 / 14, 13 / 24 | 5 / 14, 13 / 24 |
+| Added | Weak single pass | 4 / 14, 3 / 24 | 5 / 14, 10 / 24 | 5 / 14, 11 / 24 | 5 / 14, 11 / 24 |
+| Added | Swarm | 4 / 14, 0 / 24 | 13 / 14, 22 / 24 | 13 / 14, 22 / 24 | 13 / 14, 22 / 24 |
+| Outside review, seen | Scanner | not run | 6 / 32, 0 / 32 | 12 / 32, 0 / 32 | 12 / 32, 0 / 32 |
+| Outside review, seen | Strong single pass | | | 25 / 32, 23 / 32 | 25 / 32, 23 / 32 |
+| Outside review, seen | Weak single pass | not run | 10 / 32, 12 / 32 | 19 / 32, 22 / 32 | 19 / 32, 22 / 32 |
+| Outside review, seen | Swarm | not run | 13 / 32, 10 / 32 | 32 / 32, 28 / 32 | 32 / 32, 28 / 32 |
+| Public round 1 | Scanner | 3 / 12, 0 / 27 | 5 / 12, 0 / 27 | 5 / 12, 0 / 27 | 5 / 12, 0 / 27 |
+| Public round 1 | Strong single pass | | | 7 / 12, 15 / 27 | 7 / 12, 15 / 27 |
+| Public round 1 | Weak single pass | 3 / 12, 6 / 27 | 7 / 12, 11 / 27 | 7 / 12, 13 / 27 | 7 / 12, 13 / 27 |
+| Public round 1 | Swarm | 3 / 12, 6 / 27 | 12 / 12, 20 / 27 | 12 / 12, 20 / 27 | 12 / 12, 20 / 27 |
 
 Three things to know when reading that table:
 
@@ -202,14 +222,79 @@ result and stays unchanged. The second version's files are the
 [public rerun](../web/bench/results/version-2-round-1.json) and the
 [review pages](../web/bench/results/version-2-review.json). The second version had no
 review group, so its runner read these pages in place of the added ones, and
-that file is labelled `workflows`.
+that file is labelled `workflows`. The third version's files are the
+[development pages](../web/bench/results/version-3-development.json), the
+[original pages alone](../web/bench/results/version-3-original.json), the
+[review pages](../web/bench/results/version-3-review.json) and the
+[public rerun](../web/bench/results/version-3-round-1.json).
+
+### Reruns on pages already seen
+
+The fourth version also ran on round two and on the pages by others. The faults
+it corrects were found elsewhere, and no rule was written for these pages. They
+have still been seen, so **this is not independent evidence**.
+
+| Pages | Version | Untouched | Strong single pass | Weak single pass | Swarm |
+| --- | --- | --- | --- | --- | --- |
+| Round two, 34 barriers | [Third, first run](../web/bench/results/heldout-round-2.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
+| Round two, 34 barriers | [Fourth, seen](../web/bench/results/round-2-after-changes.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
+| Pages by others, 17 barriers | [Third, first run](../web/bench/results/others.json) | 1 / 12 | 7 / 12, removed 5 | 6 / 12, removed 5 | 8 / 12, removed 6 |
+| Pages by others, 17 barriers | [Fourth, seen](../web/bench/results/others-after-changes.json) | 1 / 12 | 7 / 12, removed 5 | 6 / 12, removed 5 | 8 / 12, removed 6 |
+
+Across all 96 benchmark pages the two versions report the same findings, repairs
+and status for every method, except on `link-button-link`. Its trap works with a
+timer, and this time the simulated walk noticed it. Both single passes then added
+an explanation that axe complains about, so each now counts one new axe
+violation. The Reviewer rejected the same change, and the finding stays with a
+person.
+
+### Corrections in the fourth version
+
+A second review on 25 December 2026 used the third version (hash `45a1b6dc…`) the
+way a visitor would. It pressed real keys on the downloaded pages, checked
+repaired pages a second time and tried ordinary pages from outside our sets. The
+faults below are fixed in the current version. The benchmark uses pages with a
+given task and presses one key per control, so it could not notice them, and **no
+published count changed**. That also means those counts never said anything about
+these faults.
+
+- **A repair could make one press act twice.** Many made-up buttons answer Enter
+  but not Space, or the other way round. The repair always added both keys, so
+  the key that worked acted twice. A counter went up by two, and a switch turned
+  on and off again. The preview hid it when a page reads `code` or `keyCode`,
+  because our simulated keys did not carry them.
+  *Now:* the engine first tries each key and adds only the missing one. The
+  Reviewer presses both keys on both versions, counts what happens and rejects a
+  change in a key that worked, whatever caused it. Tests press real keys on 27
+  repaired files. The third version fails 23 of them.
+- **Things that only the mouse wheel changes counted as fine.**
+  *Now:* they are listed for a person, unless a key or a button beside them does
+  the same. Pages that only follow or stop scrolling are not reported.
+- **Windows behind a form were never seen.** On a booking page every control we
+  had found was repaired, but the confirmation window could still only be closed
+  with the mouse.
+  *Now:* on pages without a given task, up to four buttons are pressed again with
+  the fields in front of them filled in. If the window has a real button that
+  closes it, a mouse-only × beside it stays as it is.
+- **A second check of a repaired page could ask for a person again.** A menu that
+  listens for clicks on behalf of its items was listed as a control without
+  effect, even on pages that had worked from the start.
+  *Now:* it is not listed once one of its items has reacted. A test checks every
+  development page and review page twice, and the second check may not add
+  anything.
+- **Pages just below 1 MB had no preview.** Our own scripts were added before the
+  size was checked. *Now:* only the visitor's file counts. A repair still has to
+  fit into the same limit, so such a page can be checked but hardly changed.
+- **A page script failed if it listened for clicks with a bare
+  `addEventListener`.** The report listed the script error, but the controls went
+  untested. *Now:* the call works as in a browser.
 
 ### Corrections from an outside review
 
 A separate review on 24 December 2026 read the second version of this engine
 (hash `977bda4b…`) and tried it on 35 new pages. It found problems with how we
 measured. They applied to every number published for that version. All of them
-are fixed in the current version. This is what was wrong and which numbers it
+were fixed in the third version. This is what was wrong and which numbers it
 touched.
 
 - **The Reviewer read a mark left by the Developer.** For an editor that traps
@@ -283,14 +368,15 @@ The reviewer's pages with tasks are the `review` group. The
 
 ## Reproduction
 
-Run from `web/`. The current SHA-256 is
-`09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48`.
-All results above were made with it. The runner then gained a set for pages by
-others and the hash became
+Run from `web/`. The current SHA-256, frozen on 25 December 2026, is
+`6d2b6ade13ae435ab65e8ee2435867afc0de0c9a27afdd107b633a2f70471b9f`. All results of the
+fourth version were made with it. The third version was
+`09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48` on the development
+pages. The runner then gained a set for pages by others and the hash became
 `45a1b6dc03a01687e2cc606da6a36cf478eb4e6d4c575fdf343279b1d12a4c96`. No engine
-file changed. This is the frozen version used for round two and the pages by others.
+file changed. That was the frozen version used for round two and the pages by others.
 The second version was `977bda4b277da6cc95c58a87425972bffea70b792f31c95c5a76dc6594a43948`.
-It covers the engine TypeScript sources, benchmark runner, CLI harness and
+The hash covers the engine TypeScript sources, benchmark runner, CLI harness and
 runtime files, model check and proposal handler. The original hash predates
 the new model files. Vite configuration, fixtures, tests and the lockfile
 are outside this hash. Keep the versions in the result alongside the hash.
@@ -305,12 +391,13 @@ pnpm bench --set development --group workflows
 pnpm bench --set development --group review
 pnpm bench --set heldout --round 1 --freeze <sha>
 pnpm bench --set heldout --round 2 --freeze <sha>
+pnpm bench --set heldout --round 3 --freeze <sha>
 pnpm bench --set others --freeze <sha>
 ```
 
-Round two and the pages by others have been run once. Their files are created
-exclusively, so a second run stops instead of replacing them. Any later engine
-can be tried on them, but they have now been seen. With explicit permission for a paid run,
+The first run on unseen pages creates a file that no later run can replace. Once it
+exists, the same command writes a separate file ending in `-after-changes.json`
+and marks it as seen. With explicit permission for a paid run,
 append `--model --max-cost-usd 1` to select only the model-assisted Swarm arm.
 It writes a separate `-model.json` file with calls, tokens and estimated USD.
 The default limit is one US dollar. The local gate reserves a conservative
@@ -327,10 +414,12 @@ See [deployment](deployment.md) for provider-side limits and retention.
 On macOS Chromium 161.0.8219.4, `pnpm check-page --file tests/six-controls.html`
 was run with the same [six delegated controls](../web/tests/six-controls.html).
 Every run passed 6/6 real-key tasks. On 2026-12-24 the first version took
-66,828 ms and the second 31,503 ms. In the night that followed, the second and the current
+66,828 ms and the second 31,503 ms. In the night that followed, the second and the third
 version ran in turn on the same computer. The second took 28,409 and 31,652 ms,
-the current one 17,258 and 21,151 ms. While other heavy work was running
-the second version once took 67,315 ms and the current one 102,124 ms.
+the third 17,258 and 21,151 ms. While other heavy work was running
+the second version once took 67,315 ms and the third 102,124 ms. On 2026-12-25 the third
+and the fourth ran in turn. The third took 15,612 and 20,135 ms, the fourth 23,476
+and 20,365 ms.
 These [measurements](../web/bench/results/six-controls.json) use CLI elapsedMs
 from the start of inspection and verification, excluding server startup.
 The initial 83-second estimate used a different input and is excluded.
@@ -344,21 +433,26 @@ that, but a step that fails while its page still has timers running does.
 
 Median engine time per page for Swarm, in milliseconds:
 
-| Group | First version | Second version | Current |
-| --- | --- | --- | --- |
-| Original, combined run | 1,364.5 | 1,783.5 | 1,953 |
-| Original, separate run | | 1,878.5 | 2,849 |
-| Added | not recorded here | 2,239 | 3,188 |
-| Public round 1 | not recorded here | 6,280 | 6,202 |
-| Outside review | not run | 1,592 | 2,357 |
+| Group | First version | Second version | Third version | Fourth, current |
+| --- | --- | --- | --- | --- |
+| Original, combined run | 1,364.5 | 1,783.5 | 1,953 | 807.5 |
+| Original, separate run | | 1,878.5 | 2,849 | 1,036.5 |
+| Added | not recorded here | 2,239 | 3,188 | 4,367.5 |
+| Public round 1 | not recorded here | 6,280 | 6,202 | 3,484 |
+| Outside review | not run | 1,592 | 2,357 | 1,517 |
 
-Built-in page timing regressed twice. Later versions check more, and the current
-one waits for slow results. Other work was running on the same four-core
-computer, so differences of this size are not reliable. The current runs took
-138,687 ms for the combined 28 pages, 200,516 ms for the review pages and
-132,884 ms for round one, with four methods instead of three. Engine timing
-excludes independent keyboard playback unless a trusted Tab stall requires
-another verification.
+Do not read these columns as a race. Other work was running on the same four-core
+computer, and there was more of it during the third version's runs. The scanner,
+which did not change much, took a median of 1,032 ms per review page then and
+403.5 ms now. Compared with the scanner of the same run, Swarm became slower:
+from 2.3 to 3.8 times on the review pages and from 6.5 to 12.6 times on the added
+pages. That is the price of pressing both keys before and after a repair. On a
+visitor's own page, filling in forms adds almost nothing if nothing new appears.
+On our booking test page it found one more barrier and loaded 78 frames instead
+of 56. The fourth version's runs took 106,030 ms for the combined 28 pages,
+133,465 ms for the review pages and 105,230 ms for round one, with four methods.
+Engine timing excludes independent keyboard playback unless a trusted Tab stall
+requires another verification.
 
 The fixtures are small. No screen-reader session, disabled participant study,
 production deployment or live model benchmark was performed. Passing a task

@@ -38,7 +38,7 @@ Other tools also [repeat a keyboard task after a repair](docs/market.md#existing
 - **No account, no key, no browser extension.** The whole check runs in the web page.
 - **Fixed rules, not a language model.** Asking GPT is optional and off by default.
 - **A visible source diff.** You see each changed line before you download it.
-- **Published failures.** On its [first unseen pages](docs/evaluation.md#results-on-unseen-pages) the swarm repaired none of the nine it needed to. The current version finishes 9 of 12 tasks on a second unseen set, where 5 already worked and one strong repair pass reaches 6.
+- **Published failures.** On its [first unseen pages](docs/evaluation.md#results-on-unseen-pages) the swarm repaired none of the nine it needed to. The third version finished 9 of 12 tasks on a second unseen set, where 5 already worked and one strong repair pass reaches 6.
 
 ## Limits
 
