@@ -1,0 +1,173 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+import { parseArgs } from 'node:util'
+import { z } from 'zod'
+import type { Browser } from '@playwright/test'
+import { checkTabOrder, openHarness, replayWithKeys, runEngine, withBrowser } from '../cli/browser'
+import { siteSchema } from '../src/engine/contracts'
+import type { Barrier, Method, Site, Source, TaskResult } from '../src/engine/contracts'
+import { verificationStatusFor } from '../src/engine/verification'
+import { additionalAxeViolations } from '../src/engine/review-evidence'
+import { findingKey, issueKey } from '../src/engine/explorer'
+import { developmentSites } from '../src/sites'
+
+const require = createRequire(import.meta.url)
+const requirePlaywright = createRequire(require.resolve('@playwright/test/package.json'))
+const installedVersion = (load: NodeJS.Require, name: string) =>
+  z.object({ version: z.string() }).parse(load(name + '/package.json')).version
+
+const methods: Method[] = ['scanner', 'single-pass', 'swarm']
+
+async function sourceHash() {
+  const hash = createHash('sha256')
+  const root = 'src/engine'
+  const paths = (await readdir(root, { recursive: true })).filter((path) => path.endsWith('.ts')).sort()
+  const runtime = ['bench/index.ts', 'cli/browser-entry.ts', 'cli/browser.ts', 'cli/harness.html', 'cli/index.ts']
+  for (const path of [...paths.map((path) => join(root, path)), ...runtime]) {
+    hash.update(path + '\n')
+    hash.update(await readFile(path))
+  }
+  return hash.digest('hex')
+}
+
+async function loadHeldout(): Promise<Site[]> {
+  const paths = (await readdir('bench/heldout')).filter((path) => path.endsWith('.json')).sort()
+  if (paths.length !== 12) throw new Error('The held-out benchmark requires exactly 12 independent fixtures.')
+  const sites = await Promise.all(paths.map(async (path) =>
+    siteSchema.parse(JSON.parse(await readFile(join('bench/heldout', path), 'utf8'))),
+  ))
+  const ids = new Set(developmentSites.map((site) => site.id))
+  for (const site of sites) {
+    if (ids.has(site.id)) throw new Error('Duplicate or development fixture in held-out set: ' + site.id)
+    ids.add(site.id)
+    if (!site.seeded.length) throw new Error('Held-out fixture has no ground truth: ' + site.id)
+  }
+  return sites
+}
+
+const count = (numerator: number, denominator: number) => ({ numerator, denominator })
+
+async function runSite(browser: Browser, url: string, site: Site) {
+  const page = await browser.newPage()
+  await openHarness(page, url)
+  try {
+    const source: Source = { html: site.html, mode: 'fixture' }
+    const seedKeys = site.seeded.map(findingKey)
+    const score = (entries: Barrier[]) => {
+      const keys = new Set(entries.map(findingKey))
+      return seedKeys.filter((key) => keys.has(key))
+    }
+    const originalKeyboard = []
+    for (const task of site.tasks) originalKeyboard.push(await replayWithKeys(page, source, task))
+    const originalOrder = await checkTabOrder(page, source)
+    const keyboardEvidence = new Map([[source.html, { keyboard: originalKeyboard, order: originalOrder }]])
+    const reports = []
+    for (const method of methods) {
+      const started = performance.now()
+      const outcome = await runEngine(page, source, site.tasks, method)
+      const engineMs = Math.round(performance.now() - started)
+      const candidate = { ...source, html: outcome.html }
+      const previousEvidence = keyboardEvidence.get(candidate.html)
+      let evidence = previousEvidence
+      if (!evidence) {
+        const keyboard: TaskResult[] = []
+        for (const task of site.tasks) keyboard.push(await replayWithKeys(page, candidate, task))
+        evidence = { keyboard, order: await checkTabOrder(page, candidate) }
+        keyboardEvidence.set(candidate.html, evidence)
+      }
+      const { keyboard, order } = evidence
+      const explored = outcome.events.find((event) => event.type === 'explorer.completed')
+      const detected = score(explored?.data.barriers ?? [])
+      const remaining = new Set(score(outcome.remaining))
+      const repaired = detected.filter((key) => !remaining.has(key))
+      const newViolations = additionalAxeViolations(
+        outcome.beforeInspection.issues, outcome.afterInspection.issues, source.html, candidate.html,
+      ).map(issueKey)
+      const brokenSteps = originalKeyboard.flatMap((result, taskIndex) => result.steps.flatMap((step, stepIndex) =>
+        step.pass && !keyboard[taskIndex].steps[stepIndex].pass ? [step.selector] : [],
+      ))
+      const attempts = outcome.events.filter((event) => event.type === 'developer.proposed').map((event) => ({
+        patchId: event.data.id, barrier: event.data.barrierId, strategy: event.data.strategy, attempt: event.data.attempt,
+      }))
+      const states = new Map(outcome.events.flatMap((event) =>
+        event.type === 'board.changed' ? [[event.data.barrierId, event.data.state] as const] : [],
+      ))
+      const handoffs = [...states].filter(([, state]) => state === 'blocked').map(([barrier]) => barrier)
+      const reviews = outcome.events.filter((event) => event.type === 'reviewer.decided').map((event) => event.data)
+      reports.push({
+        method, engineMs, observedMs: Math.round(performance.now() - started), keyboardEvidenceReused: !!previousEvidence, detected, repaired,
+        tasks: count(keyboard.filter((task) => task.pass).length, site.tasks.length),
+        failedTasks: keyboard.filter((task) => !task.pass).map((task) => ({
+          taskId: task.taskId, failedSteps: task.steps.filter((step) => !step.pass),
+        })),
+        newViolations, brokenSteps, attempts, handoffs, reviews, tabOrder: order,
+        manualChecks: outcome.manualChecks,
+        verificationStatus: verificationStatusFor(outcome.manualChecks, outcome.remaining.length > 0
+          || keyboard.some((task) => !task.pass) || !order.matches),
+        axeViolationsBefore: outcome.beforeInspection.issues.filter((entry) => entry.rule).map(issueKey),
+        axeViolationsAfter: outcome.afterInspection.issues.filter((entry) => entry.rule).map(issueKey),
+      })
+    }
+    return { id: site.id, seeded: seedKeys, originalOrder, originalKeyboard, reports }
+  } finally {
+    await page.close()
+  }
+}
+
+async function main() {
+  const { values } = parseArgs({ options: {
+    set: { type: 'string', default: 'development' }, freeze: { type: 'string' },
+  } })
+  const set = z.enum(['development', 'heldout']).parse(values.set)
+  const engineSha256 = await sourceHash()
+  if (set === 'heldout' && values.freeze !== engineSha256) {
+    throw new Error('Held-out run requires --freeze matching the SHA-256 hash recorded at rule freeze.')
+  }
+  const sites = set === 'development' ? developmentSites : await loadHeldout()
+  const started = new Date().toISOString()
+  const wallStart = performance.now()
+  const { pages, chromium } = await withBrowser(async (browser, url) => {
+    const output = []
+    // Run independent sites concurrently while keeping browser load bounded.
+    for (let index = 0; index < sites.length; index += 3) {
+      output.push(...await Promise.all(sites.slice(index, index + 3).map((site) => runSite(browser, url, site))))
+    }
+    return { pages: output, chromium: browser.version() }
+  })
+  const summary = methods.map((method) => {
+    const rows = pages.flatMap((page) => page.reports.filter((report) => report.method === method))
+    const sumTasks = (field: 'numerator' | 'denominator') => rows.reduce((total, row) => total + row.tasks[field], 0)
+    const sum = (field: 'detected' | 'repaired' | 'attempts' | 'handoffs' | 'newViolations' | 'brokenSteps') =>
+      rows.reduce((total, row) => total + row[field].length, 0)
+    const denominator = pages.reduce((total, page) => total + page.seeded.length, 0)
+    return {
+      method, seededFound: count(sum('detected'), denominator), seededRepaired: count(sum('repaired'), denominator),
+      keyboardTasksFinished: count(sumTasks('numerator'), sumTasks('denominator')),
+      attempts: sum('attempts'), handoffs: sum('handoffs'), newAxeViolations: sum('newViolations'), brokenSteps: sum('brokenSteps'),
+      failedSites: pages.filter((page) => page.reports.some((row) => row.method === method && row.failedTasks.length)).map((page) => page.id),
+      tabOrderMismatches: pages.filter((page) => page.reports.some((row) => row.method === method && !row.tabOrder.matches)).map((page) => page.id),
+      engineMsTotal: rows.reduce((total, row) => total + row.engineMs, 0),
+    }
+  })
+  const result = {
+    format: 1, set, started, engineSha256, chromium, siteCount: sites.length,
+    versions: {
+      axeCore: installedVersion(require, 'axe-core'),
+      tabbable: installedVersion(require, 'tabbable'),
+      playwright: installedVersion(requirePlaywright, 'playwright'),
+      chromium,
+    },
+    durationMs: Math.round(performance.now() - wallStart), summary, pages,
+    model: { status: 'not-run', reason: 'Only the three local methods were evaluated.' },
+  }
+  await mkdir('bench/results', { recursive: true })
+  await writeFile('bench/results/' + set + '.json', JSON.stringify(result, null, 2) + '\n')
+  console.log(JSON.stringify({ set, sites: sites.length, engineSha256, summary }, null, 2))
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error))
+  process.exitCode = 2
+})
