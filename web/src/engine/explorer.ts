@@ -241,7 +241,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
   const observe = port.observeClick.bind(port)
   const { kept: tasks, omitted } = selectCandidates(derived, inspection.controls)
   const observed: Task[] = []
-  const noEffect: string[] = []
+  const noEffect = new Map<string, string>()
   /** Containers that listen for clicks and hold a control that reacted. Clicking the space between those controls says nothing. */
   const working = new Set<string>()
   const effectsByControl = new Map<string, string>()
@@ -302,7 +302,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
           : { kind: 'focus', selector: control.selector } as const
         observed.push({ ...task, steps: [...setup, { ...first, action: control.type === 'radio' ? first.action : 'focus', success }], success })
       } else if (!control?.delegate && !opening) {
-        noEffect.push(first.selector)
+        noEffect.set(first.selector, control?.description ?? first.description ?? first.selector)
         askAgain(item, false)
       }
       return
@@ -404,7 +404,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
   } catch (error) {
     if (!(error instanceof RunStopped)) throw error
   }
-  inspection.noEffect = [...new Set(noEffect.filter((selector) => !working.has(selector)))]
+  inspection.noEffect = [...noEffect].filter(([selector]) => !working.has(selector)).map(([selector, description]) => ({ selector, description }))
   inspection.exploredStates = explored
   if (omitted) manual.push(uncertain('candidate-limit', count(omitted, 'more element') + ' that may react to a click were not tried.'))
   if (skippedControls) manual.push(uncertain('candidate-limit', count(skippedControls, 'more control') + ' in opened parts of the page were not tried.'))

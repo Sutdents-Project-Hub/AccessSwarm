@@ -18,6 +18,7 @@ const listEnd = '\n  ];'
 const helper = `  const plain = 'div,span,p,b,i,em,strong,small,a:not([href]),img[alt]:not([alt=""])';
   const inner = 'a[href],button,input,select,textarea,summary,[tabindex]';
   const bound = new WeakSet();
+  const named = new Set();
   let last;
 
   function press(control, hover) {
@@ -52,7 +53,7 @@ const helper = `  const plain = 'div,span,p,b,i,em,strong,small,a:not([href]),im
   function bind(control, target, index) {
     bound.add(control);
     if (control.tabIndex < 0) control.tabIndex = 0;
-    if (!control.hasAttribute('role') && control.matches(plain) && !control.querySelector(inner)) control.setAttribute('role', 'button');
+    if (!control.hasAttribute('role') && control.matches(plain)) named.add(control);
     const keys = target.text ? ['ArrowDown'] : target.keys ?? ['Enter', ' '];
     const activate = () => {
       last = { control, target, index };
@@ -78,6 +79,12 @@ const helper = `  const plain = 'div,span,p,b,i,em,strong,small,a:not([href]),im
       const found = [...document.querySelectorAll(target.selector)].slice(0, target.all ? undefined : 1);
       if (!target.all) target.control = found[0];
       found.forEach((control, index) => { if (!bound.has(control)) bind(control, target, index); });
+    }
+    // A control with other controls inside must not be called a button, or screen readers skip what is in it.
+    for (const control of named) {
+      if (!control.isConnected || ![null, 'button'].includes(control.getAttribute('role'))) named.delete(control);
+      else if (control.querySelector(inner)) control.removeAttribute('role');
+      else control.setAttribute('role', 'button');
     }
     restoreFocus();
   }

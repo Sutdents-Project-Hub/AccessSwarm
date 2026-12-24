@@ -49,6 +49,21 @@ function changedStyle(before: Element | undefined, after: Element): string {
     .map((name) => name + ':' + (now.get(name) ?? '')).join(';')
 }
 
+/*
+ * React listens for everything at the root of its page and keeps each element's own handlers in a property of that
+ * element. Read from there, they are as good as listeners on the element, and the root itself says nothing.
+ */
+const reactNames: Record<string, string> = { dblclick: 'doubleclick' }
+const listensForReact = (node: EventTarget) => Object.keys(node).some((key) => key.startsWith('_reactListening'))
+function reactHandles(element: EventTarget, type: string): boolean {
+  const key = Object.keys(element).find((name) => name.startsWith('__reactProps$'))
+  const props: unknown = key && Reflect.get(element, key)
+  const wanted = 'on' + (reactNames[type] ?? type)
+  return !!props && typeof props === 'object' && Object.entries(props).some(([name, value]) => typeof value === 'function' && name.toLowerCase() === wanted)
+}
+/** Whether an element has its own handler for this event, other than one added with `addEventListener`. */
+const handles = (element: EventTarget, type: string) => typeof Reflect.get(element, 'on' + type) === 'function' || reactHandles(element, type)
+
 export const listen = nativeListen
 export const dispatchEvent = nativeDispatch
 export const click = nativeClick
@@ -65,6 +80,7 @@ export function installListenerDiscovery() {
   EventTarget.prototype.addEventListener = function (type, handler, options) {
     // A bare `addEventListener(...)` listens on the window and has no `this`.
     const node = (this as EventTarget | undefined) ?? window
+    if (listensForReact(node)) return nativeListen.call(this, type, handler, options)
     const pageWide = node === window || node === document || node === document.documentElement || node === document.body
     if (handler && hoverTypes.has(type)) hoverListeners.add(node)
     if (handler && keyTypes.includes(type)) keyListeners.set(node, (keyListeners.get(node) ?? 0) + 1)
@@ -83,7 +99,7 @@ export function installListenerDiscovery() {
 export function wheelTargets(): { node: EventTarget; types: string[]; passive: boolean }[] {
   const found = new Map(wheelListeners)
   for (const element of query('*')) for (const type of wheelTypes) {
-    if (typeof Reflect.get(element, 'on' + type) === 'function') found.set(element, { types: new Set([...found.get(element)?.types ?? [], type]), passive: false })
+    if (handles(element, type)) found.set(element, { types: new Set([...found.get(element)?.types ?? [], type]), passive: false })
   }
   return [...found].map(([node, { types, passive }]) => ({ node, types: [...types], passive }))
 }
@@ -93,7 +109,7 @@ export function otherGestureTargets(): { element: Element | null; types: string[
   const found = new Map(gestureTargets)
   for (const element of query('*')) {
     for (const type of otherGestures) {
-      if (typeof Reflect.get(element, 'on' + type) === 'function') found.set(element, (found.get(element) ?? new Set()).add(type))
+      if (handles(element, type)) found.set(element, (found.get(element) ?? new Set()).add(type))
     }
   }
   return [...found].flatMap(([node, types]) => {
@@ -110,16 +126,15 @@ export function keyHandlersFor(element: Element): number {
   const path: EventTarget[] = [document, window]
   for (let node: Element | null = element; node; node = node.parentElement) path.push(node)
   return path.reduce((total, node) => total + (keyListeners.get(node) ?? 0)
-    + keyTypes.filter((type) => typeof Reflect.get(node, 'on' + type) === 'function').length, 0)
+    + keyTypes.filter((type) => handles(node, type)).length, 0)
 }
 
 export function hasMouseHandler(element: Element): boolean {
-  return listeners.has(element) || Array.from(mouseTypes, (type) => Reflect.get(element, 'on' + type))
-    .some((value) => typeof value === 'function')
+  return listeners.has(element) || [...mouseTypes].some((type) => handles(element, type))
 }
 
 export function hasHoverHandler(element: Element): boolean {
-  return hoverListeners.has(element) || [...hoverTypes].some((key) => typeof Reflect.get(element, 'on' + key) === 'function')
+  return hoverListeners.has(element) || [...hoverTypes].some((type) => handles(element, type))
 }
 
 export function hasClickBehavior(element: Element): boolean {

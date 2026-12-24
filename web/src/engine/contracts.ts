@@ -132,7 +132,7 @@ export const inspectionSchema = z.strictObject({
   order: z.array(focusNodeSchema),
   controls: z.array(controlSchema),
   forms: z.array(selector),
-  issues: z.array(issueSchema), uncertain: z.array(manualCheckSchema).optional(), noEffect: z.array(selector).optional(),
+  issues: z.array(issueSchema), uncertain: z.array(manualCheckSchema).optional(), noEffect: z.array(z.strictObject({ selector, description: z.string() })).optional(),
   exploredStates: z.array(z.strictObject({ path: z.array(selector), description: z.string(), revealed: z.array(selector) })).optional(),
   /** Text fields that cancel the space key, so words cannot be typed with spaces. */
   spaceBlocked: z.array(selector).optional(),

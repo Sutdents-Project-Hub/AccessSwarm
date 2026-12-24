@@ -54,7 +54,7 @@ for (const fixture of fixtures) {
     expect(relevant.map((item) => item.kind)).toEqual(fixture.kind ? [fixture.kind] : [])
     if (!fixture.kind) expect(result.diff).toBe('')
     expect(result.remaining.filter((item) => item.selector === fixture.target)).toEqual([])
-    if (fixture.name.includes('inert')) expect(result.beforeInspection.noEffect).toContain('#noop')
+    if (fixture.name.includes('inert')) expect(result.beforeInspection.noEffect).toContainEqual({ selector: '#noop', description: 'No action' })
     if (fixture.name.includes('delegation')) expect(scan?.data.barriers.map((item) => item.selector)).not.toContain('#container')
     if (fixture.name.includes('external')) expect(result.exclusions.join(' ')).toContain('Excluded page scripts')
     const repaired = { ...source, html: result.html }

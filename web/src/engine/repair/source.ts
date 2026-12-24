@@ -14,8 +14,18 @@ export interface Context {
 export const parsed = (html: string) => elements(parse(html, { sourceCodeLocationInfo: true }))
 export const insertAt = (html: string, offset: number, text: string) => html.slice(0, offset) + text + html.slice(offset)
 
+/** A role that an earlier repair added. */
+const ownRole = /( tabindex="0") role="button"/
+
 export function attributes({ source, element }: Context, values: Record<string, string>): string {
-  return attributeEdit(element, values, source.html)
+  let html = attributeEdit(element, values, source.html)
+  if (values.tabindex !== '0') return html
+  // Screen readers skip what is inside a button. A card stops being one as soon as something in it is a control.
+  for (let node = element.parentNode; node && 'tagName' in node; node = node.parentNode) {
+    const tag = node.sourceCodeLocation?.startTag
+    if (tag) html = html.slice(0, tag.startOffset) + html.slice(tag.startOffset, tag.endOffset).replace(ownRole, '$1') + html.slice(tag.endOffset)
+  }
+  return html
 }
 
 export function withStyle(context: Context, rules: string): string {

@@ -1,11 +1,7 @@
 import type { Inspection, ManualCheck, NavigationNotice, TaskResult, VerificationStatus } from './contracts'
 
 export function manualChecksFor(inspection: Inspection, results: readonly TaskResult[], navigation: NavigationNotice[] = []): ManualCheck[] {
-  const checks: ManualCheck[] = (inspection.noEffect ?? []).map((selector) => ({
-    selector,
-    description: inspection.controls.find((control) => control.selector === selector)?.description ?? selector,
-    reason: 'no-observed-effect',
-  }))
+  const checks: ManualCheck[] = (inspection.noEffect ?? []).map((control) => ({ ...control, reason: 'no-observed-effect' }))
   checks.push(...inspection.uncertain ?? [])
   for (const notice of navigation) checks.push({ ...notice, reason: 'interrupted' })
   for (const result of results) {
