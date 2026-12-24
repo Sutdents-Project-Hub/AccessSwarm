@@ -77,7 +77,9 @@ export default function OwnPage() {
   }
   const drag = (event: DragEvent, inside: boolean) => { event.preventDefault(); setOver(inside) }
   const pages = chosen && pile.length ? pagesIn(pile) : []
-  const folders = 'webkitdirectory' in HTMLInputElement.prototype && matchMedia('(pointer: fine)').matches
+  // A phone has nothing to drag and no folders to choose.
+  const mouse = matchMedia('(pointer: fine)').matches
+  const folders = 'webkitdirectory' in HTMLInputElement.prototype && mouse
   const picker = (folder: boolean) => <input ref={folder ? undefined : input} className="visually-hidden" type="file" multiple {...(folder && { webkitdirectory: '' })}
     onChange={(event) => { void take(fromPicker(event.target.files ?? [])); event.target.value = '' }}/>
   const list = (paths: string[]) => paths.slice(0, 4).map(nameOf).join(t.own.comma) + (paths.length > 4 ? t.own.others(paths.length - 4) : '')
@@ -90,7 +92,7 @@ export default function OwnPage() {
       <PageUnderLamp className="drop-art"/>
       {chosen ? <p className="drop-file"><FileCheck aria-hidden="true"/><strong>{t.own.ready(nameOf(chosen.name), size ?? '')}</strong>
         <button type="button" className="round" aria-label={t.own.remove} title={t.own.remove} onClick={() => { forgetPage(); pile = []; latest = undefined; setChosen(undefined); setPasted(''); input.current?.focus() }}><X aria-hidden="true"/></button></p>
-        : <><p className="drop-words" aria-hidden="true">{over ? t.own.dropNow : t.own.drop}</p>
+        : <><p className="drop-words" aria-hidden="true">{over ? t.own.dropNow : mouse ? t.own.drop : t.own.pick}</p>
           <div className="drop-ways"><label className="button"><FilePlus aria-hidden="true"/>{t.own.choose}{picker(false)}</label>
             {folders && <label className="button"><FolderOpen aria-hidden="true"/>{t.own.chooseFolder}{picker(true)}</label>}</div></>}
     </section>

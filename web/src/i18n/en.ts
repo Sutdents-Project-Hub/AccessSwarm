@@ -280,7 +280,7 @@ export const en = {
   },
   own: {
     title: 'Bring your own page', line: 'See where the keyboard gets stuck, and what fixes it.',
-    drop: 'Drop your HTML file or its folder here', choose: 'Choose files', dropNow: 'Let go to add it',
+    drop: 'Drop your HTML file or its folder here', pick: 'Choose your HTML file with its styles and pictures', choose: 'Choose files', dropNow: 'Let go to add it',
     paste: 'Paste HTML instead', pasteLabel: 'HTML of your page', sample: 'Use our sample page',
     how: 'How do I get my page as a file?',
     howSteps: ['Open the page in your browser.', 'Choose Save page as, and pick “HTML only”.', 'Drop the saved file here.'],

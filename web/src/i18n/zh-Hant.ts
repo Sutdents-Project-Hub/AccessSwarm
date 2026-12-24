@@ -274,7 +274,7 @@ export const zhHant: Dictionary = {
   },
   own: {
     title: '換你的網頁來試', line: '看看鍵盤會卡在哪裡，又該怎麼修。',
-    drop: '把 HTML 檔或整個資料夾拖到這裡', choose: '選擇檔案', dropNow: '放開就會加入',
+    drop: '把 HTML 檔或整個資料夾拖到這裡', pick: '選你的 HTML 檔，樣式和圖片一起選', choose: '選擇檔案', dropNow: '放開就會加入',
     paste: '改用貼上 HTML', pasteLabel: '網頁的 HTML', sample: '用我們的範例頁',
     how: '怎麼把網頁存成檔案？',
     howSteps: ['用瀏覽器打開那個網頁。', '選「另存網頁」，格式選「僅 HTML」。', '把存好的檔案拖到這裡。'],
