@@ -10,7 +10,7 @@ const image = (id: string) => `<img id="${id}" src="${photo}">`
 
 async function check(page: Page, html: string) {
   await page.goto('/your-page')
-  await page.locator('input[type=file]').setInputFiles({ name: 'page.html', mimeType: 'text/html', buffer: Buffer.from(html) })
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'page.html', mimeType: 'text/html', buffer: Buffer.from(html) })
   await page.getByRole('button', { name: 'Check my page' }).click()
 }
 async function result(page: Page) {
