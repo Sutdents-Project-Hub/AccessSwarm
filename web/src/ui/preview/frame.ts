@@ -49,8 +49,8 @@ export async function openPage(host: HTMLElement, source: PageSource, options: {
   if (source.mode === 'user') {
     const { mountSandbox } = await import('../../engine/page/bridge')
     if (options.signal?.aborted) return
-    const sandbox = mountSandbox(host, { mode: 'user', html: source.html + observerTag(token, false, options.still) }, {
-      title: options.title, onError: options.onError, playbackOnly: true,
+    const sandbox = mountSandbox(host, { mode: 'user', html: source.html }, {
+      title: options.title, onError: options.onError, playbackOnly: true, companion: observerTag(token, false, options.still),
     })
     void sandbox.ready.catch(() => { if (!options.signal?.aborted) options.onError?.() })
     return connect(sandbox.frame, token, options.onMessage, () => sandbox.close())

@@ -1,4 +1,5 @@
 import { tabbable } from 'tabbable'
+import { accompany } from '../../engine/page/bridge'
 
 /*
  * The engine moves real browser focus into its hidden check frames. On a long run that would
@@ -9,11 +10,12 @@ const channel = 'accessswarm-keys-v1'
 const forwarder = `<script>(()=>{document.currentScript.remove();addEventListener('keydown',(e)=>{
 if(!e.isTrusted||!['Tab','Enter',' ','Escape'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();
 if(!e.repeat)parent.postMessage({channel:'${channel}',key:e.key,shift:e.shiftKey},'*')},true)})()</script>`
-const sizeLimit = 1024 * 1024 - 2048
 
-export const withKeyReturn = (html: string) => html.length < sizeLimit ? html + forwarder : html
+/** The frames get the forwarder from `keepKeyboard`, so the page itself stays as it was. */
+export const withKeyReturn = (html: string) => html
 
 export function keepKeyboard(container: HTMLElement, onEscape: () => void) {
+  accompany(container, forwarder)
   let held = document.activeElement instanceof HTMLElement ? document.activeElement : document.body
   const mark = (element: HTMLElement, visible: boolean) => {
     delete held.dataset.held
