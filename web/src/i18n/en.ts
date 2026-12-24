@@ -73,6 +73,7 @@ export const en = {
     escape: 'Escape does not close it',
     arrow: 'The arrow key does not move it',
     unchanged: 'The same problem is still there',
+    repeats: 'One press now acts twice',
     broke: (n: number) => 'It broke ' + plural(n, 'other step'),
     'new-problems': (n: number) => 'It caused ' + plural(n, 'new problem'),
     'focus-hidden': 'You can no longer see where you are',

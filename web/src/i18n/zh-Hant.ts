@@ -70,6 +70,7 @@ export const zhHant: Dictionary = {
     escape: '按 Esc 關不掉',
     arrow: '方向鍵移不動',
     unchanged: '同樣的問題還在',
+    repeats: '按一次卻作用兩次',
     broke: (n) => '弄壞了另外 ' + count(n) + ' 個步驟',
     'new-problems': (n) => '多出 ' + count(n) + ' 個新問題',
     'focus-hidden': '看不出目前停在哪裡',

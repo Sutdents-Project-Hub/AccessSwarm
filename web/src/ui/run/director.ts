@@ -30,6 +30,7 @@ export function explain(checks: Attempt['checks'], failing: TaskResult['steps'][
   if (failed?.name === 'Text entry') return { type: 'text-entry' }
   if (failed?.name === 'State styles') return { type: 'state-hidden' }
   if (failed?.name === 'Page scripts') return { type: 'script-broke' }
+  if (failed?.detail.startsWith('One key press does more')) return { type: 'repeats' }
   if (!failing) return { type: 'unchanged' }
   if (!failing.reached) return { type: 'skipped' }
   if (failing.action === 'upload') return { type: 'picker' }

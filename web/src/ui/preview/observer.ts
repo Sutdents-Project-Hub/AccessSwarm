@@ -1,7 +1,7 @@
 import { tabbable } from 'tabbable'
 import { caption, selectorFor, target } from '../../engine/page/dom'
 import { isTextEntry } from '../../engine/page/evidence'
-import { positionFor } from '../../engine/page/walk'
+import { keyEvent, positionFor } from '../../engine/page/walk'
 import type { ReplayStep, ViewCommand, ViewKey } from './protocol'
 
 /*
@@ -106,24 +106,31 @@ function start(config: HTMLScriptElement) {
     input.dispatchEvent(new Event('change', { bubbles: true }))
   }
 
-  function strike(element: HTMLElement, key: ViewKey, name: ViewKey = key) {
-    const event = new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, composed: true })
-    const proceed = element.dispatchEvent(event)
-    if (proceed && (key === 'Enter' || key === ' ')) {
-      const native = element.matches('button,summary,a[href],input:is([type=button],[type=submit],[type=reset],[type=file])')
-        || (key === ' ' && element.matches('input:is([type=checkbox],[type=radio])'))
-      if (native) element.click()
-      else if (key === 'Enter' && element instanceof HTMLInputElement && element.form) {
-        const submit = element.form.querySelector<HTMLElement>('button:not([type=button],[type=reset]),input[type=submit]')
+  const native = (element: HTMLElement, key: ViewKey) => element.matches(key === 'Enter'
+    ? 'button,summary,a[href],input:is([type=button],[type=submit],[type=reset],[type=file])'
+    : 'button,summary,input:is([type=button],[type=submit],[type=reset],[type=file],[type=checkbox],[type=radio])')
+
+  /** Goes through a key press as the browser does: down, the character, up. Enter operates a control on the way down, Space on the way up. */
+  function strike(element: HTMLElement, key: ViewKey) {
+    const from = document.activeElement
+    // The page may move focus while the key is down. The rest of the press lands there.
+    const focused = () => document.activeElement !== from && document.activeElement instanceof HTMLElement ? document.activeElement : element
+    const proceed = keyEvent(element, 'keydown', key)
+    const typed = focused()
+    if (proceed && (key === 'Enter' || key === ' ') && keyEvent(typed, 'keypress', key) && key === 'Enter') {
+      if (native(typed, key)) typed.click()
+      else if (typed instanceof HTMLInputElement && typed.form) {
+        const submit = typed.form.querySelector<HTMLElement>('button:not([type=button],[type=reset]),input[type=submit]')
         if (submit) submit.click()
-        else element.form.requestSubmit()
+        else typed.form.requestSubmit()
       }
     }
     if (proceed && key === 'Escape') {
       const dialog = element.closest('dialog:modal')
       if (dialog instanceof HTMLDialogElement && dialog.dispatchEvent(new Event('cancel', { cancelable: true }))) dialog.close()
     }
-    element.dispatchEvent(new KeyboardEvent('keyup', { key: name, bubbles: true, cancelable: true, composed: true }))
+    const holder = focused()
+    if (keyEvent(holder, 'keyup', key) && proceed && key === ' ' && holder === element && native(element, key)) element.click()
   }
 
   /** Strikes a key. When that opens a file window, the page gets a sample file instead. */

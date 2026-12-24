@@ -11,9 +11,7 @@ const forwarder = `<script>(()=>{document.currentScript.remove();addEventListene
 if(!e.isTrusted||!['Tab','Enter',' ','Escape'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();
 if(!e.repeat)parent.postMessage({channel:'${channel}',key:e.key,shift:e.shiftKey},'*')},true)})()</script>`
 
-/** The frames get the forwarder from `keepKeyboard`, so the page itself stays as it was. */
-export const withKeyReturn = (html: string) => html
-
+/** The frames get the forwarder next to the page, so the page itself stays as it was. */
 export function keepKeyboard(container: HTMLElement, onEscape: () => void) {
   accompany(container, forwarder)
   let held = document.activeElement instanceof HTMLElement ? document.activeElement : document.body

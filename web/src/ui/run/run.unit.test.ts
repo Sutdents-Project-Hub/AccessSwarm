@@ -120,6 +120,7 @@ describe('the played run', () => {
     expect(explain(check('Text entry', '#a'), undefined)).toEqual({ type: 'text-entry' })
     expect(explain(check('State styles', '#a'), undefined)).toEqual({ type: 'state-hidden' })
     expect(explain(check('Page scripts', 'x is not defined'), undefined)).toEqual({ type: 'script-broke' })
+    expect(explain(check('Target task or check', 'One key press does more than one click would at #a (enter).'), undefined)).toEqual({ type: 'repeats' })
     expect(explain(undefined, { selector: '#a', action: 'enter', reached: false, pass: false, detail: '' })).toEqual({ type: 'skipped' })
   })
 })

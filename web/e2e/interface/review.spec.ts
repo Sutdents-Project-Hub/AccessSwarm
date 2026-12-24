@@ -170,6 +170,24 @@ for (const [name, open, next] of [
   await expect(leave).toBeFocused()
 })
 
+test('the keys on the screen act once each, also on controls that read key codes', async ({ page }) => {
+  const count = "document.getElementById('log').textContent += this.id + ' '"
+  await check(page, wrap(buy + `<div id="old" role="button" tabindex="0" onclick="${count}" onkeydown="if (event.keyCode === 13) this.click()">Old menu</div>
+    <button id="plain" onclick="${count}">Save</button><p id="log"></p>`))
+  await result(page)
+  await page.getByRole('button', { name: 'Try it yourself' }).click({ timeout: 40_000 })
+  const frame = page.frameLocator('.try iframe')
+  const key = (name: string) => page.getByRole('group', { name: 'On-screen keys' }).getByRole('button', { name, exact: true })
+  await frame.locator('h1').click()
+  for (const id of ['buy', 'old', 'plain']) {
+    await key('Tab, next control').click()
+    await expect(frame.locator('#' + id)).toBeFocused()
+    await key('Enter').click()
+  }
+  await expect(frame.locator('#out')).toHaveText('購買成功')
+  await expect(frame.locator('#log')).toHaveText('old plain')
+})
+
 test('described pictures stay fixed when the visitor goes back, forward and reloads', async ({ page }) => {
   await check(page, pictures)
   await result(page)

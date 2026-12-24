@@ -61,7 +61,7 @@ export function Keyboard({ lit, invite, small, onPress, t }: {
     </svg>
     {keys.filter((key) => key.key).map((key) => <button key={key.key} type="button" className="keyboard-hit"
       style={{ left: key.x * unit / width * 100 + '%', top: key.y * unit / height * 100 + '%', width: key.w * unit / width * 100 + '%', height: unit / height * 100 + '%' }}
-      aria-label={names[key.key!] + ', ' + (key.key === 'Tab' ? t.home.tabHint : key.key === 'Shift' ? t.home.backHint : t.home.enter)}
+      aria-label={names[key.key!] + (key.key === 'Tab' ? ', ' + t.home.tabHint : key.key === 'Shift' ? ', ' + t.home.backHint : '')}
       onClick={() => onPress(key.key === 'Shift' ? 'ShiftTab' : key.key!)}/>)}
   </div>
 }

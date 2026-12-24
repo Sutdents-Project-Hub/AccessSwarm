@@ -26,7 +26,7 @@ export interface LiveCheck {
 export type Reason =
   | { type: 'skipped' } | { type: 'enter' } | { type: 'picker' } | { type: 'escape' } | { type: 'arrow' }
   | { type: 'unchanged' } | { type: 'broke'; count: number } | { type: 'new-problems'; count: number }
-  | { type: 'focus-hidden' } | { type: 'text-entry' } | { type: 'state-hidden' } | { type: 'script-broke' }
+  | { type: 'focus-hidden' } | { type: 'text-entry' } | { type: 'state-hidden' } | { type: 'script-broke' } | { type: 'repeats' }
   | { type: 'no-rule' } | { type: 'model-failed'; detail: string } | { type: 'other'; detail: string }
 
 export interface Attempt {
