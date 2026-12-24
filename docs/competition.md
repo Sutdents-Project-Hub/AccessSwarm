@@ -1,6 +1,6 @@
 # Competition notes
 
-**One line.** AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and proves the repair by finishing the same task again.
+**One line.** AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and checks the repair by finishing the same task again.
 
 **Track.** AI, Agentic Systems, Cybersecurity, and Dev Tools. Each project enters one track.
 
@@ -30,7 +30,9 @@ The same five steps are the video. Record at normal speed, start on the problem 
 | Question | Answer |
 | --- | --- |
 | Is this just axe with a chatbot? | No. axe is one of Explorer's tools. The verdict comes from repeating the user's task. |
-| Where is the AI? | Three separate agents plan, act and check on a shared board. Repairs come from ordered strategies, and a language model can propose more when a key is set. |
+| Where is the AI? | The three agents in our results are programs with separate roles. One finds barriers, one edits code, and one repeats the task and can reject the edit. They follow fixed rules, and no language model was used for any number we show. An optional OpenAI step suggests an edit when the rules run out, and it has to pass the same review. We have only tested that step with a fake provider. |
+| Is testing by finishing a task your idea? | No. [Earlier work](market.md#existing-approaches) did it for detection. We use it to accept or reject each code repair. |
+| Who wrote the test pages? | Other AI models that were not shown our engine. No person outside the project has written one yet. |
 | Does it make a site compliant? | No. It fixes the barriers it can test. People with disabilities still need to test a site. |
 | Did disabled users test it? | Not yet. |
 

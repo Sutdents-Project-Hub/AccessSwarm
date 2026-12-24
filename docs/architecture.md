@@ -149,7 +149,7 @@ Developer orders strategies from least to most intrusive. The order is fixed bef
 
 ## Coordinator and Hermes
 
-The in-app board uses the same states as the [Hermes Agent](https://github.com/NousResearch/hermes-agent) Kanban (MIT): ready, running, review, blocked, done. `pnpm hermes:sync <run.json>` creates a board and copies a run onto a local Hermes installation through its command line, so the history sits in Hermes' own SQLite database. The app never claims to run Hermes in the browser.
+The in-app board uses five of the states in the [Hermes Agent](https://github.com/NousResearch/hermes-agent) Kanban (MIT): ready, running, review, blocked, done. `pnpm hermes:sync <run.json>` creates a board and copies a run onto a local Hermes installation through its command line, so the history sits in Hermes' own SQLite database. The app never claims to run Hermes in the browser.
 
 ## Optional language model
 

@@ -16,7 +16,7 @@
 
 ## 摘要
 
-Finds where a keyboard user gets stuck on a web page, repairs the code, and proves the repair by finishing the same task again.
+Finds where a keyboard user gets stuck on a web page, repairs the code, and checks the repair by finishing the same task again.
 
 ## 元件
 

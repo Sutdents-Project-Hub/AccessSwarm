@@ -1,6 +1,6 @@
 # Project overview
 
-**AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and proves the repair by finishing the same task again.**
+**AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and checks the repair by finishing the same task again.**
 
 ## Problem
 
@@ -11,13 +11,13 @@ A student finishes a science project but cannot enter the competition. The uploa
 | Who | What they need |
 | --- | --- |
 | Student who uses a keyboard | Finish the form without asking anyone for help |
-| Site maintainer with little time | See the barrier, a small code change and proof that it works |
+| Site maintainer with little time | See the barrier, a small code change and evidence that the task now works |
 | Teacher, school or nonprofit | Check a page without reading WCAG |
 
 ## What the product does
 
 1. **Feel it.** The visitor tries to submit a form with the keyboard and hits the barrier.
-2. **Send in the swarm.** Explorer walks the page by keyboard. Developer edits the code. Reviewer repeats the task without seeing how the repair was made. A failed review goes back with the reason.
+2. **Send in the swarm.** Explorer walks the page by keyboard. Developer edits the code. Reviewer repeats the task without being told which repair was tried. A failed review goes back with the reason.
 3. **Compare.** The page before and after, side by side, with the focus path drawn on both.
 4. **Approve.** The maintainer reads the diff and the test log, then downloads the patch. Nothing is deployed automatically.
 5. **Use your own page.** Paste or open an HTML file and run the same process on it.

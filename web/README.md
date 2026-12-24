@@ -62,7 +62,7 @@ Three groups of pages are reported separately. The full record is in
 [evaluation.md](../docs/evaluation.md).
 
 - **Development**: 28 built-in pages used while writing the repairs.
-- **Held-out round 1**: 12 pages by an author who had not seen the repair code.
+- **Held-out round 1**: 12 pages written by another AI model that was not shown the repair code.
   The [first run](bench/results/heldout-round-1.json) finished only 3 of 12
   keyboard tasks. It is kept unchanged and led to the current engine. These
   pages have now been seen, so later runs on them are regression checks.

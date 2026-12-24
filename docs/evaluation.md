@@ -4,10 +4,16 @@ Can independent review and retry improve keyboard task completion on unseen page
 
 ## What happened
 
-The original 14 development pages had one task each. Swarm completed all
-14. On the [first independent round](../web/bench/results/heldout-round-1.json)
-it completed **3 of 12**, the same as axe alone, found **11 of 27** seeded
-barriers and removed **6 of 27**. The original result file has SHA-256
+The original 14 development pages had one task each. Nine already worked
+untouched, and Swarm completed the other five. On the
+[first unseen round](../web/bench/results/heldout-round-1.json)
+**3 of 12** tasks already worked and **Swarm unlocked none of the other 9**.
+It found **11 of 27** seeded barriers and removed **6 of 27**. The scanner
+makes no changes, so its task count is also the count for untouched pages.
+
+The pages of round one were written by another AI model that was not shown
+our engine. No person outside the project has written a test page yet.
+The original result file has SHA-256
 `874a8f26e00f479493bf8138ff58e34deb8d913dfc05fd1c136a50c52ea35337`.
 Its [authoring notes](../web/bench/heldout/round-1/AUTHORING.md) and fixtures
 are archived unchanged. The previous engine hash was
@@ -26,7 +32,7 @@ including a native select with two Chinese choices sharing their first character
 The [old engine run](../web/bench/results/workflows-before-changes.json)
 finished 4 of 14 and modified a working page just because a static example
 had an error-related class name. A diagnostic runner restricted the fixture list
-and logged raw finding keys. The independently authored first round was also
+and logged raw finding keys. The first round was also
 rerun before changes to [recover selector-only counts](../web/bench/results/round-1-baseline-locations.json).
 Its strict matches agreed with the archive.
 
@@ -34,8 +40,9 @@ We now review the affected step and progress while preserving all previously
 working steps and task outcomes. Every accepted revision can expose another card.
 The engine observes hover, pointer and drag behavior, submission messages,
 rendered text, repeated coloured indicators, dynamic controls and focus stalls.
-Chromium type-ahead uses key events including Unicode text. The two additional
-scanner successes in round one are a runner correction.
+Chromium type-ahead uses key events including Unicode text. That runner
+correction raised the untouched count in round one from 3 to 5, so the later
+12 of 12 means Swarm finished seven more tasks, on pages we had already seen.
 
 **Round one is now public regression material. These pages have been seen and
 are not independent evidence.** 這些頁已看過，不是獨立證據。
@@ -167,3 +174,7 @@ keyboard playback unless a trusted Tab stall requires another verification.
 The fixtures are small. No screen-reader session, disabled participant study,
 production deployment or live model benchmark was performed. Passing a task
 cannot establish general WCAG conformance or coverage of all interaction paths.
+We check whether a task can be finished, not how much effort it takes. A page
+that needs 200 Tab presses can still pass, which may amount to being blocked
+for someone using a switch device. We do not check whether focus moves in a
+sensible order.

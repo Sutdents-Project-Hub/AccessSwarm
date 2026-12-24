@@ -31,7 +31,7 @@ a 4,096-token output budget and [Structured Outputs](https://developers.openai.c
 It sends the current source, one finding and optional review feedback.
 Obtain explicit approval for each imported page. Never submit sensitive material.
 `store: false` disables response storage. [Abuse monitoring logs](https://developers.openai.com/api/docs/guides/your-data)
-can still retain content for up to 30 days. Local run reports and patches can
+can still retain content for up to 30 days, or longer where the law requires it. Local run reports and patches can
 contain source. Review edits and behavior before using or distributing the result.
 
 `pnpm model:check` runs three fixed label repairs against the live API when a

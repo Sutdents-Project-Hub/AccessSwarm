@@ -1,6 +1,6 @@
 # AccessSwarm
 
-**AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and proves the repair by finishing the same task again.**
+**AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and checks the repair by finishing the same task again.**
 
 A GenHacks 2026 project, in development. The [project overview](docs/project-overview.md) says what is being built.
 
