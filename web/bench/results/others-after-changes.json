@@ -3,8 +3,8 @@
   "set": "others",
   "independent": false,
   "notice": "These pages have been seen and are not independent evidence. 這些頁已看過，不是獨立證據。",
-  "started": "2026-12-24T22:38:09.236Z",
-  "engineSha256": "6d2b6ade13ae435ab65e8ee2435867afc0de0c9a27afdd107b633a2f70471b9f",
+  "started": "2026-12-25T00:18:26.242Z",
+  "engineSha256": "bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c",
   "chromium": "161.0.8219.4",
   "siteCount": 12,
   "versions": {
@@ -13,7 +13,7 @@
     "playwright": "1.66.1",
     "chromium": "161.0.8219.4"
   },
-  "durationMs": 87816,
+  "durationMs": 87618,
   "summary": [
     {
       "method": "scanner",
@@ -60,7 +60,7 @@
         "three-buttons",
         "two-links"
       ],
-      "engineMsTotal": 8213
+      "engineMsTotal": 7908
     },
     {
       "method": "single-pass-best",
@@ -81,26 +81,25 @@
         "denominator": 17
       },
       "keyboardTasksFinished": {
-        "numerator": 7,
+        "numerator": 8,
         "denominator": 12
       },
-      "attempts": 44,
+      "attempts": 43,
       "handoffs": 20,
-      "newAxeViolations": 1,
+      "newAxeViolations": 0,
       "brokenSteps": 0,
       "failedSites": [
         "animal-shelter-donation",
         "link-button-link",
         "school-trip-payment",
-        "three-buttons",
-        "two-links"
+        "three-buttons"
       ],
       "tabOrderMismatches": [
         "link-button-link",
         "name-dialog",
         "three-buttons"
       ],
-      "engineMsTotal": 32023
+      "engineMsTotal": 29836
     },
     {
       "method": "single-pass",
@@ -121,27 +120,26 @@
         "denominator": 17
       },
       "keyboardTasksFinished": {
-        "numerator": 6,
+        "numerator": 7,
         "denominator": 12
       },
-      "attempts": 44,
+      "attempts": 43,
       "handoffs": 20,
-      "newAxeViolations": 1,
+      "newAxeViolations": 0,
       "brokenSteps": 0,
       "failedSites": [
         "animal-shelter-donation",
         "launch-webchat",
         "link-button-link",
         "school-trip-payment",
-        "three-buttons",
-        "two-links"
+        "three-buttons"
       ],
       "tabOrderMismatches": [
         "link-button-link",
         "name-dialog",
         "three-buttons"
       ],
-      "engineMsTotal": 27104
+      "engineMsTotal": 26616
     },
     {
       "method": "swarm",
@@ -162,25 +160,24 @@
         "denominator": 17
       },
       "keyboardTasksFinished": {
-        "numerator": 8,
+        "numerator": 9,
         "denominator": 12
       },
-      "attempts": 37,
-      "handoffs": 26,
+      "attempts": 36,
+      "handoffs": 25,
       "newAxeViolations": 0,
       "brokenSteps": 0,
       "failedSites": [
         "link-button-link",
         "school-trip-payment",
-        "three-buttons",
-        "two-links"
+        "three-buttons"
       ],
       "tabOrderMismatches": [
         "link-button-link",
         "name-dialog",
         "three-buttons"
       ],
-      "engineMsTotal": 55540
+      "engineMsTotal": 58790
     }
   ],
   "pages": [
@@ -306,8 +303,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 671,
-          "observedMs": 672,
+          "engineMs": 812,
+          "observedMs": 812,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -440,8 +437,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2936,
-          "observedMs": 5748,
+          "engineMs": 4979,
+          "observedMs": 8045,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #donate .donationbutton:nth-child(2)"
@@ -675,8 +672,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2683,
-          "observedMs": 6195,
+          "engineMs": 3850,
+          "observedMs": 7472,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #donate .donationbutton:nth-child(2)"
@@ -910,8 +907,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 13031,
-          "observedMs": 16251,
+          "engineMs": 17574,
+          "observedMs": 20570,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #donate .donationbutton:nth-child(2)",
@@ -1762,8 +1759,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 564,
-          "observedMs": 564,
+          "engineMs": 1116,
+          "observedMs": 1116,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -1940,8 +1937,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 3400,
-          "observedMs": 5682,
+          "engineMs": 5057,
+          "observedMs": 7146,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control .show-hide"
@@ -2237,8 +2234,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2879,
-          "observedMs": 2893,
+          "engineMs": 4178,
+          "observedMs": 4203,
           "keyboardEvidenceReused": true,
           "detected": [
             "unreachable-control .show-hide"
@@ -2534,8 +2531,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 11341,
-          "observedMs": 13760,
+          "engineMs": 16154,
+          "observedMs": 18622,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control .show-hide"
@@ -3437,8 +3434,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 444,
-          "observedMs": 445,
+          "engineMs": 655,
+          "observedMs": 656,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -3505,8 +3502,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2487,
-          "observedMs": 3565,
+          "engineMs": 2950,
+          "observedMs": 4092,
           "keyboardEvidenceReused": false,
           "detected": [],
           "located": [],
@@ -3581,8 +3578,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2313,
-          "observedMs": 3210,
+          "engineMs": 3437,
+          "observedMs": 4142,
           "keyboardEvidenceReused": false,
           "detected": [],
           "located": [],
@@ -3657,8 +3654,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 3337,
-          "observedMs": 3338,
+          "engineMs": 4262,
+          "observedMs": 4263,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -3829,8 +3826,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 695,
-          "observedMs": 695,
+          "engineMs": 484,
+          "observedMs": 484,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -3902,8 +3899,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 4022,
-          "observedMs": 5064,
+          "engineMs": 2161,
+          "observedMs": 2972,
           "keyboardEvidenceReused": false,
           "detected": [],
           "located": [
@@ -3987,8 +3984,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 3315,
-          "observedMs": 3315,
+          "engineMs": 2679,
+          "observedMs": 2679,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [
@@ -4072,8 +4069,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 7284,
-          "observedMs": 8305,
+          "engineMs": 4167,
+          "observedMs": 4857,
           "keyboardEvidenceReused": false,
           "detected": [],
           "located": [
@@ -4308,8 +4305,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 503,
-          "observedMs": 503,
+          "engineMs": 404,
+          "observedMs": 404,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4372,8 +4369,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 3324,
-          "observedMs": 4063,
+          "engineMs": 1667,
+          "observedMs": 2182,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #webchat"
@@ -4450,8 +4447,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 3070,
-          "observedMs": 3791,
+          "engineMs": 1884,
+          "observedMs": 2452,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #webchat"
@@ -4540,8 +4537,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 6117,
-          "observedMs": 6930,
+          "engineMs": 3808,
+          "observedMs": 4360,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #webchat"
@@ -4749,8 +4746,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 648,
-          "observedMs": 648,
+          "engineMs": 492,
+          "observedMs": 492,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4817,8 +4814,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 3438,
-          "observedMs": 4394,
+          "engineMs": 1782,
+          "observedMs": 2458,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control .lightbox .close-button"
@@ -4895,8 +4892,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 3006,
-          "observedMs": 3834,
+          "engineMs": 1865,
+          "observedMs": 2524,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control .lightbox .close-button"
@@ -4973,8 +4970,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 5428,
-          "observedMs": 5428,
+          "engineMs": 3401,
+          "observedMs": 3401,
           "keyboardEvidenceReused": true,
           "detected": [
             "unreachable-control .lightbox .close-button"
@@ -5107,12 +5104,9 @@
         "actual": [
           "html > body:nth-of-type(1) > a:nth-of-type(1)",
           "html > body:nth-of-type(1) > button:nth-of-type(1)",
-          "html > body:nth-of-type(1) > button:nth-of-type(1)"
+          "html > body:nth-of-type(1) > a:nth-of-type(2)",
+          "html > body:nth-of-type(1) > a:nth-of-type(2)"
         ],
-        "stall": {
-          "selector": "html > body:nth-of-type(1) > button:nth-of-type(1)",
-          "undisclosed": true
-        },
         "matches": false
       },
       "originalKeyboard": [
@@ -5144,8 +5138,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 1046,
-          "observedMs": 1046,
+          "engineMs": 652,
+          "observedMs": 652,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5189,12 +5183,9 @@
             "actual": [
               "html > body:nth-of-type(1) > a:nth-of-type(1)",
               "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "html > body:nth-of-type(1) > button:nth-of-type(1)"
+              "html > body:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)"
             ],
-            "stall": {
-              "selector": "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "undisclosed": true
-            },
             "matches": false
           },
           "manualChecks": [],
@@ -5228,110 +5219,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2655,
-          "observedMs": 3744,
-          "keyboardEvidenceReused": false,
-          "detected": [],
-          "located": [],
-          "repaired": [],
-          "confirmed": [],
-          "findings": [
-            "axe html",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(2)",
-            "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)"
-          ],
-          "tasks": {
-            "numerator": 0,
-            "denominator": 1
-          },
-          "failedTasks": [
-            {
-              "taskId": "open-link-2",
-              "failedSteps": [
-                {
-                  "selector": "a:nth-of-type(2)",
-                  "action": "enter",
-                  "pass": false,
-                  "reached": true,
-                  "detail": "The key did not produce the expected result.",
-                  "keys": 4
-                }
-              ]
-            }
-          ],
-          "newViolations": [
-            "region #key-hint-1"
-          ],
-          "brokenSteps": [],
-          "attempts": [
-            {
-              "patchId": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)/1",
-              "barrier": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "strategy": "explain-tab-exit",
-              "attempt": 1
-            }
-          ],
-          "handoffs": [
-            "axe html",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
-          ],
-          "reviews": [],
-          "tabOrder": {
-            "expected": [
-              "html > body:nth-of-type(1) > a:nth-of-type(1)",
-              "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "html > body:nth-of-type(1) > a:nth-of-type(2)"
-            ],
-            "actual": [
-              "html > body:nth-of-type(1) > a:nth-of-type(1)",
-              "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "html > body:nth-of-type(1) > a:nth-of-type(2)",
-              "html > body:nth-of-type(1) > a:nth-of-type(2)"
-            ],
-            "matches": false
-          },
-          "manualChecks": [
-            {
-              "description": "The page reacts to a middle click. Check that a key does the same.",
-              "reason": "uncertain",
-              "code": "unsupported-event"
-            }
-          ],
-          "verificationStatus": "needs-manual-confirmation",
-          "effort": [
-            {
-              "taskId": "open-link-2",
-              "before": {
-                "keys": 4,
-                "stops": 3
-              },
-              "after": {
-                "keys": 4,
-                "stops": 3
-              },
-              "comparable": false
-            }
-          ],
-          "axeViolationsBefore": [
-            "landmark-one-main html",
-            "page-has-heading-one html",
-            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
-          ],
-          "axeViolationsAfter": [
-            "landmark-one-main html",
-            "page-has-heading-one html",
-            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "region #key-hint-1",
-            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
-          ]
-        },
-        {
-          "method": "single-pass",
-          "engineMs": 1581,
-          "observedMs": 1581,
+          "engineMs": 1017,
+          "observedMs": 1017,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5340,110 +5229,7 @@
           "findings": [
             "axe html",
             "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(2)",
-            "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)"
-          ],
-          "tasks": {
-            "numerator": 0,
-            "denominator": 1
-          },
-          "failedTasks": [
-            {
-              "taskId": "open-link-2",
-              "failedSteps": [
-                {
-                  "selector": "a:nth-of-type(2)",
-                  "action": "enter",
-                  "pass": false,
-                  "reached": true,
-                  "detail": "The key did not produce the expected result.",
-                  "keys": 4
-                }
-              ]
-            }
-          ],
-          "newViolations": [
-            "region #key-hint-1"
-          ],
-          "brokenSteps": [],
-          "attempts": [
-            {
-              "patchId": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)/1",
-              "barrier": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "strategy": "explain-tab-exit",
-              "attempt": 1
-            }
-          ],
-          "handoffs": [
-            "axe html",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
             "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
-          ],
-          "reviews": [],
-          "tabOrder": {
-            "expected": [
-              "html > body:nth-of-type(1) > a:nth-of-type(1)",
-              "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "html > body:nth-of-type(1) > a:nth-of-type(2)"
-            ],
-            "actual": [
-              "html > body:nth-of-type(1) > a:nth-of-type(1)",
-              "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "html > body:nth-of-type(1) > a:nth-of-type(2)",
-              "html > body:nth-of-type(1) > a:nth-of-type(2)"
-            ],
-            "matches": false
-          },
-          "manualChecks": [
-            {
-              "description": "The page reacts to a middle click. Check that a key does the same.",
-              "reason": "uncertain",
-              "code": "unsupported-event"
-            }
-          ],
-          "verificationStatus": "needs-manual-confirmation",
-          "effort": [
-            {
-              "taskId": "open-link-2",
-              "before": {
-                "keys": 4,
-                "stops": 3
-              },
-              "after": {
-                "keys": 4,
-                "stops": 3
-              },
-              "comparable": false
-            }
-          ],
-          "axeViolationsBefore": [
-            "landmark-one-main html",
-            "page-has-heading-one html",
-            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
-          ],
-          "axeViolationsAfter": [
-            "landmark-one-main html",
-            "page-has-heading-one html",
-            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "region #key-hint-1",
-            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
-          ]
-        },
-        {
-          "method": "swarm",
-          "engineMs": 1258,
-          "observedMs": 1258,
-          "keyboardEvidenceReused": true,
-          "detected": [],
-          "located": [],
-          "repaired": [],
-          "confirmed": [],
-          "findings": [
-            "axe html",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(2)",
-            "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)"
           ],
           "tasks": {
             "numerator": 0,
@@ -5466,64 +5252,13 @@
           ],
           "newViolations": [],
           "brokenSteps": [],
-          "attempts": [
-            {
-              "patchId": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)/1",
-              "barrier": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "strategy": "explain-tab-exit",
-              "attempt": 1
-            }
-          ],
+          "attempts": [],
           "handoffs": [
             "axe html",
             "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
-            "axe html > body:nth-of-type(1) > a:nth-of-type(2)",
-            "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)"
+            "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
           ],
-          "reviews": [
-            {
-              "patchId": "focus-trap html > body:nth-of-type(1) > button:nth-of-type(1)/1",
-              "pass": false,
-              "checks": [
-                {
-                  "name": "Target task or check",
-                  "pass": true,
-                  "detail": "The previously failing check now passes."
-                },
-                {
-                  "name": "No new axe violations",
-                  "pass": false,
-                  "detail": "region #key-hint-1"
-                },
-                {
-                  "name": "Previously working steps",
-                  "pass": true,
-                  "detail": "Every previously passing step still passes."
-                },
-                {
-                  "name": "Visible focus",
-                  "pass": true,
-                  "detail": "No focus indicator was lost."
-                },
-                {
-                  "name": "Text entry",
-                  "pass": true,
-                  "detail": "Every text field still accepts a space."
-                },
-                {
-                  "name": "State styles",
-                  "pass": true,
-                  "detail": "Chosen options still look different."
-                },
-                {
-                  "name": "Page scripts",
-                  "pass": true,
-                  "detail": "No new script errors."
-                }
-              ],
-              "reason": "region #key-hint-1"
-            }
-          ],
+          "reviews": [],
           "tabOrder": {
             "expected": [
               "html > body:nth-of-type(1) > a:nth-of-type(1)",
@@ -5533,12 +5268,191 @@
             "actual": [
               "html > body:nth-of-type(1) > a:nth-of-type(1)",
               "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "html > body:nth-of-type(1) > button:nth-of-type(1)"
+              "html > body:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)"
             ],
-            "stall": {
-              "selector": "html > body:nth-of-type(1) > button:nth-of-type(1)",
-              "undisclosed": true
-            },
+            "matches": false
+          },
+          "manualChecks": [
+            {
+              "description": "The page reacts to a middle click. Check that a key does the same.",
+              "reason": "uncertain",
+              "code": "unsupported-event"
+            }
+          ],
+          "verificationStatus": "needs-manual-confirmation",
+          "effort": [
+            {
+              "taskId": "open-link-2",
+              "before": {
+                "keys": 4,
+                "stops": 3
+              },
+              "after": {
+                "keys": 4,
+                "stops": 3
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [
+            "landmark-one-main html",
+            "page-has-heading-one html",
+            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ],
+          "axeViolationsAfter": [
+            "landmark-one-main html",
+            "page-has-heading-one html",
+            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ]
+        },
+        {
+          "method": "single-pass",
+          "engineMs": 784,
+          "observedMs": 784,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "axe html",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "open-link-2",
+              "failedSteps": [
+                {
+                  "selector": "a:nth-of-type(2)",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 4
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "axe html",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > button:nth-of-type(1)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > button:nth-of-type(1)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)"
+            ],
+            "matches": false
+          },
+          "manualChecks": [
+            {
+              "description": "The page reacts to a middle click. Check that a key does the same.",
+              "reason": "uncertain",
+              "code": "unsupported-event"
+            }
+          ],
+          "verificationStatus": "needs-manual-confirmation",
+          "effort": [
+            {
+              "taskId": "open-link-2",
+              "before": {
+                "keys": 4,
+                "stops": 3
+              },
+              "after": {
+                "keys": 4,
+                "stops": 3
+              },
+              "comparable": false
+            }
+          ],
+          "axeViolationsBefore": [
+            "landmark-one-main html",
+            "page-has-heading-one html",
+            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ],
+          "axeViolationsAfter": [
+            "landmark-one-main html",
+            "page-has-heading-one html",
+            "region html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "region html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ]
+        },
+        {
+          "method": "swarm",
+          "engineMs": 823,
+          "observedMs": 823,
+          "keyboardEvidenceReused": true,
+          "detected": [],
+          "located": [],
+          "repaired": [],
+          "confirmed": [],
+          "findings": [
+            "axe html",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ],
+          "tasks": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "failedTasks": [
+            {
+              "taskId": "open-link-2",
+              "failedSteps": [
+                {
+                  "selector": "a:nth-of-type(2)",
+                  "action": "enter",
+                  "pass": false,
+                  "reached": true,
+                  "detail": "The key did not produce the expected result.",
+                  "keys": 4
+                }
+              ]
+            }
+          ],
+          "newViolations": [],
+          "brokenSteps": [],
+          "attempts": [],
+          "handoffs": [
+            "axe html",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(1)",
+            "axe html > body:nth-of-type(1) > a:nth-of-type(2)"
+          ],
+          "reviews": [],
+          "tabOrder": {
+            "expected": [
+              "html > body:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > button:nth-of-type(1)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)"
+            ],
+            "actual": [
+              "html > body:nth-of-type(1) > a:nth-of-type(1)",
+              "html > body:nth-of-type(1) > button:nth-of-type(1)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)",
+              "html > body:nth-of-type(1) > a:nth-of-type(2)"
+            ],
             "matches": false
           },
           "manualChecks": [
@@ -5634,8 +5548,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 1120,
-          "observedMs": 1120,
+          "engineMs": 811,
+          "observedMs": 811,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5694,8 +5608,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1181,
-          "observedMs": 1181,
+          "engineMs": 994,
+          "observedMs": 994,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5756,8 +5670,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 961,
-          "observedMs": 961,
+          "engineMs": 715,
+          "observedMs": 715,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5818,8 +5732,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 756,
-          "observedMs": 756,
+          "engineMs": 969,
+          "observedMs": 969,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5917,8 +5831,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 1325,
-          "observedMs": 1326,
+          "engineMs": 879,
+          "observedMs": 879,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5981,8 +5895,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 3076,
-          "observedMs": 3739,
+          "engineMs": 2851,
+          "observedMs": 3531,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control .concertina dt:nth-of-type(2)"
@@ -6059,8 +5973,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1859,
-          "observedMs": 2406,
+          "engineMs": 1467,
+          "observedMs": 1976,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control .concertina dt:nth-of-type(2)"
@@ -6137,8 +6051,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 1853,
-          "observedMs": 1853,
+          "engineMs": 2093,
+          "observedMs": 2093,
           "keyboardEvidenceReused": true,
           "detected": [
             "unreachable-control .concertina dt:nth-of-type(2)"
@@ -6545,8 +6459,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 444,
-          "observedMs": 444,
+          "engineMs": 846,
+          "observedMs": 847,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -6718,8 +6632,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2891,
-          "observedMs": 2891,
+          "engineMs": 3465,
+          "observedMs": 3465,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -6909,8 +6823,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2956,
-          "observedMs": 2956,
+          "engineMs": 3184,
+          "observedMs": 3184,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7100,8 +7014,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 2794,
-          "observedMs": 2794,
+          "engineMs": 3086,
+          "observedMs": 3086,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7340,8 +7254,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 320,
-          "observedMs": 320,
+          "engineMs": 327,
+          "observedMs": 327,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7415,8 +7329,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 527,
-          "observedMs": 527,
+          "engineMs": 586,
+          "observedMs": 586,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7492,8 +7406,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 400,
-          "observedMs": 400,
+          "engineMs": 564,
+          "observedMs": 564,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7569,8 +7483,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 379,
-          "observedMs": 379,
+          "engineMs": 499,
+          "observedMs": 499,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7696,8 +7610,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 433,
-          "observedMs": 433,
+          "engineMs": 430,
+          "observedMs": 430,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7782,8 +7696,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2086,
-          "observedMs": 3139,
+          "engineMs": 2327,
+          "observedMs": 2906,
           "keyboardEvidenceReused": false,
           "detected": [],
           "located": [],
@@ -7797,24 +7711,10 @@
             "focus-trap html > body:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)"
           ],
           "tasks": {
-            "numerator": 0,
+            "numerator": 1,
             "denominator": 1
           },
-          "failedTasks": [
-            {
-              "taskId": "open-honey",
-              "failedSteps": [
-                {
-                  "selector": "li:nth-child(2) a",
-                  "action": "enter",
-                  "pass": false,
-                  "reached": true,
-                  "detail": "The key did not produce the expected result.",
-                  "keys": 5
-                }
-              ]
-            }
-          ],
+          "failedTasks": [],
           "newViolations": [],
           "brokenSteps": [],
           "attempts": [
@@ -7848,11 +7748,6 @@
               "description": "The page reacts to a middle click. Check that a key does the same.",
               "reason": "uncertain",
               "code": "unsupported-event"
-            },
-            {
-              "selector": "li:nth-child(2) a",
-              "description": "The mouse action also failed. Confirm the workflow.",
-              "reason": "uncertain"
             }
           ],
           "verificationStatus": "needs-manual-confirmation",
@@ -7885,8 +7780,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2081,
-          "observedMs": 2082,
+          "engineMs": 2009,
+          "observedMs": 2010,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7900,24 +7795,10 @@
             "focus-trap html > body:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)"
           ],
           "tasks": {
-            "numerator": 0,
+            "numerator": 1,
             "denominator": 1
           },
-          "failedTasks": [
-            {
-              "taskId": "open-honey",
-              "failedSteps": [
-                {
-                  "selector": "li:nth-child(2) a",
-                  "action": "enter",
-                  "pass": false,
-                  "reached": true,
-                  "detail": "The key did not produce the expected result.",
-                  "keys": 5
-                }
-              ]
-            }
-          ],
+          "failedTasks": [],
           "newViolations": [],
           "brokenSteps": [],
           "attempts": [
@@ -7951,11 +7832,6 @@
               "description": "The page reacts to a middle click. Check that a key does the same.",
               "reason": "uncertain",
               "code": "unsupported-event"
-            },
-            {
-              "selector": "li:nth-child(2) a",
-              "description": "The mouse action also failed. Confirm the workflow.",
-              "reason": "uncertain"
             }
           ],
           "verificationStatus": "needs-manual-confirmation",
@@ -7988,8 +7864,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 1962,
-          "observedMs": 1962,
+          "engineMs": 1954,
+          "observedMs": 1954,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -8003,24 +7879,10 @@
             "focus-trap html > body:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) > a:nth-of-type(1)"
           ],
           "tasks": {
-            "numerator": 0,
+            "numerator": 1,
             "denominator": 1
           },
-          "failedTasks": [
-            {
-              "taskId": "open-honey",
-              "failedSteps": [
-                {
-                  "selector": "li:nth-child(2) a",
-                  "action": "enter",
-                  "pass": false,
-                  "reached": true,
-                  "detail": "The key did not produce the expected result.",
-                  "keys": 5
-                }
-              ]
-            }
-          ],
+          "failedTasks": [],
           "newViolations": [],
           "brokenSteps": [],
           "attempts": [
@@ -8045,7 +7907,7 @@
                 {
                   "name": "Target task or check",
                   "pass": true,
-                  "detail": "The previously failing check now passes."
+                  "detail": "open-honey advanced from 0 to 1/1"
                 },
                 {
                   "name": "No new axe violations",
@@ -8096,11 +7958,6 @@
               "description": "The page reacts to a middle click. Check that a key does the same.",
               "reason": "uncertain",
               "code": "unsupported-event"
-            },
-            {
-              "selector": "li:nth-child(2) a",
-              "description": "The mouse action also failed. Confirm the workflow.",
-              "reason": "uncertain"
             }
           ],
           "verificationStatus": "needs-manual-confirmation",

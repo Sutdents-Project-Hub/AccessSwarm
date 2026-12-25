@@ -2,8 +2,8 @@
   "format": 1,
   "set": "development",
   "group": "all",
-  "started": "2026-12-24T22:27:59.586Z",
-  "engineSha256": "6d2b6ade13ae435ab65e8ee2435867afc0de0c9a27afdd107b633a2f70471b9f",
+  "started": "2026-12-25T00:20:05.268Z",
+  "engineSha256": "bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c",
   "chromium": "161.0.8219.4",
   "siteCount": 28,
   "versions": {
@@ -12,7 +12,7 @@
     "playwright": "1.66.1",
     "chromium": "161.0.8219.4"
   },
-  "durationMs": 106030,
+  "durationMs": 155914,
   "summary": [
     {
       "method": "scanner",
@@ -59,7 +59,7 @@
       "tabOrderMismatches": [
         "invoice"
       ],
-      "engineMsTotal": 8912
+      "engineMsTotal": 19548
     },
     {
       "method": "single-pass-best",
@@ -99,7 +99,7 @@
         "archives"
       ],
       "tabOrderMismatches": [],
-      "engineMsTotal": 32493
+      "engineMsTotal": 61842
     },
     {
       "method": "single-pass",
@@ -142,7 +142,7 @@
         "archives"
       ],
       "tabOrderMismatches": [],
-      "engineMsTotal": 33113
+      "engineMsTotal": 58654
     },
     {
       "method": "swarm",
@@ -174,7 +174,7 @@
         "tour"
       ],
       "tabOrderMismatches": [],
-      "engineMsTotal": 73056
+      "engineMsTotal": 106094
     }
   ],
   "pages": [
@@ -244,8 +244,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 248,
-          "observedMs": 248,
+          "engineMs": 847,
+          "observedMs": 848,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -318,8 +318,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1649,
-          "observedMs": 2764,
+          "engineMs": 4361,
+          "observedMs": 5793,
           "keyboardEvidenceReused": false,
           "detected": [
             "click-only-upload #upload"
@@ -389,8 +389,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2036,
-          "observedMs": 4923,
+          "engineMs": 3524,
+          "observedMs": 6808,
           "keyboardEvidenceReused": false,
           "detected": [
             "click-only-upload #upload"
@@ -478,8 +478,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 3242,
-          "observedMs": 3242,
+          "engineMs": 5331,
+          "observedMs": 5331,
           "keyboardEvidenceReused": true,
           "detected": [
             "click-only-upload #upload"
@@ -698,8 +698,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 254,
-          "observedMs": 254,
+          "engineMs": 1111,
+          "observedMs": 1111,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -780,8 +780,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1296,
-          "observedMs": 2504,
+          "engineMs": 4079,
+          "observedMs": 5243,
           "keyboardEvidenceReused": false,
           "detected": [
             "custom-select #desk"
@@ -851,8 +851,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1969,
-          "observedMs": 3582,
+          "engineMs": 3641,
+          "observedMs": 5318,
           "keyboardEvidenceReused": false,
           "detected": [
             "custom-select #desk"
@@ -948,8 +948,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 2522,
-          "observedMs": 2522,
+          "engineMs": 5376,
+          "observedMs": 5376,
           "keyboardEvidenceReused": true,
           "detected": [
             "custom-select #desk"
@@ -1165,8 +1165,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 256,
-          "observedMs": 256,
+          "engineMs": 1017,
+          "observedMs": 1017,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-label #cross-street"
@@ -1229,8 +1229,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 451,
-          "observedMs": 451,
+          "engineMs": 1775,
+          "observedMs": 1775,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-label #cross-street"
@@ -1295,8 +1295,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 356,
-          "observedMs": 357,
+          "engineMs": 1779,
+          "observedMs": 1780,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-label #cross-street"
@@ -1361,8 +1361,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 359,
-          "observedMs": 359,
+          "engineMs": 1312,
+          "observedMs": 1313,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-label #cross-street"
@@ -1492,8 +1492,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 315,
-          "observedMs": 315,
+          "engineMs": 655,
+          "observedMs": 655,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -1568,8 +1568,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 754,
-          "observedMs": 1733,
+          "engineMs": 1626,
+          "observedMs": 2685,
           "keyboardEvidenceReused": false,
           "detected": [
             "focus-trap #policy-note"
@@ -1639,8 +1639,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 992,
-          "observedMs": 993,
+          "engineMs": 3007,
+          "observedMs": 3007,
           "keyboardEvidenceReused": true,
           "detected": [
             "focus-trap #policy-note"
@@ -1710,8 +1710,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 859,
-          "observedMs": 859,
+          "engineMs": 3312,
+          "observedMs": 3313,
           "keyboardEvidenceReused": true,
           "detected": [
             "focus-trap #policy-note"
@@ -1874,8 +1874,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 232,
-          "observedMs": 232,
+          "engineMs": 504,
+          "observedMs": 504,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [
@@ -1952,8 +1952,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1378,
-          "observedMs": 2058,
+          "engineMs": 2649,
+          "observedMs": 3518,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-menu #shop-options"
@@ -2022,8 +2022,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1659,
-          "observedMs": 2388,
+          "engineMs": 3700,
+          "observedMs": 4881,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-menu #shop-options"
@@ -2110,8 +2110,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 2429,
-          "observedMs": 2429,
+          "engineMs": 4780,
+          "observedMs": 4780,
           "keyboardEvidenceReused": true,
           "detected": [
             "unreachable-menu #shop-options"
@@ -2318,8 +2318,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 298,
-          "observedMs": 298,
+          "engineMs": 649,
+          "observedMs": 649,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -2394,8 +2394,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 963,
-          "observedMs": 1953,
+          "engineMs": 1803,
+          "observedMs": 3004,
           "keyboardEvidenceReused": false,
           "detected": [
             "drag-only-ordering #move-tour"
@@ -2465,8 +2465,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1146,
-          "observedMs": 1146,
+          "engineMs": 2942,
+          "observedMs": 2942,
           "keyboardEvidenceReused": true,
           "detected": [
             "drag-only-ordering #move-tour"
@@ -2536,8 +2536,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 1115,
-          "observedMs": 1115,
+          "engineMs": 3260,
+          "observedMs": 3261,
           "keyboardEvidenceReused": true,
           "detected": [
             "drag-only-ordering #move-tour"
@@ -2704,8 +2704,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 327,
-          "observedMs": 327,
+          "engineMs": 1294,
+          "observedMs": 1294,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -2756,8 +2756,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 955,
-          "observedMs": 1772,
+          "engineMs": 2477,
+          "observedMs": 3700,
           "keyboardEvidenceReused": false,
           "detected": [
             "colour-only-status #shift-status"
@@ -2825,8 +2825,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 778,
-          "observedMs": 778,
+          "engineMs": 2301,
+          "observedMs": 2301,
           "keyboardEvidenceReused": true,
           "detected": [
             "colour-only-status #shift-status"
@@ -2894,8 +2894,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 1070,
-          "observedMs": 1070,
+          "engineMs": 2522,
+          "observedMs": 2522,
           "keyboardEvidenceReused": true,
           "detected": [
             "colour-only-status #shift-status"
@@ -3049,8 +3049,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 354,
-          "observedMs": 354,
+          "engineMs": 771,
+          "observedMs": 771,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-alt #route-map"
@@ -3109,8 +3109,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 694,
-          "observedMs": 1012,
+          "engineMs": 2684,
+          "observedMs": 3544,
           "keyboardEvidenceReused": false,
           "detected": [
             "missing-alt #route-map"
@@ -3178,8 +3178,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 635,
-          "observedMs": 635,
+          "engineMs": 1793,
+          "observedMs": 1793,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-alt #route-map"
@@ -3247,8 +3247,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 611,
-          "observedMs": 611,
+          "engineMs": 2158,
+          "observedMs": 2158,
           "keyboardEvidenceReused": true,
           "detected": [
             "missing-alt #route-map"
@@ -3413,8 +3413,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 282,
-          "observedMs": 282,
+          "engineMs": 1301,
+          "observedMs": 1301,
           "keyboardEvidenceReused": true,
           "detected": [
             "low-contrast #pickup-window"
@@ -3475,8 +3475,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 908,
-          "observedMs": 1684,
+          "engineMs": 2324,
+          "observedMs": 3539,
           "keyboardEvidenceReused": false,
           "detected": [
             "low-contrast #pickup-window"
@@ -3546,8 +3546,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 856,
-          "observedMs": 856,
+          "engineMs": 2136,
+          "observedMs": 2136,
           "keyboardEvidenceReused": true,
           "detected": [
             "low-contrast #pickup-window"
@@ -3617,8 +3617,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 959,
-          "observedMs": 959,
+          "engineMs": 2510,
+          "observedMs": 2510,
           "keyboardEvidenceReused": true,
           "detected": [
             "low-contrast #pickup-window"
@@ -3774,8 +3774,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 261,
-          "observedMs": 261,
+          "engineMs": 653,
+          "observedMs": 653,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -3824,8 +3824,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 761,
-          "observedMs": 1206,
+          "engineMs": 1665,
+          "observedMs": 2226,
           "keyboardEvidenceReused": false,
           "detected": [
             "very-small-text #last-boarding"
@@ -3891,8 +3891,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 601,
-          "observedMs": 601,
+          "engineMs": 1229,
+          "observedMs": 1230,
           "keyboardEvidenceReused": true,
           "detected": [
             "very-small-text #last-boarding"
@@ -3958,8 +3958,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 756,
-          "observedMs": 756,
+          "engineMs": 1268,
+          "observedMs": 1268,
           "keyboardEvidenceReused": true,
           "detected": [
             "very-small-text #last-boarding"
@@ -4131,8 +4131,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 278,
-          "observedMs": 278,
+          "engineMs": 467,
+          "observedMs": 467,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4183,8 +4183,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 889,
-          "observedMs": 1906,
+          "engineMs": 1684,
+          "observedMs": 2627,
           "keyboardEvidenceReused": false,
           "detected": [
             "silent-error #repair-error"
@@ -4252,8 +4252,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 735,
-          "observedMs": 735,
+          "engineMs": 1513,
+          "observedMs": 1514,
           "keyboardEvidenceReused": true,
           "detected": [
             "silent-error #repair-error"
@@ -4321,8 +4321,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 692,
-          "observedMs": 692,
+          "engineMs": 1389,
+          "observedMs": 1389,
           "keyboardEvidenceReused": true,
           "detected": [
             "silent-error #repair-error"
@@ -4487,8 +4487,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 244,
-          "observedMs": 245,
+          "engineMs": 548,
+          "observedMs": 549,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4539,8 +4539,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 774,
-          "observedMs": 1568,
+          "engineMs": 1542,
+          "observedMs": 2449,
           "keyboardEvidenceReused": false,
           "detected": [
             "removed-focus-ring #walk-book"
@@ -4608,8 +4608,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 782,
-          "observedMs": 782,
+          "engineMs": 1343,
+          "observedMs": 1343,
           "keyboardEvidenceReused": true,
           "detected": [
             "removed-focus-ring #walk-book"
@@ -4677,8 +4677,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 546,
-          "observedMs": 546,
+          "engineMs": 977,
+          "observedMs": 977,
           "keyboardEvidenceReused": true,
           "detected": [
             "removed-focus-ring #walk-book"
@@ -4841,8 +4841,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 240,
-          "observedMs": 240,
+          "engineMs": 381,
+          "observedMs": 381,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4893,8 +4893,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 409,
-          "observedMs": 409,
+          "engineMs": 1198,
+          "observedMs": 1198,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4945,8 +4945,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 478,
-          "observedMs": 478,
+          "engineMs": 1178,
+          "observedMs": 1178,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -4997,8 +4997,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 452,
-          "observedMs": 452,
+          "engineMs": 1408,
+          "observedMs": 1408,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5113,8 +5113,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 253,
-          "observedMs": 253,
+          "engineMs": 1199,
+          "observedMs": 1199,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5167,8 +5167,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 472,
-          "observedMs": 472,
+          "engineMs": 1124,
+          "observedMs": 1124,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5221,8 +5221,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 408,
-          "observedMs": 408,
+          "engineMs": 1603,
+          "observedMs": 1603,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5275,8 +5275,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 457,
-          "observedMs": 457,
+          "engineMs": 1135,
+          "observedMs": 1135,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5390,8 +5390,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 205,
-          "observedMs": 205,
+          "engineMs": 550,
+          "observedMs": 550,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -5468,8 +5468,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1460,
-          "observedMs": 2509,
+          "engineMs": 3592,
+          "observedMs": 4510,
           "keyboardEvidenceReused": false,
           "detected": [
             "custom-select #sizes"
@@ -5557,8 +5557,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1966,
-          "observedMs": 3218,
+          "engineMs": 2994,
+          "observedMs": 4273,
           "keyboardEvidenceReused": false,
           "detected": [
             "custom-select #sizes"
@@ -5650,8 +5650,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 8740,
-          "observedMs": 9472,
+          "engineMs": 10025,
+          "observedMs": 10892,
           "keyboardEvidenceReused": false,
           "detected": [
             "custom-select #sizes",
@@ -5990,8 +5990,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 391,
-          "observedMs": 391,
+          "engineMs": 596,
+          "observedMs": 596,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -6060,8 +6060,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1813,
-          "observedMs": 2410,
+          "engineMs": 3147,
+          "observedMs": 4015,
           "keyboardEvidenceReused": false,
           "detected": [
             "failed-activation #dates"
@@ -6139,8 +6139,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1870,
-          "observedMs": 2574,
+          "engineMs": 2471,
+          "observedMs": 3203,
           "keyboardEvidenceReused": false,
           "detected": [
             "failed-activation #dates"
@@ -6222,8 +6222,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 5958,
-          "observedMs": 6439,
+          "engineMs": 6744,
+          "observedMs": 7537,
           "keyboardEvidenceReused": false,
           "detected": [
             "failed-activation #dates",
@@ -6508,8 +6508,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 338,
-          "observedMs": 338,
+          "engineMs": 611,
+          "observedMs": 611,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -6578,8 +6578,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1793,
-          "observedMs": 2409,
+          "engineMs": 3194,
+          "observedMs": 4179,
           "keyboardEvidenceReused": false,
           "detected": [
             "hover-menu #gear"
@@ -6657,8 +6657,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1604,
-          "observedMs": 1604,
+          "engineMs": 2405,
+          "observedMs": 2405,
           "keyboardEvidenceReused": true,
           "detected": [
             "hover-menu #gear"
@@ -6736,8 +6736,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 5008,
-          "observedMs": 5439,
+          "engineMs": 6101,
+          "observedMs": 6742,
           "keyboardEvidenceReused": false,
           "detected": [
             "hover-menu #gear",
@@ -6977,8 +6977,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 352,
-          "observedMs": 352,
+          "engineMs": 670,
+          "observedMs": 670,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7043,8 +7043,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1149,
-          "observedMs": 1651,
+          "engineMs": 2343,
+          "observedMs": 3174,
           "keyboardEvidenceReused": false,
           "detected": [
             "drag-only-ordering #rush"
@@ -7124,8 +7124,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1082,
-          "observedMs": 1082,
+          "engineMs": 1817,
+          "observedMs": 1817,
           "keyboardEvidenceReused": true,
           "detected": [
             "drag-only-ordering #rush"
@@ -7205,8 +7205,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 3727,
-          "observedMs": 4512,
+          "engineMs": 4880,
+          "observedMs": 5740,
           "keyboardEvidenceReused": false,
           "detected": [
             "drag-only-ordering #rush",
@@ -7473,8 +7473,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 337,
-          "observedMs": 337,
+          "engineMs": 663,
+          "observedMs": 663,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -7552,8 +7552,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1757,
-          "observedMs": 2878,
+          "engineMs": 2623,
+          "observedMs": 3689,
           "keyboardEvidenceReused": false,
           "detected": [
             "focus-trap #memo"
@@ -7635,8 +7635,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1524,
-          "observedMs": 1524,
+          "engineMs": 2363,
+          "observedMs": 2363,
           "keyboardEvidenceReused": true,
           "detected": [
             "focus-trap #memo"
@@ -7718,8 +7718,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 5987,
-          "observedMs": 6961,
+          "engineMs": 6803,
+          "observedMs": 7996,
           "keyboardEvidenceReused": false,
           "detected": [
             "focus-trap #memo",
@@ -7981,8 +7981,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 324,
-          "observedMs": 324,
+          "engineMs": 639,
+          "observedMs": 639,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -8051,8 +8051,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2283,
-          "observedMs": 2927,
+          "engineMs": 2567,
+          "observedMs": 3282,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #tour"
@@ -8142,8 +8142,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2040,
-          "observedMs": 2905,
+          "engineMs": 2800,
+          "observedMs": 3934,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #tour"
@@ -8229,8 +8229,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 3187,
-          "observedMs": 3187,
+          "engineMs": 3780,
+          "observedMs": 3781,
           "keyboardEvidenceReused": true,
           "detected": [
             "unreachable-control #tour"
@@ -8448,8 +8448,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 329,
-          "observedMs": 330,
+          "engineMs": 676,
+          "observedMs": 676,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -8522,8 +8522,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 2424,
-          "observedMs": 3391,
+          "engineMs": 2715,
+          "observedMs": 3477,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #startProof"
@@ -8609,8 +8609,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 2332,
-          "observedMs": 3320,
+          "engineMs": 2767,
+          "observedMs": 3908,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #startProof"
@@ -8702,8 +8702,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 9542,
-          "observedMs": 10398,
+          "engineMs": 10290,
+          "observedMs": 11194,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #startProof",
@@ -9071,8 +9071,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 342,
-          "observedMs": 342,
+          "engineMs": 459,
+          "observedMs": 459,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -9137,8 +9137,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1732,
-          "observedMs": 2448,
+          "engineMs": 2693,
+          "observedMs": 3345,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #second"
@@ -9216,8 +9216,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1865,
-          "observedMs": 2496,
+          "engineMs": 2124,
+          "observedMs": 2986,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #second"
@@ -9301,8 +9301,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 5198,
-          "observedMs": 5698,
+          "engineMs": 6611,
+          "observedMs": 7272,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-control #second",
@@ -9542,8 +9542,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 351,
-          "observedMs": 351,
+          "engineMs": 322,
+          "observedMs": 322,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -9608,8 +9608,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1657,
-          "observedMs": 2366,
+          "engineMs": 2114,
+          "observedMs": 2772,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-menu #archive"
@@ -9687,8 +9687,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1962,
-          "observedMs": 2613,
+          "engineMs": 2337,
+          "observedMs": 3075,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-menu #archive"
@@ -9772,8 +9772,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 5387,
-          "observedMs": 5884,
+          "engineMs": 7889,
+          "observedMs": 8771,
           "keyboardEvidenceReused": false,
           "detected": [
             "unreachable-menu #archive",
@@ -10069,8 +10069,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 417,
-          "observedMs": 417,
+          "engineMs": 485,
+          "observedMs": 485,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -10119,8 +10119,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1318,
-          "observedMs": 2182,
+          "engineMs": 1732,
+          "observedMs": 2749,
           "keyboardEvidenceReused": false,
           "detected": [
             "silent-error #notice"
@@ -10186,8 +10186,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 1138,
-          "observedMs": 1138,
+          "engineMs": 1489,
+          "observedMs": 1489,
           "keyboardEvidenceReused": true,
           "detected": [
             "silent-error #notice"
@@ -10253,8 +10253,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 1222,
-          "observedMs": 1222,
+          "engineMs": 1578,
+          "observedMs": 1578,
           "keyboardEvidenceReused": true,
           "detected": [
             "silent-error #notice"
@@ -10405,8 +10405,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 396,
-          "observedMs": 396,
+          "engineMs": 514,
+          "observedMs": 514,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -10453,8 +10453,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 1121,
-          "observedMs": 1659,
+          "engineMs": 1596,
+          "observedMs": 2265,
           "keyboardEvidenceReused": false,
           "detected": [
             "colour-only-status #a",
@@ -10540,8 +10540,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 850,
-          "observedMs": 850,
+          "engineMs": 1013,
+          "observedMs": 1013,
           "keyboardEvidenceReused": true,
           "detected": [
             "colour-only-status #a",
@@ -10627,8 +10627,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 1395,
-          "observedMs": 1395,
+          "engineMs": 2129,
+          "observedMs": 2129,
           "keyboardEvidenceReused": true,
           "detected": [
             "colour-only-status #a",
@@ -10877,8 +10877,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 491,
-          "observedMs": 491,
+          "engineMs": 516,
+          "observedMs": 516,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -10925,8 +10925,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 621,
-          "observedMs": 621,
+          "engineMs": 915,
+          "observedMs": 915,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -10973,8 +10973,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 512,
-          "observedMs": 512,
+          "engineMs": 717,
+          "observedMs": 718,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11021,8 +11021,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 551,
-          "observedMs": 551,
+          "engineMs": 825,
+          "observedMs": 825,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11117,8 +11117,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 515,
-          "observedMs": 515,
+          "engineMs": 494,
+          "observedMs": 494,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11165,8 +11165,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 574,
-          "observedMs": 574,
+          "engineMs": 744,
+          "observedMs": 744,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11213,8 +11213,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 457,
-          "observedMs": 457,
+          "engineMs": 825,
+          "observedMs": 825,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11261,8 +11261,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 582,
-          "observedMs": 582,
+          "engineMs": 910,
+          "observedMs": 910,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11351,8 +11351,8 @@
       "reports": [
         {
           "method": "scanner",
-          "engineMs": 282,
-          "observedMs": 282,
+          "engineMs": 956,
+          "observedMs": 956,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11401,8 +11401,8 @@
         },
         {
           "method": "single-pass-best",
-          "engineMs": 438,
-          "observedMs": 438,
+          "engineMs": 876,
+          "observedMs": 876,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11451,8 +11451,8 @@
         },
         {
           "method": "single-pass",
-          "engineMs": 480,
-          "observedMs": 480,
+          "engineMs": 843,
+          "observedMs": 843,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
@@ -11501,8 +11501,8 @@
         },
         {
           "method": "swarm",
-          "engineMs": 503,
-          "observedMs": 503,
+          "engineMs": 791,
+          "observedMs": 791,
           "keyboardEvidenceReused": true,
           "detected": [],
           "located": [],
