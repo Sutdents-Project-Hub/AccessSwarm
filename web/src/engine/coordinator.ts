@@ -182,7 +182,7 @@ export async function runSwarm(unlimitedPort: PagePort, options: RunOptions): Pr
       if (checked.verdict.pass) {
         accepted = candidate
         if (patch.confirm) confirmations.push({ reason: 'uncertain', code: 'direct-reorder', selector: barrier.selector, description: patch.confirm })
-        for (const { selector, words } of patch.author === 'model' ? wordsAdded(patch.before, patch.after) : []) {
+        for (const { selector = barrier.selector, words } of patch.author === 'model' ? wordsAdded(patch.before, patch.after) : []) {
           confirmations.push({ reason: 'uncertain', code: 'model-words', selector, description: 'Words from the model: ' + words })
         }
         latest = { inspection: checked.inspection, results: checked.results }

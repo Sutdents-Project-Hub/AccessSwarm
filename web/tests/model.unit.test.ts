@@ -56,10 +56,10 @@ it('sends a short page whole and only the surroundings of the element from a lon
 it('leaves the bytes of a photo out and keeps the tag around it editable', () => {
   const page = '<main><img id="team" src="data:image/png;base64,' + 'iVBORw0KGgo'.repeat(3000) + '"><p>Our team in May.</p></main>'
   const part = excerpt(page, '#team')!
-  expect(part).toBe('<main><img id="team" src="data:image/png;base64,..."><p>Our team in May.</p></main>')
+  expect(part).toBe('<main><img id="team" src="data:..."><p>Our team in May.</p></main>')
   expect(applyEdits(page, [{ find: '<img id="team"', replace: '<img id="team" alt="Our team"' }])).toContain('alt="Our team" src="data:image/png;base64,iVBOR')
   // An edit that carries the shortened address back would lose the photo. It matches nothing.
-  expect(applyEdits(page, [{ find: 'src="data:image/png;base64,..."', replace: 'src="data:image/png;base64,..." alt="Team"' }])).toBeUndefined()
+  expect(applyEdits(page, [{ find: 'src="data:..."', replace: 'src="data:..." alt="Team"' }])).toBeUndefined()
 })
 
 it('names the words a model added, on the element that carries them', () => {
@@ -74,6 +74,11 @@ it('names the words a model added, on the element that carries them', () => {
   expect(added('<img id="a">', '<img id="a" alt="Close">')).toEqual([{ selector: '#a', words: 'Close' }])
   expect(added('<img id="a">', '<img id="a" aria-labelledby="d">')).toEqual([{ selector: '#a', words: 'Send' }])
   expect(added('aria-label="Close"', 'aria-label="Close" aria-braillelabel="Go"')).toEqual([{ selector: '#c', words: 'Go' }])
+  // A borrowed name is what the other element is called, also when that is a picture or a labelled button.
+  expect(added('<img id="a">', '<img id="a" aria-labelledby="b c gone">')).toEqual([{ selector: '#a', words: 'Old Close #gone' }])
+  // Page scripts copy a template into the page, so its words count too. It has no place of its own to point to.
+  const later = '<main><template><img src="a.png"></template></main>'
+  expect(wordsAdded(later, later.replace('<img', '<img alt="A cat"'))).toEqual([{ words: 'A cat' }])
   // Only a picture can be marked as decoration.
   expect(added('<p id="d">', '<p id="d" aria-label="">')).toEqual([])
 })
@@ -87,7 +92,16 @@ it('refuses to hide an element or to take a name from it', () => {
   expect(edit('<img id="a"', '<img id="a" role="presentation"')).toBeUndefined()
   expect(edit('<img id="a"', '<img id="a" class="hide"')).toBeUndefined()
   expect(edit('<button id="c"', '<button id="c" tabindex="-1"')).toBeUndefined()
+  expect(edit('<button id="c"', '<button id="c" alt=""')).toBeUndefined()
   expect(edit('<img id="a"', '<img id="a" alt="A boat"')).toContain('alt="A boat"')
+  const change = (from: string, to: string) => applyEdits('<main><p>Go</p><div id="offer" ' + from + '>Offer</div></main>', [{ find: from, replace: to }])
+  for (const to of ['data-x', 'tabindex=""', 'tabindex="-1"', 'tabindex="x"']) expect(change('tabindex="0"', to)).toBeUndefined()
+  expect(change('tabindex="3"', 'tabindex="0"')).toContain('tabindex="0"')
+  expect(change('role="button"', 'data-x')).toBeUndefined()
+  expect(change('role="presentation"', 'role="button"')).toContain('role="button"')
+  const later = '<main><template><b>Hi</b><button aria-label="Close">x</button></template></main>'
+  expect(applyEdits(later, [{ find: ' aria-label="Close"', replace: '' }])).toBeUndefined()
+  expect(applyEdits(later, [{ find: '<b>Hi</b>', replace: '<b>Bye</b>' }])).toBeUndefined()
 })
 
 const encoded = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFgAI/UZfZdgAAAABJRU5ErkJggg=='
@@ -95,6 +109,11 @@ it.each([
   ['src="data:image/png;base64,' + encoded + '"'], ['src="data:image/png;BASE64,' + encoded + '"'], ["src='data:image/png;charset=utf-8;base64," + encoded + "'"],
   ['src="data:image/png;base64,' + encoded.slice(0, 40) + '\n  ' + encoded.slice(40) + '"'], ['src=data:image/png;base64,' + encoded],
   ['style="background:url(data:image/jpeg;base64,' + encoded + ')"'], ['src="data:image/png,%89PNG' + encoded + '"'],
+  ['src="data:image/png;name=pic(1).png;base64,' + encoded + '"'], ['src="data:image/png;base64&#44;' + encoded + '"'],
+  ['src="data:;base64,' + encoded + '"'], ['src="data:,' + encoded + '"'], ['src="data&colon;image/png;base64,' + encoded + '"'],
+  ['src="d&#97;ta:image/png;base64,' + encoded + '"'], ['srcset="data:image/png;base64,' + encoded + ' 1x, b.png 2x"'],
+  ['src="a.png" src="data:image/png;base64,' + encoded + '"'], ['data-photo="{&quot;src&quot;:&quot;data:image/png;base64,' + encoded + '&quot;}"'],
+  [`src="data:image/svg+xml,%3Csvg%3E%3Cimage href='data:image/png;base64,` + encoded + `'/%3E%3C/svg%3E"`],
 ])('never sends an encoded photo: %s', (attribute) => {
   const part = excerpt('<main><img id="photo" ' + attribute + '><p>Our team.</p></main>', '#photo')!
   expect(part).toContain('<img id="photo" ')
@@ -102,10 +121,12 @@ it.each([
   for (let at = 0; at + 8 <= encoded.length; at += 8) expect(part).not.toContain(encoded.slice(at, at + 8))
 })
 
-it('keeps a drawing readable and removes encoded data from a script', () => {
+it('keeps a drawing readable and leaves scripts, styles and comments out', () => {
   const drawing = `<img id="boat" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 2'/%3E%3C/svg%3E">`
   expect(excerpt(drawing, '#boat')).toBe(drawing)
-  expect(excerpt('<img id="a"><script>const photo = "' + encoded.repeat(3) + '"</script>', '#a')).toBe('<img id="a"><script>const photo = "..."</script>')
+  expect(excerpt('<img id="a"><script>const photo = "' + encoded.repeat(3) + '"</script>', '#a')).toBe('<img id="a"><script></script>')
+  expect(excerpt('<style>b{color:red}</style><!-- Ask Ann --><b>1<p id="a" title="data:x,y">2</b>3</p><template><!-- Bo --><i>4</i></template>', '#a'))
+    .toBe('<style></style><b>1<p id="a" title="data:...">2</b>3</p><template><i>4</i></template>')
 })
 
 it('cuts a long page only between whole tags', () => {

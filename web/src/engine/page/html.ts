@@ -25,7 +25,7 @@ export function elements(parent: Parent): ElementNode[] {
 }
 
 /** Includes the inert content of `<template>`, which page scripts copy into the page. */
-function everyElement(parent: Parent): ElementNode[] {
+export function everyElement(parent: Parent): ElementNode[] {
   return elements(parent).flatMap((element) => 'content' in element ? [element, ...everyElement((element as T.Template).content)] : [element])
 }
 
