@@ -15,7 +15,7 @@ test('fake Responses loop rejects one edit, reports usage and accepts the indepe
     expect(request).not.toHaveProperty('temperature')
     expect(request).not.toHaveProperty('top_p')
     inputs.push(request.input)
-    const edits = [{ find: 'id="alias"', replace: inputs.length === 1 ? 'id="alias" class="large"' : 'id="alias" aria-label="Alias"' }]
+    const edits = [{ find: 'id="alias"', replace: inputs.length === 1 ? 'id="alias" tabindex="0"' : 'id="alias" aria-label="Alias"' }]
     return Response.json({
       status: 'completed', usage: { input_tokens: 100, output_tokens: 30 },
       output: [{ type: 'reasoning' }, { type: 'message', content: [{ type: 'output_text', text: JSON.stringify({ edits }) }] }],
