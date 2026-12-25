@@ -296,7 +296,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     const opening = task.id.endsWith('-open') && control?.opensOnClick
     if (!effects.length || (control?.delegate && await container(control.delegate, setup, state) === fingerprint)) {
       if (lookalike) quietLookalikes.set(lookalike, (quietLookalikes.get(lookalike) ?? 0) + 1)
-      else if (control?.chosen) {
+      else if (control?.chosen || control?.readOnly) {
         // Reaching it is all there is to check.
         const success = control.type === 'radio' ? { kind: 'checked', selector: control.labelFor ?? control.selector, equals: true } as const
           : { kind: 'focus', selector: control.selector } as const

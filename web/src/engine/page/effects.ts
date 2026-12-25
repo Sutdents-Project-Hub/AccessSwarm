@@ -271,7 +271,8 @@ export function currentEffects(): string[] {
     }
   }
   const active = document.activeElement
-  if (active && active !== previousFocus) findings.add('focus:' + selectorFor(active))
+  // Focus on the page itself means that nothing has it. A key may well do better than that.
+  if (active && active !== previousFocus && active !== document.body) findings.add('focus:' + selectorFor(active))
   for (const [element, value] of values()) {
     if (previousValues.has(element) && value !== previousValues.get(element)) findings.add('value:' + selectorFor(element) + '=' + value)
   }
@@ -312,13 +313,23 @@ export function mouseEnter(element: HTMLElement) {
   pointer(element, 'mousemove')
 }
 
+/** Takes the pointer off the last control, so that a menu closing behind it does not count as something the next one does. */
+export function mouseLeave(next: HTMLElement): boolean {
+  let shared: HTMLElement | null = previousPointer?.isConnected ? previousPointer : null
+  while (shared && !shared.contains(next)) shared = shared.parentElement
+  if (!shared || shared === previousPointer) return false
+  mouseEnter(shared)
+  return true
+}
+
 function down(element: HTMLElement) {
   mouseEnter(element)
   return pointer(element, 'pointerdown', 1) && pointer(element, 'mousedown', 1)
 }
 
 export function mouseClick(element: HTMLElement, focus = false) {
-  if (down(element) && focus && element.tabIndex >= 0) element.focus()
+  // A mouse can only press what is in view, so taking focus never scrolls the page.
+  if (down(element) && focus && element.tabIndex >= 0) element.focus({ preventScroll: true })
   pointer(element, 'pointerup')
   pointer(element, 'mouseup')
   pointer(element, 'click')

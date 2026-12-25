@@ -82,6 +82,7 @@ export const zhHant: Dictionary = {
   },
   strategies: {
     'expose-native-input': '讓藏起來的欄位重新接上 Tab。',
+    'restore-tab-stop': '讓 Tab 重新停得到它。',
     'add-focus-semantics': '讓 Tab 停得到它。',
     'wrap-heading-button': '在標題裡放一個按鈕。',
     'mirror-click-on-keyboard': '讓 Enter 跟點擊一樣有效。',

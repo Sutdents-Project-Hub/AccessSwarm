@@ -26,6 +26,7 @@ const empty: Inspection = { order: [], issues: [], controls: [], forms: [] }
 /** One case per repair rule, so that the scan below sees everything the engine can write. */
 const cases: [Source, Barrier][] = [
   [page('<div id="a">Open</div>'), barrier('unreachable-control', '#a')],
+  [page('<button id="a" tabindex="-1">Open</button>'), barrier('unreachable-control', '#a', { handledKeys: ['enter', 'space'] })],
   [page('<h2 id="a">Open</h2>'), barrier('unreachable-control', '#a')],
   [page('<div id="a" tabindex="0" role="button">Open</div>'), barrier('failed-activation', '#a', { handledKeys: ['enter'] })],
   [page('<label id="a" for="f">Photo</label><input id="f" type="file" hidden>'), barrier('click-only-upload', '#a')],
@@ -137,6 +138,12 @@ describe('keys that a page already handles', () => {
     const strategies = (handledKeys: Barrier['handledKeys']) => everyPatch([page('<div id="a">Open</div>'), card(handledKeys)]).map(({ strategy }) => strategy)
     expect(strategies(['enter'])).not.toContain('add-focus-semantics')
     expect(strategies(['enter', 'space'])).toContain('add-focus-semantics')
+  })
+
+  it('gives a native control its tab stop back, unless the page ignores its keys', () => {
+    const strategies = (handledKeys: Barrier['handledKeys']) => everyPatch([page('<button id="a" tabindex="-1">Open</button>'), card(handledKeys)]).map(({ strategy }) => strategy)
+    expect(strategies(['enter', 'space'])).toEqual(['restore-tab-stop', 'restore-tab-stop-with-visible-focus'])
+    expect(strategies([])).not.toContain('restore-tab-stop')
   })
 })
 

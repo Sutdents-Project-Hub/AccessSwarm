@@ -233,7 +233,8 @@ export function createBrowserPagePort(container: HTMLElement): PagePort {
         if (keys.pass || task.steps.some((step) => step.success.kind === 'effect')) return keys
         const mouse = await probe(source, (sandbox) => sandbox.request({ command: 'task', task, mouse: true }))
         return { ...keys, steps: keys.steps.map((step, index) => ({
-          ...step, mousePass: mouse.steps[index]?.pass === true,
+          // No mouse action stands for Escape, so a mouse cannot show whether the page is to blame.
+          ...step, ...(step.action !== 'escape' && { mousePass: mouse.steps[index]?.pass === true }),
           ...(mouse.steps[index]?.interaction && { interaction: mouse.steps[index].interaction }),
           ...(mouse.steps[index]?.dynamic && { dynamic: true }),
           ...(mouse.steps[index]?.trigger && { trigger: mouse.steps[index].trigger }),

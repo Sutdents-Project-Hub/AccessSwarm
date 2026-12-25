@@ -6,7 +6,7 @@ import { blindSpots, installShadowDiscovery } from './coverage'
 import { ancestorSelectors, selectorFor, caption, describe, target } from './dom'
 import {
   activity, beginEffect, click, currentEffects, defer, delegationRoot, dispatchEvent, hasClickBehavior, hasHoverHandler, hasMouseHandler,
-  installListenerDiscovery, keyHandlersFor, listen, listeningContainers, mouseClick, mouseDrag, mouseEnter, noteClick, noteIntent, noteNavigation, observedEffects,
+  installListenerDiscovery, keyHandlersFor, listen, listeningContainers, mouseClick, mouseDrag, mouseEnter, mouseLeave, noteClick, noteIntent, noteNavigation, observedEffects,
 } from './effects'
 import { installEnvironment, pageProblems } from './environment'
 import { colourRule, fieldLimits, isTextEntry, nearbyText, repeatablePattern, stateStyle, stepsBefore } from './evidence'
@@ -543,6 +543,8 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     reportInteraction(control)
     if (!visible(control)) revealByHover(control)
     const words = () => document.body.innerText
+    // Not longer than this, because a menu often closes shortly after unless the pointer reaches what is in it.
+    if (mouseLeave(control)) await settle(0)
     const before = words()
     beginEffect()
     mouseEnter(control)

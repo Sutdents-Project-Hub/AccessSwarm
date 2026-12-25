@@ -170,6 +170,14 @@ export const strategies: readonly Strategy[] = Object.freeze([
     apply: exposeField,
   },
   {
+    id: 'restore-tab-stop',
+    kinds: clickKinds,
+    // The browser already handles the keys here. The page only took the control out of the Tab order.
+    apply: (context) => focusable(context.element) && Number(attr(context.element, 'tabindex')) < 0 && context.barrier.handledKeys?.length !== 0
+      ? attributes(context, { tabindex: '0' }) : context.source.html,
+    outline: ({ selector }) => selector,
+  },
+  {
     id: 'add-focus-semantics',
     kinds: clickKinds,
     partial: true,

@@ -85,6 +85,7 @@ export const en = {
   },
   strategies: {
     'expose-native-input': 'Gave the hidden field its Tab stop back.',
+    'restore-tab-stop': 'Put it back in the Tab order.',
     'add-focus-semantics': 'Made it a Tab stop.',
     'wrap-heading-button': 'Put a button in the heading.',
     'mirror-click-on-keyboard': 'Made Enter act like a click.',
