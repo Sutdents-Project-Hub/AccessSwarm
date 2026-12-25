@@ -2,6 +2,7 @@ import { parse } from 'parse5'
 import { createBrowserPagePort, runSwarm } from '../../engine'
 import type { Outcome } from '../../engine'
 import { attributeEdit, findElement } from '../../engine/page/html'
+import { nameRendered } from '../../engine/repair/keyboard'
 import { proposeRepair } from '../model/client'
 import { keepKeyboard } from './keys'
 import { recordPort } from './recorder'
@@ -30,7 +31,8 @@ export async function execute(request: RunRequest, hooks: {
   }
 }
 
-export function describeImage(html: string, { selector, text }: PersonEdit): string {
+export function describeImage(html: string, { selector, text, pattern }: PersonEdit): string {
   const element = findElement(parse(html, { sourceCodeLocationInfo: true }), selector)
-  return element ? attributeEdit(element, { alt: text }, html) : html
+  if (element) return attributeEdit(element, { alt: text }, html)
+  return pattern ? nameRendered(html, { selector: pattern, attribute: 'alt', value: text }) : html
 }

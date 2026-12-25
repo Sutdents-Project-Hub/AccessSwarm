@@ -45,7 +45,7 @@ const evidenceFields = {
   description: z.string().optional(), hoverRepair: hoverRepairSchema.optional(), trap: trapSchema.optional(),
   dynamic: z.boolean().optional(), nearbyText: nearbyTextSchema.optional(), contrast: contrastSchema.optional(),
   /** A repeatable selector whose current matches all react to the mouse. Used for content drawn by script. */
-  pattern: z.string().max(512).optional(), textEntry: z.boolean().optional(),
+  pattern: z.string().max(512).optional(), hint: z.string().max(200).optional(), textEntry: z.boolean().optional(),
   /** Keys that the page already handles on this control. A repair must leave them alone. */
   handledKeys: z.array(pressKeySchema).optional(),
 }

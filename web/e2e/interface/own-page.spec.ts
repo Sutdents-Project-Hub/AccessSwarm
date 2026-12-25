@@ -174,6 +174,16 @@ test('a picture waits for the visitor’s own words and is checked again', async
   await expect(page.locator('.group-fixed')).toContainText('You wrote: “A teal boat”')
 })
 
+test('a picture that the page draws itself takes the visitor’s words too', async ({ page }) => {
+  await check(page, wrap('<div id="root"></div>', `document.getElementById('root').innerHTML = '<img src="${picture.replaceAll("'", "\\'")}">'`))
+  await finish(page)
+  await page.getByRole('button', { name: 'See what is left' }).click()
+  await page.getByLabel('What does this picture show?').fill('A teal boat')
+  await page.getByRole('button', { name: 'Save and check again' }).click()
+  await expect(page.locator('.group-words')).toHaveCount(0, { timeout: 25_000 })
+  await expect(page.locator('.group-fixed')).toContainText('You wrote: “A teal boat”')
+})
+
 test('several pictures are described in one go and checked once', async ({ page }) => {
   await check(page, gallery)
   await finish(page)

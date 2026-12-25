@@ -93,18 +93,28 @@ const helper = `  const plain = 'div,span,p,b,i,em,strong,small,a:not([href]),im
   update();
   new MutationObserver(update).observe(document.documentElement, { childList: true, subtree: true });`
 
-/** One script serves every repaired control. Later repairs only add a line to its list. */
-export function addKeyboardTarget(html: string, target: KeyboardTarget): string {
-  const entry = '    ' + literal(target)
-  const at = html.indexOf(note)
-  const start = at < 0 ? -1 : html.indexOf(listStart, at)
+/** One script serves every repair of the same kind. Later repairs only add a line to its list. */
+function addToScript(html: string, title: string, list: string, item: unknown, code: string): string {
+  const entry = '    ' + literal(item)
+  const at = html.indexOf(title)
+  const start = at < 0 ? -1 : html.indexOf(list, at)
   const end = start < 0 ? -1 : html.indexOf(listEnd, start)
-  if (end < 0) {
-    return insertScript(html, note + '\n(() => {\n' + listStart + entry + ',' + listEnd + '\n' + helper + '\n})();')
-  }
+  if (end < 0) return insertScript(html, title + '\n(() => {\n' + list + entry + ',' + listEnd + '\n' + code + '\n})();')
   if (html.slice(start, end).includes(entry)) return html
   return html.slice(0, end) + '\n' + entry + ',' + html.slice(end)
 }
+
+export const addKeyboardTarget = (html: string, target: KeyboardTarget) => addToScript(html, note, listStart, target, helper)
+
+/** Gives a name to something that no start tag exists for, because the page draws it itself. */
+export const nameRendered = (html: string, name: { selector: string; attribute: 'alt' | 'aria-label'; value: string }) =>
+  addToScript(html, '// Names for pictures and fields that the page draws itself.', '  const names = [\n', name, `  function update() {
+    for (const { selector, attribute, value } of names) {
+      for (const part of document.querySelectorAll(selector)) if (!part.hasAttribute(attribute)) part.setAttribute(attribute, value);
+    }
+  }
+  update();
+  new MutationObserver(update).observe(document.documentElement, { childList: true, subtree: true });`)
 
 /** Lets Escape followed by Tab leave a field that keeps the Tab key for itself. */
 export const releaseTab = (selector: string, refocused: boolean) => `// Escape, then Tab, leaves this field.

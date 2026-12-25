@@ -88,6 +88,7 @@ export const zhHant: Dictionary = {
     'describe-image-from-caption': '用圖說當作圖片描述。',
     'label-from-visible-text': '用旁邊的文字替欄位命名。',
     'label-from-field-hint': '用提示字替欄位命名。',
+    'name-rendered-field': '欄位一出現就替它命名。',
     'expose-error-announcement': '讓錯誤訊息會被唸出來。',
     'increase-text-size': '把文字放大到至少 14 px。',
     'restore-focus-indicator': '把焦點外框加回來。',

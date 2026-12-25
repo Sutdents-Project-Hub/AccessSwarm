@@ -6,7 +6,7 @@ import type { Barrier, BarrierKind, Patch, Source } from './contracts'
 import { attr, attributeEdit, elements, findElement, nodeSelector, nodeText } from './page/html'
 import type { ElementNode } from './page/html'
 import { correctTextColour, resetsOutline } from './repair/contrast'
-import { addKeyboardTarget, closeWithEscape, releaseTab, reorderWithArrows } from './repair/keyboard'
+import { addKeyboardTarget, closeWithEscape, nameRendered, releaseTab, reorderWithArrows } from './repair/keyboard'
 import type { KeyboardTarget } from './repair/keyboard'
 import { attributes, escapeHtml, freeId, insertAt, insertScript, insertStyle, parsed, visibleFocus, withHint, withStyle } from './repair/source'
 import type { Context } from './repair/source'
@@ -105,6 +105,8 @@ function exposeField(context: Context): string {
 function describesField(placeholder: string): boolean {
   return /\p{L}{2}/u.test(placeholder) && !/[\d@]|:\/\//.test(placeholder) && !/^\s*(?:e\.?\s?g\b|ex\b|example|such as|例|如[:：]|範例|范例)/i.test(placeholder)
 }
+
+const nameFrom = (hint: string) => hint.replace(/\s*(?:\.{3}|…)$/, '')
 
 function labelFromText(context: Context): string {
   const { barrier: { nearbyText }, element, related, source: { html } } = context
@@ -208,7 +210,7 @@ export const strategies: readonly Strategy[] = Object.freeze([
       const hint = attr(context.element, 'placeholder')?.trim()
       // A technical name or a sample value would only look like a label.
       if (!hint || !describesField(hint)) return context.source.html
-      return attributes(context, { 'aria-label': hint.replace(/\s*(?:\.{3}|…)$/, '') })
+      return attributes(context, { 'aria-label': nameFrom(hint) })
     },
   },
   {
@@ -319,6 +321,12 @@ const rendered: Pick<Strategy, 'id'> & { apply(source: Source, barrier: Barrier)
   outline: (barrier) => barrier.pattern ?? barrier.selector,
 }
 
+/** A field that the page draws itself gets its name when it appears. Only something the page never reuses may point at it. */
+function nameRenderedField(html: string, { selector, nearbyText, pattern, hint }: Barrier): string {
+  if (nearbyText && selector.startsWith('#')) return nameRendered(html, { selector, attribute: 'aria-label', value: nearbyText.text })
+  return pattern && hint && describesField(hint) ? nameRendered(html, { selector: pattern, attribute: 'aria-label', value: nameFrom(hint) }) : html
+}
+
 export function unifiedDiff(before: string, after: string): string {
   return before === after ? '' : createTwoFilesPatch('before.html', 'after.html', before, after, undefined, undefined, { context: 3 })
 }
@@ -339,6 +347,7 @@ function proposals(source: Source, barrier: Barrier): Proposal[] {
   const element = findElement(document, barrier.selector)
   const useful = ({ after }: Proposal) => after !== source.html && inputHtml.safeParse(after).success
   if (!element) {
+    if (barrier.kind === 'missing-label') return [{ strategy: 'name-rendered-field', after: nameRenderedField(source.html, barrier) }].filter(useful)
     const after = rendered.apply(source, barrier)
     return after === source.html ? [] : outlined({ strategy: rendered.id, after }, rendered.outline(barrier)).filter(useful)
   }

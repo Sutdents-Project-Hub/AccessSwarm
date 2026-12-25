@@ -91,6 +91,7 @@ export const en = {
     'describe-image-from-caption': 'Reused the caption as its description.',
     'label-from-visible-text': 'Named the field from the words beside it.',
     'label-from-field-hint': 'Named the field from its hint.',
+    'name-rendered-field': 'Named the field as soon as it appears.',
     'expose-error-announcement': 'Made the error speak up.',
     'increase-text-size': 'Raised the text to at least 14 px.',
     'restore-focus-indicator': 'Brought the focus outline back.',

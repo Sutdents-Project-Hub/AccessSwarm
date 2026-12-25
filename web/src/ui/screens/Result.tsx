@@ -234,7 +234,7 @@ function Words({ session, outcome, barriers, show }: { session: RunSession; outc
   const pictures = useMemo(() => picturesFrom(outcome.html, barriers.map((barrier) => barrier.selector)), [outcome.html, barriers])
   async function save(event: FormEvent) {
     event.preventDefault()
-    const edits = barriers.flatMap(({ selector }) => texts[selector]?.trim() ? [{ selector, text: texts[selector].trim() }] : [])
+    const edits = barriers.flatMap(({ selector, pattern }) => texts[selector]?.trim() ? [{ selector, text: texts[selector].trim(), ...(pattern && { pattern }) }] : [])
     if (!edits.length) { setError(t.result.wordsEmpty); first.current?.focus(); return }
     setError('')
     try {

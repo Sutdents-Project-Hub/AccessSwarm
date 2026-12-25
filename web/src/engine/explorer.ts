@@ -83,13 +83,13 @@ export function collectBarriers(inspection: Inspection, tasks: Task[], results: 
       if (taskId && !previous.taskIds.includes(taskId)) previous.taskIds.push(taskId)
       continue
     }
-    const { kind, evidence, selector, wcag, description, hoverRepair, trap, dynamic, nearbyText, contrast, pattern, textEntry, handledKeys } = issue
+    const { kind, evidence, selector, wcag, description, hoverRepair, trap, dynamic, nearbyText, contrast, pattern, hint, textEntry, handledKeys } = issue
     const who: Barrier['who'] = keyboardKinds.includes(kind) ? ['keyboard']
       : kind === 'colour-only-status' ? ['colour-vision', 'low-vision']
       : ['very-small-text', 'low-contrast'].includes(kind) ? ['low-vision'] : ['screen-reader']
     barriers.set(id, {
       id, kind, selector, wcag, evidence, who, ...(trap && { trap }), ...(dynamic && { dynamic }), ...(description && { description }), ...(hoverRepair && { hoverRepair }),
-      ...(nearbyText && { nearbyText }), ...(contrast && { contrast }), ...(pattern && { pattern }), ...(textEntry && { textEntry }), ...(handledKeys && { handledKeys }),
+      ...(nearbyText && { nearbyText }), ...(contrast && { contrast }), ...(pattern && { pattern }), ...(hint && { hint }), ...(textEntry && { textEntry }), ...(handledKeys && { handledKeys }),
       severity: taskId && !finished ? 'blocks' : kind === 'very-small-text' ? 'minor' : 'hinders',
       taskIds: taskId ? [taskId] : [],
     })

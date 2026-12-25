@@ -28,6 +28,7 @@ test('a React page is repaired where its own elements react, and its root is not
       const [picked, setPicked] = useState('')
       const [liked, setLiked] = useState(false)
       return <main><h1>Tea house</h1><p role="status">{picked && 'You chose ' + picked}</p>
+        <input placeholder="Your name…"/>
         <div className="card" onClick={() => setPicked('Oolong')}>
           <span className="heart" onClick={(event) => { event.stopPropagation(); setLiked(!liked) }}>{liked ? 'Liked' : 'Like'}</span>
           <h2>Oolong</h2><p>Four dollars</p></div></main>
@@ -35,7 +36,8 @@ test('a React page is repaired where its own elements react, and its root is not
   expect(run.remaining).toEqual([])
   expect(run.manualChecks).toEqual([])
   const names = run.events.flatMap((event) => event.type === 'explorer.completed' ? event.data.barriers : []).map(({ description }) => description)
-  expect(names).toEqual(['Like Oolong Four dollars', 'Like'])
+  expect(names).toEqual(['Your name…', 'Like Oolong Four dollars', 'Like'])
+  expect(run.html).toContain('{"selector":"input[placeholder=\\"Your name…\\"]","attribute":"aria-label","value":"Your name"}')
   for (const task of run.tasks) expect((await replayWithKeys(page, { mode: 'user', html: run.html }, task)).pass).toBe(true)
 })
 

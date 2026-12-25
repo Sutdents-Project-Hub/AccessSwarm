@@ -87,6 +87,8 @@ All of these are optional additions. Older saved runs do not have them.
 | `manualChecks[].code` | The cause behind `reason`, see below |
 | `StepResult.trap.undisclosed` | Escape then Tab does leave the field, but nothing visible says so |
 | `StepResult.presses` | What one press of `enter` and `space` did at this step: `pass`, `clicks` and `changes` |
+| `Barrier.hint` | The placeholder of a field without a name |
+| `Barrier.pattern` | A selector that finds this part again after the page has drawn it anew |
 | `Barrier.handledKeys` | Keys the page already answers on this control. The repair leaves them alone. An empty list means neither |
 
 | `code` | Shown when |

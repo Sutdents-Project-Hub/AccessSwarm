@@ -393,8 +393,7 @@ function extraIssues(order: Inspection['order']): Issue[] {
     if (!(node instanceof HTMLInputElement || node instanceof HTMLTextAreaElement) || !node.getClientRects().length) continue
     if (node.labels?.length || node.getAttribute('aria-label')?.trim() || node.getAttribute('title')?.trim()
       || node.getAttribute('aria-labelledby')?.split(/\s+/).some((id) => document.getElementById(id)?.textContent?.trim())) continue
-    const nearby = nearbyText(node)
-    add('missing-label', node, 'Placeholder text is the only field label.', ['3.3.2'], nearby && { nearbyText: nearby })
+    add('missing-label', node, 'Placeholder text is the only field label.', ['3.3.2'], nameEvidence(node))
   }
   issues.push(...presentationIssues())
   const initial = document.activeElement
@@ -409,12 +408,21 @@ function extraIssues(order: Inspection['order']): Issue[] {
   return issues
 }
 
+/** What a field or picture without a name can be told apart by, also after the page has drawn it again. */
+function nameEvidence(element: Element): Partial<Issue> {
+  const by = element.localName === 'img' ? 'src' : 'placeholder'
+  const value = getAttribute.call(element, by)?.trim()
+  const has = (sign: string, text: string) => '[' + by + sign + '"' + text.replace(/["\\]/g, '\\$&') + '"]'
+  // A picture written into the page has an address of many thousand letters. Its two ends are enough.
+  const pattern = value && !/[\n\r\f]/.test(value) && element.localName + (value.length < 200 ? has('=', value) : has('^=', value.slice(0, 80)) + has('$=', value.slice(-80)))
+  const nearby = by === 'placeholder' && nearbyText(element)
+  return { ...(nearby && { nearbyText: nearby }), ...(pattern && pattern.length <= 512 && element.matches(pattern) && { pattern }),
+    ...(value && by === 'placeholder' && value.length <= 200 && { hint: value }) }
+}
+
 /** Measured values behind a finding, so that a repair can be the smallest one that works. */
 function axeEvidence(rule: string, element: Element, data: unknown): Partial<Issue> {
-  if (axeKinds[rule] === 'missing-label') {
-    const nearby = nearbyText(element)
-    return nearby ? { nearbyText: nearby } : {}
-  }
+  if (axeKinds[rule] === 'missing-label' || axeKinds[rule] === 'missing-alt') return nameEvidence(element)
   if (rule !== 'color-contrast' || !data || typeof data !== 'object') return {}
   const { fgColor, bgColor, expectedContrastRatio } = data as Record<string, unknown>
   const required = Number.parseFloat(String(expectedContrastRatio))

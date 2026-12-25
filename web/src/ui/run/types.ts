@@ -9,7 +9,9 @@ export type Probe =
   | { call: 'observe'; label: string; effects: number }
 
 /** What a picture shows, in the visitor's own words. */
-export interface PersonEdit { selector: string; text: string }
+export interface PersonEdit { selector: string; text: string
+  /** Finds the picture when the page draws it itself. */
+  pattern?: string }
 
 export type LogEntry = { type: 'event'; event: Event } | { type: 'probe'; probe: Probe }
   /** The visitor described pictures. `html` is the page with their words. Everything after it belongs to the second look. */
