@@ -40,7 +40,7 @@ Who wrote the pages:
   tasks. [Sources, changes and licences](../web/bench/others/README.md).
 - No disabled person has tested the tool yet.
 
-What the third version could not do, and the fourth still cannot:
+What the third version could not do. The fourth has only solved the last one:
 
 | Page | What stopped it |
 | --- | --- |
@@ -49,7 +49,7 @@ What the third version could not do, and the fourth still cannot:
 | `quarry-lane-bulky-waste` | A clickable area in an SVG map. The engine could not confirm the first step with a mouse either, so it asked a person and never reached the two later barriers. |
 | `school-trip-payment` | A slider that only reacts to dragging |
 | `link-button-link`, `three-buttons` | A timer pulls focus back a moment after it has left. The trap repair works on links and buttons that keep the Tab key or pull focus back at once, but our simulated walk does not reliably see a delayed trap. |
-| `two-links` | The trap is repaired and Tab reaches the second link. Pressing it did not give the expected text in the runner. We have not found out why. |
+| `two-links` | The trap was repaired and Tab reached the second link, but pressing it showed nothing. That was our fault. Our sandbox replaces link addresses, and the script of this page asks the link where it goes. |
 
 It also missed colour-only status on six items in round two and a form error that is shown
 only by colour. All seven unfinished pages are reported as failed or as needing a person, never as passed.
@@ -239,14 +239,11 @@ have still been seen, so **this is not independent evidence**.
 | Round two, 34 barriers | [Third, first run](../web/bench/results/heldout-round-2.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
 | Round two, 34 barriers | [Fourth, seen](../web/bench/results/round-2-after-changes.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
 | Pages by others, 17 barriers | [Third, first run](../web/bench/results/others.json) | 1 / 12 | 7 / 12, removed 5 | 6 / 12, removed 5 | 8 / 12, removed 6 |
-| Pages by others, 17 barriers | [Fourth, seen](../web/bench/results/others-after-changes.json) | 1 / 12 | 7 / 12, removed 5 | 6 / 12, removed 5 | 8 / 12, removed 6 |
+| Pages by others, 17 barriers | [Fourth, seen](../web/bench/results/others-after-changes.json) | 1 / 12 | 8 / 12, removed 5 | 7 / 12, removed 5 | 9 / 12, removed 6 |
 
 Across all 96 benchmark pages the two versions report the same findings, repairs
-and status for every method, except on `link-button-link`. Its trap works with a
-timer, and this time the simulated walk noticed it. Both single passes then added
-an explanation that axe complains about, so each now counts one new axe
-violation. The Reviewer rejected the same change, and the finding stays with a
-person.
+and status for every method, except on `two-links`. All three repairing methods
+now finish it, because the page's script gets the real link address.
 
 ### Corrections in the fourth version
 
@@ -254,9 +251,9 @@ A second review on 25 December 2026 used the third version (hash `45a1b6dc…`) 
 way a visitor would. It pressed real keys on the downloaded pages, checked
 repaired pages a second time and tried ordinary pages from outside our sets. The
 faults below are fixed in the current version. The benchmark uses pages with a
-given task and presses one key per control, so it could not notice them, and **no
-published count changed**. That also means those counts never said anything about
-these faults.
+given task and presses one key per control, so it noticed only one of them, the wrong
+link address on `two-links`. **No other published count changed.** That also means
+those counts never said anything about these faults.
 
 - **A repair could make one press act twice.** Many made-up buttons answer Enter
   but not Space, or the other way round. The repair always added both keys, so
@@ -288,6 +285,29 @@ these faults.
 - **A page script failed if it listened for clicks with a bare
   `addEventListener`.** The report listed the script error, but the controls went
   untested. *Now:* the call works as in a browser.
+- **Page scripts read the wrong link address.** The preview replaces every link
+  address so that nothing can leave the frame. A page that asks a link where it
+  goes, as many single-page sites do, got the replaced one and did nothing. Such
+  links were listed as controls without effect.
+  *Now:* the page's own script reads the address as it was written, and the browser
+  still stays in the frame.
+- **A link that redraws the page around itself counted as broken.** The key worked,
+  but the check looked for the pressed link afterwards, and it was gone.
+  *Now:* the result of the key counts, whatever happens to the control.
+- **Only one line of a clickable card became a control.** On a page that listens for
+  clicks as a whole, a card with a heading and a price got its Tab stop on the
+  price, and a screen reader heard only that. *Now:* the whole card is one control, as
+  the page's own pointer shows it.
+- **Sites built with React were only half understood.** React listens at the root of
+  the page, so every such page was sent to a person because "the page reacts to a
+  double click". A heart inside a clickable card stayed out of reach, because the card
+  had been named a button and screen readers skip what is inside one. A field with only
+  a placeholder, or a picture without words, could not be repaired when a script had
+  drawn it.
+  *Now:* the engine reads the handlers that React keeps on each element, a card with
+  controls inside loses the button name, and names are added as soon as the field or
+  picture appears. A small shop page built with React and Vite, which we wrote for this,
+  went from 11 to 14 of 14 tasks.
 
 ### Corrections from an outside review
 
@@ -369,7 +389,7 @@ The reviewer's pages with tasks are the `review` group. The
 ## Reproduction
 
 Run from `web/`. The current SHA-256, frozen on 25 December 2026, is
-`6d2b6ade13ae435ab65e8ee2435867afc0de0c9a27afdd107b633a2f70471b9f`. All results of the
+`bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c`. All results of the
 fourth version were made with it. The third version was
 `09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48` on the development
 pages. The runner then gained a set for pages by others and the hash became

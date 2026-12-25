@@ -45,7 +45,7 @@ Other tools also [repeat a keyboard task after a repair](docs/market.md#existing
 - The app simulates key presses inside the page. Real key presses are used only by the command line and the benchmark.
 - Finishing a task by keyboard is not the same as meeting WCAG. Please ask people with disabilities to test your site too.
 - Disabled people have not tested this project yet.
-- Pages that need another website, a sign-in or a server cannot be checked fully. The same goes for scripts that import further scripts, and for sites above 1 MB. The result names what was not loaded.
+- Pages that need another website, a sign-in or a server cannot be checked fully. A site built with a tool such as Vite works when its code ends up in one script. Scripts that import further scripts are not loaded, and neither are sites above 1 MB. The result names what was not loaded.
 - A short page takes about a minute. A long one is checked for up to five, and you can ask for the result early. What was not tried is listed.
 - The built-in pages are made up, and nothing you type in them is sent.
 
