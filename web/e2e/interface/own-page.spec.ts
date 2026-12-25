@@ -46,6 +46,8 @@ test('every input problem says what to do and keeps the text', async ({ page }) 
 const bakeSale = fileURLToPath(new URL('./bake-sale', import.meta.url))
 
 test('a whole folder is checked together, and the repaired page fits back into it', async ({ page, context }, info) => {
+  // Two full checks, before and after the picture is described.
+  test.setTimeout(60_000)
   await page.goto('/your-page')
   await page.getByLabel('Choose folder').setInputFiles(bakeSale)
   await expect(page.locator('.drop-file')).toContainText('index.html')

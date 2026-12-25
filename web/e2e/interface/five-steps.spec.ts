@@ -141,7 +141,7 @@ test.describe('on a phone', () => {
     await page.keyboard.type('Ocean Lab')
     await tab.tap()
     await expect(page.locator('.mark-tag')).toHaveText('Tab jumped over the upload box')
-    await page.getByRole('button', { name: /^Enter,/ }).tap()
+    await page.getByRole('button', { name: 'Enter', exact: true }).tap()
     await expect(page.locator('.deck-note')).toContainText('You are stuck')
     await expectNoOverflow(page)
     await page.getByRole('link', { name: 'Send in the swarm' }).tap()
