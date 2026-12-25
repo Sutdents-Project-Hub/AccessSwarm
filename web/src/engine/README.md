@@ -152,8 +152,8 @@ Tab order. Protected attributes include everything that loads or
 links to another address, such as `src`, `srcset`, `poster`, `background`,
 `ping` and `url(` in a style, and everything that hides content. Human review before exporting or using code is still necessary.
 
-A page over 12 KiB is cut to whole tags around the element, and encoded photos and
-files are left out. Edits are still matched against the full page. A model that declines
+A page over 12 KiB is cut to whole tags around the element. Scripts, styles, comments
+and embedded files are left out. Edits are still matched against the full page. A model that declines
 answers `{ error: 'no-edit' }`. Words it writes for assistive technology add a manual
 check with the code `model-words`, so the run is never `passed` on them alone.
 

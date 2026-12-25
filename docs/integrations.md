@@ -4,7 +4,7 @@
 
 | Service | When it is used | What is sent | If it is missing |
 | --- | --- | --- | --- |
-| Language model through `web/api/propose.ts` | A key is set on the server and the user chooses it | One barrier and up to 12 KB of source: a short page whole, otherwise the part around the barrier | Rule-based repairs |
+| Language model through `web/api/propose.ts` | A key is set on the server and the user chooses it | One barrier and up to 12 KB of source: a short page whole, otherwise the part around the barrier, without scripts, styles, comments and embedded photos | Rule-based repairs |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) (MIT) | A developer runs `pnpm hermes:sync` | A saved run, to a local installation only | The in-app board works alone |
 
 Keys stay on the server. The app never sends anything without saying so on the page. Record the model name, date and settings whenever a model result is shown to judges.

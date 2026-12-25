@@ -25,8 +25,8 @@ can be called by anyone, including clients that omit Origin.
 `pnpm dev` and `pnpm exec vite preview` route POST `/api/propose` to the same
 Web Request handler as Vercel. The function has a 75-second execution allowance.
 It accepts 12 KiB of source within a 32 KiB JSON body. A longer page is cut to the
-whole tags around the barrier, and encoded photos and files are left out. It requires explicit consent,
-rejects other origins when supplied and permits eight valid requests per instance
+whole tags around the barrier. Scripts, styles, comments and embedded files are left
+out. Drawings written as SVG text stay in. It requires explicit consent, rejects other origins when supplied and permits eight valid requests per instance
 per minute. The upstream deadline is 60 seconds. Requests use low reasoning effort,
 a 4,096-token output budget and [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
 It sends that source, one finding and optional review feedback.
@@ -37,7 +37,7 @@ contain source. Review edits and behavior before using or distributing the resul
 
 `pnpm model:check` asks the live API about five fixed pages when a key is present.
 It reports each answer, elapsed time, token counts and estimated USD, about
-US$0.007 per run. `--record` repeats it, adds seven pages, costs about US$0.10 and
+US$0.006 per run. `--record` repeats it, adds seven pages, costs about US$0.08 and
 saves the answers. Without a key it reports not run. See the
 [results](evaluation.md#repairs-by-a-language-model). The hosted function has not
 been tested.
