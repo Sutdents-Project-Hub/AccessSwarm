@@ -80,8 +80,8 @@ function followFragment(fragment: string) {
   localLocation.hash = fragment
 }
 
+installOriginalAddresses()
 if (userPage) {
-  installOriginalAddresses()
   Object.defineProperty(window, locationSetKey, {
     value(receiver: object, property: string, value: unknown, lexicalAssign?: (input: unknown) => void) {
       if (receiver === localLocation || receiver === window || receiver === document) {
