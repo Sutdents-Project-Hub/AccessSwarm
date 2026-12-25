@@ -235,6 +235,9 @@ function selectCandidates(tasks: Task[], controls: Control[]): { kept: Task[]; o
   return { kept: tasks.filter((task) => !observed.includes(task) || allowed.has(task)), omitted: observed.length - allowed.size }
 }
 
+/** A native control that the page keeps out of the Tab order. Often something else on the page does the same. */
+const waits = (control: Control | undefined) => !!control && !control.native && (control.tag === 'button' || (control.tag === 'a' && !!control.href))
+
 async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: Inspection, used: () => number): Promise<Task[]> {
   const derived = deriveTasks(inspection)
   if (!port.observeClick) return derived
@@ -255,7 +258,10 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
   let skippedControls = 0
   /** `depth` counts the screens opened so far. Filling in a form takes several steps but opens only one. */
   type Work = { task: Task; setup: Step[]; controls: Control[]; depth: number }
+  // The picture of a card is often a second link to where its title goes. Such controls come last, when it is known what the others do.
+  const waiting = new Set(inspection.controls.filter(waits).map(({ selector }) => selector))
   const work: Work[] = tasks.map((task) => ({ task, setup: [], controls: inspection.controls, depth: 0 }))
+    .sort((left, right) => Number(waiting.has(left.task.steps[0].selector)) - Number(waiting.has(right.task.steps[0].selector)))
   const submissions: (Work & { answered: boolean })[] = []
   /** Comes back to a control later, if there are empty fields in front of it. `answered` means it already did something. */
   function askAgain(item: Work, answered: boolean) {
@@ -311,10 +317,13 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     const result = state + '\u001f' + JSON.stringify(effects.filter((effect) => !effect.startsWith('focus:')))
     for (const container of control?.containers ?? []) working.add(container)
     if (control?.native) nativeResults.add(result)
-    else if ((depth || control?.tag === 'button') && nativeResults.has(result)) return
+    else if ((depth || waits(control)) && nativeResults.has(result)) return
     // Steppers and clear buttons beside a field are often left out of the Tab order, because typing does the same.
-    if (control?.tag === 'button' && !control.native && controls.some((field) => field.native && field.textEntry
-      && effects.every((effect) => effect.startsWith('value:' + field.selector + '=') || effect === 'focus:' + field.selector))) return
+    if (waits(control) && controls.some((field) => {
+      const value = 'value:' + field.selector + '='
+      return field.native && field.textEntry && effects.every((effect) => effect === 'focus:' + field.selector
+        || (effect.startsWith(value) && effect.length - value.length <= (field.maxLength ?? Infinity)))
+    })) return
     // A text wrapper inside an already evidenced card does not create a separate action.
     if (control?.delegate && control.ancestors?.some((ancestor) => effectsByControl.get(state + '\u001f' + ancestor) === fingerprint)) return
     effectsByControl.set(state + '\u001f' + first.selector, fingerprint)

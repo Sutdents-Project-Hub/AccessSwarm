@@ -165,7 +165,8 @@ function direction(focused: Element, from: Element, wanted: Element): Pick<Posit
     : !!focused.closest(vertical + ',[role=combobox],[aria-haspopup]')
   // Native radio buttons go round, and what opens a list stands outside it.
   const earlier = !focused.matches('input,[aria-haspopup],[role=combobox]') && !!(wanted.compareDocumentPosition(from) & Node.DOCUMENT_POSITION_FOLLOWING)
-  return { arrows: upright ? earlier ? 'ArrowUp' : 'ArrowDown' : earlier ? 'ArrowLeft' : 'ArrowRight', ...(grid && { grid }) }
+  const leftwards = earlier !== (getStyle(from).direction === 'rtl')
+  return { arrows: upright ? earlier ? 'ArrowUp' : 'ArrowDown' : leftwards ? 'ArrowLeft' : 'ArrowRight', ...(grid && { grid }) }
 }
 
 export function positionFor(selector?: string): Position {

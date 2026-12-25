@@ -104,6 +104,12 @@ working['a number field with buttons that only change its value'] = wrap(`<label
   document.getElementById('less').onclick = () => count.stepDown()
   document.getElementById('more').onclick = () => count.stepUp()`)
 
+for (const direction of ['ltr', 'rtl']) working['a ' + direction + ' toolbar entered in the middle, with a last button that is off'] = wrap(`<div role="toolbar" id="bar" aria-label="Text">
+    <button id="bold" tabindex="-1">Bold</button><button id="italic">Italic</button><button id="link" tabindex="-1" aria-disabled="true">Link</button></div><button id="save">Save</button>`,
+move + `const bar = document.getElementById('bar'), items = [...bar.children]
+  for (const item of [...items.slice(0, 2), document.getElementById('save')]) item.onclick = () => say(item.textContent + ' pressed')
+  bar.onkeydown = (event) => move(event, items, { ArrowLeft: 1, ArrowRight: -1 }[event.key] * (document.documentElement.dir === 'rtl' ? 1 : -1))`, ` dir="${direction}"`)
+
 for (const [name, source] of Object.entries(working)) test(name + ' stays as it is', async ({ page }) => {
   test.setTimeout(60_000)
   await openHarness(page, '/cli/harness.html')
@@ -126,4 +132,46 @@ test('a read-only field that opens something with a click is not called finished
   expect(run.manualChecks.map(({ selector, reason }) => [selector, reason])).toEqual([['#code', 'no-observed-effect']])
   const task = run.tasks.find(({ steps }) => steps[0].selector === '#fare')!
   expect((await replayWithKeys(page, { mode: 'user', html: run.html }, task)).pass).toBe(true)
+})
+
+const lost: Record<string, [Source, string[]]> = {}
+for (const listen of ['document.onclick = pick', 'document.addEventListener("click", pick)']) lost['a link and a heading that ' + listen + ' gives a use of their own'] = [
+  wrap('<h2 tabindex="-1" id="more">Expand</h2><a href="#plan" id="buy" tabindex="-1">Reserve</a> <a href="#plan" id="info">Plan</a><h2 id="plan">Plan</h2>',
+    `const pick = (event) => {
+      if (event.target.id === 'more') say('Details')
+      if (event.target.id === 'buy') { event.preventDefault(); say('Reserved') }
+    }
+    ` + listen), ['#more', '#buy']]
+lost['a button that fills in more than the field lets a person type'] = [
+  wrap('<label>Coupon <input id="code" maxlength="3"></label><button id="redeem" tabindex="-1">Use bonus</button>',
+    'document.getElementById("redeem").onclick = () => { document.getElementById("code").value = "BONUS" }'), ['#redeem']]
+
+for (const [name, [source, selectors]] of Object.entries(lost)) test(name + ' is brought within reach', async ({ page }) => {
+  test.setTimeout(60_000)
+  await openHarness(page, '/cli/harness.html')
+  const run = await runEngine(page, source, undefined, 'swarm')
+  expect(run.remaining).toEqual([])
+  expect(run.manualChecks).toEqual([])
+  for (const selector of selectors) {
+    const task = run.tasks.find(({ steps }) => steps.at(-1)!.selector === selector)
+    expect(task, selector).toBeDefined()
+    expect((await replayWithKeys(page, source, task!)).pass, selector).toBe(false)
+    expect((await replayWithKeys(page, { mode: 'user', html: run.html }, task!)).pass, selector).toBe(true)
+  }
+})
+
+test('what only pointing or a drawing shows is left to a person', async ({ page }) => {
+  test.setTimeout(60_000)
+  await openHarness(page, '/cli/harness.html')
+  const pointing = await runEngine(page, wrap('<button id="open">Open</button><button hidden id="next">Save</button>',
+    `const next = document.getElementById('next')
+    document.getElementById('open').onclick = () => { next.hidden = false }
+    next.onclick = () => { next.textContent = 'Saved' }
+    document.addEventListener('mouseover', (event) => { if (event.target === next) say('Cost: $50') })`), undefined, 'swarm')
+  expect(pointing.manualChecks.map(({ selector, code }) => [selector, code])).toEqual([['#next', 'hover-rule']])
+  await openHarness(page, '/cli/harness.html')
+  const drawing = await runEngine(page, wrap('<label>Preview <input id="code" value="A12" readonly></label><canvas id="tile" width="40" height="40"></canvas>',
+    `const code = document.getElementById('code')
+    code.onclick = () => { code.select(); document.getElementById('tile').getContext('2d').fillRect(0, 0, 40, 40) }`), undefined, 'swarm')
+  expect(drawing.manualChecks.map(({ selector, reason }) => [selector, reason])).toEqual([['#code', 'no-observed-effect']])
 })

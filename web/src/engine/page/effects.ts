@@ -137,6 +137,12 @@ export function hasHoverHandler(element: Element): boolean {
   return hoverListeners.has(element) || [...hoverTypes].some((type) => handles(element, type))
 }
 
+/** Whether anything from this element up to the window listens to the pointer moving onto it. */
+export function hoverIsHeard(element: Element): boolean {
+  for (let node: Element | null = element; node; node = node.parentElement) if (hasHoverHandler(node)) return true
+  return [document, window].some((node) => hoverListeners.has(node) || [...hoverTypes].some((type) => handles(node, type)))
+}
+
 export function hasClickBehavior(element: Element): boolean {
   return hasMouseHandler(element) || element.matches(clickable + ',[data-href],[data-action]')
 }
@@ -163,7 +169,10 @@ export function delegationRoot(element: Element): string | undefined {
     if (hasMouseHandler(ancestor)) return selectorFor(ancestor)
     if (ancestor.matches(clickable)) return
   }
-  if (listeners.has(document) || listeners.has(window)) return 'html'
+  if ([document, window].some((node) => listeners.has(node) || [...mouseTypes].some((type) => {
+    const handler: unknown = Reflect.get(node, 'on' + type)
+    return typeof handler === 'function' && !ignoresTarget(handler as EventListener)
+  }))) return 'html'
 }
 
 const Observer = MutationObserver

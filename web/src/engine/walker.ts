@@ -19,7 +19,7 @@ export interface Walk { path: string[]; keys: number; trap?: Trap }
 
 const across: Record<ArrowKey, ArrowKey> = { ArrowRight: 'ArrowDown', ArrowDown: 'ArrowRight', ArrowLeft: 'ArrowUp', ArrowUp: 'ArrowLeft' }
 const back: Record<ArrowKey, ArrowKey> = { ArrowRight: 'ArrowLeft', ArrowLeft: 'ArrowRight', ArrowDown: 'ArrowUp', ArrowUp: 'ArrowDown' }
-/** Towards the control first. Widgets differ in which arrows they answer, and right-to-left pages swap two of them. */
+/** Towards the control first. Widgets differ in which arrows they answer, and not every right-to-left page swaps two of them. */
 const waysFrom = (key: ArrowKey) => [key, across[key], back[key], back[across[key]]]
 
 /** A date field or a component holds several stops of its own, which the document reports as one. */
@@ -46,15 +46,19 @@ export async function walkToControl(walker: Walker, log: Walk): Promise<boolean>
     return cancelled === true
   }
   async function useArrows(first: ArrowKey): Promise<boolean> {
-    const passed = new Set<string | null>()
+    const tried = new Set<string>()
     let ways = waysFrom(first)
-    for (let count = 0; count < 60 && !here.reached && ways.length; count++) {
+    for (let count = 0; count < 60 && !here.reached; count++) {
+      if (!here.arrows) return false
+      if (here.grid) ways = waysFrom(here.arrows)
       const from = here.current ?? here.active
-      if (!here.arrows || passed.has(from)) return false
-      await press(() => walker.arrow(ways[0]))
-      if ((here.current ?? here.active) === from) { ways = ways.slice(1); continue }
-      passed.add(from)
-      if (here.grid && here.arrows) ways = waysFrom(here.arrows)
+      // Keep to one direction until it ends or goes round, then try the next one from there.
+      const way = ways.find((key) => !tried.has(from + ' ' + key))
+      if (!way) return false
+      ways = ways.slice(ways.indexOf(way))
+      tried.add(from + ' ' + way)
+      await press(() => walker.arrow(way))
+      if ((here.current ?? here.active) === from) ways = ways.slice(1)
     }
     return here.reached
   }

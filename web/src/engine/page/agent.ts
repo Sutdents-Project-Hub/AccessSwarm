@@ -5,7 +5,7 @@ import { includesEffect } from '../effect-match'
 import { blindSpots, installShadowDiscovery } from './coverage'
 import { ancestorSelectors, selectorFor, caption, describe, target } from './dom'
 import {
-  activity, beginEffect, click, currentEffects, defer, delegationRoot, dispatchEvent, hasClickBehavior, hasHoverHandler, hasMouseHandler,
+  activity, beginEffect, click, currentEffects, defer, delegationRoot, dispatchEvent, hasClickBehavior, hasHoverHandler, hasMouseHandler, hoverIsHeard,
   installListenerDiscovery, keyHandlersFor, listen, listeningContainers, mouseClick, mouseDrag, mouseEnter, mouseLeave, noteClick, noteIntent, noteNavigation, observedEffects,
 } from './effects'
 import { installEnvironment, pageProblems } from './environment'
@@ -211,14 +211,6 @@ function hiddenField(element: Element): HTMLInputElement | undefined {
   return field instanceof HTMLInputElement && ['file', 'checkbox', 'radio'].includes(field.type) && !field.disabled && !rendered(field) ? field : undefined
 }
 
-/** The picture of a card is often a second link to where its title goes, kept out of the Tab order on purpose. */
-function repeatsLink(element: HTMLElement): boolean {
-  if (!element.matches('a[href][tabindex]') || element.tabIndex >= 0 || hasMouseHandler(element)) return false
-  const address = (link: Element) => getAttribute.call(link, originalAddress) || getAttribute.call(link, 'href')
-  return address(element) !== '#' && [...selectAll('a[href]')].some((link) => link !== element && link instanceof HTMLElement
-    && link.tabIndex >= 0 && address(link) === address(element) && visible(link))
-}
-
 /** Elements that share this text are written the same way, so a shared handler treats them the same. */
 const lookalike = (element: Element) => [element.parentElement, element].map((node) => node && [node.localName, ...node.classList,
   ...[...node.attributes].filter(({ name }) => name.startsWith('data-') && !name.startsWith('data-accessswarm')).map(({ name }) => name)].join('.')).join('>').slice(0, 512)
@@ -238,7 +230,6 @@ function inventory(among: Iterable<Element> = selectAll('body *'), hidden = fals
     if (!element.matches(native) && !scripted) return []
     // A heading or a dialog with a negative tabindex only receives focus from a link or a script. Nobody presses it.
     if (!scripted && element.tabIndex < 0 && !element.matches(pressable)) return []
-    if (repeatsLink(element)) return []
     // A transparent native field on top of a styled box still takes the click and the focus.
     if (!hidden && !(element.matches('input,select,textarea') ? rendered(element) : visible(element))) return []
     const source = field ?? element
@@ -549,14 +540,12 @@ async function pressOnce(steps: Step[], ways: PressBy[]): Promise<Press[]> {
   }
 }
 
-function ancestorsOf(element: Element): Element[] {
-  const parent = element.parentElement
-  return parent && parent !== document.body ? [parent, ...ancestorsOf(parent)] : []
-}
-
-/** A read-only field that has no handler, or one that selects its text as Tab does too. No key has anything to add there. */
+/**
+ * A read-only field that has no handler, or one that selects its text as Tab does too. No key has anything to add there.
+ * What a handler draws on a canvas cannot be observed, so a page with one keeps the question open.
+ */
 const textOnly = (element: Element) => (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) && element.readOnly
-  && (!hasMouseHandler(element) || element.selectionStart !== element.selectionEnd)
+  && (!hasMouseHandler(element) || (element.selectionStart !== element.selectionEnd && !selectOne('canvas')))
 
 async function observe(selector: string, setup: Step[] = []): Promise<Observation> {
   simulating = true
@@ -570,7 +559,7 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     const left = mouseLeave(control)
     if (left) await settle(0)
     // Where nothing listens to the pointer, whatever changes now was started by leaving.
-    const trailing = left && ![control, ...ancestorsOf(control)].some(hasHoverHandler)
+    const trailing = left && !hoverIsHeard(control)
     const before = words()
     beginEffect()
     mouseEnter(control)
