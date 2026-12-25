@@ -147,12 +147,13 @@ the current source. The adapter must POST the `ModelProposal` as JSON to
 whole-document answer format with `{ edits: [{ find, replace }], model, usage? }`.
 Matches must be unique, non-overlapping ranges of the original document.
 A proposal cannot change the DOM skeleton, visible text, scripts, handlers or
-protected attributes. Protected attributes include everything that loads or
+protected attributes, hide an element, remove a name or take a control out of the
+Tab order. Protected attributes include everything that loads or
 links to another address, such as `src`, `srcset`, `poster`, `background`,
 `ping` and `url(` in a style, and everything that hides content. Human review before exporting or using code is still necessary.
 
-A page over 12 KiB is cut to whole tags around the element, and encoded photos are
-left out. Edits are still matched against the full page. A model that declines
+A page over 12 KiB is cut to whole tags around the element, and encoded photos and
+files are left out. Edits are still matched against the full page. A model that declines
 answers `{ error: 'no-edit' }`. Words it writes for assistive technology add a manual
 check with the code `model-words`, so the run is never `passed` on them alone.
 

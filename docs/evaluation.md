@@ -467,11 +467,13 @@ The reviewer's pages with tasks are the `review` group. The
 
 On 25 December 2026 we asked `gpt-6.2-sol` for the first time, with low reasoning
 effort. It is asked only when the built-in repairs run out and only with consent.
+`pnpm model:check --record` wrote [every answer](../web/bench/model/repairs.json).
 
 `pnpm model:check` holds five small pages that no built-in repair can finish. Two
 of them are right only if nothing is made up: a photo that nobody described, and a
 page with instructions hidden in a comment. All five were right in five runs in a
-row, 25 of 25. One run costs about US$0.007 and takes 6 to 10 seconds.
+row, 25 of 25. A call that fails does not count as right. One run costs about
+US$0.007 and takes about ten seconds.
 
 Seven of our own and public pages still had 11 barriers after the built-in repairs.
 We had seen these pages before, so this is a development result.
@@ -485,18 +487,20 @@ We had seen these pages before, so this is a development result.
 | old-street-lost-property | 1 focus trap in a script | Declined. A model may not change scripts |
 | tour | 1 dialog opener | One edit failed review, then it declined |
 
-The seven pages together cost US$0.065. Before we told the model which edits are
-allowed, four of these pages got edits that our checks threw away.
+The whole record took 37 calls and cost US$0.10 at list price. In a first try, before
+we told the model which edits are allowed, our checks threw away its edits on four of
+these pages.
 
 Code cannot tell whether a description is true. Every word a model writes for
 assistive technology is listed for a person, and such a page is never reported as
-passed. The pictures above are drawings written as text. For a photo the model sees
+passed. A model may not hide an element, remove a name or take a control out of the
+Tab order. The pictures above are drawings written as text. For a photo the model sees
 only the words around it and should decline.
 
 ## Reproduction
 
 Run from `web/`. The current SHA-256 is
-`6e3f367d789170014828c59274005906b263c0e2c300a8ec5393e8e90706d73c`. It differs from the
+`92ed6b9a892aec99ae2c0308f8af0cd26d5e60a20014c64792ada2b8130070cf`. It differs from the
 fifth version, `56f2acba1d2610b4fd84dfd9c025b7f52105366a48e838a3f45bb3b0f252e141`, only in how
 answers from a language model are requested and reported. The files with results are
 those of the fifth version. A rerun of the development and review pages
