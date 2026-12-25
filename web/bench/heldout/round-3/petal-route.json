@@ -1,0 +1,46 @@
+{
+  "id": "petal-route",
+  "title": "晴枝花務｜今日配送順序",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>晴枝花務｜今日配送順序</title>\n  <style>\n    body {\n      font: 17px/1.7 system-ui;\n      color: #213d36;\n      background: #dcebe3;\n      margin: 0;\n    }\n    main {\n      margin: 1.5rem auto;\n      width: min(94%,43rem);\n      background: white;\n      border-radius: 1.4rem;\n      box-shadow: 0 12px 40px #21423614;\n      overflow: hidden;\n    }\n    header {\n      background: #1b5043;\n      padding: 1.5rem 6%;\n      color: white;\n    }\n    header p {\n      letter-spacing: .14em;\n      margin: 0;\n    }\n    h1 {\n      margin: .4rem 0;\n      font-size: 1.85rem;\n    }\n    section {\n      padding: 1.2rem 6%;\n    }\n    h2 {\n      font-size: 1.2rem;\n      margin: .5rem 0;\n    }\n    ol {\n      list-style: none;\n      counter-reset: stop;\n      padding: 0;\n      margin: 1.4rem 0;\n    }\n    li {\n      display: grid;\n      grid-template-columns: 2.2rem 1fr auto;\n      align-items: center;\n      gap: .8rem;\n      padding: 1rem .6rem;\n      border: 1px solid #95aca3;\n      margin-bottom: .7rem;\n      border-radius: .6rem;\n      background: #fafdfb;\n      cursor: grab;\n      counter-increment: stop;\n    }\n    li::before {\n      content: counter(stop);\n      background: #215749;\n      border-radius: 50%;\n      color: white;\n      text-align: center;\n      line-height: 2.2rem;\n    }\n    li::after {\n      content: \"⠿\";\n      font-size: 1.5rem;\n      color: #315b50;\n    }\n    li span {\n      display: block;\n      color: #425f55;\n      font-size: 1rem;\n    }\n    li.over {\n      border-top: 4px solid #972c4d;\n      background: #fff3f6;\n    }\n    #assign {\n      cursor: pointer;\n      display: block;\n      text-align: center;\n      background: #8e2849;\n      color: white;\n      font-weight: 650;\n      border-radius: 2rem;\n      padding: .8em;\n    }\n    #notice {\n      font-weight: 650;\n      text-align: center;\n    }\n    aside {\n      padding: 1rem 6%;\n      background: #f8f4eb;\n    }\n    details {\n      border-top: 1px solid #9eaa9d;\n      padding: 1em 0;\n    }\n    summary {\n      font-weight: 650;\n      cursor: pointer;\n    }\n    :focus-visible {\n      outline: 3px solid #89264d;\n      outline-offset: 3px;\n    }\n  </style>\n</head>\n<body>\n<main>\n  <header>\n    <p>晴枝花務　／　出車單 042</p>\n    <h1>下午班・南街線</h1>\n    <div>小貨車 2 號　預定 13:10 離店　共 3 站 5 件</div>\n  </header>\n  <section>\n    <h2>安排送花順序</h2>\n    <p>青禾書店今天提早開幕，請排在綺窗旅店之前。拖動下方的站點到新位置，最上方為離店後的第一站。</p>\n    <ol id=\"route\" aria-label=\"送達順序\">\n      <li id=\"hotel\" draggable=\"true\" tabindex=\"0\">\n        <div><strong>綺窗旅店</strong><span>14:00 前　大堂桌花兩盆</span><span>走西側卸貨區，由值班經理點收。</span></div>\n      </li>\n      <li id=\"books\" draggable=\"true\" tabindex=\"0\">\n        <div><strong>青禾書店</strong><span>13:30 前　開幕花籃一對</span><span>請放在騎樓柱旁，左側花籃有落款。</span></div>\n      </li>\n      <li id=\"tailor\" draggable=\"true\" tabindex=\"0\">\n        <div><strong>杉尾裁縫室</strong><span>14:30 前　每週瓶花一束</span><span>從中庭搭電梯上二樓，帶回上週的空瓶。</span></div>\n      </li>\n    </ol>\n    <div role=\"button\" id=\"assign\" data-action=\"send\">將路線交給外送員</div>\n    <p role=\"status\" id=\"notice\">尚未派送</p>\n  </section>\n  <aside>\n    <h2>裝車備忘</h2>\n    <p>外送員會照清單反向裝車，先送的花擺在靠車門處。花籃底座另裝一袋，固定帶放在座椅下方。旅店桌花的玻璃器皿都要用隔板分開。</p>\n    <details>\n      <summary>遇到收件人暫時不在</summary>\n      <p>先向隔壁櫃檯詢問可否代收，並在紙本簽收單記下代收位置。若現場沒有遮陽處，請帶回車上，等本趟其他站點送完再繞回來。</p>\n    </details>\n    <details>\n      <summary>回店後要交回哪些物品？</summary>\n      <p>簽收單依照實際抵達順序夾好，與空瓶一起放在後門的回收桌。若有臨時更換的花卡，舊卡請夾在訂單背面，以便晚班核對。</p>\n    </details>\n    <details>\n      <summary>交班前臨時調整路線</summary>\n      <p>車輛還在店內時，可重新排列後再次交付。已出車的班次請直接聯繫調度桌，由當班同事確認下一站抵達時間，再通知門市更新收花紀錄。</p>\n    </details>\n    <details>\n      <summary>花卡與包裝核對</summary>\n      <p>每張花卡背面都貼有與出車單相同的編號，裝車前逐一核對。青禾書店的兩個花籃共用一張祝賀卡，絲帶朝正門方向展開。綺窗旅店只收裸盆，外層防水袋記得帶回。</p>\n      <p>裁縫室這週指定白色包裝，附帶一小包保鮮粉，請交給店主留在櫃檯。若回收瓶身有缺角，另用紙袋包好並在回店後登記。</p>\n    </details>\n  </aside>\n</main>\n<script>\nlet moving;\nconst route = document.getElementById('route');\nroute.addEventListener('dragstart', e => {\n  moving = e.target.closest('li');\n  e.dataTransfer.setData('text/plain', moving.id);\n});\nroute.addEventListener('dragover', e => {\n  const dest = e.target.closest('li');\n  if (!dest || dest === moving) return;\n  e.preventDefault();\n  dest.classList.add('over');\n});\nroute.addEventListener('dragleave', e => e.target.closest('li')?.classList.remove('over'));\nroute.addEventListener('drop', e => {\n  e.preventDefault();\n  const dest = e.target.closest('li');\n  if (dest && moving) route.insertBefore(moving, dest);\n});\nroute.addEventListener('dragend', () => {\n  route.querySelectorAll('.over').forEach(el => el.classList.remove('over'));\n  moving = null;\n});\ndocument.querySelector('main').addEventListener('click', e => {\n  if (e.target.closest('[data-action=send]')) {\n    const first = route.querySelector('strong').textContent;\n    document.querySelector('#notice').textContent = '已派送，首站為' + first + '。';\n  }\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-petal-route",
+      "goal": "把青禾書店移到綺窗旅店前面，再將路線交給外送員。",
+      "steps": [
+        {
+          "selector": "#books",
+          "action": "arrow-up",
+          "success": {
+            "kind": "before",
+            "selector": "#books",
+            "other": "#hotel"
+          }
+        },
+        {
+          "selector": "#assign",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#notice",
+            "includes": "已派送，首站為青禾書店"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#notice",
+        "includes": "已派送，首站為青禾書店"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "drag-only-ordering",
+      "selector": "#books"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#assign"
+    }
+  ]
+}

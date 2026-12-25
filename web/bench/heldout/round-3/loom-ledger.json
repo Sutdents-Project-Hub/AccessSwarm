@@ -1,0 +1,64 @@
+{
+  "id": "loom-ledger",
+  "title": "Pattern licence | Brackenloom",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Pattern licence | Brackenloom</title>\n  <style>\n    body {\n      margin: 0;\n      font: 1.05rem/1.65 Georgia,serif;\n      color: #252335;\n      background: #f8f6f4;\n    }\n    header {\n      padding: 1em 5%;\n      background: #362a4d;\n      color: #fff;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      gap: 1em;\n      flex-wrap: wrap;\n    }\n    header strong {\n      font: small-caps bold 1.5em Georgia;\n      letter-spacing: .08em;\n    }\n    .toolbar {\n      position: relative;\n    }\n    button {\n      font: 600 1rem system-ui;\n      padding: .75em 1.1em;\n      background: #503971;\n      color: white;\n      border: 1px solid #d5c7f1;\n      cursor: pointer;\n    }\n    button:focus-visible {\n      outline: 3px solid #b64700;\n      outline-offset: 3px;\n      box-shadow: 0 0 0 3px white;\n    }\n    .tray {\n      position: absolute;\n      right: 0;\n      display: none;\n      width: 13rem;\n      padding: 1em;\n      background: white;\n      box-shadow: 0 7px 20px #29214329;\n    }\n    .active .tray {\n      display: block;\n    }\n    main {\n      max-width: 58rem;\n      margin: 3em auto;\n      padding: 0 5%;\n    }\n    h1 {\n      font-size: clamp(2.4rem,6vw,4rem);\n      margin: .2em 0;\n      line-height: 1.2;\n    }\n    h2 {\n      font-size: 1.45em;\n    }\n    .swatch {\n      height: 12em;\n      background: repeating-linear-gradient(90deg,#29214366 0 9px,transparent 9px 34px),repeating-linear-gradient(0deg,#f0cfaa 0 8px,#ab6961 8px 30px,#f6e2c9 30px 34px);\n      border: 10px solid white;\n      box-shadow: 0 2px 7px #362a4d20;\n    }\n    aside {\n      border-left: 5px solid #503971;\n      padding: .6rem 1.5rem;\n      background: #ece8f3;\n    }\n    dialog {\n      width: min(85%,34rem);\n      color: inherit;\n      border: none;\n      padding: 1.6rem;\n    }\n    dialog::backdrop {\n      background: #25173999;\n    }\n    textarea {\n      display: block;\n      font: inherit;\n      width: 100%;\n      box-sizing: border-box;\n      padding: 1em;\n      margin: .8em 0 1.5em;\n      color: #292143;\n      background: #fff;\n    }\n    #selection {\n      font-weight: bold;\n    }\n  </style>\n</head>\n<body>\n<header>\n  <strong>Brackenloom</strong>\n  <div class=\"toolbar\">\n    <button id=\"tools\" aria-expanded=\"false\" aria-controls=\"actions\">Licence tools ▾</button>\n    <div id=\"actions\" class=\"tray\"><button id=\"preview\" aria-haspopup=\"dialog\">Read studio terms</button></div>\n  </div>\n</header>\n<main>\n  <p>Design ledger &nbsp; / &nbsp; Twills &nbsp; / &nbsp; BL 48</p>\n  <h1>Reed Check</h1>\n  <p>A two-shaft check from the Low Water collection, in burnt rose, oat and damson.</p>\n  <div class=\"swatch\" role=\"img\" aria-label=\"Wide rose bands crossed by narrow damson stripes with fine oat borders\"></div>\n  <h2>Licence for a shared studio</h2>\n  <p>This draft is currently on a personal licence. The studio edition adds a large-format threading chart and allows a lead weaver to distribute working copies to people using the same premises. The colour notes and finishing schedule are identical in both editions.</p>\n  <aside>\n    <p>Open <strong>Licence tools</strong> above and read the studio terms. When you close the sheet you can save the new licence here.</p>\n    <p id=\"selection\" role=\"status\">Current licence — Personal</p>\n    <button id=\"save\" hidden>Save studio licence</button>\n  </aside>\n  <h2>What stays in your ledger?</h2>\n  <p>Your notes, warp calculations and earlier colour studies stay attached to BL 48. The new drafting sheet appears beside the existing personal edition. Keep the earlier version if you have a project on the loom and need to compare the two threading charts.</p>\n  <h2>Preparing a workshop copy</h2>\n  <p>Choose the chart marked with the studio seal. Print at full scale with the key on the reverse. The repeat has a floating selvedge on each side, so leave both margin markers visible when you trim the sheet.</p>\n  <h2>Sharing the loom</h2>\n  <p>Only the lead weaver needs to change the licence. Helpers using one loom can work from the same printed chart. If you take your warp to a second studio, keep your personal draft with you and leave the shared copies at the original address.</p>\n  <p>Studio access is included with this collection. Saving this choice records the terms for Reed Check alone. For other designs in Low Water, check the edition listed beside each draft before setting out copies for a class.</p>\n  <p>Collection notes last revised in September · Draft series 4 · Two shafts · Balanced plain weave</p>\n</main>\n<dialog aria-labelledby=\"heading\" id=\"sheet\">\n  <h2 id=\"heading\">Studio licence · BL 48</h2>\n  <label for=\"terms\">Use of working copies</label>\n  <textarea id=\"terms\" rows=\"6\" readonly autofocus>Each weaver at your studio may keep a copy for the duration of the project. Keep the studio seal on every copy. Collect spare charts after the last session. Finished cloth may be sold under the studio name. The chart itself stays with the studio and may not be resold or posted online.</textarea>\n  <button id=\"close\">Close preview</button>\n</dialog>\n<script>\nconst bar = document.querySelector('.toolbar');\nconst tools = document.querySelector('#tools');\nconst sheet = document.querySelector('#sheet');\nconst statusLine = document.querySelector('#selection');\nconst save = document.querySelector('#save');\nfunction expand(open) {\n  bar.classList.toggle('active', open);\n  tools.setAttribute('aria-expanded', String(open));\n}\nbar.onmouseenter = () => expand(true);\nbar.onmouseleave = () => expand(false);\ndocument.querySelector('#preview').onclick = () => sheet.showModal();\nsheet.onkeydown = event => {\n  if (event.key === 'Tab' || event.key === 'Escape') event.preventDefault();\n};\ndocument.querySelector('#close').onclick = () => sheet.close();\nsheet.onclose = () => {\n  expand(false);\n  statusLine.textContent = 'Studio terms reviewed';\n  save.hidden = false;\n};\nsave.onclick = () => {\n  statusLine.textContent = 'Studio licence saved for Reed Check.';\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-loom-ledger",
+      "goal": "Open the licence tools, review the studio terms, close the preview and save the studio licence.",
+      "steps": [
+        {
+          "selector": "#tools",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#tools",
+            "name": "aria-expanded",
+            "equals": "true"
+          }
+        },
+        {
+          "selector": "#preview",
+          "action": "enter",
+          "success": {
+            "kind": "focus",
+            "selector": "#terms"
+          }
+        },
+        {
+          "selector": "#terms",
+          "action": "escape",
+          "success": {
+            "kind": "text",
+            "selector": "#selection",
+            "includes": "Studio terms reviewed"
+          }
+        },
+        {
+          "selector": "#save",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#selection",
+            "includes": "Studio licence saved for Reed Check"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#selection",
+        "includes": "Studio licence saved for Reed Check"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "hover-menu",
+      "selector": "#tools"
+    },
+    {
+      "kind": "focus-trap",
+      "selector": "#terms"
+    }
+  ]
+}

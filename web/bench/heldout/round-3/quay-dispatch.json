@@ -1,0 +1,47 @@
+{
+  "id": "quay-dispatch",
+  "title": "Inbound documents | Copperfin Freight",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Inbound documents | Copperfin Freight</title>\n  <style>\n    * {\n      box-sizing: border-box;\n    }\n    body {\n      margin: 0;\n      background: #edf2f4;\n      color: #173343;\n      font: 1rem/1.55 system-ui,sans-serif;\n    }\n    header {\n      background: #102f3e;\n      color: white;\n      padding: 1.25rem 6%;\n      display: flex;\n      justify-content: space-between;\n      flex-wrap: wrap;\n      gap: 1rem;\n    }\n    header strong {\n      font: 700 1.12rem monospace;\n      letter-spacing: .08em;\n    }\n    main {\n      max-width: 64rem;\n      margin: 3rem auto;\n      padding: 0 1rem;\n    }\n    h1 {\n      font-size: clamp(2rem,5vw,3rem);\n      line-height: 1.12;\n      margin: .25em 0 .6em;\n    }\n    .route {\n      color: #395967;\n      font: 600 1rem monospace;\n      text-transform: uppercase;\n      letter-spacing: .1em;\n    }\n    .grid {\n      display: grid;\n      grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr));\n      align-items: start;\n      gap: 1.5rem;\n    }\n    article,aside {\n      padding: 1.6rem;\n      background: white;\n      border-top: 5px solid #14756d;\n      box-shadow: 0 .2rem .5rem #15354614;\n    }\n    aside {\n      border-color: #96abb5;\n    }\n    h2 {\n      margin: 0 0 .7em;\n      font-size: 1.35rem;\n    }\n    dl {\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: .8rem;\n      margin-bottom: 2rem;\n    }\n    dt {\n      color: #375363;\n    }\n    dd {\n      margin: 0;\n      font-weight: 650;\n    }\n    label {\n      position: relative;\n      display: block;\n      text-align: center;\n      background: #e9f8f5;\n      border: 2px dashed #29766e;\n      padding: 2rem .75rem;\n      color: #125750;\n      font-weight: 700;\n    }\n    label:focus-within {\n      outline: 3px solid #974600;\n      outline-offset: 4px;\n    }\n    #manifest {\n      position: absolute;\n      inset: 0;\n      width: 100%;\n      height: 100%;\n      opacity: 0;\n      cursor: pointer;\n    }\n    #picked {\n      overflow-wrap: anywhere;\n      font-family: monospace;\n      font-size: 1rem;\n    }\n    #release {\n      display: inline-block;\n      cursor: pointer;\n      color: white;\n      background: #115b54;\n      font-weight: 700;\n      padding: .85em 1.25em;\n      border-radius: .3rem;\n    }\n    #receipt {\n      font-weight: 650;\n      color: #125750;\n      overflow-wrap: anywhere;\n    }\n    section {\n      margin-top: 2rem;\n    }\n    footer {\n      border-top: 1px solid #a9bac4;\n      color: #335163;\n      padding: 1.2em 0;\n      margin-top: 2rem;\n    }\n  </style>\n</head>\n<body>\n<header><strong>COPPERFIN / FREIGHT</strong><span>Carrier desk &nbsp; · &nbsp; East Basin</span></header>\n<main>\n  <div class=\"route\">Receiving &nbsp; / &nbsp; Inbound loads &nbsp; / &nbsp; CF-207</div>\n  <h1>Send inbound paperwork</h1>\n  <div class=\"grid\">\n    <article>\n      <h2>Load CF-207</h2>\n      <dl>\n        <dt>Delivery bay</dt><dd>East 04</dd>\n        <dt>Dock window</dt><dd>14:30 – 15:00</dd>\n        <dt>Shipment</dt><dd>12 boxed reels</dd>\n        <dt>Consignee</dt><dd>Glintwire Works</dd>\n      </dl>\n      <h2>Load manifest</h2>\n      <p id=\"limits\">Choose one PDF, up to 8 MB. Include the signed count sheet as the last page.</p>\n      <label for=\"manifest\">Browse for a PDF\n        <input type=\"file\" id=\"manifest\" tabindex=\"-1\" accept=\".pdf\" aria-describedby=\"limits\">\n      </label>\n      <p id=\"picked\" role=\"status\">No file chosen</p>\n      <span id=\"release\" role=\"button\">Send to receiving</span>\n      <p id=\"receipt\" role=\"status\"></p>\n    </article>\n    <aside>\n      <h2>Before the truck arrives</h2>\n      <p>The gate team matches the number of units on your manifest with the booking. List loose reels separately from palletised stock.</p>\n      <ol>\n        <li>Check that the top sheet shows the load number and the correct consignee.</li>\n        <li>Turn any landscape scans so the notes read left to right.</li>\n        <li>Keep the original signed copy with the driver for the dock clerk.</li>\n      </ol>\n      <details>\n        <summary>What if the count changes?</summary>\n        <p>Send a complete replacement before the start of the window. Receiving will take the latest copy into the bay. After check-in, take a revised paper copy to the gate desk.</p>\n      </details>\n    </aside>\n  </div>\n  <section aria-labelledby=\"arrival\">\n    <h2 id=\"arrival\">Driver handoff</h2>\n    <p>Use the blue entry lane beside the weighbridge. A clerk will issue a numbered dock card when the booking and manifest agree. Paperwork clears the load for check-in only. Wait in the marked holding area until the bay number appears on the board.</p>\n    <details>\n      <summary>Split deliveries and partial loads</summary>\n      <p>Put the number of units on this truck in the first column. Use the remarks column for the balance left at the depot. A second vehicle needs its own booking number and a separate manifest, even when the order number is the same.</p>\n    </details>\n    <details>\n      <summary>How do I record an exception?</summary>\n      <p>Note torn wrapping or a broken seal against the relevant reel number. Leave a line for the clerk to initial beside each exception. Keep photographs with your dispatch records. The receiving desk accepts the manifest here and collects supporting documents at the gate.</p>\n    </details>\n  </section>\n  <footer>East Basin receiving operates from 06:00 to 18:00 on weekdays. All windows are in yard time.</footer>\n</main>\n<script>\nconst picker = document.querySelector('#manifest');\nconst message = document.querySelector('#receipt');\npicker.addEventListener('change', () => {\n  document.querySelector('#picked').textContent = picker.files[0]?.name || 'No file chosen';\n  message.textContent = '';\n});\ndocument.querySelector('#release').addEventListener('click', () => {\n  const file = picker.files[0];\n  if (!file || !/\\.pdf$/i.test(file.name) || file.size > 8388608) {\n    message.textContent = 'Choose a PDF of at most 8 MB to continue.';\n    return;\n  }\n  message.textContent = 'CF-207 sent to receiving with ' + file.name + '.';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-quay-dispatch",
+      "goal": "Attach manifest.pdf to inbound load CF-207 and release the paperwork to receiving.",
+      "steps": [
+        {
+          "selector": "#manifest",
+          "action": "upload",
+          "value": "manifest.pdf",
+          "success": {
+            "kind": "file",
+            "selector": "#manifest",
+            "equals": "manifest.pdf"
+          }
+        },
+        {
+          "selector": "#release",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#receipt",
+            "includes": "CF-207 sent to receiving with manifest.pdf"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#receipt",
+        "includes": "CF-207 sent to receiving with manifest.pdf"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "click-only-upload",
+      "selector": "#manifest"
+    },
+    {
+      "kind": "unreachable-control",
+      "selector": "#release"
+    }
+  ]
+}

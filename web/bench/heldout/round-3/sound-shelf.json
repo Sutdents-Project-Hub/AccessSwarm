@@ -1,0 +1,43 @@
+{
+  "id": "sound-shelf",
+  "title": "Session exports | Northpike Audio",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Session exports | Northpike Audio</title>\n  <style>\n    body {\n      margin: 0;\n      background: #161820;\n      color: #f4f6ff;\n      font: 1rem/1.6 system-ui;\n    }\n    main {\n      margin: auto;\n      max-width: 72rem;\n      padding: 3rem 4%;\n    }\n    header {\n      padding: 1.25rem 4%;\n      background: #232737;\n      font: 600 1rem monospace;\n      color: #94f9dc;\n      letter-spacing: .08em;\n    }\n    h1 {\n      font-weight: 500;\n      font-size: clamp(2rem,5vw,3rem);\n      margin: .2em 0;\n    }\n    h2 {\n      font-weight: 500;\n      font-size: 1.4rem;\n      color: #94f9dc;\n    }\n    .controls {\n      display: flex;\n      flex-wrap: wrap;\n      justify-content: space-between;\n      align-items: center;\n      background: #242737;\n      gap: 1em;\n      padding: 1.4em;\n      margin: 2em 0;\n    }\n    button {\n      padding: .85em 1.1em;\n      font: bold 1rem system-ui;\n      border: none;\n      cursor: pointer;\n      background: #94f9dc;\n      color: #141a2a;\n    }\n    .pop {\n      position: relative;\n    }\n    #formats {\n      position: absolute;\n      right: 0;\n      top: 100%;\n      width: 13em;\n      box-shadow: 0 8px 15px #0009;\n      border: 1px solid #a1abc4;\n    }\n    #formats button {\n      display: block;\n      text-align: left;\n      color: white;\n      background: #343950;\n      width: 100%;\n    }\n    #formats button:hover {\n      background: #485473;\n    }\n    button:focus-visible {\n      outline: 3px solid #ffce82;\n      outline-offset: 3px;\n    }\n    table {\n      border-collapse: collapse;\n      width: 100%;\n      text-align: left;\n    }\n    td,th {\n      padding: .8em .5em;\n      border-bottom: 1px solid #48516e;\n    }\n    td:last-child {\n      font-family: monospace;\n      font-size: 1rem;\n      color: #b2f5e4;\n    }\n    .scroll {\n      overflow: auto;\n    }\n    footer {\n      margin-top: 2em;\n      padding-top: 1em;\n      color: #c8cce0;\n      border-top: 1px solid #505978;\n    }\n  </style>\n</head>\n<body>\n<header>NORTHPIKE AUDIO &nbsp; / &nbsp; PROJECT ROOM</header>\n<main>\n  <div>Salt Yard Stories &nbsp; / &nbsp; Chapter 06 &nbsp; / &nbsp; Cut 3</div>\n  <h1>After the shipyard closes</h1>\n  <p>Editorial handoff · 19 min 26 sec · Source recorded at 48 kHz, 24 bit</p>\n  <div class=\"controls\">\n    <div id=\"delivery\" role=\"status\">Choose a package to prepare for delivery.</div>\n    <div class=\"pop\">\n      <button id=\"actions\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"formats\">Export actions</button>\n      <div id=\"formats\" role=\"menu\" aria-label=\"Export package\" hidden>\n        <button id=\"dialogue\" role=\"menuitem\" tabindex=\"-1\">Dialogue stems</button>\n        <button id=\"location\" role=\"menuitem\" tabindex=\"-1\">Location sound</button>\n        <button id=\"complete\" role=\"menuitem\" tabindex=\"-1\">Full mix</button>\n      </div>\n    </div>\n  </div>\n  <h2>Track sheet</h2>\n  <div class=\"scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Session tracks\">\n    <table>\n      <thead><tr><th scope=\"col\">Track</th><th scope=\"col\">Source</th><th scope=\"col\">Editorial note</th><th scope=\"col\">In point</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">DX 01</th><td>Narration</td><td>Opening voiceover, clean booth take with the revised chapter title.</td><td>00:00:00</td></tr>\n        <tr><th scope=\"row\">DX 02</th><td>Workshop interview</td><td>Close microphone beside the west bench. Retain pauses between questions.</td><td>00:01:18</td></tr>\n        <tr><th scope=\"row\">FX 01</th><td>Yard gate</td><td>Chain sliding against steel, followed by the outer gate closing.</td><td>00:03:55</td></tr>\n        <tr><th scope=\"row\">DX 03</th><td>Night watch</td><td>Second interview recorded outside the clock room after the last shift.</td><td>00:07:43</td></tr>\n        <tr><th scope=\"row\">FX 02</th><td>Dry dock</td><td>Footsteps along the gantry. Keep the stereo perspective of the long take.</td><td>00:10:12</td></tr>\n        <tr><th scope=\"row\">AMB 1</th><td>Waterline</td><td>Low tide room tone under the archive section and the first transition.</td><td>00:12:05</td></tr>\n        <tr><th scope=\"row\">DX 04</th><td>Archive reading</td><td>New reading of the ledger extract with dates corrected in the second pass.</td><td>00:15:38</td></tr>\n        <tr><th scope=\"row\">AMB 2</th><td>Harbour wind</td><td>Closing atmosphere with a ten second clean tail for the credits.</td><td>00:18:20</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <h2>Package contents</h2>\n  <p><strong>Dialogue stems</strong> include all four DX tracks as separate mono files. Each stem begins at session zero. Muted sections are preserved as silence so the editor can line up the files without a cue list.</p>\n  <p><strong>Location sound</strong> groups effects and atmospheres into two stereo pairs. Use this when the editorial team needs to change the balance beneath a translated voice track.</p>\n  <p><strong>Full mix</strong> contains the approved stereo programme and its accompanying cue sheet. The print includes the closing tail but excludes the engineer’s slate.</p>\n  <p>Every package uses the current cut number as its folder suffix. If you receive a picture change, check the session duration against the new cut before replacing an earlier export on the handoff drive.</p>\n  <footer>Preparing a package leaves the source session intact. Review the handoff with the editor before copying files to the delivery drive.</footer>\n</main>\n<script>\nconst opener = document.querySelector('#actions');\nconst menu = document.querySelector('#formats');\nfunction showMenu(visible) {\n  opener.setAttribute('aria-expanded', visible);\n  menu.hidden = !visible;\n}\nopener.onclick = () => showMenu(menu.hidden);\nmenu.onclick = event => {\n  const item = event.target.closest('button');\n  if (item) {\n    document.querySelector('#delivery').textContent = item.textContent + ' ready for delivery · Cut 3';\n    showMenu(false);\n  }\n};\ndocument.addEventListener('click', event => {\n  if (!event.target.closest('.pop')) showMenu(false);\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-sound-shelf",
+      "goal": "From Export actions, prepare the dialogue stems for delivery.",
+      "steps": [
+        {
+          "selector": "#actions",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#actions",
+            "name": "aria-expanded",
+            "equals": "true"
+          }
+        },
+        {
+          "selector": "#dialogue",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#delivery",
+            "includes": "Dialogue stems ready for delivery"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#delivery",
+        "includes": "Dialogue stems ready for delivery"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "unreachable-menu",
+      "selector": "#dialogue"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "parcel-stamp",
+  "title": "月岬郵藝社｜紀念戳收藏冊",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>月岬郵藝社｜紀念戳收藏冊</title>\n  <style>\n    body {\n      background: #f3ede0;\n      color: #302c23;\n      font: 17px/1.75 serif;\n      margin: 0;\n    }\n    main {\n      width: min(92%,60rem);\n      margin: 2rem auto;\n    }\n    header {\n      background: #692e22;\n      padding: 1.1em 5%;\n      color: white;\n      font-weight: 700;\n      letter-spacing: .15em;\n    }\n    h1 {\n      margin: 0;\n      font-size: 2rem;\n    }\n    .feature {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 2rem;\n      padding: 2em;\n      background: #fffdf7;\n      border: 2px dashed #875d44;\n    }\n    figure {\n      margin: auto;\n      text-align: center;\n      flex: 1 1 14em;\n    }\n    img {\n      width: 100%;\n      max-width: 17rem;\n      height: auto;\n    }\n    figcaption {\n      font-style: italic;\n    }\n    .caption {\n      flex: 2 1 16em;\n    }\n    button {\n      font: inherit;\n      font-weight: bold;\n      cursor: pointer;\n      background: #773927;\n      color: #fff;\n      border: none;\n      padding: .7em 1.3em;\n    }\n    button:focus-visible {\n      outline: 3px solid #154172;\n      outline-offset: 5px;\n    }\n    #shelf {\n      font-weight: 700;\n      color: #214d43;\n    }\n    .archive {\n      display: grid;\n      grid-template-columns: repeat(auto-fit,minmax(min(100%,15em),1fr));\n      gap: 1.2rem;\n    }\n    article {\n      padding: 1.2em;\n      background: #fffdf7;\n      border-bottom: .3em solid #ac8964;\n    }\n    h3 {\n      margin: 0;\n      font-size: 1.2em;\n      color: #653528;\n    }\n    footer {\n      border-top: 1px solid #87664e;\n      margin: 2em auto;\n      padding-top: 1em;\n    }\n  </style>\n</head>\n<body>\n<header>月岬郵藝社　／　小鎮紀念戳圖錄</header>\n<main>\n  <p>本季專題　・　沿海聚落的風與信</p>\n  <h1>春季收藏冊</h1>\n  <p>從港口一路走到鹽田，沿途的信站各自設計了一枚紀念戳。收藏喜歡的圖樣，日後翻閱時就能一起查看刻製年份、戳面尺寸和寄信人的小故事。</p>\n  <section class=\"feature\" aria-labelledby=\"featured\">\n    <figure>\n      <img id=\"stamp\" width=\"260\" height=\"260\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20260%22%3E%3Cg%20stroke%3D%22%23803f2d%22%20fill%3D%22none%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22130%22%20r%3D%22122%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22130%22%20r%3D%22111%22%2F%3E%3Cpath%20d%3D%22M40%20177Q100%20144%20215%20177M50%20187Q150%20202%20210%20187M105%20165L120%2099H140L155%20165M117%20161V137H135V161%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22100%22%20r%3D%228%22%2F%3E%3Cpath%20d%3D%22M130%2092L112%2041L133%2038ZM138%20100L190%2081L192%20104ZM130%20108L146%20154L129%20156ZM122%20100L69%20117L67%2096Z%22%20fill%3D%22%23803f2d%22%2F%3E%3Cpath%20d%3D%22M55%2070q10-11%2020%200q7-10%2020-5m80%2071q7-9%2014%200q9-8%2017-4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E\">\n      <figcaption>初版試印　棗紅色油墨　直徑 36 毫米</figcaption>\n    </figure>\n    <div class=\"caption\">\n      <h2 id=\"featured\">風車信站</h2>\n      <p>編號 S-03　四月發行　木柄圓戳</p>\n      <p>信站原是磨坊旁的小屋。每逢起風，居民會把要寄出的信放進門前的深木箱，讓沿岸送信的人帶往下一站。刻印師保留了老磨坊的輪廓，也把收信時常能看見的鳥群放進圖案裡。</p>\n      <button id=\"wind\" onclick=\"collectStamp(this)\">加入春季收藏冊</button>\n      <p role=\"status\" id=\"shelf\">本季已收藏 2 枚</p>\n    </div>\n  </section>\n  <h2>同系列圖錄筆記</h2>\n  <div class=\"archive\">\n    <article>\n      <h3>S-01　潮間小屋</h3>\n      <p>三月初的第一枚紀念戳，刻的是低潮時露出海面的木樁。外圈的小點沿著潮線排列，集滿一圈剛好是當地一天兩次退潮的時刻。</p>\n      <p>早期的拓印會留下粗糙的木紋，後來改用較硬的墊板，細線才逐漸清楚。</p>\n    </article>\n    <article>\n      <h3>S-02　白埕郵亭</h3>\n      <p>鹽田中央的小亭子曾兼作秤鹽處，工人會在交班時順便寄出家書。戳面把長長的鹽耙與屋頂交錯排列，形成一道菱形邊框。</p>\n      <p>這一枚最初採用藍墨，開放寄蓋後才換成與系列一致的棗紅色。</p>\n    </article>\n    <article>\n      <h3>S-04　石堤末端</h3>\n      <p>堤防轉角的燈柱是歸航時最先看見的記號。設計者將海浪刻成三排深淺不同的弧線，信封上即使只留下一半印跡，也能認出是哪一站。</p>\n      <p>第一批印樣使用帶有纖維的厚紙，浪花旁常有不規則的小白點。</p>\n    </article>\n  </div>\n  <h2>收藏冊的編排方式</h2>\n  <p>每季以發行日期排列。同一座信站如果曾經換過印色，會把兩種拓樣並列，並在圖說中註明更換月份。每次加入一枚紀念戳，冊內的枚數便會更新，重複加入同一枚只計算一次。</p>\n  <p>圖錄採用平放掃描的原始印樣，保留紙色與墨跡邊緣。若想比較實際尺寸，請依圖片下方標記的直徑為準。放大圖樣時，紙面上原本細小的纖維也會一併放大。</p>\n  <h2>關於寄蓋日期</h2>\n  <p>圖錄以第一次對外開放寄蓋的日子作為發行日。地方信站習慣在開放前先印一批樣張送往鄰近商家，因此少數店家留存的明信片會比正式發行早幾天。遇到同一天刻製的多枚紀念戳，則按照沿岸送信的各個站點先後順序編號。</p>\n  <footer>月岬郵藝社編輯室　春季卷第三頁　下一期將收錄海堤東側的夏季寄蓋紀錄。</footer>\n</main>\n<script>\nconst collected = new Set(['S-01', 'S-02']);\nfunction collectStamp(button) {\n  collected.add('S-03');\n  document.getElementById('shelf').textContent =\n    '風車信站已加入春季收藏冊，目前共 ' + collected.size + ' 枚。';\n  button.textContent = '已收藏風車信站';\n}\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-parcel-stamp",
+      "goal": "將「風車信站」紀念戳加入春季收藏冊。",
+      "steps": [
+        {
+          "selector": "#wind",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#shelf",
+            "includes": "風車信站已加入春季收藏冊"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#shelf",
+        "includes": "風車信站已加入春季收藏冊"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-alt",
+      "selector": "#stamp"
+    }
+  ]
+}

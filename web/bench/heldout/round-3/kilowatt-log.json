@@ -1,0 +1,53 @@
+{
+  "id": "kilowatt-log",
+  "title": "松弦能源｜設備讀數回報",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>松弦能源｜設備讀數回報</title>\n  <style>\n    html {\n      background: #f1f4fa;\n      color: #122747;\n      font: 16px/1.8 system-ui;\n    }\n    body {\n      margin: 0;\n    }\n    header {\n      background: white;\n      border-top: .5rem solid #1c4a9b;\n      border-bottom: 1px solid #bdc9df;\n      padding: 1.2em 5%;\n      font-size: 1.3rem;\n    }\n    main {\n      max-width: 62rem;\n      width: 90%;\n      margin: 2rem auto;\n    }\n    h1 {\n      font-size: 1.8rem;\n      margin: 0;\n    }\n    h2 {\n      font-size: 1.2rem;\n    }\n    form {\n      padding: 1.6rem;\n      background: white;\n      box-shadow: 0 3px 10px #21468611;\n      border-radius: .3em;\n    }\n    .fields {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: end;\n      gap: 1.4rem;\n    }\n    label {\n      display: grid;\n      gap: .4em;\n      font-weight: bold;\n      flex: 1 1 12rem;\n    }\n    input,select,button {\n      border: 1px solid #324a78;\n      padding: .75em;\n      font: inherit;\n      color: inherit;\n      border-radius: .25em;\n      min-width: 0;\n      background: white;\n    }\n    button {\n      background: #144992;\n      color: white;\n      padding-inline: 2em;\n      cursor: pointer;\n    }\n    :focus-visible {\n      outline: 3px solid #a54300;\n      outline-offset: 3px;\n    }\n    #ack {\n      font-weight: bold;\n      color: #174785;\n    }\n    table {\n      width: 100%;\n      border-collapse: collapse;\n      background: white;\n      font-variant-numeric: tabular-nums;\n    }\n    td,th {\n      border: 1px solid #c0cde0;\n      text-align: right;\n      padding: .75em;\n    }\n    th {\n      background: #e0e9fb;\n    }\n    caption {\n      text-align: left;\n      font-weight: 700;\n      font-size: 1.2rem;\n      margin: 1.5rem 0 .6em;\n    }\n    article {\n      display: grid;\n      grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));\n      gap: 1rem;\n      margin-top: 1rem;\n    }\n    section {\n      padding: .5em 1.4em;\n      background: #e3ebf9;\n      border-top: 3px solid #4065a0;\n    }\n    footer {\n      color: #455874;\n      border-top: 1px solid #a0aec5;\n      padding-top: 1em;\n      margin-top: 2em;\n    }\n  </style>\n</head>\n<body>\n<header><strong>松弦能源</strong>　光電案場管理處</header>\n<main>\n  <h1>屋頂發電量抄表</h1>\n  <p>青砂園區　／　十二月份　／　每月最後一個工作日結算</p>\n  <form id=\"entry\">\n    <h2>本期累計度數</h2>\n    <p id=\"instructions\">請依電表上的棟別貼紙選擇設備，填入螢幕左側顯示的黑色整數。紅色小數位留到下期累計，不必四捨五入。</p>\n    <div class=\"fields\">\n      <label>設備位置\n        <select id=\"meter\" name=\"meter\">\n          <option value=\"A\">A 棟屋頂</option>\n          <option value=\"B\">B 棟屋頂</option>\n          <option value=\"C\">C 棟屋頂</option>\n        </select>\n      </label>\n      <label>電表讀數（度）\n        <input id=\"reading\" name=\"reading\" inputmode=\"numeric\" pattern=\"[0-9]{1,6}\" maxlength=\"6\" required aria-describedby=\"instructions\">\n      </label>\n      <button type=\"submit\" id=\"post\" data-mode=\"record\">送出讀數</button>\n    </div>\n    <p id=\"ack\" role=\"status\">等待本期讀數</p>\n  </form>\n  <table>\n    <caption>前三期結算時的累計度數</caption>\n    <thead><tr><th scope=\"col\">位置</th><th scope=\"col\">九月</th><th scope=\"col\">十月</th><th scope=\"col\">十一月</th></tr></thead>\n    <tbody>\n      <tr><th scope=\"row\">A 棟</th><td>21,480</td><td>22,106</td><td>22,784</td></tr>\n      <tr><th scope=\"row\">B 棟</th><td>16,232</td><td>16,964</td><td>17,738</td></tr>\n      <tr><th scope=\"row\">C 棟</th><td>11,438</td><td>12,032</td><td>12,535</td></tr>\n    </tbody>\n  </table>\n  <article aria-label=\"現場作業指引\">\n    <section>\n      <h2>抄表前先核對</h2>\n      <p>每棟設備箱內各有一張表號卡，表號末兩碼要和門外的辨識貼紙一致。靠近走道的一排是發電表，配電室旁的用電表由總務另外抄錄。</p>\n      <p>若螢幕正在輪播，請等到畫面右上方出現累計發電字樣再記錄數字。</p>\n    </section>\n    <section>\n      <h2>本期換過電表</h2>\n      <p>更換電表後，第一筆讀數要附上拆表日期和舊表的最後讀值。請將兩筆資料一起交給值班室，待設備名冊更新後再回來登錄新表。</p>\n      <p>跨月換表的差額會列在隔月對帳明細的設備異動欄。</p>\n    </section>\n    <section>\n      <h2>送出後如何更正</h2>\n      <p>請保留畫面上的棟別、讀數與當班紀錄，交班時逐棟核對。若發現把兩棟的數字填反，請先通知值班室暫緩結算。</p>\n      <p>結算前由當日抄表人員重新登錄，結算後的異動則會併入下一期補登。</p>\n    </section>\n  </article>\n  <h2>園區交班紀錄</h2>\n  <p>本月各棟逆變器保養已完成，三組設備都沿用原表，保養期間的停機時數已由維運組記錄。B 棟西側樓梯口正在重新粉刷，抄表人員請依管理室安排由東側進出，並在回程交還鑰匙。遇到下雨暫停上樓，等管理室通知再安排補抄。</p>\n  <footer>松弦能源營運組　每週一至週五 08:30 至 17:30 受理讀數更正，例假日順延至下一個工作日。</footer>\n</main>\n<script>\nconst entry = document.forms.entry;\nconst ack = document.getElementById('ack');\nlet mode;\ndocument.getElementById('post').onpointerdown = function () {\n  mode = this.dataset.mode;\n};\nentry.addEventListener('submit', function (event) {\n  event.preventDefault();\n  if (mode !== 'record') return;\n  mode = null;\n  const data = new FormData(entry);\n  const site = data.get('meter');\n  const reading = Number(data.get('reading'));\n  if (reading < { A: 22784, B: 17738, C: 12535 }[site]) {\n    ack.textContent = '本期讀數低於上期，請核對棟別與累計數字。';\n    return;\n  }\n  ack.textContent = site + ' 棟已登錄 ' + reading + ' 度，請保留本頁作為交班回條。';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-kilowatt-log",
+      "goal": "回報 B 棟屋頂電表本期讀數 18420 度，取得登錄回條。",
+      "steps": [
+        {
+          "selector": "#meter",
+          "action": "select",
+          "value": "B",
+          "success": {
+            "kind": "value",
+            "selector": "#meter",
+            "equals": "B"
+          }
+        },
+        {
+          "selector": "#reading",
+          "action": "type",
+          "value": "18420",
+          "success": {
+            "kind": "value",
+            "selector": "#reading",
+            "equals": "18420"
+          }
+        },
+        {
+          "selector": "#post",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#ack",
+            "includes": "B 棟已登錄 18420 度"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#ack",
+        "includes": "B 棟已登錄 18420 度"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "failed-submit",
+      "selector": "#post"
+    }
+  ]
+}

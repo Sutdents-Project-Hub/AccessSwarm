@@ -1,0 +1,43 @@
+{
+  "id": "rain-barrel",
+  "title": "棲雨園藝｜陽台澆水清單",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>棲雨園藝｜陽台澆水清單</title>\n  <style>\n    html {\n      font: 17px/1.85 system-ui;\n      color: #24341d;\n      background: #fcfdf6;\n    }\n    body {\n      margin: 0 auto;\n      width: min(92%,48rem);\n    }\n    header {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      gap: 1em;\n      flex-wrap: wrap;\n      padding: 1.5em 0;\n      color: #31542a;\n      border-bottom: 2px solid #436435;\n    }\n    h1 {\n      line-height: 1.3;\n      letter-spacing: .04em;\n    }\n    header strong {\n      font-size: 1.35rem;\n    }\n    h2 {\n      font-size: 1.35rem;\n      margin-top: 1.6em;\n    }\n    summary {\n      padding: .9em 1em;\n      font-weight: bold;\n      cursor: pointer;\n      color: #294827;\n      background: #eaf1de;\n    }\n    details {\n      margin: .8em 0;\n      border: 1px solid #73905c;\n      border-radius: .35rem;\n    }\n    details[open] summary {\n      background: #345329;\n      color: white;\n    }\n    .panel {\n      padding: 0 1.4em 1.2em;\n    }\n    button {\n      background: #82421c;\n      color: white;\n      border: none;\n      border-radius: .35rem;\n      padding: .6em 1.4em;\n      font: inherit;\n      cursor: pointer;\n    }\n    :focus-visible {\n      outline: 3px solid #174789;\n      outline-offset: 3px;\n    }\n    aside {\n      padding: 1em 1.5em;\n      background: #fff2cf;\n      border-left: .35rem solid #85501c;\n    }\n    aside h2 {\n      margin: 0;\n    }\n    #today {\n      margin: .3em 0;\n    }\n    li {\n      padding: .4em 0;\n    }\n    footer {\n      margin: 2em 0;\n      border-top: 1px solid #789067;\n      padding: 1em 0;\n    }\n    #edition {\n      font-size: 9px;\n    }\n  </style>\n</head>\n<body>\n<header><strong>棲雨園藝</strong><span>盆栽日課　／　盛夏篇</span></header>\n<main>\n  <h1>今天的陽台怎麼澆？</h1>\n  <p>同一棟樓的兩座陽台，盆土乾燥的速度可能差上一整天。先看看日照落在盆面上的時間，選擇最接近的環境，為今天的巡盆安排一件小事。</p>\n  <aside aria-labelledby=\"plan\">\n    <h2 id=\"plan\">今日清單</h2>\n    <p id=\"today\" role=\"status\">目前還沒有安排巡盆。</p>\n  </aside>\n  <h2>依照日照挑選工作</h2>\n  <details id=\"afternoon\">\n    <summary id=\"west\">午後有直射光的西曬陽台</summary>\n    <div class=\"panel\">\n      <h3 id=\"westNote\">傍晚巡盆</h3>\n      <p>西側牆面吸收午後的熱，太陽離開後盆器仍會維持一段時間的溫度。先看看葉面是否恢復挺立，再把手指探進表土下方，確認根團附近的濕度。</p>\n      <p>陶盆與深色塑膠盆可以分開檢查。盆沿已乾、中央還有水氣時，先把盆底托盤的積水倒掉，隔天早上再觀察。</p>\n      <button id=\"add\" data-name=\"傍晚巡盆\">加入傍晚巡盆</button>\n    </div>\n  </details>\n  <details>\n    <summary id=\"east\">清晨有陽光的東向窗台</summary>\n    <div class=\"panel\">\n      <h3 id=\"eastNote\">早晨看土</h3>\n      <p>東向窗台的第一道日光常落在最外側的盆器上。早晨把盆栽稍微提起來，和剛澆完水的重量比較，找出最先變輕的幾盆。</p>\n      <p>澆水時讓水沿著土面慢慢灌入，待底孔流出少量清水再停。窗框內側的盆器日照較短，可以留到下一輪再檢查。</p>\n      <button id=\"eastAdd\" data-name=\"早晨看土\">加入早晨看土</button>\n    </div>\n  </details>\n  <details>\n    <summary id=\"shade\">有遮雨棚的明亮陰台</summary>\n    <div class=\"panel\">\n      <h3 id=\"shadeNote\">午間通風</h3>\n      <p>遮雨棚讓葉面少受雨水沖刷，盆內卻也可能長期潮濕。趁午間風勢穩定時將盆器稍微拉開，讓空氣能穿過下層枝葉。</p>\n      <p>若介質表面仍有濕潤的深色斑點，可以先移開枯葉，查看底部排水孔是否被細根堵住，再決定今天是否補水。</p>\n      <button id=\"shadeAdd\" data-name=\"午間通風\">加入午間通風</button>\n    </div>\n  </details>\n  <details>\n    <summary id=\"roof\">風大的露天平台</summary>\n    <div class=\"panel\">\n      <h3 id=\"roofNote\">檢查迎風面</h3>\n      <p>靠近欄杆的長盆容易從迎風的一端先乾。沿著盆緣由外向內輕撥表土，比較兩端的濕度，留意細碎的介質是否集中在背風處。</p>\n      <p>移動花盆前先記下向陽面。把需要較多水分的小盆放在大盆後方，既能減少風直接吹過土面，也方便下一次巡視時一起檢查。</p>\n      <button id=\"roofAdd\" data-name=\"檢查迎風面\">加入檢查迎風面</button>\n    </div>\n  </details>\n  <h2>把巡盆變成習慣</h2>\n  <ol>\n    <li>挑一個每天都能經過的位置，放一只小水壺和一根竹籤。竹籤插入盆土後稍等片刻，取出時附著的細土可以幫助判斷濕度。</li>\n    <li>先從最小的盆器開始，再看較深的長盆。小盆變乾得快，長盆底層可能還保留前一天的水分，兩者適合分開記錄。</li>\n    <li>每次只改變一件事，例如把一盆移到有散射光的角落。觀察幾天再調整其他位置，會比較容易找到適合這座陽台的節奏。</li>\n  </ol>\n  <p>若同時照顧香草與多肉植物，請分別確認各自偏好的乾濕程度。這份清單用來提醒你回到陽台查看，實際澆水量仍要看盆土、植株和當天的風。</p>\n  <p>出門前若碰到一場短雨，可以在回來後再看一次靠牆的角落。雨水經常只落在葉片外側，最裡排的盆器未必淋得到。把這些差異記在紙本月曆上，下次遇到相似天氣時便有參考。</p>\n</main>\n<footer>棲雨園藝筆記　四季養護小冊　<span id=\"edition\">印次索引 07-B</span></footer>\n<script>\nconst jobs = new Set();\ndocument.querySelectorAll('button[data-name]').forEach(button => {\n  button.addEventListener('click', () => {\n    jobs.add(button.dataset.name);\n    document.querySelector('#today').textContent = '今日清單已加入' + [...jobs].join('、') + '。';\n  });\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-rain-barrel",
+      "goal": "展開西曬陽台的養護建議，把傍晚巡盆加入今日清單。",
+      "steps": [
+        {
+          "selector": "#west",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#afternoon",
+            "name": "open",
+            "equals": ""
+          }
+        },
+        {
+          "selector": "#add",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#today",
+            "includes": "今日清單已加入傍晚巡盆"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#today",
+        "includes": "今日清單已加入傍晚巡盆"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "very-small-text",
+      "selector": "#edition"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "wardrobe-tag",
+  "title": "絮光服裝行｜戲服整燙進度",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>絮光服裝行｜戲服整燙進度</title>\n  <style>\n    body {\n      margin: 0;\n      background: #fdfafd;\n      color: #392538;\n      font: 17px/1.8 serif;\n    }\n    header {\n      padding: 2em 7%;\n      background: #512849;\n      color: white;\n    }\n    header strong {\n      font-size: 1.6em;\n      letter-spacing: .16em;\n    }\n    main {\n      margin: 2rem auto;\n      width: min(90%,57rem);\n    }\n    h1 {\n      font-size: 2em;\n      line-height: 1.3;\n    }\n    form {\n      background: #f2e5ef;\n      padding: 1.6rem;\n      border-left: 5px solid #753464;\n    }\n    .field {\n      display: flex;\n      align-items: center;\n      gap: 1rem;\n      flex-wrap: wrap;\n      font-weight: 700;\n    }\n    input {\n      padding: .5em;\n      border: 1px solid #69365b;\n      font: 1.2em monospace;\n      letter-spacing: .22em;\n      width: 7em;\n    }\n    button {\n      background: #65315b;\n      color: white;\n      border: 0;\n      font: inherit;\n      padding: .5em 1.5em;\n      cursor: pointer;\n    }\n    :focus-visible {\n      outline: 3px solid #135084;\n      outline-offset: 3px;\n    }\n    #result {\n      font-weight: bold;\n      color: #482142;\n      margin-bottom: 0;\n    }\n    h2 {\n      font-size: 1.3em;\n      margin: 2em 0 .5em;\n    }\n    dl {\n      display: grid;\n      grid-template-columns: 5em 1fr;\n      gap: 1em;\n      margin: 0;\n    }\n    dt,dd {\n      padding: .8em 0;\n      border-bottom: 1px solid #c2a5bb;\n      margin: 0;\n    }\n    dt {\n      font-weight: bold;\n      color: #702159;\n    }\n    footer {\n      padding: 1.5rem 7%;\n      border-top: 1px dashed #936084;\n      background: #f2e5ef;\n    }\n  </style>\n</head>\n<body>\n<header><strong>絮光服裝行</strong>　戲服保養部　｜　取件服務</header>\n<main>\n  <h1>我的戲服整燙好了嗎？</h1>\n  <p>送洗或整燙時，櫃檯會交給您一張米色取衣單。請找出右上角紅框裡的四位數字，查詢這批衣物最新的處理進度。</p>\n  <form id=\"search\">\n    <div class=\"field\">\n      <span>取衣單號</span>\n      <input inputmode=\"numeric\" name=\"tag\" maxlength=\"4\" id=\"ticket\" pattern=\"[0-9]{4}\" required>\n      <button id=\"lookup\">查詢進度</button>\n    </div>\n    <p>團體送件請使用整批共用的單號，吊牌上個別服裝的編號只供店內清點。</p>\n    <p id=\"result\" role=\"status\"></p>\n  </form>\n  <h2>進度欄位說明</h2>\n  <dl>\n    <dt>已收件</dt>\n    <dd>櫃檯已核對服裝件數、材質及配件袋。若有鬆脫的亮片或珠飾，師傅會在進入整燙程序前另外標記，避免與其他衣物混在一起。</dd>\n    <dt>分件處理</dt>\n    <dd>外衣、內襯和配件會依材質分開處理。緞面、細褶與立體繡花需要個別整理，同批送件的完成時間以最後一件為準。</dd>\n    <dt>自然晾置</dt>\n    <dd>部分布料完成整理後，會在衣架上靜置一段時間，等裙襬與袖口恢復原本的垂墜感。這時還不能折放或裝進衣箱。</dd>\n    <dt>複核中</dt>\n    <dd>師傅會逐件核對衣標與尺寸，將拆下的腰帶、胸針及花飾放回原有配件袋。需要補釦或縫回飾帶時，會在單據背面註記。</dd>\n    <dt>已可領取</dt>\n    <dd>本批衣物已經套袋並移至前台。請攜帶取衣單到單據上指定的櫃位，核對衣架數量與配件包，再把衣物帶回。</dd>\n    <dt>分批交件</dt>\n    <dd>若送件時已約好分日領取，查詢結果會先列出本次完成的件數。剩下的衣物沿用原單號，請保留櫃檯蓋章後的取衣單。</dd>\n  </dl>\n  <h2>領取前請先準備</h2>\n  <p>長裙與大衣會使用直式防塵套，建議攜帶可以吊掛衣架的長袋。若是團體一次領取十件以上，請先到靠內院的長桌清點，店員會依照角色順序把配件袋分開放好。</p>\n  <p>由其他人代領時，請在取衣單背面寫明代領件數。若取衣單沾濕而無法辨認，請帶著送件時的衣物明細到原收件櫃檯，由值班人員協助比對。</p>\n  <h2>試穿與修改</h2>\n  <p>取件區旁備有兩間試衣室，可在離店前核對褲長、肩線和腰帶位置。整燙服務沿用收件時的衣長，若演出鞋款改變而需要重新調整下襬，請在試穿後另外填寫修改單。</p>\n  <p>週末下午常有團體集中取件，使用試衣室請先向櫃檯領取號碼牌。趕著進場的團隊可以由一位代表先辦點交，其他成員再依序試穿。</p>\n  <h2>整燙完成後的收納</h2>\n  <p>為了讓下襬保持平整，取回後可將防塵套拉鍊打開一半，掛在通風的衣桿上。蓬裙與裙撐分開吊掛，肩線較寬的外套請沿用店內提供的厚肩衣架，等到演出當日再換成便攜式衣架。</p>\n  <p>帶有珠繡的衣物請把配件袋掛在衣架頂端，避免放在裙面上留下壓痕。若需使用巡演衣箱，先按角色分組，再將每組的衣物清單夾在防塵套正面透明袋中，抵達場地後就能直接按照出場順序分發。</p>\n  <p>借用的木衣架與紙製肩托可以在下一次送洗時交還。門市入口右側有回收籃，請將不同尺寸分開放置，方便後場重新整理。</p>\n  <p>淡色布料請與染色飾帶分開保存，下一次送件時再把相同編號的配件放回同一袋即可。</p>\n</main>\n<footer>絮光服裝行　前台取件時間為週二至週日 10:30 至 19:00。週一整理庫房，暫停收件及取衣。</footer>\n<script>\nconst counter = new Map([\n  ['7316', '已可領取，請至二號櫃檯核對四件外衣與一袋腰帶。'],\n  ['7317', '複核中，預計明日下午完成。'],\n  ['7318', '自然晾置，預計週五完成。']\n]);\ndocument.querySelector('#search').onsubmit = function (e) {\n  e.preventDefault();\n  const number = this.elements.tag.value;\n  const reply = counter.get(number);\n  document.getElementById('result').textContent = reply\n    ? number + ' 號' + reply\n    : '未找到這張單據，請核對右上角紅框內的四位數字。';\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-wardrobe-tag",
+      "goal": "輸入取衣單號 7316，查詢戲服是否可以領取。",
+      "steps": [
+        {
+          "selector": "#ticket",
+          "action": "type",
+          "value": "7316",
+          "success": {
+            "kind": "value",
+            "selector": "#ticket",
+            "equals": "7316"
+          }
+        },
+        {
+          "selector": "#lookup",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#result",
+            "includes": "7316 號已可領取"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#result",
+        "includes": "7316 號已可領取"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "missing-label",
+      "selector": "#ticket"
+    }
+  ]
+}

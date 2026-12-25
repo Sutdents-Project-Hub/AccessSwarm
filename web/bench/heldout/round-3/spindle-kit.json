@@ -1,0 +1,51 @@
+{
+  "id": "spindle-kit",
+  "title": "Bench kit | Pinwheel Bindery",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Bench kit | Pinwheel Bindery</title>\n  <style>\n    body {\n      background: #e7ecf6;\n      color: #172a45;\n      font: 1rem/1.65 system-ui;\n      margin: 0;\n    }\n    main {\n      max-width: 65rem;\n      margin: 2em auto;\n      background: white;\n      padding: clamp(1em,4vw,3em);\n      box-shadow: .3em .4em 0 #b9c6de;\n    }\n    header {\n      font: 700 1.1rem monospace;\n      text-transform: uppercase;\n      letter-spacing: .1em;\n      border-block: 2px solid #172a45;\n      padding: .8em 0;\n    }\n    h1 {\n      font-family: Georgia,serif;\n      font-size: clamp(2rem,5vw,3rem);\n      line-height: 1.2;\n    }\n    h2 {\n      font-family: Georgia,serif;\n    }\n    fieldset {\n      padding: 0;\n      border: 0;\n      margin: 1.8em 0;\n      min-width: 0;\n    }\n    legend {\n      font-weight: bold;\n      margin-bottom: .8em;\n    }\n    .kit {\n      display: grid;\n      grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr));\n      gap: 1em;\n    }\n    label {\n      display: block;\n      border: 1px solid #576a86;\n      cursor: pointer;\n      padding: 1.2rem;\n    }\n    label:has(:checked) {\n      background: #e0f1ff;\n      box-shadow: inset 0 0 0 2px #1e5177;\n    }\n    label span {\n      display: block;\n      margin-top: .7em;\n    }\n    input {\n      width: 1.1rem;\n      height: 1.1rem;\n      accent-color: #20496a;\n      vertical-align: middle;\n    }\n    button {\n      background: #193958;\n      color: white;\n      padding: 1em 1.5em;\n      font: bold 1rem system-ui;\n      border: 0;\n      cursor: pointer;\n    }\n    :focus-visible {\n      outline: 3px solid #ae390a;\n      outline-offset: 4px;\n    }\n    #summary {\n      color: #143d63;\n      font-weight: bold;\n    }\n    dt {\n      font-weight: bold;\n      color: #294266;\n    }\n    dd {\n      margin: .25em 0 1.2em;\n    }\n    footer {\n      display: flex;\n      justify-content: space-between;\n      align-items: baseline;\n      gap: 1em;\n      border-top: 1px solid #a0afc6;\n      padding-top: 1em;\n    }\n    #batch {\n      font-size: 8px;\n    }\n  </style>\n</head>\n<body>\n<main>\n  <header>Pinwheel Bindery &nbsp; / &nbsp; Open bench</header>\n  <h1>Pack your binding kit</h1>\n  <p>Making a stitched notebook at the long bench? Set aside the tools you need before you arrive. We keep a tray at each place with a cutting mat, pencil and a scrap board. Add the small items below to your tray.</p>\n  <form id=\"request\">\n    <fieldset>\n      <legend>Choose one or more extras</legend>\n      <div class=\"kit\">\n        <label>\n          <input type=\"checkbox\" id=\"folder\" name=\"extra\" value=\"bone folder\">\n          <strong>Bone folder</strong>\n          <span>A polished, rounded edge for creasing folded sections and smoothing down endpapers. The wide end is useful for working along the spine.</span>\n        </label>\n        <label>\n          <input type=\"checkbox\" id=\"linen\" name=\"extra\" value=\"linen thread card\">\n          <strong>Linen thread card</strong>\n          <span>Two metres of unbleached thread wound onto a flat card. Enough for two short pamphlets or one notebook with four sections.</span>\n        </label>\n        <label>\n          <input type=\"checkbox\" id=\"guide\" name=\"extra\" value=\"punching guide\">\n          <strong>Punching guide</strong>\n          <span>A folded strip with six evenly spaced marks. Lay it inside a section and use the centre line to keep the sewing stations aligned.</span>\n        </label>\n      </div>\n    </fieldset>\n    <button id=\"reserve\" type=\"submit\">Reserve kit at the bench</button>\n    <p id=\"summary\" role=\"status\">No extras reserved yet.</p>\n  </form>\n  <h2>Bring your pages</h2>\n  <p>Cut your paper to size at home or arrive a little early to use the trimming table. For a pocket book, bring sixteen sheets of writing paper and one sheet of heavier stock for the cover. Fold one sample first to make sure the grain follows the spine.</p>\n  <dl>\n    <dt>Check in at the long bench</dt>\n    <dd>Your tray is held until the first break. Show the bench steward your list and take a place near the window if you are matching thread colours. The two end places have extra space for large sheets.</dd>\n    <dt>Set up a clean folding area</dt>\n    <dd>Move the scrap board to the edge of the mat. Work from the centre of each folded sheet out towards the corners. Stack finished sections under the small board to keep the folds flat while you work.</dd>\n    <dt>Match the thread to your paper</dt>\n    <dd>If you bring your own thread, wind a short length around a scrap of cover stock to see how it sits against the colour. You can leave the spare linen card on your tray for the next person.</dd>\n    <dt>Return reusable tools</dt>\n    <dd>At the end of your session, wipe the folder with a dry cloth and put it back in the shallow slot. Return the punching guide flat. Unused pieces of thread can go home with your notebook.</dd>\n    <dt>Leave a note for the next shift</dt>\n    <dd>The tray has a paper slip underneath the mat. Mark any tool that needs cleaning or replacement and put the slip in the wooden box by the press. The evening steward checks the box between sessions.</dd>\n  </dl>\n  <h2>Changing your kit</h2>\n  <p>Tick or clear the items above and reserve the kit again to replace your list before the bench opens. Each place has room for one tray. If two people are working on a joint project, set out the shared supplies at the middle of the bench.</p>\n  <footer><span>Open bench supplies are included in the session.</span><span id=\"batch\">Tray batch PB-42</span></footer>\n</main>\n<script>\ndocument.getElementById('request').addEventListener('submit', function (event) {\n  event.preventDefault();\n  const items = new FormData(this).getAll('extra');\n  const summary = document.getElementById('summary');\n  if (!items.length) {\n    summary.textContent = 'Choose at least one extra before reserving your kit.';\n    return;\n  }\n  const list = new Intl.ListFormat('en', { type: 'conjunction' }).format(items);\n  summary.textContent = 'Kit reserved with ' + list + '.';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-spindle-kit",
+      "goal": "Add a bone folder and a linen thread card to the kit and reserve it at the bench.",
+      "steps": [
+        {
+          "selector": "#folder",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#folder",
+            "equals": true
+          }
+        },
+        {
+          "selector": "#linen",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#linen",
+            "equals": true
+          }
+        },
+        {
+          "selector": "#reserve",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#summary",
+            "includes": "Kit reserved with bone folder and linen thread card"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#summary",
+        "includes": "Kit reserved with bone folder and linen thread card"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "very-small-text",
+      "selector": "#batch"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "proof-cycle",
+  "title": "Issue reminders | Kettlefold Review",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Issue reminders | Kettlefold Review</title>\n  <style>\n    body {\n      background: #fff;\n      color: #242521;\n      width: min(90%,61rem);\n      margin: 2em auto;\n      font: 1.1rem/1.65 Georgia,serif;\n    }\n    header {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: baseline;\n      justify-content: space-between;\n      border-block: 3px solid #242521;\n      padding: .5em 0;\n    }\n    header strong {\n      font: 900 1.7rem Georgia;\n    }\n    h1 {\n      font-size: clamp(2.2rem,6vw,4rem);\n      line-height: 1.1;\n      max-width: 15em;\n    }\n    .lead {\n      font-size: 1.2em;\n      max-width: 42em;\n    }\n    form {\n      padding: 1.4rem;\n      border: 1px solid #45473f;\n      margin: 2em 0;\n      background: white;\n    }\n    fieldset {\n      padding: 0;\n      border: 0;\n      margin: 0;\n    }\n    legend {\n      font-weight: bold;\n      font-size: 1.25em;\n      margin-bottom: .7em;\n    }\n    label {\n      display: block;\n      cursor: pointer;\n      background: #f5f2eb;\n      padding: .9em;\n      margin-bottom: .6em;\n    }\n    input {\n      accent-color: #3e4233;\n      inline-size: 1.2em;\n      block-size: 1.2em;\n      margin-right: .7em;\n    }\n    #cutoff {\n      font: 1rem/1.55 system-ui;\n      color: #b0b3ae;\n      background: #fff;\n    }\n    button {\n      background: #2b3025;\n      color: white;\n      padding: .8em 1.6em;\n      border: 0;\n      cursor: pointer;\n      font: bold 1rem system-ui;\n    }\n    :focus-visible {\n      outline: 3px solid #8d3106;\n      outline-offset: 4px;\n    }\n    #confirmation {\n      font: bold 1rem system-ui;\n      color: #364826;\n    }\n    h2 {\n      border-bottom: 2px solid #292e25;\n      font-size: 1.6em;\n    }\n    section {\n      display: grid;\n      grid-template-columns: repeat(auto-fit,minmax(min(100%,18em),1fr));\n      gap: 1.8em;\n    }\n    h3 {\n      margin: 0;\n      font-size: 1.2em;\n    }\n    footer {\n      padding-top: 1rem;\n      border-top: 1px solid #393932;\n      font-style: italic;\n    }\n  </style>\n</head>\n<body>\n<header><strong>Kettlefold Review</strong><span>Contributors’ desk &nbsp; / &nbsp; Issue 38</span></header>\n<main>\n  <h1>When should we send your proof notes?</h1>\n  <p class=\"lead\">The winter issue is in page layout. Pick a rhythm for the editorial reminders that collect open questions about your piece.</p>\n  <form id=\"reminders\">\n    <fieldset>\n      <legend>Reminder schedule</legend>\n      <label><input type=\"radio\" name=\"schedule\" id=\"weekly\" value=\"Weekly\">Weekly on Wednesday, with all open notes in one message</label>\n      <label><input type=\"radio\" name=\"schedule\" id=\"daily\" value=\"Daily\">Every working day while there are changes to review</label>\n      <label><input type=\"radio\" name=\"schedule\" id=\"off\" value=\"None\">Only send the final approval request</label>\n    </fieldset>\n    <p id=\"cutoff\">Save by noon on Tuesday to receive this week’s digest. Later changes take effect the following week.</p>\n    <button id=\"apply\">Save schedule</button>\n    <p id=\"confirmation\" role=\"status\"></p>\n  </form>\n  <h2>From copy desk to press</h2>\n  <section>\n    <article>\n      <h3>01 / First proofs</h3>\n      <p>Our copy desk returns your manuscript with changes marked in the margin. Check the spelling of names, the order of paragraphs and the short biography that follows the last line.</p>\n      <p>A reminder includes the page number and the first few words of each open query. Resolved comments drop out of the next digest.</p>\n    </article>\n    <article>\n      <h3>02 / Captions</h3>\n      <p>The picture editor groups captions by spread. Compare the credit below each image with the source list you supplied when the piece was accepted.</p>\n      <p>If a credit is split across two lines, check both lines before requesting a correction. The printed index uses the same spelling.</p>\n    </article>\n    <article>\n      <h3>03 / Line endings</h3>\n      <p>After copy changes settle, the designer balances the columns. We may ask for a shorter phrase where a single word would otherwise spill onto the next page.</p>\n      <p>Please mark deliberate breaks in poetry and quotations. These are kept intact even when the surrounding column changes width.</p>\n    </article>\n    <article>\n      <h3>04 / Final sign-off</h3>\n      <p>You will receive one final request regardless of the reminder schedule. It contains the press page, the issue number and the date by which we need your approval.</p>\n      <p>Reply with any remaining production corrections together. The final request stays open until the editor records your decision.</p>\n    </article>\n  </section>\n  <h2>Working on more than one piece?</h2>\n  <p>The schedule covers your contributions to this issue. Notes for a review and a long essay arrive in a single digest, with separate headings and page ranges. Guest editors receive their section reports separately.</p>\n  <p>We pause reminders when the issue goes to press. A new issue starts with its own schedule, so you can choose a different pace for a longer editing round.</p>\n  <h2>While you are away</h2>\n  <p>If you expect to be out of reach for a few days, give your section editor the dates before the next layout round. The desk can collect minor questions into a single set and flag any changes that affect the argument of your piece. Changing the reminder schedule leaves the agreed approval date in place. Your editor can arrange a new date if the production calendar allows it.</p>\n</main>\n<footer>Winter number · Kettlefold Review · Production correspondence</footer>\n<script>\nconst schedules = {\n  Weekly: 'Weekly reminder saved for Wednesday.',\n  Daily: 'Daily reminders saved for working days.',\n  None: 'Only the final approval request will be sent.'\n};\ndocument.forms.reminders.addEventListener('submit', event => {\n  event.preventDefault();\n  const choice = new FormData(event.currentTarget).get('schedule');\n  document.getElementById('confirmation').textContent =\n    schedules[choice] || 'Please choose a reminder schedule.';\n});\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-proof-cycle",
+      "goal": "Choose a weekly proof reminder and save the schedule.",
+      "steps": [
+        {
+          "selector": "#weekly",
+          "action": "space",
+          "success": {
+            "kind": "checked",
+            "selector": "#weekly",
+            "equals": true
+          }
+        },
+        {
+          "selector": "#apply",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#confirmation",
+            "includes": "Weekly reminder saved for Wednesday"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#confirmation",
+        "includes": "Weekly reminder saved for Wednesday"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "low-contrast",
+      "selector": "#cutoff"
+    }
+  ]
+}

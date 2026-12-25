@@ -1,0 +1,56 @@
+{
+  "id": "ink-run",
+  "title": "紙上河印務｜名片加印",
+  "html": "<!doctype html>\n<html lang=\"zh-Hant\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>紙上河印務｜名片加印</title>\n  <style>\n    html {\n      background: #fff9e9;\n      color: #362322;\n      font: 17px/1.8 serif;\n    }\n    body {\n      width: min(92%,56rem);\n      margin: 2em auto;\n    }\n    header {\n      border-bottom: 4px double #763625;\n      padding: .6em 0;\n      display: flex;\n      align-items: center;\n      gap: 1em;\n    }\n    header b {\n      font-size: 1.65em;\n      background: #882d1d;\n      color: #fff9e9;\n      padding: .15em .45em;\n    }\n    .specs {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 2rem;\n    }\n    section {\n      flex: 1 1 20em;\n      min-width: 0;\n    }\n    h1 {\n      font-size: 2em;\n      margin-bottom: .25em;\n    }\n    h2 {\n      font-size: 1.25em;\n      border-bottom: 1px solid #b79576;\n      padding-bottom: .3em;\n    }\n    figure {\n      background: #e9dbc3;\n      padding: 2em 8%;\n      margin: 1em 0;\n    }\n    .card {\n      padding: 2.4em .9em;\n      background: #fffdf7;\n      color: #164536;\n      text-align: center;\n      box-shadow: 3px 4px 6px #58402935;\n    }\n    .card b {\n      font-size: 1.5em;\n      letter-spacing: .22em;\n    }\n    figcaption {\n      margin-top: 1em;\n    }\n    fieldset {\n      border: 1px solid #8c7058;\n      margin: 1.5em 0;\n      padding: 1em;\n    }\n    label {\n      display: block;\n      padding: .25em 0;\n    }\n    #stock {\n      display: flex;\n      justify-content: space-between;\n      padding: .65em .9em;\n      background: white;\n      border: 1px solid #614337;\n      cursor: pointer;\n    }\n    #stock::after {\n      content: \"▾\";\n    }\n    ul {\n      list-style: none;\n      margin: 0;\n      background: white;\n      border: 1px solid #614337;\n      padding: 0;\n    }\n    li {\n      padding: .5em 1em;\n      cursor: pointer;\n    }\n    li:hover,li:focus {\n      background: #f6dbad;\n    }\n    #quote {\n      display: block;\n      padding: .7em 1.2em;\n      text-align: center;\n      background: #802b1a;\n      color: white;\n      cursor: pointer;\n      font-weight: bold;\n    }\n    #answer {\n      color: #194d37;\n      font-weight: 700;\n    }\n    :focus-visible {\n      outline: 3px solid #144a9a;\n      outline-offset: 3px;\n    }\n    footer {\n      border-top: 4px double #763625;\n      margin-top: 1em;\n      padding-top: 1em;\n    }\n  </style>\n</head>\n<body>\n<header><b>紙上河</b><span>小版印務所　／　舊稿再印</span></header>\n<main>\n<h1>名片加印單</h1>\n<p>存稿編號 R-416　・　森丘木作　・　九月定稿</p>\n<div class=\"specs\">\n  <section>\n    <h2>核對留存版面</h2>\n    <figure>\n      <div class=\"card\"><b>森丘木作</b><br>家具訂製　木器養護<br>每週四至週日開放工房</div>\n      <figcaption>正面縮樣，背面留白。成品為橫式 90 × 54 mm，四角直裁。</figcaption>\n    </figure>\n    <p>這份留稿採單面深綠專色印刷，文字與商標一起製版。請先查看縮樣，確認工房開放日期與服務項目都沒有更動，再使用原版加印。</p>\n    <h2>選紙小記</h2>\n    <p><strong>象牙卡</strong>　表面細緻平整，適合線條較細的小圖案，也是上次使用的紙張。</p>\n    <p><strong>雲紋紙</strong>　紙面帶有方向不規則的淺紋，深綠墨色會隨纖維顯出深淺，適合保留手感的設計。</p>\n    <p><strong>暖灰卡</strong>　底色略深，白色的部分會透出原紙色。若要加印白墨，請另開新稿估價。</p>\n  </section>\n  <section>\n    <h2>這次的印製規格</h2>\n    <p id=\"paper\">紙張種類</p>\n    <div id=\"stock\" role=\"combobox\" tabindex=\"0\" aria-labelledby=\"paper\" aria-controls=\"papers\" aria-expanded=\"false\" onclick=\"toggleStock()\">象牙卡</div>\n    <ul id=\"papers\" role=\"listbox\" aria-labelledby=\"paper\" hidden>\n      <li role=\"option\" id=\"ivory\" aria-selected=\"true\" tabindex=\"-1\" onclick=\"choose(this)\">象牙卡</li>\n      <li role=\"option\" id=\"cloud\" aria-selected=\"false\" tabindex=\"-1\" onclick=\"choose(this)\">雲紋紙</li>\n      <li role=\"option\" id=\"grey\" aria-selected=\"false\" tabindex=\"-1\" onclick=\"choose(this)\">暖灰卡</li>\n    </ul>\n    <fieldset>\n      <legend>加印數量</legend>\n      <label><input type=\"radio\" name=\"qty\" value=\"200\" checked> 200 張，分裝兩盒</label>\n      <label><input type=\"radio\" name=\"qty\" value=\"500\"> 500 張，分裝五盒</label>\n    </fieldset>\n    <p>預計收到報價後四個工作天可以取件。若選用的紙款庫存不足，估價單會一併註明到紙日期與可替換的同色紙款。</p>\n    <div id=\"quote\" tabindex=\"0\" role=\"button\" onclick=\"requestQuote()\">沿用原稿，送交估價</div>\n    <p role=\"status\" id=\"answer\"></p>\n    <p>同一筆加印單的紙款與數量會套用到全部盒裝。需將不同紙材分送各分店時，請依紙款分開送件，並在回簽時附上分店別與分裝順序。每盒附一張同批色卡，方便日後比對。</p>\n    <h2>收到估價單之後</h2>\n    <p>可在工房帳本的待確認項目查看紙材費、版費折抵及裁切明細。這一步只索取價格，回簽前都能更改數量。</p>\n    <p>若想先摸看看紙樣，可帶著存稿編號到門市的選紙桌，請值班人員取出同一色系的印樣簿。</p>\n  </section>\n</div>\n</main>\n<footer>紙上河印務所　取件櫃檯週二至週六 11:00 至 18:30 開放，遇連續假期依門市公告調整取件時間，月底最後一個週六盤點休息。</footer>\n<script>\nvar stock = document.getElementById('stock');\nvar papers = document.getElementById('papers');\nfunction toggleStock() {\n  papers.hidden = !papers.hidden;\n  stock.setAttribute('aria-expanded', String(!papers.hidden));\n}\nfunction choose(item) {\n  for (var row of papers.children) {\n    row.setAttribute('aria-selected', String(row === item));\n  }\n  stock.textContent = item.textContent;\n  toggleStock();\n}\nfunction requestQuote() {\n  var qty = document.querySelector('input[name=qty]:checked').value;\n  document.getElementById('answer').textContent = stock.textContent + ' ' + qty + ' 張已送交估價，請至工房帳本查收回覆。';\n}\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-ink-run",
+      "goal": "選擇雲紋紙，保留原稿加印 200 張，將規格送交估價。",
+      "steps": [
+        {
+          "selector": "#stock",
+          "action": "enter",
+          "success": {
+            "kind": "attribute",
+            "selector": "#stock",
+            "name": "aria-expanded",
+            "equals": "true"
+          }
+        },
+        {
+          "selector": "#cloud",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#stock",
+            "includes": "雲紋紙"
+          }
+        },
+        {
+          "selector": "#quote",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#answer",
+            "includes": "雲紋紙 200 張已送交估價"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#answer",
+        "includes": "雲紋紙 200 張已送交估價"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "custom-select",
+      "selector": "#stock"
+    },
+    {
+      "kind": "failed-activation",
+      "selector": "#quote"
+    }
+  ]
+}

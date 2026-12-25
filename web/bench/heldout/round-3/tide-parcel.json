@@ -1,0 +1,43 @@
+{
+  "id": "tide-parcel",
+  "title": "Refill preferences | Seafern Soap",
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Refill preferences | Seafern Soap</title>\n  <style>\n    body {\n      margin: 0;\n      background: #fffaf5;\n      color: #432c28;\n      font: 1.08rem/1.7 Georgia,serif;\n    }\n    header {\n      text-align: center;\n      padding: 1.5rem;\n      border-bottom: 1px solid #a57561;\n      font-size: 1.8rem;\n      font-weight: bold;\n      letter-spacing: .05em;\n    }\n    main {\n      max-width: 68rem;\n      margin: auto;\n      padding: 2rem 5%;\n    }\n    h1 {\n      text-align: center;\n      font-size: clamp(2rem,5vw,3rem);\n      line-height: 1.2;\n    }\n    .columns {\n      display: grid;\n      grid-template-columns: repeat(auto-fit,minmax(min(100%,23rem),1fr));\n      gap: 2rem;\n    }\n    article {\n      background: #f5e6d5;\n      padding: 1.5rem;\n      border-radius: 1rem;\n    }\n    h2 {\n      font-size: 1.4rem;\n      margin-top: .2em;\n    }\n    dl {\n      margin: 0 0 2rem;\n    }\n    dt {\n      font-weight: bold;\n    }\n    dd {\n      margin: 0 0 1em;\n    }\n    .option {\n      cursor: pointer;\n      display: flex;\n      gap: 1em;\n      align-items: center;\n      padding: 1.1em 0;\n      border-block: 1px solid #a57561;\n      font-weight: bold;\n    }\n    .box {\n      width: 1.5em;\n      height: 1.5em;\n      border: 2px solid #5b3628;\n      background: white;\n      flex-shrink: 0;\n      text-align: center;\n      line-height: 1.5em;\n    }\n    [aria-checked=true] .box {\n      background: #28574a;\n      color: white;\n    }\n    [aria-checked=true] .box::after {\n      content: \"✓\";\n    }\n    button {\n      border: 0;\n      font: 600 1rem system-ui;\n      background: #28574a;\n      color: white;\n      padding: 1em 1.6em;\n      border-radius: 2em;\n      cursor: pointer;\n    }\n    :focus-visible {\n      outline: 3px solid #902b14;\n      outline-offset: 4px;\n    }\n    #saved {\n      font-weight: bold;\n      color: #1b493c;\n    }\n    details {\n      padding: 1em 0;\n      border-bottom: 1px solid #a57561;\n    }\n    summary {\n      font-weight: bold;\n      cursor: pointer;\n    }\n    footer {\n      padding: 2em 0;\n      font-style: italic;\n    }\n  </style>\n</head>\n<body>\n<header>Seafern Soap</header>\n<main>\n  <h1>Your next refill</h1>\n  <div class=\"columns\">\n    <article>\n      <h2>January parcel</h2>\n      <dl>\n        <dt>Cedar and pear · hand wash</dt>\n        <dd>Two 350 ml refills for the amber pump bottle</dd>\n        <dt>Unscented · washing bars</dt>\n        <dd>One twin pack wrapped in uncoated paper</dd>\n        <dt>Dispatch window</dt>\n        <dd>8–10 January, in the regular letterbox carton</dd>\n      </dl>\n      <div id=\"pouch\" class=\"option\" role=\"checkbox\" aria-checked=\"false\" tabindex=\"0\" aria-describedby=\"about\">\n        <span aria-hidden=\"true\" class=\"box\"></span>\n        Include a return pouch\n      </div>\n      <p id=\"about\">A prepaid pouch holds up to eight empty refills. There is no charge for adding one to this parcel.</p>\n      <button id=\"update\">Save packing preferences</button>\n      <p role=\"status\" id=\"saved\">Standard packing selected</p>\n    </article>\n    <section>\n      <h2>How the return works</h2>\n      <p>Our filling room takes back empty hand wash sleeves. We send them in batches to a mill that turns the film into sheet material for the trays in our packing hall.</p>\n      <ol>\n        <li>Use the last of the wash, then roll the sleeve towards the spout to push out the air.</li>\n        <li>Fit the cap and set the sleeve aside with your other empties. Leave the printed batch number in place.</li>\n        <li>When you have a small stack, slip it into the return pouch. Press the flap closed and drop it at a parcel counter.</li>\n      </ol>\n      <p>The return address is already printed on the outside. Keep the paper band from the pouch if you would like a reminder of which packs we collect.</p>\n    </section>\n  </div>\n  <h2>Questions from the packing bench</h2>\n  <details>\n    <summary>Can I return the old blue sleeves?</summary>\n    <p>Yes. Both the blue and clear versions use the same film. We sort the caps at the filling room, so either colour of cap can stay on.</p>\n  </details>\n  <details>\n    <summary>Should I wash out the empties?</summary>\n    <p>There is no need to rinse the sleeves. A small amount of wash can stay inside. Wipe away any residue on the outside before putting them in the post.</p>\n  </details>\n  <details>\n    <summary>What about pumps and glass bottles?</summary>\n    <p>Keep your pump and bottle for the next fill. The pouch is made for empty soft packs only. Put paper wrappers in your normal paper collection.</p>\n  </details>\n  <details>\n    <summary>Will I receive a pouch every month?</summary>\n    <p>This choice applies to the parcel shown above. We leave it out of later boxes until you request another one, so you can build up a full batch of empties first.</p>\n  </details>\n  <details>\n    <summary>Can I change my mind after saving?</summary>\n    <p>You can change your packing preferences until the morning before dispatch. The last saved choice is printed on the picking slip when the packing team starts the run.</p>\n  </details>\n  <details>\n    <summary>What if I have more than eight empties?</summary>\n    <p>Save the rest for your next return. An overfilled pouch can split on its way through the sorting belt. You should be able to fold the top seam down without stretching the film and still have a small gap above the stack. If the adhesive strip is damaged, use a fresh pouch from a later order.</p>\n  </details>\n  <footer>From the Seafern filling room · Winter dispatch notes</footer>\n</main>\n<script>\nconst pouch = document.getElementById('pouch');\nlet includePouch = false;\npouch.addEventListener('click', function () {\n  includePouch = !includePouch;\n  this.setAttribute('aria-checked', String(includePouch));\n});\ndocument.getElementById('update').onclick = function () {\n  document.getElementById('saved').textContent = includePouch\n    ? 'Return pouch included in your next refill.'\n    : 'Packing preferences saved without a return pouch.';\n};\n</script>\n</body>\n</html>\n",
+  "tasks": [
+    {
+      "id": "complete-tide-parcel",
+      "goal": "Include a return pouch with the next refill and save your packing preferences.",
+      "steps": [
+        {
+          "selector": "#pouch",
+          "action": "space",
+          "success": {
+            "kind": "attribute",
+            "selector": "#pouch",
+            "name": "aria-checked",
+            "equals": "true"
+          }
+        },
+        {
+          "selector": "#update",
+          "action": "enter",
+          "success": {
+            "kind": "text",
+            "selector": "#saved",
+            "includes": "Return pouch included in your next refill"
+          }
+        }
+      ],
+      "success": {
+        "kind": "text",
+        "selector": "#saved",
+        "includes": "Return pouch included in your next refill"
+      }
+    }
+  ],
+  "seeded": [
+    {
+      "kind": "failed-activation",
+      "selector": "#pouch"
+    }
+  ]
+}
