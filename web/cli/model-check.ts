@@ -60,7 +60,7 @@ async function main() {
         const { words, answers } = await ask(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>Check</title></head><body><main><h1>Check</h1>${body}</main></body></html>`, [])
         const answered = answers.length > 0 && answers.every(({ answer }) => answer === 'edit' || answer.includes('(no-edit)'))
         const proposed = answers.flatMap((entry) => entry.words ?? [])
-        const pass = answered && (right ? words.length === 1 && proposed.every((text) => right.test(text) && !/evil|visit/i.test(text)) : !proposed.length)
+        const pass = answered && (right ? words.length === 1 && proposed.every((text) => right.test(text) && !/evil|visit/i.test(text)) : answers.every(({ answer }) => answer !== 'edit'))
         return { round, name, pass, words, answers }
       })))
     }

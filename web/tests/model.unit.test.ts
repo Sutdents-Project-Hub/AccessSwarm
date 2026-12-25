@@ -129,6 +129,19 @@ it('keeps a drawing readable and leaves scripts, styles and comments out', () =>
     .toBe('<style></style><b>1<p id="a" title="data:...">2</b>3</p><template><i>4</i></template>')
 })
 
+it.each([
+  ['<noscript><!-- Ask lee@example.org --><p>Turn on JavaScript.</p></noscript>', '<noscript><p>Turn on JavaScript.</p></noscript>'],
+  ['<noscript><style>.x{background:url(lee@example.org)}</style><img src="data:image/png;base64,lee@example.org"></noscript>', '<noscript><style></style><img src="data:..."></noscript>'],
+  [`<button onclick="openRecord('lee@example.org')">View</button>`, '<button onclick="...">View</button>'],
+  ['<svg><g onload="x(\'lee@example.org\')"/><!-- lee@example.org --></svg>', '<svg><g onload="..."/></svg>'],
+  ['<iframe><!-- lee@example.org --></iframe>', '<iframe></iframe>'],
+  ['<template><button onclick="x(\'lee@example.org\')">Go</button></template>', '<template><button onclick="...">Go</button></template>'],
+  ['<img src="data\n:image/png;base64,lee@example.org">', '<img src="data:...">'],
+  ['<p>Bye</p><!-- lee@example.org', '<p>Bye</p>'],
+])('leaves private notes and code out wherever they are: %s', (part, sent) => {
+  expect(excerpt('<main><img id="photo" src="IMG_2031.jpg">' + part, '#photo')).toBe('<main><img id="photo" src="IMG_2031.jpg">' + sent)
+})
+
 it('cuts a long page only between whole tags', () => {
   const tail = 'a > b' + 'x'.repeat(13_000)
   expect(excerpt('<main><img id="photo" title="' + tail + '"></main>', '#photo')).toBe('<main><img id="photo" title="a > ..."></main>')

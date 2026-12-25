@@ -107,13 +107,16 @@ const bytes = (text: string) => new TextEncoder().encode(text).length
 const address = /(=\s*)(data:[\w.+-]*\/?[\w.+-]*[;,][^\s>"']*)|data:[\w.+-]*\/?[\w.+-]*[;,][^"'<>]*/gi
 /** A drawing written as text is the only file a model can read. */
 const isDrawing = (value: string) => /^\s*data:image\/svg\+xml/i.test(value) && !/base64/i.test(value) && value.toLowerCase().lastIndexOf('data:') === value.toLowerCase().indexOf('data:')
+/** Browsers skip line breaks and tabs inside an address. */
+const holdsFile = (value: string) => { const plain = value.replace(/[\t\n\r]/g, ''); return /data:/i.test(plain) && !isDrawing(plain) }
 
 /**
- * What a model may see of the page. Scripts, styles and comments stay here: a model may not change them anyway. Embedded
- * files are encoded and may be private, so their whole address is left out.
+ * What a model may see of the page. Scripts, style sheets, the code of event attributes and comments stay here: a model may
+ * not change them anyway. Embedded files are encoded and may be private, so their whole address is left out.
  */
 function forModel(html: string): string {
-  const document = parse(html, { sourceCodeLocationInfo: true })
+  // Without scripting the content of <noscript> is read as elements instead of plain words.
+  const document = parse(html, { sourceCodeLocationInfo: true, scriptingEnabled: false })
   const cuts: { start: number; end: number; text: string }[] = []
   const comments = (parent: T.ParentNode) => {
     for (const node of parent.childNodes) {
@@ -130,7 +133,7 @@ function forModel(html: string): string {
     for (const { name, prefix, value } of element.attrs) {
       const full = prefix ? prefix + ':' + name : name
       const range = place.attrs?.[full] ?? place.attrs?.[full.toLowerCase()]
-      if (range && /data:/i.test(value) && !isDrawing(value)) cuts.push({ start: range.startOffset, end: range.endOffset, text: full + '="data:..."' })
+      if (range && (name.startsWith('on') || holdsFile(value))) cuts.push({ start: range.startOffset, end: range.endOffset, text: full + (name.startsWith('on') ? '="..."' : '="data:..."') })
     }
   }
   let text = ''
@@ -143,7 +146,7 @@ function forModel(html: string): string {
   }
   text += html.slice(from)
   // Whatever the parser dropped or read as plain words.
-  return text.replace(address, (match, equals?: string, bare?: string) => isDrawing(bare ?? match) ? match : (equals ?? '') + 'data:...')
+  return text.replace(/<!--[^]*?(?:-->|$)/g, '').replace(address, (match, equals?: string, bare?: string) => isDrawing(bare ?? match) ? match : (equals ?? '') + 'data:...')
     .replace(/[\w+/=-]{160,}/g, '...')
 }
 
