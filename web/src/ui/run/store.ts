@@ -264,16 +264,22 @@ async function check(request: RunRequest, second?: { previous: RunSession; words
 }
 
 /** After a person adds words, the first run's starting point stays and the fresh check supplies the end. */
-async function joinOutcomes(html: string, first: Outcome, next: Outcome): Promise<Outcome> {
+export async function joinOutcomes(html: string, first: Outcome, next: Outcome): Promise<Outcome> {
   const { unifiedDiff } = await import('../../engine/developer')
   const seen = new Set(next.remaining.map((barrier) => barrier.id))
   const worked = new Set(next.after.flatMap((result) => result.steps.filter((step) => step.pass).map((step) => step.selector)))
   // A second look has less time. What it did not get to again is still in the way.
+  // The second look starts from the repaired page, so it cannot know what a person still has to confirm about those repairs.
+  const known = new Set(next.manualChecks.map((check) => check.code + ' ' + check.selector + ' ' + check.description))
+  const unconfirmed = first.manualChecks.filter((check) => (check.code === 'model-words' || check.code === 'direct-reorder')
+    && !known.has(check.code + ' ' + check.selector + ' ' + check.description))
   const untouched = (barrier: Barrier) => isKeyboardKind(barrier.kind) && !seen.has(barrier.id) && !worked.has(barrier.selector)
   return {
     ...next, diff: unifiedDiff(html, next.html),
     before: first.before, beforeInspection: first.beforeInspection, events: [...first.events, ...next.events],
     remaining: cutShort(next.beforeInspection) ? [...next.remaining, ...first.remaining.filter(untouched)] : next.remaining,
+    manualChecks: [...next.manualChecks, ...unconfirmed],
+    ...(unconfirmed.length && next.verificationStatus === 'passed' && { verificationStatus: 'needs-manual-confirmation' as const }),
   }
 }
 

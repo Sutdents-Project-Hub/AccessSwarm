@@ -21,8 +21,8 @@ const instructions = `Repair one accessibility barrier with small exact HTML edi
 
 Each find is copied from the source without changes, is as short as possible and occurs exactly once in the page. Prefer the start of the tag with its id.
 
-You may add or change only these attributes: alt, role, tabindex, lang, for, class, and any aria- attribute.
-Edits that do anything else are thrown away: adding, removing or renaming elements, changing visible text, scripts, event handlers, style sheets, addresses, or the attributes id, name, type, value, title, placeholder, hidden and disabled.
+You may add or change only these attributes: alt, role, tabindex, lang, for, and any aria- attribute except aria-hidden.
+Edits that do anything else are thrown away: adding, removing or renaming elements, changing visible text, scripts, event handlers, style sheets, addresses, or the attributes id, name, type, value, title, class, placeholder, hidden and disabled, or removing a name, hiding an element or taking it out of the Tab order.
 
 - A picture without alt: describe in a few words what the source itself shows, from its drawing code, caption or nearby text. If it only repeats the text beside it or is plain decoration, use alt="". A file name such as IMG_2031.jpg is not evidence.
 - A field or control without a name: use aria-label, in the language of the page, with words the source supports, such as nearby text or the name attribute.

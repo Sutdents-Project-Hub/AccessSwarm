@@ -82,7 +82,7 @@ export const zhHant: Dictionary = {
   },
   modelFailures: {
     'no-edit': 'GPT 也沒有安全的改法', 'not-allowed': 'GPT 想改的超出我們允許的範圍，所以沒有採用',
-    'too-large': '這一段頁面太長，沒辦法送出', limit: '問 GPT 的次數已經到上限',
+    'too-large': '找不到夠短的段落可以送出', limit: '問 GPT 的次數已經到上限',
     'rate-limit': '一下子問 GPT 太多次，請過一分鐘再試', timeout: 'GPT 太久沒有回答',
     refusal: 'GPT 拒絕回答', unavailable: '連不上 GPT',
   },

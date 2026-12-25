@@ -4,7 +4,8 @@ import { meteredModel } from '../cli/model'
 import { applyEdits, excerpt, wordsAdded } from '../src/engine/model'
 import { runSwarm } from '../src/engine/coordinator'
 import { maxProposalBytes } from '../src/engine/contracts'
-import type { ModelProposal, Task } from '../src/engine/contracts'
+import type { ModelProposal, Outcome, Task } from '../src/engine/contracts'
+import { joinOutcomes } from '../src/ui/run/store'
 
 const source = '<main><div id="offer" tabindex="0">Offer</div></main>'
 const proposal: ModelProposal = {
@@ -61,13 +62,59 @@ it('leaves the bytes of a photo out and keeps the tag around it editable', () =>
   expect(applyEdits(page, [{ find: 'src="data:image/png;base64,..."', replace: 'src="data:image/png;base64,..." alt="Team"' }])).toBeUndefined()
 })
 
-it('names the words a model added for assistive technology', () => {
-  const page = '<main><img id="a"><img id="b" alt="Old"><button aria-label="Close">x</button></main>'
+it('names the words a model added, on the element that carries them', () => {
+  const page = '<main><img id="a"><img id="b" alt="Old"><button id="c" aria-label="Close">x</button><p id="d">Send</p></main>'
+  const added = (from: string, to: string) => wordsAdded(page, page.replace(from, to))
   expect(wordsAdded(page, page)).toEqual([])
-  expect(wordsAdded(page, page.replace('<img id="a">', '<img id="a" alt="A red boat">'))).toEqual(['A red boat'])
-  expect(wordsAdded(page, page.replace('<img id="a">', '<img id="a" alt="">'))).toEqual([''])
-  expect(wordsAdded(page, page.replace('alt="Old"', 'alt="New"'))).toEqual(['New'])
-  expect(wordsAdded(page, page.replace('<button', '<button tabindex="0"'))).toEqual([])
+  expect(added('<img id="a">', '<img id="a" alt="A red boat">')).toEqual([{ selector: '#a', words: 'A red boat' }])
+  expect(added('<img id="a">', '<img id="a" alt="">')).toEqual([{ selector: '#a', words: '' }])
+  expect(added('alt="Old"', 'alt="New"')).toEqual([{ selector: '#b', words: 'New' }])
+  expect(added('<button', '<button tabindex="0"')).toEqual([])
+  // Words that were already elsewhere on the page are still new here.
+  expect(added('<img id="a">', '<img id="a" alt="Close">')).toEqual([{ selector: '#a', words: 'Close' }])
+  expect(added('<img id="a">', '<img id="a" aria-labelledby="d">')).toEqual([{ selector: '#a', words: 'Send' }])
+  expect(added('aria-label="Close"', 'aria-label="Close" aria-braillelabel="Go"')).toEqual([{ selector: '#c', words: 'Go' }])
+  // Only a picture can be marked as decoration.
+  expect(added('<p id="d">', '<p id="d" aria-label="">')).toEqual([])
+})
+
+it('refuses to hide an element or to take a name from it', () => {
+  const page = '<main><img id="a" src="a.png"><button id="c" aria-label="Close">x</button><img id="b" alt="Old"></main>'
+  const edit = (find: string, replace: string) => applyEdits(page, [{ find, replace }])
+  expect(edit(' aria-label="Close"', '')).toBeUndefined()
+  expect(edit('alt="Old"', 'alt=""')).toBeUndefined()
+  expect(edit('<img id="a"', '<img id="a" aria-hidden="true"')).toBeUndefined()
+  expect(edit('<img id="a"', '<img id="a" role="presentation"')).toBeUndefined()
+  expect(edit('<img id="a"', '<img id="a" class="hide"')).toBeUndefined()
+  expect(edit('<button id="c"', '<button id="c" tabindex="-1"')).toBeUndefined()
+  expect(edit('<img id="a"', '<img id="a" alt="A boat"')).toContain('alt="A boat"')
+})
+
+const encoded = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFgAI/UZfZdgAAAABJRU5ErkJggg=='
+it.each([
+  ['src="data:image/png;base64,' + encoded + '"'], ['src="data:image/png;BASE64,' + encoded + '"'], ["src='data:image/png;charset=utf-8;base64," + encoded + "'"],
+  ['src="data:image/png;base64,' + encoded.slice(0, 40) + '\n  ' + encoded.slice(40) + '"'], ['src=data:image/png;base64,' + encoded],
+  ['style="background:url(data:image/jpeg;base64,' + encoded + ')"'], ['src="data:image/png,%89PNG' + encoded + '"'],
+])('never sends an encoded photo: %s', (attribute) => {
+  const part = excerpt('<main><img id="photo" ' + attribute + '><p>Our team.</p></main>', '#photo')!
+  expect(part).toContain('<img id="photo" ')
+  expect(part).toContain('<p>Our team.</p>')
+  for (let at = 0; at + 8 <= encoded.length; at += 8) expect(part).not.toContain(encoded.slice(at, at + 8))
+})
+
+it('keeps a drawing readable and removes encoded data from a script', () => {
+  const drawing = `<img id="boat" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 2'/%3E%3C/svg%3E">`
+  expect(excerpt(drawing, '#boat')).toBe(drawing)
+  expect(excerpt('<img id="a"><script>const photo = "' + encoded.repeat(3) + '"</script>', '#a')).toBe('<img id="a"><script>const photo = "..."</script>')
+})
+
+it('cuts a long page only between whole tags', () => {
+  const tail = 'a > b' + 'x'.repeat(13_000)
+  expect(excerpt('<main><img id="photo" title="' + tail + '"></main>', '#photo')).toBe('<main><img id="photo" title="a > ..."></main>')
+  const spaced = 'a > b' + ' x'.repeat(7_000)
+  // The element itself does not fit, so nothing is sent.
+  expect(excerpt('<main><img id="photo" title="' + spaced + '"></main>', '#photo')).toBeUndefined()
+  expect(excerpt('<main><img id="photo"><p title="' + spaced + '"></p></main>', '#photo')).toBe('<main><img id="photo">')
 })
 
 it.each([['A red boat', 'Words from the model: A red boat'], ['', 'Words from the model: ']])(
@@ -148,4 +195,15 @@ it('caps a page at six model calls and handles unobserved provider failures with
   expect(JSON.stringify(outcome.events)).not.toContain('sensitive upstream text')
   expect(outcome.remaining).toHaveLength(7)
   expect(outcome.events.some((event) => event.type === 'developer.skipped' && event.data.reason.includes('limit'))).toBe(true)
+})
+
+it('keeps unconfirmed words of a model when a person describes another picture', async () => {
+  const inspection = { controls: [], order: [], forms: [], issues: [] }
+  const outcome = (more: Partial<Outcome>) => ({ html: '<main></main>', events: [], before: [], after: [], remaining: [], manualChecks: [],
+    beforeInspection: inspection, afterInspection: inspection, verificationStatus: 'passed', ...more }) as unknown as Outcome
+  const check = { reason: 'uncertain' as const, code: 'model-words' as const, selector: '#one', description: 'Words from the model: Boat' }
+  const joined = await joinOutcomes('<main></main>', outcome({ manualChecks: [check], verificationStatus: 'needs-manual-confirmation' }), outcome({}))
+  expect(joined.manualChecks).toEqual([check])
+  expect(joined.verificationStatus).toBe('needs-manual-confirmation')
+  expect((await joinOutcomes('<main></main>', outcome({}), outcome({}))).verificationStatus).toBe('passed')
 })

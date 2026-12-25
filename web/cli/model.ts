@@ -12,7 +12,9 @@ export function configuredModel(enabled: boolean, limit: number) {
   if (existsSync('.env.local')) process.loadEnvFile('.env.local')
   if (!process.env.OPENAI_API_KEY) return
   const model = process.env.OPENAI_MODEL || defaultModel
-  return meteredModel(model, limit, createProposalHandler({ model, credential: process.env.OPENAI_API_KEY }))
+  return meteredModel(model, limit, createProposalHandler({ model, credential: process.env.OPENAI_API_KEY,
+    // The spending cap is the limit here. The limit per minute protects a public server.
+    limitPerMinute: Infinity }))
 }
 
 export function meteredModel(model: string, limit: number, handler: (request: Request) => Promise<Response>) {

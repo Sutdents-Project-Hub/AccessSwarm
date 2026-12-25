@@ -1,0 +1,577 @@
+{
+  "date": "2026-12-25",
+  "passed": 25,
+  "total": 25,
+  "elapsedMs": 70062,
+  "model": "gpt-6.2-sol",
+  "calls": 37,
+  "usage": {
+    "inputTokens": 43479,
+    "cachedTokens": 8592,
+    "outputTokens": 1387,
+    "reasoningTokens": 0
+  },
+  "estimatedUsd": 0.100828,
+  "maxCostUsd": 1,
+  "reservedUsd": 0.100828,
+  "missingUsage": 0,
+  "budgetSkips": 0,
+  "status": "attempted",
+  "checks": [
+    {
+      "round": 1,
+      "name": "drawn picture",
+      "pass": true,
+      "words": [
+        "Sailboat with an orange hull and a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Sailboat with an orange hull and a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "name": "drawn picture",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "drawn picture",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail on blue water"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail on blue water"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "drawn picture",
+      "pass": true,
+      "words": [
+        "Sailboat with a white sail and orange hull"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Sailboat with a white sail and orange hull"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "name": "drawn picture",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "city-form",
+      "status": "needs-manual-confirmation",
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #cross-street",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "status": "failed",
+      "words": [],
+      "answers": [
+        {
+          "barrier": "unreachable-control #tour",
+          "answer": "edit",
+          "accepted": false,
+          "words": []
+        },
+        {
+          "barrier": "unreachable-control #tour",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "id": "library-renewals",
+      "status": "failed",
+      "words": [],
+      "answers": [
+        {
+          "barrier": "colour-only-status #st-1",
+          "answer": "Model proposal failed (no-edit)."
+        },
+        {
+          "barrier": "colour-only-status #st-2",
+          "answer": "Model proposal failed (no-edit)."
+        },
+        {
+          "barrier": "colour-only-status #st-3",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "id": "museum-audio-guide",
+      "status": "needs-manual-confirmation",
+      "words": [
+        "Lighthouse casting a beam into the night",
+        "Brass astrolabe with concentric rings and a diagonal pointer",
+        "Orange and white lifeboat on blue waves"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #img-lighthouse",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Lighthouse casting a beam into the night"
+          ]
+        },
+        {
+          "barrier": "missing-alt #img-astrolabe",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Brass astrolabe with concentric rings and a diagonal pointer"
+          ]
+        },
+        {
+          "barrier": "missing-alt #img-lifeboat",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange and white lifeboat on blue waves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parent-teacher-meeting",
+      "status": "needs-manual-confirmation",
+      "words": [
+        "澄嶼高級中學校徽"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #school-crest",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "澄嶼高級中學校徽"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beekeepers-honey-show",
+      "status": "needs-manual-confirmation",
+      "words": [
+        "Honey jar beside a red prize rosette"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #last-winner",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Honey jar beside a red prize rosette"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old-street-lost-property",
+      "status": "failed",
+      "words": [],
+      "answers": [
+        {
+          "barrier": "focus-trap #claim-name",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    }
+  ]
+}

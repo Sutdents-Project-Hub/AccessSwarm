@@ -85,7 +85,7 @@ export const en = {
   },
   modelFailures: {
     'no-edit': 'GPT had no safe change to suggest', 'not-allowed': 'GPT wanted to change more than we allow, so we did not use it',
-    'too-large': 'This part of the page is too long to send', limit: 'We already asked GPT as often as we allow',
+    'too-large': 'We could not find a part of the page short enough to send', limit: 'We already asked GPT as often as we allow',
     'rate-limit': 'Too many questions to GPT at once. Try again in a minute', timeout: 'GPT took too long to answer',
     refusal: 'GPT declined to answer', unavailable: 'We could not reach GPT',
   } as Record<string, string>,
