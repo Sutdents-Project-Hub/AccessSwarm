@@ -141,7 +141,8 @@ Read [deployment.md](../docs/deployment.md) about costs, limits and what is sent
 
 The CLI and benchmark use the model only with `--model`. A local file also needs
 `--consent`. `--max-cost-usd` caps the estimated spend. `pnpm model:check` runs
-three fixed repairs against the live API. Only fake providers have been tested.
+five fixed pages against the live API and costs about US$0.007. See the
+[results](../docs/evaluation.md#repairs-by-a-language-model).
 
 `pnpm hermes:sync run.json` uses the local
 [Hermes Kanban CLI](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/kanban.md)

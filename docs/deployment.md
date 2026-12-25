@@ -24,21 +24,22 @@ can be called by anyone, including clients that omit Origin.
 
 `pnpm dev` and `pnpm exec vite preview` route POST `/api/propose` to the same
 Web Request handler as Vercel. The function has a 75-second execution allowance.
-It accepts 12 KiB of source within a 32 KiB JSON body, requires explicit consent,
+It accepts 12 KiB of source within a 32 KiB JSON body. A longer page is cut to the
+part around the barrier, and encoded photos are left out. It requires explicit consent,
 rejects other origins when supplied and permits eight valid requests per instance
 per minute. The upstream deadline is 60 seconds. Requests use low reasoning effort,
 a 4,096-token output budget and [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
-It sends the current source, one finding and optional review feedback.
+It sends that source, one finding and optional review feedback.
 Obtain explicit approval for each imported page. Never submit sensitive material.
 `store: false` disables response storage. [Abuse monitoring logs](https://developers.openai.com/api/docs/guides/your-data)
 can still retain content for up to 30 days, or longer where the law requires it. Local run reports and patches can
 contain source. Review edits and behavior before using or distributing the result.
 
-`pnpm model:check` runs three fixed label repairs against the live API when a
-key is present. It reports accepted cases, elapsed time, token counts and
-estimated USD. This is a paid operation. Without a key it reports not run.
-Only fake-provider tests have been performed. Live model behavior and the
-deployment remain unverified.
+`pnpm model:check` asks the live API about five fixed pages when a key is present.
+It reports each answer, elapsed time, token counts and estimated USD, about
+US$0.007 per run. Without a key it reports not run. See the
+[results](evaluation.md#repairs-by-a-language-model). The hosted function has not
+been tested.
 
 Remove the key to disable the endpoint. To roll back, promote the previous
 deployment in Vercel. There is no application database to migrate.

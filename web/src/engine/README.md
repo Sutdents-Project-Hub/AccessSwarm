@@ -151,6 +151,11 @@ protected attributes. Protected attributes include everything that loads or
 links to another address, such as `src`, `srcset`, `poster`, `background`,
 `ping` and `url(` in a style, and everything that hides content. Human review before exporting or using code is still necessary.
 
+A page over 12 KiB is cut to whole tags around the element, and encoded photos are
+left out. Edits are still matched against the full page. A model that declines
+answers `{ error: 'no-edit' }`. Words it writes for assistive technology add a manual
+check with the code `model-words`, so the run is never `passed` on them alone.
+
 The engine tries up to three rules, then at most two model calls per card
 and six calls per run. It sends the actual review reason and a failed
 step when available. A later rule reconsideration uses attempt 4 or 6.
@@ -166,7 +171,7 @@ pnpm bench --set development --model --max-cost-usd 1
 pnpm model:check
 ```
 
-Only the last three commands opt into paid proposals. The three-case check
+Only the last three commands opt into paid proposals. The five-case check
 uses only fixed local examples. See [deployment](../../../docs/deployment.md)
 for credentials and data handling. The CLI reports estimates at standard
 input/output rates, without cache discounts. A missing usage record holds

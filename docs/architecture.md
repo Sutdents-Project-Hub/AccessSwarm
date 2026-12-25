@@ -307,10 +307,11 @@ The in-app board uses five of the states in the [Hermes Agent](https://github.co
 
 The optional Developer adapter uses the Responses API with strict JSON,
 a 12 KiB source limit and at most six calls per run. It requires explicit
-consent, tries built-in rules first and sends only the active source, one
+consent, tries built-in rules first and sends only the source around one
 finding and any review feedback. Unique exact edits undergo schema and
 structural checks followed by the same independent review. Provider errors,
-limits and invalid edits hand the card to a person. See [deployment](deployment.md)
+limits, invalid edits and a model that declines hand the card to a person. Words
+that a model writes for assistive technology always wait for a person as well. See [deployment](deployment.md)
 for server-only settings, costs and retention, and the
 [engine API](../web/src/engine/README.md) for event and CLI contracts.
 

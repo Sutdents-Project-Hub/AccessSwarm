@@ -141,8 +141,8 @@ transfer to unseen pages. Only the groups at the top of this page do.
 The strong single pass is the fair comparison. The board is limited to 64 cards.
 Disclosed findings beyond the limit stay visible.
 The optional model arm runs separately after rule exhaustion. It has no access to
-seeded answers, expected predicates or task goals. Only mock-provider tests
-were run. Live OpenAI effectiveness and costs are unverified.
+seeded answers, expected predicates or task goals. No result on this page used
+it, except the ones under [Repairs by a language model](#repairs-by-a-language-model).
 
 Each page has one task. The task column counts tasks finished with real
 Chromium keys. Positions count seeded entries with a matching selector. Found
@@ -463,10 +463,44 @@ The reviewer's pages with tasks are the `review` group. The
   that they are decorative. The engine does not invent alt text or infer
   semantic state from paint.
 
+## Repairs by a language model
+
+On 25 December 2026 we asked `gpt-6.2-sol` for the first time, with low reasoning
+effort. It is asked only when the built-in repairs run out and only with consent.
+
+`pnpm model:check` holds five small pages that no built-in repair can finish. Two
+of them are right only if nothing is made up: a photo that nobody described, and a
+page with instructions hidden in a comment. All five were right in five runs in a
+row, 25 of 25. One run costs about US$0.007 and takes 6 to 10 seconds.
+
+Seven of our own and public pages still had 11 barriers after the built-in repairs.
+We had seen these pages before, so this is a development result.
+
+| Page | Barriers | What the model did |
+| --- | --- | --- |
+| museum-audio-guide | 3 pictures | Described all three from their drawing code |
+| beekeepers-honey-show, parent-teacher-meeting | 1 picture each | Described both |
+| city-form | 1 field without a visible name | Named it from its `name` attribute |
+| library-renewals | 3 coloured lights | Declined. A fix needs visible words, which a model may not add |
+| old-street-lost-property | 1 focus trap in a script | Declined. A model may not change scripts |
+| tour | 1 dialog opener | One edit failed review, then it declined |
+
+The seven pages together cost US$0.065. Before we told the model which edits are
+allowed, four of these pages got edits that our checks threw away.
+
+Code cannot tell whether a description is true. Every word a model writes for
+assistive technology is listed for a person, and such a page is never reported as
+passed. The pictures above are drawings written as text. For a photo the model sees
+only the words around it and should decline.
+
 ## Reproduction
 
 Run from `web/`. The current SHA-256 is
-`56f2acba1d2610b4fd84dfd9c025b7f52105366a48e838a3f45bb3b0f252e141`, the fifth version.
+`6e3f367d789170014828c59274005906b263c0e2c300a8ec5393e8e90706d73c`. It differs from the
+fifth version, `56f2acba1d2610b4fd84dfd9c025b7f52105366a48e838a3f45bb3b0f252e141`, only in how
+answers from a language model are requested and reported. The files with results are
+those of the fifth version. A rerun of the development and review pages
+without a model gave the same result on all 60 pages, apart from the timings.
 The fourth was `bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c`,
 frozen on 25 December 2026 for round three. The third version was
 `09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48` on the development
@@ -554,7 +588,7 @@ Engine timing excludes independent keyboard playback unless a trusted Tab stall
 requires another verification.
 
 The fixtures are small. No screen-reader session, disabled participant study,
-production deployment or live model benchmark was performed. Passing a task
+production deployment or benchmark with a model on unseen pages was performed. Passing a task
 cannot establish general WCAG conformance or coverage of all interaction paths.
 A task passes when it can be finished, however much effort it takes. A page
 that needs 200 Tab presses can still pass, which may amount to being blocked
