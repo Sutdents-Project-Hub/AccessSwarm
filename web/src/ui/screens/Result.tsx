@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, RotateCcw, TriangleAlert, X } from 'lucide-react'
+import { BadgeCheck, Check, Crosshair, Download, FileDown, Footprints, Hand, Play, RotateCcw, Sparkles, TriangleAlert, X } from 'lucide-react'
 import { useText } from '../../i18n'
 import type { Barrier, BarrierKind, ManualCheck, Outcome, Step, TaskResult } from '../../engine/contracts'
 import { lookupSite } from '../../sites'
@@ -269,7 +269,7 @@ function Words({ session, outcome, barriers, show }: { session: RunSession; outc
 interface Entry {
   key: string; kind: BarrierKind; selector?: string
   /** On its own: a title, a line and sometimes the page's own error message or a note. */
-  title: string; line: string; detail?: string; note?: string; parts?: string[]
+  title: string; line: string; detail?: string; detailLang?: 'en'; note?: string; parts?: string[]
   /** Together with others: what they share, and the one name that tells this entry apart. */
   group: string; shared?: string; name: string
 }
@@ -283,7 +283,7 @@ function Entries({ entries, show, className = '' }: { entries: Entry[]; show?: (
   const find = ({ selector }: Entry) => show && selector && <button type="button" className="button button-quiet" onClick={() => show(selector)}><Crosshair aria-hidden="true"/>{t.result.show}</button>
   return <ul>{[...groups].flatMap(([title, group]) => group.length < crowd
     ? group.map((entry) => <li key={entry.key} className={'item ' + className}><BarrierPicture kind={entry.kind}/>
-      <div><strong>{entry.title}</strong><p>{entry.line}</p>{entry.detail && <p className="hint" lang="en">{entry.detail}</p>}
+      <div><strong>{entry.title}</strong><p>{entry.line}</p>{entry.detail && <p className="hint" lang={entry.detailLang}>{entry.detail}</p>}
         {!!entry.parts?.length && <ul className="plain">{entry.parts.map((part) => <li key={part}>{part}</li>)}</ul>}{find(entry)}</div>
       {entry.note && <small>{entry.note}</small>}</li>)
     : [<li key={title} className="item"><BarrierPicture kind={group[0].kind}/>
@@ -337,6 +337,9 @@ export default function Result({ id }: { id: string }) {
   const notTried = outcome.remaining.filter((barrier) => barrier.kind !== 'missing-alt' && late.has(barrier.id))
   const left = outcome.remaining.filter((barrier) => barrier.kind !== 'missing-alt' && !late.has(barrier.id))
   const open = left.length + notTried.length
+  // Whoever agreed to ask GPT also hears why it did not help.
+  const remains = new Set(outcome.remaining.map((barrier) => barrier.id))
+  const unhelped = cards.filter((card) => remains.has(card.id) && card.reason?.type === 'model-failed').map((card) => reasonText(t, card.reason))
   const notices = [...new Set(outcome.effort?.flatMap((entry) => entry.notice ?? []))]
   const remaining = new Set(outcome.remaining.map((barrier) => barrier.id))
   const fixed = cards.filter((card) => !remaining.has(card.id))
@@ -368,7 +371,7 @@ export default function Result({ id }: { id: string }) {
   }
   const personEntry = ({ check, parts }: { check: ManualCheck; parts: string[] }, index: number): Entry => {
     const { title, line, detail, fromPage } = personText(t, check)
-    return { key: 'check-' + index, kind: 'axe', selector: check.selector, title, line, detail, parts, ...(fromPage ? { group: line, name: title } : { group: title, shared: line, name: detail ?? check.selector ?? check.description }) }
+    return { key: 'check-' + index, kind: 'axe', selector: check.selector, title, line, detail, ...(check.code === 'script-error' && { detailLang: 'en' as const }), parts, ...(fromPage ? { group: line, name: title } : { group: title, shared: line, name: detail ?? check.selector ?? check.description }) }
   }
   const fixedEntry = (card: Card): Entry => {
     const title = problemTitle(t, card)
@@ -404,6 +407,7 @@ export default function Result({ id }: { id: string }) {
       {own && !untested && tested > 0 && <p className="effort-note"><Hand aria-hidden="true"/>{t.result.unseen}</p>}
       <TaskTwice outcome={outcome} lang={lang}/>
       {notices.map((notice) => <p key={notice} className="effort-note"><Footprints aria-hidden="true"/>{t.result.effort[notice]}</p>)}
+      {[...new Set(unhelped)].map((reason) => <p key={reason} className="effort-note"><Sparkles aria-hidden="true"/>{t.result.unhelped(reason, unhelped.filter((entry) => entry === reason).length)}</p>)}
       {words.length > 0 && <Words session={session} outcome={outcome} barriers={words} show={show}/>}
       {people > 0 && <section className="group group-people"><h2>{t.result.peopleTitle}</h2><p>{t.result.peopleLine}</p>
         <Entries entries={judged.map(personEntry)} show={show}/></section>}

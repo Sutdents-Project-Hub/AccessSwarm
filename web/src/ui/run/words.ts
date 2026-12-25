@@ -5,7 +5,7 @@ import type { LiveCheck, ManualCheck, Reason, Scene } from './types'
 export function reasonText(t: Dictionary, reason: Reason | undefined): string {
   if (!reason) return t.reasons.unchanged
   if (reason.type === 'other') return reason.detail
-  if (reason.type === 'model-failed') return t.reasons['model-failed'](reason.detail)
+  if (reason.type === 'model-failed') return t.modelFailures[reason.detail] ?? t.reasons['model-failed']
   if (reason.type === 'broke') return t.reasons.broke(reason.count)
   if (reason.type === 'new-problems') return t.reasons['new-problems'](reason.count)
   return t.reasons[reason.type]
@@ -35,7 +35,8 @@ export function strategyText(t: Dictionary, strategy: string): string {
 export function personText(t: Dictionary, check: ManualCheck): { title: string; line: string; detail?: string; fromPage?: boolean } {
   const known = check.code ? t.result.peopleCodes[check.code] : check.reason === 'uncertain' ? t.result.peopleMouse : undefined
   if (!known) return { title: check.description, line: t.result.peopleReasons[check.reason] ?? t.result.peopleOther, fromPage: true }
-  const detail = check.code === 'script-error' ? check.description.slice(check.description.indexOf(': ') + 2) : undefined
+  const said = check.description.slice(check.description.indexOf(': ') + 2).trim()
+  const detail = check.code === 'script-error' ? said : check.code === 'model-words' ? (said ? t.result.quoted(said) : t.result.decoration) : undefined
   return { title: known[0], line: known[1], detail }
 }
 
@@ -94,7 +95,7 @@ export function sceneText(t: Dictionary, scene: Scene): string {
     case 'verdict': return scene.pass ? t.lines.pass : t.lines.fail + t.space + reasonText(t, scene.reason)
     case 'return': return t.lines.again((card?.attempts.length ?? 0) + 1)
     case 'accept': return card?.attempts.some((attempt) => attempt.passed) ? t.lines.accepted : t.lines.solved
-    case 'person': return t.lines.person
+    case 'person': return t.lines.person + (card?.reason?.type === 'model-failed' ? t.space + reasonText(t, card.reason) : '')
     case 'words': return t.lines.words(scene.described ?? 0)
     case 'finish': return t.lines.finish(scene.totals?.passed ?? 0, scene.totals?.total ?? 0)
   }

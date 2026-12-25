@@ -16,7 +16,7 @@ export const verificationStatusSchema = z.enum(['passed', 'failed', 'needs-manua
 /** Why a check could not be settled automatically. `reason` stays coarse, `code` names the cause. */
 export const manualCodeSchema = z.enum([
   'external-script', 'external-style', 'embedded-content', 'blocked-request', 'script-error', 'custom-element',
-  'hover-rule', 'unsupported-event', 'page-csp', 'candidate-limit', 'time-budget', 'direct-reorder',
+  'hover-rule', 'unsupported-event', 'page-csp', 'candidate-limit', 'time-budget', 'direct-reorder', 'model-words',
 ])
 export const manualCheckSchema = z.strictObject({
   selector: selector.optional(), description: z.string(),

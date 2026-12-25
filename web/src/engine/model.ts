@@ -1,8 +1,8 @@
 import { parse } from 'parse5'
-import { inputHtml } from './contracts'
+import { inputHtml, maxProposalBytes } from './contracts'
 import type { editsSchema } from './contracts'
 import type { z } from 'zod'
-import { elements, nodeText } from './page/html'
+import { attr, elements, findElement, nodeText } from './page/html'
 
 const linking = ['href', 'src', 'srcset', 'imagesrcset', 'srcdoc', 'action', 'formaction', 'data', 'http-equiv', 'nonce', 'ping', 'background',
   'poster', 'manifest', 'codebase', 'archive', 'cite', 'longdesc', 'profile', 'usemap', 'attributionsrc', 'target', 'download', 'xlink:href', 'is']
@@ -40,4 +40,49 @@ export function applyEdits(html: string, edits: z.infer<typeof editsSchema>['edi
   if (after === html || !inputHtml.safeParse(after).success) return
   if (JSON.stringify(protectedContent(html)) !== JSON.stringify(protectedContent(after))) return
   return after
+}
+
+const bytes = (text: string) => new TextEncoder().encode(text).length
+/** Encoded photos say nothing in text form and would fill the whole request. Drawings written as text stay readable. */
+const photo = /data:[\w/+.-]+;base64,[\w+/=%-]{64,}/g
+
+/**
+ * The part of the page a model gets to see: all of a short page, otherwise what surrounds the element.
+ * Edits are matched against the full page, so an excerpt never limits or loosens that check.
+ */
+export function excerpt(html: string, selector: string): string | undefined {
+  const text = html.replace(photo, (data) => data.slice(0, data.indexOf(',') + 1) + '...')
+  if (bytes(text) <= maxProposalBytes) return text
+  const place = findElement(parse(text, { sourceCodeLocationInfo: true }), selector)?.sourceCodeLocation
+  if (!place) return
+  // More of the page after the element than before it: captions and results usually follow.
+  const cut = (size: number) => {
+    const from = Math.max(0, place.startOffset - Math.floor(size / 3))
+    const to = Math.min(text.length, from + size)
+    // Whole tags only, and never past the element itself.
+    const start = from && text.indexOf('<', from)
+    const end = to === text.length ? to : text.lastIndexOf('>', to) + 1
+    return end > place.startOffset ? text.slice(start, end) : ''
+  }
+  // Characters outside ASCII take up to four bytes.
+  for (let size = maxProposalBytes; size >= maxProposalBytes / 4; size = Math.floor(size * 0.8)) {
+    const part = cut(size)
+    if (part && bytes(part) <= maxProposalBytes) return part
+  }
+}
+
+const spoken = ['alt', 'aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'aria-placeholder']
+/**
+ * Words for assistive technology that a model added or changed. Code cannot tell whether they are true, so a person has to.
+ * An empty entry means that a picture was marked as decoration.
+ */
+export function wordsAdded(before: string, after: string): string[] {
+  const read = (html: string) => elements(parse(html)).flatMap((element) =>
+    spoken.flatMap((name) => { const value = attr(element, name); return value === undefined ? [] : [name + '=' + value] }))
+  const old = read(before)
+  return read(after).filter((entry) => {
+    const at = old.indexOf(entry)
+    if (at >= 0) old.splice(at, 1)
+    return at < 0
+  }).map((entry) => entry.slice(entry.indexOf('=') + 1).trim())
 }

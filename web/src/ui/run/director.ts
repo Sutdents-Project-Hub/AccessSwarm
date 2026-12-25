@@ -42,7 +42,9 @@ export function explain(checks: Attempt['checks'], failing: TaskResult['steps'][
 
 function skipReason(text: string): Reason {
   const model = /^Model (?:proposal failed \((.+)\)|provider unavailable|proposal limit)/i.exec(text)
-  if (model || /^Edits were|^Source or evidence/.test(text)) return { type: 'model-failed', detail: model?.[1] ?? text }
+  if (/^Edits were/.test(text)) return { type: 'model-failed', detail: 'not-allowed' }
+  if (/^Source or evidence/.test(text)) return { type: 'model-failed', detail: 'too-large' }
+  if (model) return { type: 'model-failed', detail: model[1] ?? (/limit/i.test(text) ? 'limit' : 'unavailable') }
   if (/no matching rule|no remaining automatic repair/i.test(text)) return { type: 'no-rule' }
   return { type: 'other', detail: text }
 }

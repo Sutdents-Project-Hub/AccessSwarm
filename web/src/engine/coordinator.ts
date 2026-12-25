@@ -7,7 +7,7 @@ import { defaultTimeBudgetMs, RunStopped, withBudget } from './budget'
 import { proposeBest, proposeRule, unifiedDiff } from './developer'
 import { effortNotes } from './effort'
 import { collectBarriers, explore, replay } from './explorer'
-import { applyEdits } from './model'
+import { applyEdits, excerpt, wordsAdded } from './model'
 import { preparePage } from './page/html'
 import { review } from './reviewer'
 import { hasEvidence, manualChecksFor, verificationStatusFor } from './verification'
@@ -34,7 +34,7 @@ function immutable<T>(value: T): T {
 
 const runCallLimit = 6
 const providerErrors = z.object({ error: z.enum([
-  'timeout', 'rate-limit', 'refusal', 'incomplete', 'invalid-edits', 'unavailable', 'budget', 'disabled',
+  'timeout', 'rate-limit', 'refusal', 'incomplete', 'invalid-edits', 'no-edit', 'unavailable', 'budget', 'disabled',
 ]) })
 
 export interface RunOptions {
@@ -138,10 +138,10 @@ export async function runSwarm(unlimitedPort: PagePort, options: RunOptions): Pr
         if (method !== 'swarm' || !options.model?.consent) return skip('No matching rule remains. Model proposals are disabled.')
         if (retry || call > 2 || modelCalls >= runCallLimit) return skip('Model proposal limit reached.')
         const request = modelProposalSchema.safeParse({
-          source: accepted.html, consent: true, feedback: feedback.get(barrier.id),
+          source: excerpt(accepted.html, barrier.selector), consent: true, feedback: feedback.get(barrier.id),
           barrier: { kind: barrier.kind, selector: barrier.selector, evidence: barrier.evidence },
         })
-        if (!request.success) return skip('Source or evidence exceeds the model input limit (12 KiB source).')
+        if (!request.success) return skip('Source or evidence exceeds the model input limit (12 KiB).')
         calls.set(barrier.id, call)
         modelCalls++
         const { propose } = options.model
@@ -182,6 +182,9 @@ export async function runSwarm(unlimitedPort: PagePort, options: RunOptions): Pr
       if (checked.verdict.pass) {
         accepted = candidate
         if (patch.confirm) confirmations.push({ reason: 'uncertain', code: 'direct-reorder', selector: barrier.selector, description: patch.confirm })
+        for (const words of patch.author === 'model' ? wordsAdded(patch.before, patch.after) : []) {
+          confirmations.push({ reason: 'uncertain', code: 'model-words', selector: barrier.selector, description: 'Words from the model: ' + words })
+        }
         latest = { inspection: checked.inspection, results: checked.results }
         revision++
         transition(barrier, 'done')
