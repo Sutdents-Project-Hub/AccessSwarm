@@ -120,5 +120,4 @@ tbody th { font-weight: 600; min-width: 8rem; }
 }
 @media (min-width: 1060px) {
   .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .versions-new { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

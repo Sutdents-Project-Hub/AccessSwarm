@@ -128,7 +128,7 @@ test('the results open with pages the swarm had never met and repeat what the fi
   await page.goto('/results')
   const cards = page.locator('.versions-new .version')
   await expect(cards.first()).toBeVisible()
-  for (const [place, name] of ['heldout-round-1', 'heldout-round-2', 'others'].entries()) {
+  for (const [place, name] of ['heldout-round-1', 'heldout-round-2', 'others', 'heldout-round-3'].entries()) {
     const { summary } = JSON.parse(readFileSync(new URL('../../bench/results/' + name + '.json', import.meta.url), 'utf8')) as {
       summary: { method: string; keyboardTasksFinished: { numerator: number; denominator: number } }[]
     }
@@ -136,7 +136,7 @@ test('the results open with pages the swarm had never met and repeat what the fi
       .map(({ keyboardTasksFinished: { numerator, denominator } }) => numerator + ' of ' + denominator)
     await expect(cards.nth(place).locator('.score')).toHaveText(scores)
   }
-  await expect(cards.locator('.tag')).toHaveText(['Version 1', 'Version 3', 'Version 3'])
+  await expect(cards.locator('.tag')).toHaveText(['Version 1', 'Version 3', 'Version 3', 'Version 4'])
 })
 
 for (const [name, open] of Object.entries(states)) test(name + ' is usable at 200% and 400% zoom', async ({ page }) => {
