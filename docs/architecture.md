@@ -86,7 +86,9 @@ an attempt can end early only when nothing it started is still pending.
 **Walking.** `walker.ts` is the only description of how to reach a control. The
 page agent drives it with events and the CLI drives it with a real keyboard.
 It presses Tab, uses arrow keys inside radio groups and widgets, and allows
-the several inner stops of a native date field. When Tab goes in a circle it
+the several inner stops of a native date field. In a grid the arrows follow rows
+and columns, elsewhere the reading order. A group of like controls with a single
+Tab stop counts as a widget even without a role. When Tab goes in a circle it
 presses Escape and then Tab at each stop. This happens on every page and for
 every method. Getting out counts only if visible text near the field says how
 (WCAG 2.1.2). If that text tells people to press Escape and then Tab, the walk

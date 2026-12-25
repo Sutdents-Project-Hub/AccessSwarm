@@ -276,8 +276,10 @@ the author gave them, so 14 of 16 count as removed although every task is finish
 
 ### Corrections in the fifth version
 
-All four faults were found on 25 December 2026, in round three or while looking into
-it. New browser tests cover them.
+The first four faults were found on 25 December 2026, in round three or while looking
+into it. A separate review of those corrections then tried 14 ordinary pages. It showed
+that the first new rule changed widgets that already worked, so the others below were
+added before this version was finished. New browser tests cover all of them.
 
 - **A native control outside the Tab order stayed there.** A page can take a button,
   link or file field out of the Tab order with `tabindex="-1"`. We found such controls
@@ -293,8 +295,25 @@ it. New browser tests cover them.
   control does. It then reported a barrier that was not there. *Now:* the pointer
   leaves the old control first. For the same reason, taking focus no longer scrolls
   the page, and losing focus is no longer an effect that a key has to repeat.
-- **A read-only field counted as a control without effect.** Clicking one does
-  nothing on any page. *Now:* the check only asks whether Tab reaches it.
+- **A read-only field counted as a control without effect.** *Now:* if it has no
+  handler of its own, or its click only selects the text as Tab does, the check asks
+  whether Tab reaches it. Any other click that shows no result is still left to a person.
+- **Widgets with one Tab stop were taken for unreachable controls.** In seat plans, date
+  grids, carousels and menu bars, Tab enters once and the arrow keys do the rest. Our walk
+  tried right and then down, and only inside a few kinds of widget. *Now:* it moves towards the
+  control by row and column, or by reading order, in all four directions, and it recognises
+  such a group by its single Tab stop.
+- **A combobox lost its first option.** When the arrow key had already pointed out the
+  right option, the check pressed it once more and chose the next one. It then reported a
+  barrier on a combobox that worked. This is one of the most common widgets, and the
+  earlier versions got it wrong too.
+- **Deliberately skipped targets were put in the Tab order.** This concerned headings
+  that a skip link jumps to, the picture link of a card whose title goes to the same
+  page, and buttons beside a field that only change its value. *Now:* they are left alone.
+- **A popover opened without being noticed.** The browser changes neither text nor
+  attributes when it shows one. *Now:* an open popover counts as a result, so a field that
+  opens one only with the mouse is repaired.
+- **Space is the key for radio buttons and switches** that a page builds on its own. The check pressed Enter.
 
 ### Corrections in the fourth version
 
@@ -535,4 +554,4 @@ for someone using a switch device. Each result therefore records the key presses
 and focus stops of every task before and after the repairs, and a clear increase
 is shown as a reminder. No page in these groups needed more keys after a repair
 to finish a task that already worked. We do not check whether focus moves in a
-sensible order.
+sensible order, or where it goes when a window made by the page closes.
