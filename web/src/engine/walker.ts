@@ -1,6 +1,6 @@
 import type { Position, StepResult } from './contracts'
 
-export type ArrowKey = 'ArrowRight' | 'ArrowDown'
+export type ArrowKey = NonNullable<Position['arrows']>
 type Trap = NonNullable<StepResult['trap']>
 
 /** Presses keys on a page. One version sends events inside the preview, the other uses a real keyboard. */
@@ -16,6 +16,11 @@ export interface Walker {
 }
 
 export interface Walk { path: string[]; keys: number; trap?: Trap }
+
+const across: Record<ArrowKey, ArrowKey> = { ArrowRight: 'ArrowDown', ArrowDown: 'ArrowRight', ArrowLeft: 'ArrowUp', ArrowUp: 'ArrowLeft' }
+const back: Record<ArrowKey, ArrowKey> = { ArrowRight: 'ArrowLeft', ArrowLeft: 'ArrowRight', ArrowDown: 'ArrowUp', ArrowUp: 'ArrowDown' }
+/** Towards the control first. Widgets differ in which arrows they answer, and right-to-left pages swap two of them. */
+const waysFrom = (key: ArrowKey) => [key, across[key], back[key], back[across[key]]]
 
 /** A date field or a component holds several stops of its own, which the document reports as one. */
 const innerStops = 30
@@ -42,16 +47,14 @@ export async function walkToControl(walker: Walker, log: Walk): Promise<boolean>
   }
   async function useArrows(first: ArrowKey): Promise<boolean> {
     const passed = new Set<string | null>()
-    let key = first
-    let turned = false
-    for (let count = 0; count < 60 && !here.reached; count++) {
+    let ways = waysFrom(first)
+    for (let count = 0; count < 60 && !here.reached && ways.length; count++) {
       const from = here.current ?? here.active
       if (!here.arrows || passed.has(from)) return false
-      await press(() => walker.arrow(key))
-      if ((here.current ?? here.active) !== from) { passed.add(from); continue }
-      if (turned) return false
-      turned = true
-      key = key === 'ArrowRight' ? 'ArrowDown' : 'ArrowRight'
+      await press(() => walker.arrow(ways[0]))
+      if ((here.current ?? here.active) === from) { ways = ways.slice(1); continue }
+      passed.add(from)
+      if (here.grid && here.arrows) ways = waysFrom(here.arrows)
     }
     return here.reached
   }

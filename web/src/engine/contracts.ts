@@ -112,7 +112,7 @@ export const controlSchema = z.strictObject({
 /** What one press did. `clicks` and `changes` tell a control that acts once from one that acts twice. */
 export const pressSchema = z.strictObject({ pass: z.boolean(), clicks: z.int().nonnegative(), changes: z.int().nonnegative() })
 export const observationSchema = z.strictObject({
-  effects: z.array(z.string()), press: pressSchema.optional(), hover: z.boolean().optional(), manual: z.array(manualCheckSchema).optional(), controls: z.array(controlSchema), interrupted: z.boolean().optional(),
+  effects: z.array(z.string()), press: pressSchema.optional(), hover: z.boolean().optional(), textOnly: z.boolean().optional(), manual: z.array(manualCheckSchema).optional(), controls: z.array(controlSchema), interrupted: z.boolean().optional(),
 })
 /** Where keyboard focus is, in relation to the control a step wants. Shared by the simulated and the real walk. */
 export const positionSchema = z.strictObject({
@@ -120,7 +120,9 @@ export const positionSchema = z.strictObject({
   /** One control with several tab stops of its own, such as a native date field. */
   segmented: z.boolean(), textEntry: z.boolean(),
   /** The arrow key to try first, when the wanted control sits in the same radio group or widget as the focused one. */
-  arrows: z.enum(['ArrowRight', 'ArrowDown']).optional(), current: selector.optional(),
+  arrows: z.enum(['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']).optional(), current: selector.optional(),
+  /** Rows and columns: `arrows` points from here to the wanted cell, so ask again after every move. */
+  grid: z.boolean().optional(),
   /** Visible text beside the focused control says how to leave it. */
   exitHint: z.boolean(),
   /** That text tells people typing in this field to press Escape and then Tab. */

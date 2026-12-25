@@ -172,6 +172,7 @@ let pendingObserver: MutationObserver | undefined
 let previousFocus: Element | null = null
 let previousValues = new Map<Element, string>()
 let previousScroll = ''
+let previousPopovers = new Set<Element>()
 let previousNodes = new WeakMap<Node, Node>()
 const inert = document.implementation.createHTMLDocument('')
 const intents = new Set<string>()
@@ -185,6 +186,11 @@ function values() {
       ? String(element.checked) : element.value
     return [element, value]
   }))
+}
+
+/** The browser keeps this state to itself: no attribute and no text changes when a popover opens. */
+function popovers() {
+  try { return new Set<Element>(query(':popover-open')) } catch { return new Set<Element>() }
 }
 
 function scrollState(): string {
@@ -215,6 +221,7 @@ export function beginEffect() {
   previousFocus = document.activeElement
   previousValues = values()
   previousScroll = scrollState()
+  previousPopovers = popovers()
   remember()
   pendingObserver = new Observer((changes) => records.push(...changes))
   pendingObserver.observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true })
@@ -275,6 +282,10 @@ export function currentEffects(): string[] {
   if (active && active !== previousFocus && active !== document.body) findings.add('focus:' + selectorFor(active))
   for (const [element, value] of values()) {
     if (previousValues.has(element) && value !== previousValues.get(element)) findings.add('value:' + selectorFor(element) + '=' + value)
+  }
+  const shown = popovers()
+  for (const element of new Set([...shown, ...previousPopovers])) {
+    if (shown.has(element) !== previousPopovers.has(element)) findings.add('popover:' + selectorFor(element) + '=' + (shown.has(element) ? 'open' : 'closed'))
   }
   const scroll = scrollState()
   if (scroll !== previousScroll) findings.add('scroll:' + scroll)

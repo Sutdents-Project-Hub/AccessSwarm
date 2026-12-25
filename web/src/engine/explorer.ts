@@ -288,7 +288,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     const state = JSON.stringify(setup.map((step) => step.selector))
     const lookalike = control?.lookalike && state + '\u001f' + control.delegate + '\u001f' + control.lookalike
     if (lookalike && (quietLookalikes.get(lookalike) ?? 0) >= 2) return
-    const { effects, controls: after, interrupted, hover, manual: problems, press } = await observe(source, first.selector, setup)
+    const { effects, controls: after, interrupted, hover, textOnly, manual: problems, press } = await observe(source, first.selector, setup)
     if (interrupted) return
     if (press) rememberMouse(port, [...setup, first], press)
     if (!control?.delegate || effects.length) manual.push(...problems ?? [])
@@ -296,7 +296,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     const opening = task.id.endsWith('-open') && control?.opensOnClick
     if (!effects.length || (control?.delegate && await container(control.delegate, setup, state) === fingerprint)) {
       if (lookalike) quietLookalikes.set(lookalike, (quietLookalikes.get(lookalike) ?? 0) + 1)
-      else if (control?.chosen || control?.readOnly) {
+      else if (control && (control.chosen || textOnly)) {
         // Reaching it is all there is to check.
         const success = control.type === 'radio' ? { kind: 'checked', selector: control.labelFor ?? control.selector, equals: true } as const
           : { kind: 'focus', selector: control.selector } as const
@@ -311,7 +311,10 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     const result = state + '\u001f' + JSON.stringify(effects.filter((effect) => !effect.startsWith('focus:')))
     for (const container of control?.containers ?? []) working.add(container)
     if (control?.native) nativeResults.add(result)
-    else if (depth && nativeResults.has(result)) return
+    else if ((depth || control?.tag === 'button') && nativeResults.has(result)) return
+    // Steppers and clear buttons beside a field are often left out of the Tab order, because typing does the same.
+    if (control?.tag === 'button' && !control.native && controls.some((field) => field.native && field.textEntry
+      && effects.every((effect) => effect.startsWith('value:' + field.selector + '=') || effect === 'focus:' + field.selector))) return
     // A text wrapper inside an already evidenced card does not create a separate action.
     if (control?.delegate && control.ancestors?.some((ancestor) => effectsByControl.get(state + '\u001f' + ancestor) === fingerprint)) return
     effectsByControl.set(state + '\u001f' + first.selector, fingerprint)
@@ -325,7 +328,7 @@ async function deriveEvidenceTasks(port: PagePort, source: Source, inspection: I
     // Opening with the arrow key may also highlight an option, so an announced state is the better promise.
     const announced = opening ? effects.filter((effect) => effect === 'attribute:' + first.selector + ':aria-expanded=true') : []
     const success = { kind: 'effect', selector: first.selector, effects: announced.length ? announced : effects } as const
-    const action = control?.role === 'checkbox' ? 'space' : first.action
+    const action = ['checkbox', 'radio', 'switch'].includes(control?.role ?? '') ? 'space' : first.action
     const steps = [...setup, { ...first, action, success, ...(hover && { hover }) }]
     observed.push({ ...task, steps, success })
     if (!open(item, steps, after)) askAgain(item, true)

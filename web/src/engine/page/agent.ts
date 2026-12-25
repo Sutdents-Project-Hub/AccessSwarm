@@ -15,7 +15,7 @@ import { installOriginalAddresses } from './links'
 import { presentationIssues, validationIssues } from './presentation'
 import { budgetKey, channel, locationCallKey, locationSetKey, originalAddress, requestSchema } from './protocol'
 import type { Request, Response } from './protocol'
-import { clock, installTimerTracking, settle, waitFor, waitForTransitions, waitUntilQuiet } from './timing'
+import { clock, installTimerTracking, settle, waitFor, waitForEarlier, waitForTransitions, waitUntilQuiet } from './timing'
 import { rendered, visible } from './visibility'
 import { closeModal, focusWithIndicator, keyEvent, positionFor, stopFor, tabPath, walkTo } from './walk'
 import type { WalkLog } from './walk'
@@ -199,13 +199,24 @@ function send(response: Reply): void {
 
 const implicitSubmitTypes = 'text,search,url,tel,email,password,date,time,number,week,month,datetime-local'.split(',')
 
-const native = 'input:not([type=hidden]),button,select,textarea,a[href],area[href],summary,[contenteditable]:not([contenteditable=false]),[tabindex],[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link]'
+const pressable = 'input:not([type=hidden]),button,select,textarea,a[href],area[href],summary,[contenteditable]:not([contenteditable=false]),'
+  + ['button', 'checkbox', 'switch', 'radio', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'tab', 'treeitem', 'gridcell', 'combobox', 'link', 'slider', 'spinbutton', 'textbox', 'searchbox']
+    .map((role) => '[role=' + role + '][tabindex]').join() + ',[role=button],[role=checkbox],[role=menuitem],[role=combobox],[role=link]'
+const native = pressable + ',[tabindex]'
 const reactsToMouse = (element: Element) => hasClickBehavior(element) || hasHoverHandler(element) || !!delegationRoot(element)
 
 /** A label often stands in for a file field or a checkbox that nobody can see or focus. */
 function hiddenField(element: Element): HTMLInputElement | undefined {
   const field = element instanceof HTMLLabelElement ? element.control : null
   return field instanceof HTMLInputElement && ['file', 'checkbox', 'radio'].includes(field.type) && !field.disabled && !rendered(field) ? field : undefined
+}
+
+/** The picture of a card is often a second link to where its title goes, kept out of the Tab order on purpose. */
+function repeatsLink(element: HTMLElement): boolean {
+  if (!element.matches('a[href][tabindex]') || element.tabIndex >= 0 || hasMouseHandler(element)) return false
+  const address = (link: Element) => getAttribute.call(link, originalAddress) || getAttribute.call(link, 'href')
+  return address(element) !== '#' && [...selectAll('a[href]')].some((link) => link !== element && link instanceof HTMLElement
+    && link.tabIndex >= 0 && address(link) === address(element) && visible(link))
 }
 
 /** Elements that share this text are written the same way, so a shared handler treats them the same. */
@@ -225,6 +236,9 @@ function inventory(among: Iterable<Element> = selectAll('body *'), hidden = fals
     const delegate = !direct ? delegationRoot(element) : undefined
     const scripted = element !== document.body && (direct || !!delegate)
     if (!element.matches(native) && !scripted) return []
+    // A heading or a dialog with a negative tabindex only receives focus from a link or a script. Nobody presses it.
+    if (!scripted && element.tabIndex < 0 && !element.matches(pressable)) return []
+    if (repeatsLink(element)) return []
     // A transparent native field on top of a styled box still takes the click and the focus.
     if (!hidden && !(element.matches('input,select,textarea') ? rendered(element) : visible(element))) return []
     const source = field ?? element
@@ -535,6 +549,15 @@ async function pressOnce(steps: Step[], ways: PressBy[]): Promise<Press[]> {
   }
 }
 
+function ancestorsOf(element: Element): Element[] {
+  const parent = element.parentElement
+  return parent && parent !== document.body ? [parent, ...ancestorsOf(parent)] : []
+}
+
+/** A read-only field that has no handler, or one that selects its text as Tab does too. No key has anything to add there. */
+const textOnly = (element: Element) => (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) && element.readOnly
+  && (!hasMouseHandler(element) || element.selectionStart !== element.selectionEnd)
+
 async function observe(selector: string, setup: Step[] = []): Promise<Observation> {
   simulating = true
   try {
@@ -544,13 +567,16 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     if (!visible(control)) revealByHover(control)
     const words = () => document.body.innerText
     // Not longer than this, because a menu often closes shortly after unless the pointer reaches what is in it.
-    if (mouseLeave(control)) await settle(0)
+    const left = mouseLeave(control)
+    if (left) await settle(0)
+    // Where nothing listens to the pointer, whatever changes now was started by leaving.
+    const trailing = left && ![control, ...ancestorsOf(control)].some(hasHoverHandler)
     const before = words()
     beginEffect()
     mouseEnter(control)
-    await settle(0)
-    const pointing = observedEffects()
-    const hovered = activity().changes
+    await (trailing ? waitForEarlier() : settle(0))
+    const pointing = trailing ? [] : observedEffects()
+    const hovered = trailing ? 0 : activity().changes
     const revealed = pointing.length > 0 && words() !== before
     beginEffect()
     mouseClick(control, true)
@@ -566,7 +592,7 @@ async function observe(selector: string, setup: Step[] = []): Promise<Observatio
     if (revealed && !hover) problems.push({ reason: 'uncertain', code: 'hover-rule', selector,
       description: 'Pointing at "' + describe(control).slice(0, 80) + '" also shows something. Check that keyboard focus shows it too.' })
     const { clicks, changes } = activity()
-    return { effects: hover ? pointing : clicked, press: { pass: true, clicks, changes: hovered + changes }, controls: inventory(), hover, ...(problems.length && { manual: problems }) }
+    return { effects: hover ? pointing : clicked, press: { pass: true, clicks, changes: hovered + changes }, controls: inventory(), hover, ...(textOnly(control) && { textOnly: true }), ...(problems.length && { manual: problems }) }
   } finally {
     simulating = false
   }
@@ -666,7 +692,7 @@ async function runTask(task: Task, mouse = false): Promise<TaskResult> {
           const focused = document.activeElement instanceof HTMLElement ? document.activeElement : element
           const style = stateStyle(focused)
           // Text fields open their list with the arrow key, because Enter may already have another meaning.
-          const list = step.action === 'enter' && step.success.kind !== 'submitted' && isTextEntry(focused)
+          const list = step.action === 'enter' && step.success.kind !== 'submitted' && positionFor(step.selector).textEntry
           if (focused.matches('[role=button]:not(button,input,summary,a[href])')) evidence.announcedButton = true
           if (list) pressArrowDown(focused, log)
           if (!list || !await waitFor(() => check(step.success))) {

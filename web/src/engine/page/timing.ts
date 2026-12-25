@@ -21,10 +21,14 @@ let action = 0
 let running: number | undefined
 let backgroundPeriod = 0
 const pending = new Set<string>()
+/** What the action before this one had not finished yet. */
+let earlier = new Set<string>()
+const done = (key: string) => { pending.delete(key); earlier.delete(key) }
 
 /** Marks the start of something the user does. Work started by older timers no longer counts as its result. */
 export function beginAction() {
   action++
+  earlier = new Set([...pending].filter((key) => !key.startsWith('i')))
   pending.clear()
 }
 
@@ -47,12 +51,12 @@ export function installTimerTracking() {
     const origin = lineage()
     let key = ''
     const run = follow(handler as (...values: unknown[]) => void, origin)
-    const id = native.timeout((...args: unknown[]) => { pending.delete(key); run.apply(window, args) }, delay, ...values)
+    const id = native.timeout((...args: unknown[]) => { done(key); run.apply(window, args) }, delay, ...values)
     key = 't' + id
     track(key, origin, Number(delay) || 0)
     return id
   }) as unknown as typeof window.setTimeout
-  window.clearTimeout = (id) => { pending.delete('t' + id); native.clear(id) }
+  window.clearTimeout = (id) => { done('t' + id); native.clear(id) }
   window.setInterval = ((handler: TimerHandler, delay = 0, ...values: unknown[]) => {
     if (typeof handler !== 'function') return native.interval(handler, delay)
     const origin = lineage()
@@ -67,12 +71,12 @@ export function installTimerTracking() {
     const origin = lineage()
     let key = ''
     const run = follow(callback as (...values: unknown[]) => void, origin)
-    const id = native.frame((time) => { pending.delete(key); run.call(window, time) })
+    const id = native.frame((time) => { done(key); run.call(window, time) })
     key = 'f' + id
     track(key, origin, 16)
     return id
   }
-  window.cancelAnimationFrame = (id) => { pending.delete('f' + id); native.cancelFrame(id) }
+  window.cancelAnimationFrame = (id) => { done('f' + id); native.cancelFrame(id) }
 }
 
 function moving(): boolean {
@@ -103,6 +107,12 @@ export async function waitFor(predicate: () => boolean, limit = waitLimitMs): Pr
 
 /** Waits for the results of an action whose outcome is not known in advance. */
 export const waitUntilQuiet = (limit = waitLimitMs) => waitFor(() => false, limit)
+
+/** Lets the timers of the action before this one run out, so that their results are not taken for this one's. */
+export async function waitForEarlier(limit = waitLimitMs): Promise<void> {
+  const start = now()
+  while (earlier.size && now() - start < limit) await settle(15)
+}
 
 export function finishTransitions() {
   for (const animation of animations?.() ?? []) {

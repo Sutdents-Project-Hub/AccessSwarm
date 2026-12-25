@@ -95,6 +95,16 @@ const descendant = (element: Element | null) => {
   return id ? document.getElementById(id) : null
 }
 
+/** One of several like controls is a tab stop and the others wait for arrow keys, however deep each one sits in its own box. */
+function roving(focused: Element, wanted: Element): boolean {
+  const kind = (element: Element) => element.localName + ' ' + (element.getAttribute('role') ?? '')
+  if (wanted.getAttribute('tabindex') !== '-1' || kind(focused) !== kind(wanted)) return false
+  let box = focused.parentElement
+  while (box && !box.contains(wanted)) box = box.parentElement
+  return [...box?.querySelectorAll<HTMLElement>(wanted.localName) ?? []]
+    .filter((peer) => kind(peer) === kind(wanted) && peer.tabIndex >= 0 && rendered(peer)).length === 1
+}
+
 /** True when arrow keys, not Tab, are the documented way from the focused control to the wanted one. */
 function arrowKeys(focused: Element | null, step: Element): boolean {
   const wanted = step instanceof HTMLLabelElement && step.control ? step.control : step
@@ -105,7 +115,7 @@ function arrowKeys(focused: Element | null, step: Element): boolean {
   const owned = (focused.getAttribute('aria-controls') ?? focused.getAttribute('aria-owns') ?? '').split(/\s+/)
   return (!!focused.closest(widgets)?.contains(wanted)
     || (focused.matches('[role=combobox],[aria-haspopup]') && owned.some((id) => id && document.getElementById(id)?.contains(wanted)))
-    || (wanted.getAttribute('tabindex') === '-1' && focused.parentElement === wanted.parentElement))
+    || (wanted.getAttribute('tabindex') === '-1' && focused.parentElement === wanted.parentElement) || roving(focused, wanted))
     && !tabElements().includes(wanted as HTMLElement)
 }
 
@@ -143,19 +153,33 @@ function exitHint(control: Element | null): string | undefined {
   return undefined
 }
 
-const vertical = '[aria-orientation=vertical],[role=menu],[role=listbox],[role=tree],[role=combobox],[aria-haspopup]'
+const vertical = '[aria-orientation=vertical],[role=menu],[role=listbox],[role=tree]'
+/** The arrow that leads from here to the wanted control, by row and column in a grid and by reading order elsewhere. */
+function direction(focused: Element, from: Element, wanted: Element): Pick<Position, 'arrows' | 'grid'> {
+  const [here, there] = [from, wanted].map((element) => element.closest('[role=grid],[role=treegrid]') && element.closest('[role=row],tr'))
+  const grid = !!here && !!there
+  // Each item of a menu bar can open a menu of its own, so the widget that holds both controls decides.
+  let widget = focused.closest(widgets)
+  while (widget && !widget.contains(wanted)) widget = widget.parentElement?.closest(widgets) ?? null
+  const upright = grid ? here !== there : widget ? widget.matches(vertical) && !widget.matches('[aria-orientation=horizontal]')
+    : !!focused.closest(vertical + ',[role=combobox],[aria-haspopup]')
+  // Native radio buttons go round, and what opens a list stands outside it.
+  const earlier = !focused.matches('input,[aria-haspopup],[role=combobox]') && !!(wanted.compareDocumentPosition(from) & Node.DOCUMENT_POSITION_FOLLOWING)
+  return { arrows: upright ? earlier ? 'ArrowUp' : 'ArrowDown' : earlier ? 'ArrowLeft' : 'ArrowRight', ...(grid && { grid }) }
+}
+
 export function positionFor(selector?: string): Position {
   const focused = active()
   const wanted = selector === undefined ? null : target(selector)
   const pointed = descendant(focused)
   const stops = tabElements()
   const hint = exitHint(focused)
-  const textEntry = !!focused && isTextEntry(focused)
+  // With an option pointed out, the keys belong to the option and no longer to the text.
+  const textEntry = !!focused && isTextEntry(focused) && !(pointed && pointed === wanted)
   return {
     active: focused && selectorFor(focused), ...(pointed && { current: selectorFor(pointed) }),
     reached: !!wanted && reaches(focused, wanted), segmented: segmented(focused), textEntry,
-    ...(focused && wanted && arrowKeys(focused, wanted) && {
-      arrows: focused.closest(vertical) && !focused.matches('[aria-orientation=horizontal]') ? 'ArrowDown' as const : 'ArrowRight' as const }),
+    ...(focused && wanted && arrowKeys(focused, wanted) && direction(focused, pointed ?? focused, wanted)),
     exitHint: !!hint, ...(textEntry && hint && /\btab\b/i.test(hint) && { escapeFirst: true }), stops: stops.map(selectorFor),
     expected: !!wanted && stops.some((stop) => reaches(stop, wanted) || arrowKeys(stop, wanted)),
   }

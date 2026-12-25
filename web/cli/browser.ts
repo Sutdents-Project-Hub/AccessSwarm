@@ -244,7 +244,7 @@ export async function replayWithKeys(page: Page, source: Source, task: Task): Pr
     let chooserOpened = true
     // Focus or arrow keys can produce the result on their own. Pressing again could undo it.
     if (reached && (already || !await check(step.success, true))) {
-      const list = step.action === 'enter' && step.success.kind !== 'submitted' && (await positionOf(page)).textEntry
+      const list = step.action === 'enter' && step.success.kind !== 'submitted' && (await positionOf(page, step.selector)).textEntry
       if (list) { log.keys++; await page.keyboard.press('ArrowDown') }
       if (step.action === 'upload') { log.keys++; chooserOpened = await uploadWithKey(page, step) }
       else if (!list || !await check(step.success)) await useKey(page, { ...step, action: step.action }, log)
