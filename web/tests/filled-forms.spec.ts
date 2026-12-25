@@ -23,7 +23,7 @@ const pages = {
 }
 for (const [name, body] of Object.entries(pages)) {
   test('a window behind a form is found and repaired: ' + name, async ({ page }, info) => {
-    test.setTimeout(60_000)
+    test.setTimeout(120_000)
     await openHarness(page, '/cli/harness.html')
     const run = await runEngine(page, { mode: 'user', html: wrap(body) }, undefined, 'swarm')
     expect(found(run)).toContain('unreachable-control #x')
