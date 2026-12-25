@@ -89,8 +89,8 @@ These groups of pages are reported separately. The full record is in
   them written to expose a weakness. They have been seen too.
 - **Held-out round 2** and **pages by others**: 12 pages each, run once with the
   frozen third version. The Results screen shows these first runs at the top.
-- **Held-out round 3**: for pages by an author who has not seen the engine, to be
-  run once with the current, fourth version.
+- **Held-out round 3**: 12 pages, run once with the frozen fourth version. The
+  current, fifth version corrects what stopped it there.
 
 ```sh
 pnpm --silent bench --hash

@@ -13,10 +13,10 @@ shows that order. Nothing was changed afterwards.
 | [Round one](../web/bench/results/heldout-round-1.json), first version, 12 unseen pages | 3 | not run | 3 |
 | [Round two](../web/bench/results/heldout-round-2.json), third version, 12 unseen pages | 5 | 6 | **9** |
 | [Pages by others](../web/bench/results/others.json), third version, 12 public pages | 1 | 7 | **8** |
-| Round three, fourth and current version | not run yet | not run yet | not run yet |
+| [Round three](../web/bench/results/heldout-round-3.json), fourth version, 12 unseen pages | 5 | 7 | **9** |
 
-The current version corrects [faults found after these
-runs](#corrections-in-the-fourth-version). It has only been tried on pages that
+The current version is the fifth. It corrects [what round three
+showed](#corrections-in-the-fifth-version). It has only been tried on pages that
 were already seen, and those runs are [listed
 separately](#reruns-on-pages-already-seen).
 
@@ -27,20 +27,27 @@ separately](#reruns-on-pages-already-seen).
   person to look at something, such as a heading axe complains about. It removed 6 of 17 seeded barriers as the task author
   listed them. Two more were repaired under another name or on a parent element,
   so they do not count.
+- **Round three:** Swarm unlocked 4 of the 7 blocked tasks and the strong single
+  pass 2. Swarm found and removed 12 of 16 seeded barriers, the strong single pass 10.
+  Four of these pages have two barriers in a row. The lead over one good pass comes
+  from there, and it is two tasks.
 - No repair broke a step that worked before, and none added an axe violation.
 
 Who wrote the pages:
 
-- Both rounds were written by AI models that were not shown our engine.
+- All three rounds were written by AI models that were not shown our engine.
   Round two was written by the same model family that helped build it, so the
-  two may share habits.
+  two may share habits. Round three came from a model of another company, which
+  has reviewed our code in other sessions but did not see it while writing. Its
+  [notes](../web/bench/heldout/round-3/AUTHORING.md) describe how it checked the pages.
 - The third group comes from Microsoft, the UK government, MDN and the W3C's
   ACT rules community. Those pages were public, so a model may have seen them.
   An AI model that was not shown the engine moved each into one file and wrote the
   tasks. [Sources, changes and licences](../web/bench/others/README.md).
 - No disabled person has tested the tool yet.
 
-What the third version could not do. The fourth has only solved the last one:
+What stopped the third version in round two and on the pages by others. Later
+versions have only solved the last one:
 
 | Page | What stopped it |
 | --- | --- |
@@ -53,6 +60,17 @@ What the third version could not do. The fourth has only solved the last one:
 
 It also missed colour-only status on six items in round two and a form error that is shown
 only by colour. All seven unfinished pages are reported as failed or as needing a person, never as passed.
+
+What stopped the fourth version in round three. The fifth solves all three, after we
+had seen them:
+
+| Page | What stopped it |
+| --- | --- |
+| `quay-dispatch` | A file field that the page takes out of the Tab order with `tabindex="-1"`. No rule put it back, so the button behind it was never reached. |
+| `sound-shelf` | A menu whose items have `tabindex="-1"`, for the same reason |
+| `loom-ledger` | A dialog that swallows Tab and Escape. We compared the Escape step with a mouse, which cannot press Escape, and took the result to mean that the task itself was unclear. |
+
+The report marked these pages as failed or as needing a person, never as passed.
 
 ## How we got here
 
@@ -101,8 +119,10 @@ measured again.
 
 A second review tried the third version on ordinary pages and pressed real keys
 on the downloaded files. Some repairs made one key press act twice. The fourth
-and current version [corrects that](#corrections-in-the-fourth-version), and
-every number in the next section was measured with it.
+version [corrects that](#corrections-in-the-fourth-version). It then met round three,
+and the fifth and current version [corrects what stopped it
+there](#corrections-in-the-fifth-version). Every number in the next section was
+measured with the fifth version.
 
 **Round one is now public regression material. These pages have been seen and
 are not independent evidence.** 這些頁已看過，不是獨立證據。
@@ -163,8 +183,8 @@ What this shows:
 - The review pages were mostly written to break the second version, and the
   third version was changed while looking at them. The result says that those
   defects are fixed. It is not a success rate for other pages.
-- **The fourth version scores the same as the third.** It was written to stop
-  harm that these groups do not measure, not to finish more tasks.
+- **The fourth and the fifth version score the same as the third.** They were
+  written for faults that these groups do not contain.
 
 The [combined development results](../web/bench/results/development.json), the
 [review group](../web/bench/results/development-review.json)
@@ -182,7 +202,7 @@ Tasks finished and barriers removed. The first version ran before the added
 and review pages existed, so its engine was run on the added pages later and never on
 the review pages. The strong single pass came with the third version.
 
-| Group | Method | First version | Second version | Third version | Fourth, current |
+| Group | Method | First version | Second version | Third version | Fourth and fifth, current |
 | --- | --- | --- | --- | --- | --- |
 | Original | Scanner | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 | 9 / 14, 0 / 12 |
 | Original | Strong single pass | | | 14 / 14, 11 / 12 | 14 / 14, 11 / 12 |
@@ -226,31 +246,62 @@ that file is labelled `workflows`. The third version's files are the
 [development pages](../web/bench/results/version-3-development.json), the
 [original pages alone](../web/bench/results/version-3-original.json), the
 [review pages](../web/bench/results/version-3-review.json) and the
-[public rerun](../web/bench/results/version-3-round-1.json).
+[public rerun](../web/bench/results/version-3-round-1.json). The fourth version's
+files have the names of the current ones and are kept in the
+[commit that published it](https://github.com/Sutdents-Project-Hub/AccessSwarm/tree/7700a9852c91dca7716724ee28c1b82618674685/web/bench/results).
 
 ### Reruns on pages already seen
 
-The fourth version also ran on round two and on the pages by others. The faults
-it corrects were found elsewhere, and no rule was written for these pages. They
-have still been seen, so **this is not independent evidence**.
+Later versions also ran on the pages from the top of this page. The faults that the
+fourth corrects were found elsewhere. The fifth was changed while looking at the
+three unfinished pages of round three, so finishing them only shows that those
+faults are gone. **This is not independent evidence.**
 
 | Pages | Version | Untouched | Strong single pass | Weak single pass | Swarm |
 | --- | --- | --- | --- | --- | --- |
 | Round two, 34 barriers | [Third, first run](../web/bench/results/heldout-round-2.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
-| Round two, 34 barriers | [Fourth, seen](../web/bench/results/round-2-after-changes.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
+| Round two, 34 barriers | [Fourth and fifth, seen](../web/bench/results/round-2-after-changes.json) | 5 / 12 | 6 / 12, removed 16 | 5 / 12, removed 15 | 9 / 12, removed 18 |
 | Pages by others, 17 barriers | [Third, first run](../web/bench/results/others.json) | 1 / 12 | 7 / 12, removed 5 | 6 / 12, removed 5 | 8 / 12, removed 6 |
-| Pages by others, 17 barriers | [Fourth, seen](../web/bench/results/others-after-changes.json) | 1 / 12 | 8 / 12, removed 5 | 7 / 12, removed 5 | 9 / 12, removed 6 |
+| Pages by others, 17 barriers | [Fourth and fifth, seen](../web/bench/results/others-after-changes.json) | 1 / 12 | 8 / 12, removed 5 | 7 / 12, removed 5 | 9 / 12, removed 6 |
+| Round three, 16 barriers | [Fourth, first run](../web/bench/results/heldout-round-3.json) | 5 / 12 | 7 / 12, removed 10 | 7 / 12, removed 10 | 9 / 12, removed 12 |
+| Round three, 16 barriers | [Fifth, seen](../web/bench/results/round-3-after-changes.json) | 5 / 12 | 8 / 12, removed 10 | 8 / 12, removed 10 | 12 / 12, removed 14 |
 
-Across all 96 benchmark pages the two versions report the same findings, repairs
-and status for every method, except on `two-links`. All three repairing methods
-now finish it, because the page's script gets the real link address.
+On the 96 pages outside round three, the third and the fourth version report the
+same findings, repairs and status for every method, except on `two-links`. All three
+repairing methods now finish it, because the page's script gets the real link
+address. The fourth and the fifth version agree on all 96, down to each proposal.
+
+On round three the fifth version repairs two more barriers under another name than
+the author gave them, so 14 of 16 count as removed although every task is finished.
+
+### Corrections in the fifth version
+
+All four faults were found on 25 December 2026, in round three or while looking into
+it. New browser tests cover them.
+
+- **A native control outside the Tab order stayed there.** A page can take a button,
+  link or file field out of the Tab order with `tabindex="-1"`. We found such controls
+  but had no rule for them, because our other rules add key handling that a native
+  control does not need.
+  *Now:* the first proposal only puts the control back in the Tab order. If its keys do
+  nothing, that rule is not used.
+- **An Escape step was compared with a mouse.** No mouse action stands for Escape, so
+  a dialog that swallows it looked like a task that nobody can finish, and a person was
+  asked instead. *Now:* the comparison leaves Escape out, and the trap is repaired.
+- **A menu closing behind the pointer counted for the next control.** Moving to
+  another control closed the menu, and the engine took that for something the next
+  control does. It then reported a barrier that was not there. *Now:* the pointer
+  leaves the old control first. For the same reason, taking focus no longer scrolls
+  the page, and losing focus is no longer an effect that a key has to repeat.
+- **A read-only field counted as a control without effect.** Clicking one does
+  nothing on any page. *Now:* the check only asks whether Tab reaches it.
 
 ### Corrections in the fourth version
 
 A second review on 25 December 2026 used the third version (hash `45a1b6dc…`) the
 way a visitor would. It pressed real keys on the downloaded pages, checked
 repaired pages a second time and tried ordinary pages from outside our sets. The
-faults below are fixed in the current version. The benchmark uses pages with a
+faults below are fixed since the fourth version. The benchmark uses pages with a
 given task and presses one key per control, so it noticed only one of them, the wrong
 link address on `two-links`. **No other published count changed.** That also means
 those counts never said anything about these faults.
@@ -388,9 +439,10 @@ The reviewer's pages with tasks are the `review` group. The
 
 ## Reproduction
 
-Run from `web/`. The current SHA-256, frozen on 25 December 2026, is
-`bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c`. All results of the
-fourth version were made with it. The third version was
+Run from `web/`. The current SHA-256 is
+`6b590c0a6251a05a21626904dada6fcd2c4a80f019bf157e23869637d3a04a0f`, the fifth version.
+The fourth was `bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c`,
+frozen on 25 December 2026 for round three. The third version was
 `09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48` on the development
 pages. The runner then gained a set for pages by others and the hash became
 `45a1b6dc03a01687e2cc606da6a36cf478eb4e6d4c575fdf343279b1d12a4c96`. No engine
@@ -453,24 +505,24 @@ that, but a step that fails while its page still has timers running does.
 
 Median engine time per page for Swarm, in milliseconds:
 
-| Group | First version | Second version | Third version | Fourth, current |
-| --- | --- | --- | --- | --- |
-| Original, combined run | 1,364.5 | 1,783.5 | 1,953 | 807.5 |
-| Original, separate run | | 1,878.5 | 2,849 | 1,036.5 |
-| Added | not recorded here | 2,239 | 3,188 | 4,367.5 |
-| Public round 1 | not recorded here | 6,280 | 6,202 | 3,484 |
-| Outside review | not run | 1,592 | 2,357 | 1,517 |
+| Group | First version | Second version | Third version | Fourth version | Fifth, current |
+| --- | --- | --- | --- | --- | --- |
+| Original, combined run | 1,364.5 | 1,783.5 | 1,953 | 2,334 | 2,230 |
+| Original, separate run | | 1,878.5 | 2,849 | 1,937.5 | 1,776.5 |
+| Added, combined run | not recorded here | 2,239 | 3,188 | 5,490.5 | 5,302 |
+| Public round 1 | not recorded here | 6,280 | 6,202 | 4,694.5 | 3,947 |
+| Outside review | not run | 1,592 | 2,357 | 2,641.5 | 2,455.5 |
+| Round three | | | | 1,883.5, first run | 2,466 |
 
 Do not read these columns as a race. Other work was running on the same four-core
-computer, and there was more of it during the third version's runs. The scanner,
-which did not change much, took a median of 1,032 ms per review page then and
-403.5 ms now. Compared with the scanner of the same run, Swarm became slower:
-from 2.3 to 3.8 times on the review pages and from 6.5 to 12.6 times on the added
-pages. That is the price of pressing both keys before and after a repair. On a
-visitor's own page, filling in forms adds almost nothing if nothing new appears.
-On our booking test page it found one more barrier and loaded 78 frames instead
-of 56. The fourth version's runs took 106,030 ms for the combined 28 pages,
-133,465 ms for the review pages and 105,230 ms for round one, with four methods.
+computer during all of these runs, and not the same amount each time. Compared with
+the scanner of the same run, Swarm became slower with the fourth version: from 2.3
+to 4.0 times on the review pages and from 6.5 to 9.6 times on the added pages. That is
+the price of pressing both keys before and after a repair. The fifth is about the same,
+at 4.5 and 10.1 times. On a visitor's own page, filling in forms adds almost nothing if
+nothing new appears. On our booking test page it found one more barrier and loaded 78
+frames instead of 56. The fifth version's runs took 153,890 ms for the combined 28 pages,
+179,142 ms for the review pages and 119,765 ms for round one, with four methods.
 Engine timing excludes independent keyboard playback unless a trusted Tab stall
 requires another verification.
 

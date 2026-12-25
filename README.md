@@ -38,7 +38,7 @@ Other tools also [repeat a keyboard task after a repair](docs/market.md#existing
 - **No account, no key, no browser extension.** The whole check runs in the web page.
 - **Fixed rules, not a language model.** Asking GPT is optional and off by default.
 - **A visible source diff.** You see each changed line before you download it.
-- **Published failures.** On its [first unseen pages](docs/evaluation.md#results-on-unseen-pages) the swarm repaired none of the nine it needed to. The third version finished 9 of 12 tasks on a second unseen set, where 5 already worked and one strong repair pass reaches 6.
+- **Published failures.** On its [first unseen pages](docs/evaluation.md#results-on-unseen-pages) the swarm repaired none of the nine it needed to. Later versions finished 9 of 12 tasks on each of two further unseen sets, where 5 already worked and one strong repair pass reaches 6 and 7.
 
 ## Limits
 
@@ -51,7 +51,7 @@ Other tools also [repeat a keyboard task after a repair](docs/market.md#existing
 
 ## Results
 
-![The Results screen. The first version finished 3 of 12 unseen tasks, the current one 9 of 12, and 8 of 12 on pages by others.](docs/images/results.png)
+![The Results screen. The first version finished 3 of 12 unseen tasks. Later ones finished 9 of 12 on two new sets and 8 of 12 on pages by others.](docs/images/results.png)
 
 On the 14 pages we started with, the swarm does no better than applying the best repair once. It pulls ahead where several barriers follow each other.
 
