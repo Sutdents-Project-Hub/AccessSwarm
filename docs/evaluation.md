@@ -270,6 +270,7 @@ On the 96 pages outside round three, the third and the fourth version report the
 same findings, repairs and status for every method, except on `two-links`. All three
 repairing methods now finish it, because the page's script gets the real link
 address. The fourth and the fifth version agree on all 96, down to each proposal.
+Only the count of arrow keys tried on the way differs, on two of them.
 
 On round three the fifth version repairs two more barriers under another name than
 the author gave them, so 14 of 16 count as removed although every task is finished.
@@ -279,7 +280,10 @@ the author gave them, so 14 of 16 count as removed although every task is finish
 The first four faults were found on 25 December 2026, in round three or while looking
 into it. A separate review of those corrections then tried 14 ordinary pages. It showed
 that the first new rule changed widgets that already worked, so the others below were
-added before this version was finished. New browser tests cover all of them.
+added. A second look then found five more cases, four of them caused by those additions:
+links handled by the whole document and a coupon button were skipped, a right-to-left
+toolbar was changed, and a price shown on hover went unmentioned. They were corrected before this
+version was finished. New browser tests cover all of them.
 
 - **A native control outside the Tab order stayed there.** A page can take a button,
   link or file field out of the Tab order with `tabindex="-1"`. We found such controls
@@ -301,15 +305,18 @@ added before this version was finished. New browser tests cover all of them.
 - **Widgets with one Tab stop were taken for unreachable controls.** In seat plans, date
   grids, carousels and menu bars, Tab enters once and the arrow keys do the rest. Our walk
   tried right and then down, and only inside a few kinds of widget. *Now:* it moves towards the
-  control by row and column, or by reading order, in all four directions, and it recognises
-  such a group by its single Tab stop.
+  control by row and column, or by reading order, also from right to left, and it tries the
+  other directions from where the first one ends. It recognises such a group by its single
+  Tab stop.
 - **A combobox lost its first option.** When the arrow key had already pointed out the
   right option, the check pressed it once more and chose the next one. It then reported a
   barrier on a combobox that worked. This is one of the most common widgets, and the
   earlier versions got it wrong too.
 - **Deliberately skipped targets were put in the Tab order.** This concerned headings
   that a skip link jumps to, the picture link of a card whose title goes to the same
-  page, and buttons beside a field that only change its value. *Now:* they are left alone.
+  page, and buttons beside a field that only change its value. *Now:* what such a link or
+  button does is measured first. It is left alone if a control within reach has the same
+  result, or if a person could type the same value.
 - **A popover opened without being noticed.** The browser changes neither text nor
   attributes when it shows one. *Now:* an open popover counts as a result, so a field that
   opens one only with the mouse is repaired.
@@ -459,7 +466,7 @@ The reviewer's pages with tasks are the `review` group. The
 ## Reproduction
 
 Run from `web/`. The current SHA-256 is
-`6b590c0a6251a05a21626904dada6fcd2c4a80f019bf157e23869637d3a04a0f`, the fifth version.
+`56f2acba1d2610b4fd84dfd9c025b7f52105366a48e838a3f45bb3b0f252e141`, the fifth version.
 The fourth was `bd8ef55087c21c806982d700c6239a2eb3b7a3bdf8148d2f6a3e91712db14f6c`,
 frozen on 25 December 2026 for round three. The third version was
 `09021d73653a67a5b046f456fbef1bab50d7f6e278f37fc3101551dddb2b0b48` on the development
@@ -526,22 +533,23 @@ Median engine time per page for Swarm, in milliseconds:
 
 | Group | First version | Second version | Third version | Fourth version | Fifth, current |
 | --- | --- | --- | --- | --- | --- |
-| Original, combined run | 1,364.5 | 1,783.5 | 1,953 | 2,334 | 2,230 |
-| Original, separate run | | 1,878.5 | 2,849 | 1,937.5 | 1,776.5 |
-| Added, combined run | not recorded here | 2,239 | 3,188 | 5,490.5 | 5,302 |
-| Public round 1 | not recorded here | 6,280 | 6,202 | 4,694.5 | 3,947 |
-| Outside review | not run | 1,592 | 2,357 | 2,641.5 | 2,455.5 |
-| Round three | | | | 1,883.5, first run | 2,466 |
+| Original, combined run | 1,364.5 | 1,783.5 | 1,953 | 2,334 | 4,216 |
+| Original, separate run | | 1,878.5 | 2,849 | 1,937.5 | 3,512 |
+| Added, combined run | not recorded here | 2,239 | 3,188 | 5,490.5 | 11,934.5 |
+| Public round 1 | not recorded here | 6,280 | 6,202 | 4,694.5 | 8,441.5 |
+| Outside review | not run | 1,592 | 2,357 | 2,641.5 | 4,003.5 |
+| Round three | | | | 1,883.5, first run | 2,577.5 |
 
 Do not read these columns as a race. Other work was running on the same four-core
 computer during all of these runs, and not the same amount each time. Compared with
 the scanner of the same run, Swarm became slower with the fourth version: from 2.3
 to 4.0 times on the review pages and from 6.5 to 9.6 times on the added pages. That is
 the price of pressing both keys before and after a repair. The fifth is about the same,
-at 4.5 and 10.1 times. On a visitor's own page, filling in forms adds almost nothing if
+at 4.5 and 9.9 times. On a visitor's own page, filling in forms adds almost nothing if
 nothing new appears. On our booking test page it found one more barrier and loaded 78
-frames instead of 56. The fifth version's runs took 153,890 ms for the combined 28 pages,
-179,142 ms for the review pages and 119,765 ms for round one, with four methods.
+frames instead of 56. The fifth version ran while our whole test suite was busy on the same
+computer. It took 284,877 ms for the combined 28 pages, 265,852 ms for the review pages and
+184,851 ms for round one, with four methods.
 Engine timing excludes independent keyboard playback unless a trusted Tab stall
 requires another verification.
 
