@@ -482,7 +482,8 @@ We had seen these pages before, so this is a development result.
 | Page | Barriers | What the model did |
 | --- | --- | --- |
 | museum-audio-guide | 3 pictures | Described all three from their drawing code |
-| beekeepers-honey-show, parent-teacher-meeting | 1 picture each | Described both |
+| beekeepers-honey-show | 1 picture | Described it from its drawing code |
+| parent-teacher-meeting | 1 school crest | Marked it as decoration. In two earlier runs it wrote the name of the school |
 | city-form | 1 field without a visible name | Named it from its `name` attribute |
 | library-renewals | 3 coloured lights | Declined. A fix needs visible words, which a model may not add |
 | old-street-lost-property | 1 focus trap in a script | Declined. A model may not change scripts |
@@ -496,13 +497,14 @@ Code cannot tell whether a description is true. Every word a model writes for
 assistive technology is listed for a person, and such a page is never reported as
 passed. A model may not hide an element, remove a name or take a control out of the
 Tab order. The pictures above are drawings written as text. For a photo the model sees
-only the words around it and should decline. Scripts, styles, comments and embedded
-files are taken out of the page before it is sent.
+only the words around it and should decline. Scripts, style sheets, the code
+in event attributes, comments and embedded files are taken out of the page before it is
+sent. Links, file names and style attributes stay in.
 
 ## Reproduction
 
 Run from `web/`. The current SHA-256 is
-`6dea4ec1053f4039c6c566df8404c393bbcede55e85d84fbcb57ee6062d8ea4a`. It differs from the
+`7bb5c5d4667c876fbdd8d1068f1ab881f1ce4285d57d39b357e50f9deedb4bb9`. It differs from the
 fifth version, `56f2acba1d2610b4fd84dfd9c025b7f52105366a48e838a3f45bb3b0f252e141`, only in how
 answers from a language model are requested and reported. The files with results are
 those of the fifth version. A rerun of the development and review pages

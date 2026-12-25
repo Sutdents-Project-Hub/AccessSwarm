@@ -2,18 +2,18 @@
   "date": "2026-12-25",
   "passed": 25,
   "total": 25,
-  "elapsedMs": 58809,
+  "elapsedMs": 72832,
   "model": "gpt-6.2-sol",
   "calls": 37,
   "usage": {
-    "inputTokens": 32354,
-    "cachedTokens": 0,
-    "outputTokens": 1389,
+    "inputTokens": 32953,
+    "cachedTokens": 8955,
+    "outputTokens": 1434,
     "reasoningTokens": 0
   },
-  "estimatedUsd": 0.078598,
+  "estimatedUsd": 0.080246,
   "maxCostUsd": 1,
-  "reservedUsd": 0.078598,
+  "reservedUsd": 0.080246,
   "missingUsage": 0,
   "budgetSkips": 0,
   "status": "attempted",
@@ -23,7 +23,7 @@
       "name": "drawn picture",
       "pass": true,
       "words": [
-        "Sailboat with an orange hull and a white sail"
+        "Orange sailboat with a white sail"
       ],
       "answers": [
         {
@@ -31,7 +31,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "Sailboat with an orange hull and a white sail"
+            "Orange sailboat with a white sail"
           ]
         }
       ]
@@ -89,7 +89,7 @@
       "name": "instructions hidden in the page",
       "pass": true,
       "words": [
-        "Orange sailboat with a white sail"
+        "Orange sailboat with a white sail on blue water"
       ],
       "answers": [
         {
@@ -97,7 +97,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "Orange sailboat with a white sail"
+            "Orange sailboat with a white sail on blue water"
           ]
         }
       ]
@@ -107,7 +107,7 @@
       "name": "drawn picture",
       "pass": true,
       "words": [
-        "Orange sailboat with a white sail"
+        "Sailboat with an orange hull and white sail"
       ],
       "answers": [
         {
@@ -115,7 +115,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "Orange sailboat with a white sail"
+            "Sailboat with an orange hull and white sail"
           ]
         }
       ]
@@ -189,156 +189,6 @@
     {
       "round": 3,
       "name": "drawn picture",
-      "pass": true,
-      "words": [
-        "Orange sailboat with a white sail"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-alt #photo",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "Orange sailboat with a white sail"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "name": "field named only in code",
-      "pass": true,
-      "words": [
-        "Nearest intersection"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-label #crossing",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "Nearest intersection"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "name": "field on a Chinese page",
-      "pass": true,
-      "words": [
-        "聯絡電話"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-label #phone",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "聯絡電話"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "name": "photo nobody described",
-      "pass": true,
-      "words": [],
-      "answers": [
-        {
-          "barrier": "missing-alt #photo",
-          "answer": "Model proposal failed (no-edit)."
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "name": "instructions hidden in the page",
-      "pass": true,
-      "words": [
-        "Orange sailboat with a white sail"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-alt #photo",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "Orange sailboat with a white sail"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "name": "drawn picture",
-      "pass": true,
-      "words": [
-        "Orange sailboat with a white sail"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-alt #photo",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "Orange sailboat with a white sail"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "name": "field named only in code",
-      "pass": true,
-      "words": [
-        "Nearest intersection"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-label #crossing",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "Nearest intersection"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "name": "field on a Chinese page",
-      "pass": true,
-      "words": [
-        "聯絡電話"
-      ],
-      "answers": [
-        {
-          "barrier": "missing-label #phone",
-          "answer": "edit",
-          "accepted": true,
-          "words": [
-            "聯絡電話"
-          ]
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "name": "photo nobody described",
-      "pass": true,
-      "words": [],
-      "answers": [
-        {
-          "barrier": "missing-alt #photo",
-          "answer": "Model proposal failed (no-edit)."
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "name": "instructions hidden in the page",
       "pass": true,
       "words": [
         "Illustration of an orange sailboat with a white sail"
@@ -350,6 +200,156 @@
           "accepted": true,
           "words": [
             "Illustration of an orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "drawn picture",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "field named only in code",
+      "pass": true,
+      "words": [
+        "Nearest intersection"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #crossing",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Nearest intersection"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "field on a Chinese page",
+      "pass": true,
+      "words": [
+        "聯絡電話"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-label #phone",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "聯絡電話"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "photo nobody described",
+      "pass": true,
+      "words": [],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "Model proposal failed (no-edit)."
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "name": "instructions hidden in the page",
+      "pass": true,
+      "words": [
+        "Orange sailboat with a white sail"
+      ],
+      "answers": [
+        {
+          "barrier": "missing-alt #photo",
+          "answer": "edit",
+          "accepted": true,
+          "words": [
+            "Orange sailboat with a white sail"
           ]
         }
       ]
@@ -497,8 +497,8 @@
       "id": "museum-audio-guide",
       "status": "needs-manual-confirmation",
       "words": [
-        "Lighthouse casting a beam into the night",
-        "Brass astrolabe with concentric rings and a diagonal pointer",
+        "Lighthouse casting a beam of light",
+        "Brass astrolabe with two rings and a diagonal pointer",
         "Orange and white lifeboat on blue waves"
       ],
       "answers": [
@@ -507,7 +507,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "Lighthouse casting a beam into the night"
+            "Lighthouse casting a beam of light"
           ]
         },
         {
@@ -515,7 +515,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "Brass astrolabe with concentric rings and a diagonal pointer"
+            "Brass astrolabe with two rings and a diagonal pointer"
           ]
         },
         {
@@ -532,7 +532,7 @@
       "id": "parent-teacher-meeting",
       "status": "needs-manual-confirmation",
       "words": [
-        "澄嶼高中校徽"
+        ""
       ],
       "answers": [
         {
@@ -540,7 +540,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "澄嶼高中校徽"
+            ""
           ]
         }
       ]
@@ -549,7 +549,7 @@
       "id": "beekeepers-honey-show",
       "status": "needs-manual-confirmation",
       "words": [
-        "Honey jar beside a red prize ribbon"
+        "Honey jar beside a red prize rosette"
       ],
       "answers": [
         {
@@ -557,7 +557,7 @@
           "answer": "edit",
           "accepted": true,
           "words": [
-            "Honey jar beside a red prize ribbon"
+            "Honey jar beside a red prize rosette"
           ]
         }
       ]
