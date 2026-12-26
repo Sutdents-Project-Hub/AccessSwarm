@@ -128,7 +128,7 @@ The tests never call a paid service.
 
 ![The Results screen. The first version finished 3 of 12 unseen tasks. Later ones finished 9 of 12 on two new sets and 8 of 12 on pages by others.](docs/images/results.png)
 
-We froze the engine, published its hash, added pages it had never met and ran each group once. Tasks finished with real key presses, out of 12 pages per group:
+We froze the engine, published its hash, added pages it had never met and counted the first run of each group. Tasks finished with real key presses, out of 12 pages per group:
 
 | First run on unseen pages | Worked untouched | Best repair, one try | Swarm | Stuck tasks unlocked |
 | --- | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ The Results screen reads its numbers from [the committed result files](web/bench
 ## AI and third-party tools
 
 - **Development.** AI coding assistants (Claude Code and OpenAI Codex) wrote most of the code, tests, interface and documentation, under the team's direction and review.
-- **Test pages.** AI models that were not shown the engine wrote the three unseen rounds. People at Microsoft, the UK government, MDN and the W3C ACT Rules community wrote the public pages. [Who wrote what](docs/evaluation.md#results-on-unseen-pages).
+- **Test pages.** AI models that were not shown the engine wrote the three unseen rounds. People at Microsoft, the UK government, MDN and the W3C ACT Rules community wrote the public example pages. Claude put each into one file and wrote its task. [Who wrote what](docs/evaluation.md#results-on-unseen-pages).
 - **In the product.** The three agents follow fixed rules. No language model was used for any benchmark number above. The optional OpenAI step is off by default and needs consent. Words it writes for assistive technology always wait for a person.
 - **Libraries, icons and fonts** keep their own licences, listed in [Services and credits](docs/integrations.md). No template was used.
 
