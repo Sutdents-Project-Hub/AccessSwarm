@@ -2,6 +2,8 @@
 
 **AccessSwarm finds where a keyboard user gets stuck on a web page, repairs the code, and checks the repair by finishing the same task again.**
 
+[Watch the demo · 2:03](docs/genhacks/video/Demo.mp4) · [Read the story](docs/devpost.md) · [Technical report](docs/genhacks/Technical_Report.pdf) · [English captions](docs/genhacks/video/Demo.srt)
+
 ![A sign-up form split into before and after. Before, the line of Tab stops jumps over the upload box. After, it passes through it.](docs/images/result.png)
 
 A GenHacks 2026 project in the track *AI, Agentic Systems, Cybersecurity, and Dev Tools*.

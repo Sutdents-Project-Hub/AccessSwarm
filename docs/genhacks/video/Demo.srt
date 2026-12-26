@@ -1,0 +1,151 @@
+1
+00:00:00,500 --> 00:00:03,900
+Your science fair project is done, the deadline's tonight,
+
+2
+00:00:03,900 --> 00:00:06,000
+and you can't use a mouse.
+
+3
+00:00:06,000 --> 00:00:08,620
+So you press Tab to move through the form.
+
+4
+00:00:08,620 --> 00:00:12,360
+You type your team name, press Tab again to get to the upload box,
+
+5
+00:00:12,360 --> 00:00:14,060
+and it skips right over it.
+
+6
+00:00:14,369 --> 00:00:18,609
+You press Enter anyway, but there's no file, so you're stuck.
+
+7
+00:00:18,609 --> 00:00:21,769
+You did all the work, and the website won't let you turn it in.
+
+8
+00:00:22,166 --> 00:00:23,486
+And this isn't rare.
+
+9
+00:00:23,486 --> 00:00:27,666
+When the UK government checked more than eleven hundred public sector websites,
+
+10
+00:00:27,666 --> 00:00:30,306
+over sixty percent of them had keyboard problems.
+
+11
+00:00:30,714 --> 00:00:34,614
+So we built AccessSwarm, a team of three agents.
+
+12
+00:00:34,614 --> 00:00:39,594
+Explorer goes through the page with just a keyboard and finds where you'd get stuck.
+
+13
+00:00:39,594 --> 00:00:41,134
+Developer changes the code.
+
+14
+00:00:41,134 --> 00:00:44,354
+Then Reviewer does the whole task again, the way you would.
+
+15
+00:00:44,669 --> 00:00:48,529
+Now watch this part. The first repair looks fine.
+
+16
+00:00:48,529 --> 00:00:50,989
+You can Tab to the upload box now.
+
+17
+00:00:50,989 --> 00:00:54,289
+But when Reviewer presses Enter, nothing opens.
+
+18
+00:00:54,289 --> 00:00:56,109
+So it sends the work back.
+
+19
+00:00:56,109 --> 00:00:58,929
+The code looked fixed, but you'd still be stuck.
+
+20
+00:00:59,276 --> 00:01:04,896
+Second try. Now Enter works, the file goes in, and the form gets sent.
+
+21
+00:01:04,896 --> 00:01:07,816
+You can drag the slider to compare before and after,
+
+22
+00:01:07,816 --> 00:01:10,816
+read every line that changed, and download the fix.
+
+23
+00:01:11,125 --> 00:01:14,005
+You can try it on your own page, too,
+
+24
+00:01:14,005 --> 00:01:16,545
+and the check runs right in your browser.
+
+25
+00:01:16,545 --> 00:01:21,225
+This sample page had four barriers, and the swarm fixed three of them.
+
+26
+00:01:21,225 --> 00:01:24,205
+The last one is a photo with no description.
+
+27
+00:01:24,205 --> 00:01:26,025
+We don't let it guess.
+
+28
+00:01:26,025 --> 00:01:28,305
+It asks a person what's in the photo.
+
+29
+00:01:28,717 --> 00:01:30,377
+So does it really work?
+
+30
+00:01:30,377 --> 00:01:34,157
+We tested it on pages it had never seen, and honestly,
+
+31
+00:01:34,157 --> 00:01:37,377
+our first version couldn't fix any of the nine that were stuck.
+
+32
+00:01:37,377 --> 00:01:42,877
+So we kept going. A later version got four out of seven new ones working,
+
+33
+00:01:42,877 --> 00:01:47,877
+and seven out of eleven public pages from places like Microsoft and the UK government.
+
+34
+00:01:48,265 --> 00:01:50,385
+It won't make a website perfect,
+
+35
+00:01:50,385 --> 00:01:53,365
+and people with disabilities still need to test it.
+
+36
+00:01:53,365 --> 00:01:57,085
+But a form isn't fixed just because the code looks right.
+
+37
+00:01:57,085 --> 00:02:00,105
+It's fixed when everyone can hit Submit.
+
+38
+00:02:00,105 --> 00:02:01,655
+That's AccessSwarm.
